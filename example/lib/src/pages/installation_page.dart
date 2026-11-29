@@ -3,12 +3,11 @@ import 'package:example/src/theme/app_dimensions.dart';
 
 import '../constants/app_strings.dart';
 import '../theme/app_insets.dart';
-import '../theme/app_radii.dart';
 import '../theme/app_colors.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
-import '../components/copy_action_button.dart';
+import '../components/code_snippet_box.dart';
 
 class InstallationPage extends StatelessWidget {
   const InstallationPage({super.key});
@@ -20,32 +19,25 @@ class InstallationPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section Header
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.end,
-          spacing: AppDimensions.d16,
-          runSpacing: AppDimensions.d8,
+        // Section Header (Official Agentation Style)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  AppStrings.quickstartOverline,
-                  style: AppTypography.overline,
-                ),
-                AppDimensions.h6,
-                Text(
-                  AppStrings.quickstartTitle,
-                  style: isMobile ? AppTypography.h3 : AppTypography.h2,
-                ),
-              ],
+            Text(
+              AppStrings.installTitle,
+              style: isMobile ? AppTypography.displayMobile : AppTypography.display,
             ),
+            AppDimensions.h10,
+            Text(
+              AppStrings.installHeadline,
+              style: isMobile ? AppTypography.h3 : AppTypography.h2,
+            ),
+            AppDimensions.h12,
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppDimensions.d480),
-              child: const Text(
-                AppStrings.quickstartSubtitle,
-                style: AppTypography.bodyMedium,
+              constraints: const BoxConstraints(maxWidth: AppDimensions.d720),
+              child: Text(
+                AppStrings.installLead,
+                style: isMobile ? AppTypography.body : AppTypography.lead,
               ),
             ),
           ],
@@ -53,53 +45,37 @@ class InstallationPage extends StatelessWidget {
         AppDimensions.h28,
         const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
 
-        // Row 1: Cards 1 & 2
+        // Single Column Flow for Installation Steps & Security Notes
         Padding(
           padding: AppInsets.v24,
-          child: isMobile
-              ? Column(
-                  children: [
-                    _buildCard1(context),
-                    AppDimensions.h28,
-                    const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-                    AppDimensions.h28,
-                    _buildCard2(context),
-                  ],
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: _buildCard1(context)),
-                    const SizedBox(width: AppDimensions.d36),
-                    Expanded(child: _buildCard2(context)),
-                  ],
-                ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildCard1(context),
+              AppDimensions.h32,
+              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+              AppDimensions.h32,
+              _buildCard2(context),
+              AppDimensions.h32,
+              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+              AppDimensions.h32,
+              _buildCard3(context),
+              AppDimensions.h32,
+              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+              AppDimensions.h32,
+              _buildCard4(context),
+              AppDimensions.h32,
+              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+              AppDimensions.h32,
+              _buildRequirementsSection(),
+              AppDimensions.h32,
+              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+              AppDimensions.h32,
+              _buildSecuritySection(),
+            ],
+          ),
         ),
-        const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-
-        // Row 2: Cards 3 & 4
-        Padding(
-          padding: AppInsets.v24,
-          child: isMobile
-              ? Column(
-                  children: [
-                    _buildCard3(context),
-                    AppDimensions.h28,
-                    const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-                    AppDimensions.h28,
-                    _buildCard4(context),
-                  ],
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: _buildCard3(context)),
-                    const SizedBox(width: AppDimensions.d36),
-                    Expanded(child: _buildCard4(context)),
-                  ],
-                ),
-        ),
-        const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+        // Removed duplicate bottom divider (handled cleanly by parent/footer)
       ],
     );
   }
@@ -108,148 +84,67 @@ class InstallationPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Header
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppDimensions.d8,
-          runSpacing: AppDimensions.d4,
-          children: [
-            Container(
-              padding: AppInsets.h6v3,
-              decoration: BoxDecoration(
-                color: AppColors.cardBackgroundAlt,
-                borderRadius: AppRadii.rounded4,
-              ),
-              child: const Text(
-                '01 / DEPENDENCY',
-                style: AppTypography.codeMicroSecondaryBold,
-              ),
-            ),
-            const Text(
-              'pubspec.yaml',
-              style: AppTypography.codeSmallMuted,
-            ),
-          ],
-        ),
-        AppDimensions.h12,
-        const Text(AppStrings.quickstartStep1Title, style: AppTypography.h3),
+        const Text(AppStrings.installStep1Title, style: AppTypography.h3),
         AppDimensions.h6,
         const Text(
-          'Add the official release from pub.dev directly into your project dependencies via terminal or pubspec.yaml:',
+          AppStrings.installStep1Desc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
 
         _buildSnippet(
           context,
-          label: 'CLI Command',
-          code: 'flutter pub add flutter_agentation',
+          label: AppStrings.installStep1CliLabel,
+          code: AppStrings.installStep1CliCode,
         ),
         AppDimensions.h12,
         _buildSnippet(
           context,
-          label: 'Or pubspec.yaml',
-          code: 'dependencies:\n  flutter:\n    sdk: flutter\n  flutter_agentation: ^1.0.0',
-        ),
-        AppDimensions.h24,
-
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppDimensions.d8,
-          runSpacing: AppDimensions.d4,
-          children: const [
-            Text(
-              'Requires Dart 3.x+ & Flutter 3.22+',
-              style: AppTypography.captionTertiary,
-            ),
-            Text(
-              '^1.0.0',
-              style: AppTypography.codeSmallTertiary,
-            ),
-          ],
+          label: AppStrings.installStep1YamlLabel,
+          code: AppStrings.installStep1YamlCode,
         ),
       ],
     );
   }
 
   Widget _buildCard2(BuildContext context) {
-    const codeSnippet = '''import 'package:flutter/material.dart';
-import 'package:flutter_agentation/flutter_agentation.dart';
-
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'My App',
-      // Attach at the builder level to persist across all routes and modals:
-      builder: FlutterAgentation.builder(),
-      home: const HomeScreen(),
-    );
-  }
-}''';
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Header
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppDimensions.d8,
-          runSpacing: AppDimensions.d4,
-          children: [
-            Container(
-              padding: AppInsets.h6v3,
-              decoration: BoxDecoration(
-                color: AppColors.cardBackgroundAlt,
-                borderRadius: AppRadii.rounded4,
-              ),
-              child: const Text(
-                '02 / ENTRYPOINT',
-                style: AppTypography.codeMicroSecondaryBold,
-              ),
-            ),
-            const Text(
-              'lib/main.dart',
-              style: AppTypography.codeSmallMuted,
-            ),
-          ],
-        ),
-        AppDimensions.h12,
-        const Text(AppStrings.quickstartStep2Title, style: AppTypography.h3),
+        const Text(AppStrings.installStep2Title, style: AppTypography.h3),
         AppDimensions.h6,
         const Text(
-          'Attach the inspection builder wrapper at the MaterialApp root to persist across all navigator routes and modals:',
+          AppStrings.installStep2Desc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
 
         _buildSnippet(
           context,
-          label: 'lib/main.dart',
-          code: codeSnippet,
+          label: AppStrings.installStep2File,
+          code: AppStrings.installStep2Snippet,
         ),
-        AppDimensions.h14,
+        AppDimensions.h10,
 
-        Container(
-          width: double.infinity,
-          padding: AppInsets.all12,
-          decoration: BoxDecoration(
-            color: AppColors.pageBackground,
-            borderRadius: AppRadii.rounded6,
-            border: Border.all(color: AppColors.borderSubtle),
-          ),
-          child: const Text(
-            'Note: debugOnly: true is enabled by default. In release mode (kDebugMode == false), Flutter Agentation returns child widget tree directly with zero overhead.',
-            style: AppTypography.captionSecondaryLoose,
+        // Note text without outer box or bullet
+        Padding(
+          padding: const EdgeInsets.only(top: 4.0),
+          child: RichText(
+            text: TextSpan(
+              style: AppTypography.captionSecondaryLoose,
+              children: [
+                TextSpan(
+                  text: '${AppStrings.installStep2NoteLabel} ',
+                  style: AppTypography.captionSecondaryLoose.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const TextSpan(
+                  text: AppStrings.installStep2NoteBody,
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -260,71 +155,90 @@ class MyApp extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppDimensions.d8,
-          runSpacing: AppDimensions.d4,
-          children: [
-            Container(
-              padding: AppInsets.h6v3,
-              decoration: BoxDecoration(
-                color: AppColors.cardBackgroundAlt,
-                borderRadius: AppRadii.rounded4,
-              ),
-              child: const Text(
-                '03 / SCAFFOLDING',
-                style: AppTypography.codeMicroSecondaryBold,
-              ),
-            ),
-            const Text(
-              'Agent Auto-Config',
-              style: AppTypography.codeSmallMuted,
-            ),
-          ],
-        ),
-        AppDimensions.h12,
-        const Text(AppStrings.quickstartStep3Title, style: AppTypography.h3),
+        const Text(AppStrings.installStep3Title, style: AppTypography.h3),
         AppDimensions.h6,
         const Text(
-          'Run the scaffolding generator command in your project terminal to register MCP agent capabilities and promptless slash commands:',
+          AppStrings.installStep3Desc,
           style: AppTypography.bodySmallSecondary,
         ),
-        AppDimensions.h16,
+        AppDimensions.h24,
 
+        // 1. Register the MCP server
+        const Text(AppStrings.installStep3Sub1Title, style: AppTypography.sectionItemTitle),
+        AppDimensions.h6,
+        const Text(
+          AppStrings.installStep3Sub1Desc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
         _buildSnippet(
           context,
-          label: 'CLI Command',
-          code: 'dart run flutter_agentation:setupmcp',
+          label: AppStrings.installStep3Sub1CliLabel,
+          code: AppStrings.installStep3Sub1CliCode,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.installStep3Sub1Note,
+          style: AppTypography.captionTertiary,
+        ),
+        AppDimensions.h24,
+
+        // 2. Verify setup
+        const Text(AppStrings.installStep3Sub2Title, style: AppTypography.sectionItemTitle),
+        AppDimensions.h6,
+        const Text(
+          AppStrings.installStep3Sub2Desc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          context,
+          label: AppStrings.installStep3Sub2CliLabel,
+          code: AppStrings.installStep3Sub2CliCode,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.installStep3Sub2Note,
+          style: AppTypography.captionTertiary,
+        ),
+        AppDimensions.h24,
+
+        // 3. Connect the component
+        const Text(AppStrings.installStep3Sub3Title, style: AppTypography.sectionItemTitle),
+        AppDimensions.h6,
+        const Text(
+          AppStrings.installStep3Sub3Desc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          context,
+          label: 'lib/main.dart',
+          code: AppStrings.installStep3Sub3Code,
+        ),
+        AppDimensions.h10,
+        const Text(
+          AppStrings.installStep3Sub3SyncNote,
+          style: AppTypography.captionSecondaryLoose,
         ),
         AppDimensions.h16,
 
-        const Text(
-          'SCAFFOLDS .FLUTTER_AGENTATION/ DIRECTORY:',
-          style: AppTypography.overlineMini,
+        // Protocol synchronization characteristics
+        _buildCleanScaffoldItem(
+          AppStrings.installFeatureLocalFirstTitle,
+          AppStrings.installFeatureLocalFirstDesc,
         ),
-        AppDimensions.h8,
-        _buildScaffoldItem('mcp.json & config.json', 'SSE host & port 4747 bridge'),
-        _buildScaffoldItem('tools.json', 'Schemas for all 6 native inspection tools'),
-        _buildScaffoldItem('llm_instructions.md & SKILL.md', 'Agent prompt guidelines'),
-        _buildScaffoldItem('Preconfigured slash commands', 'For Cursor, Windsurf, Claude & Cline'),
-        AppDimensions.h20,
-
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppDimensions.d8,
-          runSpacing: AppDimensions.d4,
-          children: const [
-            Text(
-              'Creates zero-config IDE bindings',
-              style: AppTypography.captionTertiary,
-            ),
-            Text(
-              ':4747/sse',
-              style: AppTypography.codeSmallTertiary,
-            ),
-          ],
+        _buildCleanScaffoldItem(
+          AppStrings.installFeatureSessionTitle,
+          AppStrings.installFeatureSessionDesc,
+        ),
+        _buildCleanScaffoldItem(
+          AppStrings.installFeatureNoDupesTitle,
+          AppStrings.installFeatureNoDupesDesc,
+        ),
+        _buildCleanScaffoldItem(
+          AppStrings.installFeatureAuthorityTitle,
+          AppStrings.installFeatureAuthorityDesc,
         ),
       ],
     );
@@ -334,66 +248,44 @@ class MyApp extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppDimensions.d8,
-          runSpacing: AppDimensions.d4,
-          children: [
-            Container(
-              padding: AppInsets.h6v3,
-              decoration: BoxDecoration(
-                color: AppColors.cardBackgroundAlt,
-                borderRadius: AppRadii.rounded4,
-              ),
-              child: const Text(
-                '04 / EXECUTION',
-                style: AppTypography.codeMicroSecondaryBold,
-              ),
-            ),
-            const Text(
-              'Runtime Inspection',
-              style: AppTypography.codeSmallMuted,
-            ),
-          ],
-        ),
-        AppDimensions.h12,
-        const Text(AppStrings.quickstartStep4Title, style: AppTypography.h3),
+        const Text(AppStrings.installStep4Title, style: AppTypography.h3),
         AppDimensions.h6,
         const Text(
-          'Launch your app on any supported device, desktop window, or emulator:',
+          AppStrings.installStep4Desc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
 
         _buildSnippet(
           context,
-          label: 'CLI Command',
-          code: 'flutter run',
+          label: AppStrings.installStep4CliLabel,
+          code: AppStrings.installStep4CliCode,
         ),
         AppDimensions.h14,
 
         const Text(
-          'A floating toolbar with a crosshair icon will appear at the bottom-right corner of your running app.',
+          AppStrings.installStep4ToolbarDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h12,
 
-        Container(
-          width: double.infinity,
-          padding: AppInsets.h12v9,
-          decoration: BoxDecoration(
-            color: AppColors.pageBackground,
-            borderRadius: AppRadii.rounded6,
-            border: Border.all(color: AppColors.borderSubtle),
-          ),
+        // Shortcut info without outer box
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AgentationIcons.wireframe(size: AppDimensions.d16, color: AppColors.textTertiary),
-              AppDimensions.w8,
+              Padding(
+                padding: const EdgeInsets.only(top: 2.0),
+                child: AgentationIcons.listSparkle(
+                  size: AppDimensions.d16,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+              AppDimensions.w10,
               const Expanded(
                 child: Text(
-                  'Press Ctrl+Shift+A (Cmd+Shift+A on macOS) or tap toolbar icon to toggle inspection.',
+                  AppStrings.installStep4ShortcutText,
                   style: AppTypography.captionDark,
                 ),
               ),
@@ -421,13 +313,13 @@ class MyApp extends StatelessWidget {
                 ),
                 AppDimensions.w7,
                 const Text(
-                  'Live SSE Server Active',
+                  AppStrings.quickstartStep4LiveSse,
                   style: AppTypography.captionTertiary,
                 ),
               ],
             ),
             const Text(
-              '127.0.0.1:4747',
+              AppStrings.quickstartStep4Localhost,
               style: AppTypography.codeSmallTertiary,
             ),
           ],
@@ -436,58 +328,105 @@ class MyApp extends StatelessWidget {
     );
   }
 
-  Widget _buildSnippet(BuildContext context, {required String label, required String code}) {
+  Widget _buildRequirementsSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppDimensions.d8,
-          runSpacing: AppDimensions.d4,
-          children: [
-            Text(
-              label,
-              style: AppTypography.captionTertiary,
-            ),
-            CopyActionButton(text: code),
-          ],
+        const Text(AppStrings.installRequirementsHeader, style: AppTypography.h3),
+        AppDimensions.h14,
+        _buildCleanScaffoldItem(
+          AppStrings.installReq1Title,
+          AppStrings.installReq1Desc,
         ),
-        AppDimensions.h6,
-        Container(
-          width: double.infinity,
-          padding: AppInsets.h14v10,
-          decoration: BoxDecoration(
-            color: AppColors.textWhite,
-            borderRadius: AppRadii.rounded6,
-            border: Border.all(color: AppColors.borderSubtle),
-          ),
-          child: SelectableText(
-            code,
-            style: AppTypography.codeMediumDark,
-          ),
+        _buildCleanScaffoldItem(
+          AppStrings.installReq2Title,
+          AppStrings.installReq2Desc,
+        ),
+        _buildCleanScaffoldItem(
+          AppStrings.installReq3Title,
+          AppStrings.installReq3Desc,
+        ),
+        _buildCleanScaffoldItem(
+          AppStrings.installReq4Title,
+          AppStrings.installReq4Desc,
         ),
       ],
     );
   }
 
-  Widget _buildScaffoldItem(String title, String desc) {
-    return Padding(
-      padding: AppInsets.b6,
-      child: RichText(
-        text: TextSpan(
-          style: AppTypography.captionSecondary,
-          children: [
-            const TextSpan(text: '• ', style: AppTypography.sectionItemTitlePrimaryBold),
-            TextSpan(
-              text: title,
-              style: AppTypography.codeSmallDarkBold,
-            ),
-            const TextSpan(text: ' : '),
-            TextSpan(text: desc),
-          ],
+  Widget _buildSecuritySection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(AppStrings.installSecurityHeader, style: AppTypography.h3),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.installSecurityIntro,
+          style: AppTypography.bodySmallSecondary,
         ),
+        AppDimensions.h14,
+        _buildCleanScaffoldItem(
+          AppStrings.installSec1Title,
+          AppStrings.installSec1Desc,
+        ),
+        _buildCleanScaffoldItem(
+          AppStrings.installSec2Title,
+          AppStrings.installSec2Desc,
+        ),
+        _buildCleanScaffoldItem(
+          AppStrings.installSec3Title,
+          AppStrings.installSec3Desc,
+        ),
+        _buildCleanScaffoldItem(
+          AppStrings.installSec4Title,
+          AppStrings.installSec4Desc,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCleanScaffoldItem(String title, String desc) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            margin: const EdgeInsets.only(top: 7.0, right: 10.0),
+            width: AppDimensions.d5,
+            height: AppDimensions.d5,
+            decoration: const BoxDecoration(
+              color: AppColors.textTertiary,
+              shape: BoxShape.circle,
+            ),
+          ),
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                style: AppTypography.bodySmallSecondary.copyWith(height: 1.5),
+                children: [
+                  TextSpan(
+                    text: title,
+                    style: AppTypography.codeSmallDarkBold,
+                  ),
+                  const TextSpan(text: '  —  '),
+                  TextSpan(
+                    text: desc,
+                    style: AppTypography.bodySmallSecondary,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
+    );
+  }
+
+  Widget _buildSnippet(BuildContext context, {required String label, required String code}) {
+    return CodeSnippetBox(
+      label: label,
+      code: code,
     );
   }
 }

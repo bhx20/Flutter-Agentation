@@ -21,11 +21,15 @@ class NavbarSection extends StatelessWidget {
     this.onNavigate,
     this.isVertical = false,
     this.activeSection = 'overview',
+    this.isMobileMenuOpen = false,
+    this.onToggleMobileMenu,
   });
 
   final ValueChanged<String>? onNavigate;
   final bool isVertical;
   final String activeSection;
+  final bool isMobileMenuOpen;
+  final VoidCallback? onToggleMobileMenu;
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +59,7 @@ class NavbarSection extends StatelessWidget {
             url: AppRouter.pathFor(AppRouter.overview),
             target: LinkTarget.self,
             onTap: () => onNavigate?.call(AppRouter.overview),
-            child: const FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: AgentationLogo(height: AppDimensions.d16),
-            ),
+            child: const AgentationLogo(height: AppDimensions.d18),
           ),
           AppDimensions.h24,
 
@@ -208,32 +208,49 @@ class NavbarSection extends StatelessWidget {
                   children: [
                     // Brand Logo on Left (Official SVG Logo)
                     Flexible(
-                      child: NativeLinkWrapper(
-                        url: AppRouter.pathFor(AppRouter.overview),
-                        target: LinkTarget.self,
-                        onTap: () => onNavigate?.call(AppRouter.overview),
-                        child: const Padding(
-                          padding: AppInsets.v4,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: AgentationLogo(height: AppDimensions.d18),
-                          ),
-                        ),
-                      ),
+                      child: isMobile
+                          ? InkWell(
+                              onTap: onToggleMobileMenu,
+                              borderRadius: BorderRadius.circular(6),
+                              child: const Padding(
+                                padding: AppInsets.v4,
+                                child: AgentationLogo(height: AppDimensions.d18),
+                              ),
+                            )
+                          : NativeLinkWrapper(
+                              url: AppRouter.pathFor(AppRouter.overview),
+                              target: LinkTarget.self,
+                              onTap: () => onNavigate?.call(AppRouter.overview),
+                              child: const Padding(
+                                padding: AppInsets.v4,
+                                child: AgentationLogo(height: AppDimensions.d18),
+                              ),
+                            ),
                     ),
 
                     if (isMobile) ...[
                       const Spacer(),
                       IconButton(
                         key: const ValueKey('mobile_menu_button'),
-                        icon: AgentationIcons.listSparkle(
-                          size: AppDimensions.d18,
-                          color: AppColors.textPrimary,
+                        icon: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          transitionBuilder: (child, anim) =>
+                              ScaleTransition(scale: anim, child: child),
+                          child: isMobileMenuOpen
+                              ? const Icon(
+                                  Icons.close_rounded,
+                                  key: ValueKey('close_icon'),
+                                  size: 24,
+                                  color: AppColors.textPrimary,
+                                )
+                              : const Icon(
+                                  Icons.menu_rounded,
+                                  key: ValueKey('drawer_icon'),
+                                  size: 24,
+                                  color: AppColors.textPrimary,
+                                ),
                         ),
-                        onPressed: () {
-                          Scaffold.of(context).openDrawer();
-                        },
+                        onPressed: onToggleMobileMenu,
                       ),
                     ] else ...[
                       // Center Navigation Links
@@ -336,7 +353,6 @@ class NavbarSection extends StatelessWidget {
 
 class _SidebarLink extends StatefulWidget {
   const _SidebarLink({
-    super.key,
     required this.label,
     required this.isActive,
     this.routeKey,

@@ -30,7 +30,7 @@ class BrowserWindowFrame extends StatelessWidget {
     this.bodyColor = AppColors.pageBackground,
     this.bodyPadding,
     this.showTrafficLights = true,
-    this.margin = const EdgeInsets.only(left: 6.0, right: 6.0, top: 4.0, bottom: 20.0),
+    this.margin = const EdgeInsets.only(left: 10.0, right: 10.0, top: 4.0, bottom: 20.0),
   });
 
   final Widget child;

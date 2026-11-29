@@ -27,6 +27,18 @@
       content="Visual UI feedback & MCP server engine for Flutter apps and AI coding agents."
     />
 
+    <!-- Prevent Flutter CanvasKit LateInitializationError: _handledContextLostEvent on hot restart -->
+    <script>
+      (function() {
+        function handleContextLost(event) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+        window.addEventListener('webglcontextlost', handleContextLost, true);
+        document.addEventListener('webglcontextlost', handleContextLost, true);
+      })();
+    </script>
+
     <!-- iOS meta tags & icons -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
@@ -39,9 +51,23 @@
 
     <title>Flutter Agentation</title>
     <link rel="manifest" href="manifest.json" />
+
+    <!-- Google Fonts: JetBrains Mono exclusively -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
-      html, body {
+      html,
+      body {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
       }
 
       /* Clean minimal selected text decoration matching user specification */
@@ -74,22 +100,26 @@
       ::-webkit-scrollbar-button:single-button:vertical:decrement {
         height: 16px;
         width: 14px;
-        background: #ededed url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16' viewBox='0 0 14 16'%3E%3Cpolygon points='7,5 11,11 3,11' fill='%23475569'/%3E%3C/svg%3E") no-repeat center center;
-        border-bottom: 1px solid #d1d5db;
+        background: #f1f5f9
+          url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16' viewBox='0 0 14 16'%3E%3Cpolygon points='7,5 11,11 3,11' fill='%23475569'/%3E%3C/svg%3E")
+          no-repeat center center;
+        border-bottom: 1px solid #e2e8f0;
         border-left: 1px solid #e2e8f0;
       }
       ::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
-        background-color: #e0e0e0;
+        background-color: #e2e8f0;
       }
       ::-webkit-scrollbar-button:single-button:vertical:increment {
         height: 16px;
         width: 14px;
-        background: #ededed url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16' viewBox='0 0 14 16'%3E%3Cpolygon points='7,11 11,5 3,5' fill='%23475569'/%3E%3C/svg%3E") no-repeat center center;
-        border-top: 1px solid #d1d5db;
+        background: #f1f5f9
+          url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16' viewBox='0 0 14 16'%3E%3Cpolygon points='7,11 11,5 3,5' fill='%23475569'/%3E%3C/svg%3E")
+          no-repeat center center;
+        border-top: 1px solid #e2e8f0;
         border-left: 1px solid #e2e8f0;
       }
       ::-webkit-scrollbar-button:single-button:vertical:increment:hover {
-        background-color: #e0e0e0;
+        background-color: #e2e8f0;
       }
 
       /* Custom Flutter Agentation Splash Loader */
@@ -106,8 +136,12 @@
         align-items: center;
         justify-content: center;
         z-index: 999999;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        transition: opacity 0.35s ease-out, visibility 0.35s ease-out;
+        font-family:
+          'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+          Consolas, monospace;
+        transition:
+          opacity 0.35s ease-out,
+          visibility 0.35s ease-out;
         user-select: none;
         -webkit-user-select: none;
         overflow: hidden;
@@ -122,7 +156,11 @@
         justify-content: center;
         padding: 24px 44px;
         border-radius: 999px;
-        background: radial-gradient(ellipse at center, rgba(248, 250, 252, 0.96) 50%, rgba(248, 250, 252, 0) 85%);
+        background: radial-gradient(
+          ellipse at center,
+          rgba(248, 250, 252, 0.96) 50%,
+          rgba(248, 250, 252, 0) 85%
+        );
         animation: logoFadeInOut 2.2s ease-in-out infinite alternate;
       }
 
@@ -170,7 +208,7 @@
       .flutter-btn {
         width: 144px;
         height: 38px;
-        background: #2563EB;
+        background: #2563eb;
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -297,7 +335,7 @@
       .widget-inspect-outline {
         position: absolute;
         inset: -5px;
-        border: 1.5px dashed #2563EB;
+        border: 1.5px dashed #2563eb;
         border-radius: 10px;
         background: rgba(37, 99, 235, 0.05);
         pointer-events: none;
@@ -316,26 +354,39 @@
         position: absolute;
         width: 6px;
         height: 6px;
-        background: #2563EB;
+        background: #2563eb;
         border: 1.2px solid #ffffff;
         border-radius: 1px;
       }
-      .c-tl { top: -3px; left: -3px; }
-      .c-tr { top: -3px; right: -3px; }
-      .c-bl { bottom: -3px; left: -3px; }
-      .c-br { bottom: -3px; right: -3px; }
+      .c-tl {
+        top: -3px;
+        left: -3px;
+      }
+      .c-tr {
+        top: -3px;
+        right: -3px;
+      }
+      .c-bl {
+        bottom: -3px;
+        left: -3px;
+      }
+      .c-br {
+        bottom: -3px;
+        right: -3px;
+      }
 
       .widget-chip {
         position: absolute;
         top: -11px;
         left: 6px;
-        background: #2563EB;
+        background: #2563eb;
         color: #ffffff;
         font-size: 9px;
         font-weight: 600;
         padding: 1px 6px;
         border-radius: 3px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         white-space: nowrap;
       }
 
@@ -347,7 +398,7 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        border: 2px solid #2563EB;
+        border: 2px solid #2563eb;
         background: rgba(37, 99, 235, 0.25);
         transform: translate(-50%, -50%) scale(0);
         opacity: 0;
@@ -369,7 +420,9 @@
         background: #ffffff;
         border-radius: 10px;
         padding: 11px 12px;
-        box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.12), 0 0 0 1px #e2e8f0;
+        box-shadow:
+          0 16px 36px -4px rgba(15, 23, 42, 0.12),
+          0 0 0 1px #e2e8f0;
         color: #0f172a;
         display: flex;
         flex-direction: column;
@@ -439,7 +492,7 @@
         display: inline-block;
         width: 1.5px;
         height: 12px;
-        background: #2563EB;
+        background: #2563eb;
         animation: caretBlink 0.7s infinite alternate;
       }
 
@@ -460,7 +513,7 @@
       .popover-btn-done {
         font-size: 9.5px;
         font-weight: 600;
-        background: #2563EB;
+        background: #2563eb;
         color: #ffffff;
         padding: 3px 10px;
         border-radius: 4px;
@@ -482,7 +535,7 @@
         right: -8px;
         width: 22px;
         height: 22px;
-        background: #2563EB;
+        background: #2563eb;
         color: #ffffff;
         border-radius: 50%;
         display: flex;
@@ -490,7 +543,9 @@
         justify-content: center;
         font-size: 10.5px;
         font-weight: 700;
-        box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.25), 0 3px 8px rgba(0, 0, 0, 0.15);
+        box-shadow:
+          0 0 0 2.5px rgba(37, 99, 235, 0.25),
+          0 3px 8px rgba(0, 0, 0, 0.15);
         opacity: 0;
         z-index: 20;
       }
@@ -614,85 +669,223 @@
 
       /* 2. Widget A Animations */
       @keyframes inspectOutlineA {
-        0%, 5% { opacity: 0; transform: scale(0.96); }
-        7%, 34% { opacity: 1; transform: scale(1); }
-        37%, 100% { opacity: 0; transform: scale(1); }
+        0%,
+        5% {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        7%,
+        34% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        37%,
+        100% {
+          opacity: 0;
+          transform: scale(1);
+        }
       }
 
       @keyframes rippleEffectA {
-        0%, 11% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-        12% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
-        19% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
-        100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+        0%,
+        11% {
+          transform: translate(-50%, -50%) scale(0);
+          opacity: 0;
+        }
+        12% {
+          transform: translate(-50%, -50%) scale(0.2);
+          opacity: 0.9;
+        }
+        19% {
+          transform: translate(-50%, -50%) scale(2.4);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(2.4);
+          opacity: 0;
+        }
       }
 
       @keyframes popoverAnimA {
-        0%, 13% { opacity: 0; transform: translateY(-8px) scale(0.9); }
-        16%, 34% { opacity: 1; transform: translateY(0) scale(1); }
-        37%, 100% { opacity: 0; transform: translateY(6px) scale(0.92); }
+        0%,
+        13% {
+          opacity: 0;
+          transform: translateY(-8px) scale(0.9);
+        }
+        16%,
+        34% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        37%,
+        100% {
+          opacity: 0;
+          transform: translateY(6px) scale(0.92);
+        }
       }
 
       @keyframes typeTextA {
-        0%, 16% { width: 0; }
-        27%, 36% { width: 140px; }
-        37%, 100% { width: 0; }
+        0%,
+        16% {
+          width: 0;
+        }
+        27%,
+        36% {
+          width: 140px;
+        }
+        37%,
+        100% {
+          width: 0;
+        }
       }
 
       @keyframes doneBtnClickA {
-        0%, 33% { transform: scale(1); }
-        34% { transform: scale(0.88); background: #1d4ed8; }
-        36%, 100% { transform: scale(1); }
+        0%,
+        33% {
+          transform: scale(1);
+        }
+        34% {
+          transform: scale(0.88);
+          background: #1d4ed8;
+        }
+        36%,
+        100% {
+          transform: scale(1);
+        }
       }
 
       @keyframes pinAnimA {
-        0%, 35% { opacity: 0; transform: scale(0.5); }
-        38%, 88% { opacity: 1; transform: scale(1); }
-        92%, 100% { opacity: 0; transform: scale(0.8); }
+        0%,
+        35% {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        38%,
+        88% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        92%,
+        100% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
       }
 
       /* 3. Widget B Animations */
       @keyframes inspectOutlineB {
-        0%, 51% { opacity: 0; transform: scale(0.96); }
-        54%, 78% { opacity: 1; transform: scale(1); }
-        81%, 100% { opacity: 0; transform: scale(1); }
+        0%,
+        51% {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        54%,
+        78% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        81%,
+        100% {
+          opacity: 0;
+          transform: scale(1);
+        }
       }
 
       @keyframes rippleEffectB {
-        0%, 57% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
-        58% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
-        65% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
-        100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+        0%,
+        57% {
+          transform: translate(-50%, -50%) scale(0);
+          opacity: 0;
+        }
+        58% {
+          transform: translate(-50%, -50%) scale(0.2);
+          opacity: 0.9;
+        }
+        65% {
+          transform: translate(-50%, -50%) scale(2.4);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(2.4);
+          opacity: 0;
+        }
       }
 
       @keyframes popoverAnimB {
-        0%, 59% { opacity: 0; transform: translateY(8px) scale(0.9); }
-        62%, 78% { opacity: 1; transform: translateY(0) scale(1); }
-        81%, 100% { opacity: 0; transform: translateY(-6px) scale(0.92); }
+        0%,
+        59% {
+          opacity: 0;
+          transform: translateY(8px) scale(0.9);
+        }
+        62%,
+        78% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        81%,
+        100% {
+          opacity: 0;
+          transform: translateY(-6px) scale(0.92);
+        }
       }
 
       @keyframes typeTextB {
-        0%, 62% { width: 0; }
-        71%, 79% { width: 135px; }
-        81%, 100% { width: 0; }
+        0%,
+        62% {
+          width: 0;
+        }
+        71%,
+        79% {
+          width: 135px;
+        }
+        81%,
+        100% {
+          width: 0;
+        }
       }
 
       @keyframes doneBtnClickB {
-        0%, 77% { transform: scale(1); }
-        78% { transform: scale(0.88); background: #1d4ed8; }
-        80%, 100% { transform: scale(1); }
+        0%,
+        77% {
+          transform: scale(1);
+        }
+        78% {
+          transform: scale(0.88);
+          background: #1d4ed8;
+        }
+        80%,
+        100% {
+          transform: scale(1);
+        }
       }
 
       @keyframes pinAnimB {
-        0%, 79% { opacity: 0; transform: scale(0.5); }
-        82%, 91% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0; transform: scale(0.8); }
+        0%,
+        79% {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        82%,
+        91% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        94%,
+        100% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
       }
 
       @keyframes caretBlink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
       }
-
     </style>
   </head>
   <body>
@@ -812,7 +1005,11 @@
     <script>
       function dismissAppLoader() {
         const loader = document.getElementById("app-loader");
-        if (loader && loader.style.display !== "none" && loader.style.opacity !== "0") {
+        if (
+          loader &&
+          loader.style.display !== "none" &&
+          loader.style.opacity !== "0"
+        ) {
           loader.style.transition = "opacity 0.4s ease-out";
           loader.style.opacity = "0";
           loader.style.pointerEvents = "none";

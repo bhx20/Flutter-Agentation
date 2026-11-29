@@ -12,6 +12,7 @@ import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
 import 'code_mapping_page.dart';
 import 'interactive_preview_page.dart';
+import 'tips_and_links_section.dart';
 import 'workflow_page.dart';
 
 /// Overview content page containing hero, live metrics, interactive preview,
@@ -31,21 +32,19 @@ class OverviewPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        HeroSection(
-          onNavigate: onNavigate,
-          activeSection: AppRouter.overview,
-        ),
+        HeroSection(onNavigate: onNavigate, activeSection: AppRouter.overview),
         SizedBox(height: verticalSpacing),
         const InteractivePreviewPage(),
         SizedBox(height: verticalSpacing),
-        const WorkflowPage(),
+        WorkflowPage(onNavigate: onNavigate),
         SizedBox(height: verticalSpacing),
         const CodeMappingPage(),
+        SizedBox(height: verticalSpacing),
+        TipsAndLinksSection(onNavigate: onNavigate),
       ],
     );
   }
 }
-
 
 class HeroSection extends StatelessWidget {
   const HeroSection({
@@ -77,16 +76,16 @@ class HeroSection extends StatelessWidget {
                 onTap: onGetStarted,
               ),
             ),
-            AppDimensions.h24,
+            AppDimensions.h16,
 
             // Display Headline
             Text(
               AppStrings.heroDisplay,
               style: isMobile ? AppTypography.displayMobile : AppTypography.display,
             ),
-            AppDimensions.h14,
+            AppDimensions.h10,
 
-            // Subtitle / Description paragraph matching screenshot
+            // Subtitle / Description paragraph
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: AppDimensions.d720),
               child: Text(
@@ -176,7 +175,6 @@ class _InstallPillState extends State<_InstallPill> {
   }
 }
 
-
 class MetricsSection extends StatelessWidget {
   const MetricsSection({super.key});
 
@@ -195,10 +193,7 @@ class MetricsSection extends StatelessWidget {
                   .join(', ');
 
         final metrics = [
-          (
-            value: '${data.grantedPoints}',
-            label: AppStrings.metricsPubPoints,
-          ),
+          (value: '${data.grantedPoints}', label: AppStrings.metricsPubPoints),
           (
             value: '${data.downloadCount30Days} ${AppStrings.metricsDownloads}',
             label: AppStrings.metricsDownloads30Days,
@@ -219,8 +214,14 @@ class MetricsSection extends StatelessWidget {
           decoration: const BoxDecoration(
             color: AppColors.transparent,
             border: Border(
-              top: BorderSide(color: AppColors.borderSubtle, width: AppDimensions.d1),
-              bottom: BorderSide(color: AppColors.borderSubtle, width: AppDimensions.d1),
+              top: BorderSide(
+                color: AppColors.borderSubtle,
+                width: AppDimensions.d1,
+              ),
+              bottom: BorderSide(
+                color: AppColors.borderSubtle,
+                width: AppDimensions.d1,
+              ),
             ),
           ),
           child: isMobile

@@ -1,14 +1,15 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../components/desktop_scrollbar.dart';
 import '../components/footer.dart';
-import '../components/mobile_drawer.dart';
 import '../components/navbar.dart';
 import '../components/smooth_scroll.dart';
 import '../routes/app_router.dart';
 import '../services/pub_dev_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_insets.dart';
+import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
 import '../utils/web_loader_controller.dart';
 import 'changelog_page.dart';
@@ -38,6 +39,9 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
 
   late final ValueNotifier<String> _activeRouteNotifier =
       ValueNotifier<String>(AppRouter.normalizeRoute(widget.route));
+
+  final ValueNotifier<bool> _isMobileMenuOpenNotifier =
+      ValueNotifier<bool>(false);
 
   final ScrollController _scrollController = SmoothScrollController(
     damping: 4.2,
@@ -93,14 +97,25 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _scrollController.dispose();
     _activeRouteNotifier.dispose();
+    _isMobileMenuOpenNotifier.dispose();
     super.dispose();
+  }
+
+  void _forwardPointerScroll(PointerSignalEvent pointerSignal) {
+    if (pointerSignal is PointerScrollEvent) {
+      final positions = _scrollController.positions;
+      if (positions.length == 1 && positions.single.hasContentDimensions) {
+        positions.single.pointerScroll(pointerSignal.scrollDelta.dy);
+      }
+    }
   }
 
   void _navigateToRoute(BuildContext context, String targetRoute) {
     final normalized = AppRouter.normalizeRoute(targetRoute);
+    final positions = _scrollController.positions;
     if (normalized == _activeRouteNotifier.value) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
+      if (positions.length == 1 && positions.single.hasContentDimensions) {
+        positions.single.animateTo(
           0,
           duration: const Duration(milliseconds: 250),
           curve: Curves.easeOut,
@@ -111,8 +126,8 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
 
     _activeRouteNotifier.value = normalized;
 
-    if (_scrollController.hasClients) {
-      _scrollController.jumpTo(0);
+    if (positions.length == 1 && positions.single.hasContentDimensions) {
+      positions.single.jumpTo(0);
     }
 
     AppRouter.updateUrl(normalized);
@@ -148,19 +163,12 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = Breakpoints.isMobile(context);
-
     return ValueListenableBuilder<String>(
       valueListenable: _activeRouteNotifier,
       builder: (context, activeRoute, _) {
         return Scaffold(
           backgroundColor: AppColors.cardBackground,
-          drawer: isMobile
-              ? MobileDrawer(
-                  activeRoute: activeRoute,
-                  onNavigate: (r) => _navigateToRoute(context, r),
-                )
-              : null,
+          drawer: null,
           body: SafeArea(
             child: DefaultSelectionStyle(
               selectionColor: AppColors.textSelection,
@@ -171,13 +179,13 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
                     final screenWidth = constraints.maxWidth;
                     final isDesktop = screenWidth >= Breakpoints.tabletMax;
                     final isMobileView = screenWidth < Breakpoints.mobileMax;
-                    final verticalSectionSpacing = isMobileView ? 48.0 : 64.0;
+                    final verticalSectionSpacing = isMobileView ? 32.0 : 40.0;
                     final childPage = _buildChildPage(context, activeRoute, verticalSectionSpacing);
 
                     if (isDesktop) {
-                      const double sidebarWidth = 200.0;
-                      const double contentWidth = 720.0;
-                      const double gap = 32.0;
+                      const double sidebarWidth = 185.0;
+                      const double contentWidth = 590.0;
+                      const double gap = 44.0;
                       final double idealLeftMargin =
                           (screenWidth - (sidebarWidth + gap + contentWidth)) / 2;
                       final double leftMargin = idealLeftMargin > 24.0
@@ -187,20 +195,50 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          SizedBox(width: leftMargin),
-                          SizedBox(
-                            width: sidebarWidth,
-                            child: NavbarSection(
-                              isVertical: true,
-                              onNavigate: (r) => _navigateToRoute(context, r),
-                              activeSection: activeRoute,
+                          Listener(
+                            behavior: HitTestBehavior.opaque,
+                            onPointerSignal: _forwardPointerScroll,
+                            child: Container(
+                              color: AppColors.transparent,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  GestureDetector(
+                                     behavior: HitTestBehavior.opaque,
+                                     onVerticalDragUpdate: (details) {
+                                       final positions = _scrollController.positions;
+                                       if (positions.length == 1 && positions.single.hasContentDimensions) {
+                                         final pos = positions.single;
+                                         pos.jumpTo(
+                                           (pos.pixels - details.delta.dy).clamp(
+                                             pos.minScrollExtent,
+                                             pos.maxScrollExtent,
+                                           ),
+                                         );
+                                       }
+                                     },
+                                     child: SizedBox(width: leftMargin),
+                                   ),
+                                  SizedBox(
+                                    width: sidebarWidth,
+                                    child: NavbarSection(
+                                      isVertical: true,
+                                      onNavigate: (r) => _navigateToRoute(context, r),
+                                      activeSection: activeRoute,
+                                    ),
+                                  ),
+                                  const SizedBox(width: gap),
+                                ],
+                              ),
                             ),
                           ),
-                          const SizedBox(width: gap),
                           Expanded(
                             child: DesktopScrollbar(
+                              key: const ValueKey('desktop_scrollbar_main'),
                               controller: _scrollController,
                               child: SingleChildScrollView(
+                                key: const PageStorageKey('main_content_scroll'),
                                 controller: _scrollController,
                                 physics: const ClampingScrollPhysics(),
                                 clipBehavior: Clip.none,
@@ -228,35 +266,78 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
                       );
                     }
 
-                    return Column(
-                      children: [
-                        NavbarSection(
-                          isVertical: false,
-                          onNavigate: (r) => _navigateToRoute(context, r),
-                          activeSection: activeRoute,
-                        ),
-                        Expanded(
-                          child: DesktopScrollbar(
-                            controller: _scrollController,
-                            child: SingleChildScrollView(
-                              controller: _scrollController,
-                              physics: const ClampingScrollPhysics(),
-                              clipBehavior: Clip.none,
-                              padding: isMobileView
-                                  ? AppInsets.pagePaddingMobile
-                                  : AppInsets.pagePaddingDesktop,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  childPage,
-                                  SizedBox(height: verticalSectionSpacing),
-                                  const FooterSection(),
-                                ],
+                    return ValueListenableBuilder<bool>(
+                      valueListenable: _isMobileMenuOpenNotifier,
+                      builder: (context, isMenuOpen, _) {
+                        return Column(
+                          children: [
+                            Listener(
+                              behavior: HitTestBehavior.opaque,
+                              onPointerSignal: _forwardPointerScroll,
+                              child: NavbarSection(
+                                isVertical: false,
+                                onNavigate: (r) {
+                                  _isMobileMenuOpenNotifier.value = false;
+                                  _navigateToRoute(context, r);
+                                },
+                                activeSection: activeRoute,
+                                isMobileMenuOpen: isMenuOpen,
+                                onToggleMobileMenu: () {
+                                  _isMobileMenuOpenNotifier.value = !isMenuOpen;
+                                },
                               ),
                             ),
-                          ),
-                        ),
-                      ],
+                            Expanded(
+                              child: DesktopScrollbar(
+                                key: const ValueKey('desktop_scrollbar_main'),
+                                controller: _scrollController,
+                                enabled: !isMobileView,
+                                child: ScrollConfiguration(
+                                  behavior: ScrollConfiguration.of(context).copyWith(
+                                    scrollbars: !isMobileView,
+                                  ),
+                                  child: SingleChildScrollView(
+                                    key: const PageStorageKey('main_content_scroll'),
+                                    controller: _scrollController,
+                                    physics: const ClampingScrollPhysics(),
+                                    clipBehavior: Clip.hardEdge,
+                                    padding: isMobileView
+                                        ? AppInsets.pagePaddingMobile
+                                        : AppInsets.pagePaddingDesktop,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                                      children: [
+                                        if (isMobileView)
+                                          AnimatedSize(
+                                            duration: const Duration(milliseconds: 300),
+                                            curve: Curves.easeInOutCubic,
+                                            alignment: Alignment.topCenter,
+                                            clipBehavior: Clip.antiAlias,
+                                            child: isMenuOpen
+                                                ? Padding(
+                                                    padding: const EdgeInsets.only(bottom: 20.0),
+                                                    child: _MobileMenuView(
+                                                      activeRoute: activeRoute,
+                                                      onNavigate: (r) {
+                                                        _isMobileMenuOpenNotifier.value = false;
+                                                        _navigateToRoute(context, r);
+                                                      },
+                                                    ),
+                                                  )
+                                                : const SizedBox.shrink(),
+                                          ),
+                                        childPage,
+                                        SizedBox(height: verticalSectionSpacing),
+                                        const FooterSection(),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     );
                   },
                 ),
@@ -267,4 +348,78 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
       },
     );
   }
+}
+
+
+class _MobileMenuView extends StatelessWidget {
+  const _MobileMenuView({
+    required this.activeRoute,
+    required this.onNavigate,
+  });
+
+  final String activeRoute;
+  final ValueChanged<String> onNavigate;
+
+  static const List<_MobileMenuSpec> _items = [
+    _MobileMenuSpec(label: 'Overview', routeKey: AppRouter.overview),
+    _MobileMenuSpec(label: 'Install', routeKey: AppRouter.installation),
+    _MobileMenuSpec(label: 'Features', routeKey: AppRouter.platforms),
+    _MobileMenuSpec(label: 'Output', routeKey: AppRouter.codeMapping),
+    _MobileMenuSpec(label: 'Schema', routeKey: AppRouter.codeMapping),
+    _MobileMenuSpec(label: 'MCP', routeKey: AppRouter.mcp),
+    _MobileMenuSpec(label: 'API', routeKey: AppRouter.mcp),
+    _MobileMenuSpec(label: 'Webhooks', routeKey: AppRouter.mcp),
+    _MobileMenuSpec(label: 'Changelog', routeKey: AppRouter.changelog),
+    _MobileMenuSpec(label: 'Blog', routeKey: AppRouter.overview),
+    _MobileMenuSpec(label: 'FAQ', routeKey: AppRouter.faq),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: _items.map((spec) {
+        final isCurrent = activeRoute == spec.routeKey;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 2.0),
+          child: InkWell(
+            onTap: () => onNavigate(spec.routeKey),
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14.0,
+                vertical: 10.0,
+              ),
+              decoration: BoxDecoration(
+                color: isCurrent
+                    ? const Color(0xFFF3F4F6)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                spec.label,
+                style: TextStyle(
+                  fontFamily: AppTypography.fontSans,
+                  fontSize: 14.0,
+                  fontWeight:
+                      isCurrent ? FontWeight.w600 : FontWeight.w500,
+                  color: isCurrent
+                      ? const Color(0xFF111827)
+                      : const Color(0xFF4B5563),
+                ),
+              ),
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
+
+class _MobileMenuSpec {
+  const _MobileMenuSpec({required this.label, required this.routeKey});
+  final String label;
+  final String routeKey;
 }

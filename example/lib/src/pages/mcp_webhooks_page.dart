@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:example/src/theme/app_dimensions.dart';
 
@@ -9,6 +10,7 @@ import 'package:flutter_agentation/flutter_agentation.dart';
 import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
 import '../components/copy_action_button.dart';
+import '../components/code_snippet_box.dart';
 
 class McpWebhooksPage extends StatefulWidget {
   const McpWebhooksPage({super.key});
@@ -52,7 +54,7 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
     "sourceLocation": "lib/screens/dashboard.dart:64"
   },
   "comment": "Change to primary style with 24.0 padding",
-  "author": "designer@flutteragentation.dev"
+  "author": "developer@flutteragentation.dev"
 }''';
 
   static const String _slackJson = '''{
@@ -83,13 +85,25 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
   Widget build(BuildContext context) {
     final isMobile = Breakpoints.isMobile(context);
 
+    final tools = [
+      (name: AppStrings.mcpTool1Name, desc: AppStrings.mcpTool1Desc),
+      (name: AppStrings.mcpTool2Name, desc: AppStrings.mcpTool2Desc),
+      (name: AppStrings.mcpTool3Name, desc: AppStrings.mcpTool3Desc),
+      (name: AppStrings.mcpTool4Name, desc: AppStrings.mcpTool4Desc),
+      (name: AppStrings.mcpTool5Name, desc: AppStrings.mcpTool5Desc),
+      (name: AppStrings.mcpTool6Name, desc: AppStrings.mcpTool6Desc),
+      (name: AppStrings.mcpTool7Name, desc: AppStrings.mcpTool7Desc),
+      (name: AppStrings.mcpTool8Name, desc: AppStrings.mcpTool8Desc),
+      (name: AppStrings.mcpTool9Name, desc: AppStrings.mcpTool9Desc),
+    ];
+
     final endpoints = [
       (method: 'GET', path: '/health, /status', desc: 'Server health check, active platform, port, and connected client count'),
       (method: 'GET', path: '/sse, /events', desc: 'Server-Sent Events stream for live annotation additions, status changes, and action requests'),
       (method: 'POST', path: '/mcp, /messages', desc: 'JSON-RPC 2.0 protocol endpoint for agent tool invocations and initialization'),
       (method: 'GET', path: '/pending', desc: 'Retrieves all active, submitted annotations across sessions'),
       (method: 'POST', path: '/sessions/{id}/action', desc: 'Triggers a sync action and dispatches configured webhooks'),
-      (method: 'POST', path: '/annotations/{id}/thread', desc: 'Appends a comment from an agent or human into the annotation thread'),
+      (method: 'POST', path: '/annotations/{id}/thread', desc: 'Appends a comment from an agent or developer into the annotation thread'),
       (method: 'PATCH', path: '/annotations/{id}', desc: 'Updates annotation status (open, in_progress, resolved, rejected)'),
       (method: 'DELETE', path: '/annotations/{id}', desc: 'Deletes a resolved or dismissed annotation'),
     ];
@@ -106,39 +120,44 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section Header
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.end,
-          spacing: AppDimensions.d16,
-          runSpacing: AppDimensions.d8,
+        // ── 1. Page Header (Official Agentation Style) ──
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  AppStrings.mcpWebhooksOverline,
-                  style: AppTypography.overline,
-                ),
-                AppDimensions.h6,
-                Text(
-                  AppStrings.navMcp,
-                  style: isMobile ? AppTypography.h3 : AppTypography.h2,
-                ),
-              ],
+            Text(
+              AppStrings.mcpHeadline,
+              style: isMobile ? AppTypography.h3 : AppTypography.h2,
             ),
+            AppDimensions.h14,
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppDimensions.d440),
-              child: const Text(
-                'Real-time SSE synchronization and resilient HTTP webhook dispatch.',
-                style: AppTypography.bodyMedium,
+              constraints: const BoxConstraints(maxWidth: AppDimensions.d720),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    AppStrings.mcpOverviewTitle,
+                    style: AppTypography.h3,
+                  ),
+                  AppDimensions.h8,
+                  const Text(
+                    AppStrings.mcpOverviewBody1,
+                    style: AppTypography.bodyMediumLoose,
+                  ),
+                  AppDimensions.h10,
+                  const Text(
+                    AppStrings.mcpOverviewBody2,
+                    style: AppTypography.bodyMediumLoose,
+                  ),
+                ],
               ),
             ),
           ],
         ),
         AppDimensions.h28,
+        const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+        AppDimensions.h28,
 
-        // Visual Architecture Flow Container
+        // ── 2. Visual Architecture Sequence Flow Container ──
         Container(
           width: double.infinity,
           decoration: BoxDecoration(
@@ -149,7 +168,6 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header
               Padding(
                 padding: AppInsets.h20v14,
                 child: Wrap(
@@ -165,11 +183,11 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
                       children: [
                         AgentationIcons.layout(size: AppDimensions.d18, color: AppColors.textDark),
                         const Text(
-                          'Visual Architecture Flow',
+                          AppStrings.mcpArchTitle,
                           style: AppTypography.sectionItemTitleBold,
                         ),
                         const Text(
-                          'Flutter runtime & AI agents via SSE/stdio, sharing the same data store.',
+                          AppStrings.mcpArchSubtitle,
                           style: AppTypography.bodySmallTertiary,
                         ),
                       ],
@@ -182,7 +200,7 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
                         border: Border.all(color: AppColors.borderSubtle),
                       ),
                       child: const Text(
-                        'toolbar → server → agent',
+                        AppStrings.mcpDiagramBadge,
                         style: AppTypography.codeSmallSecondary,
                       ),
                     ),
@@ -190,191 +208,145 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
                 ),
               ),
               const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-
-              // True Sequence Diagram
               Padding(
                 padding: AppInsets.all24,
-                child: _buildSequenceDiagram(isMobile),
+                child: const McpSequenceDiagram(),
               ),
             ],
           ),
         ),
         AppDimensions.h48,
 
-        // MCP Server & Endpoints Header
+        // ── 3. Quick Start Section (Matching Official Agentation) ──
+        const Text(AppStrings.mcpQuickStartTitle, style: AppTypography.h2),
+        AppDimensions.h20,
+
+        // Step 1: Add to your agent
+        const Text(AppStrings.mcpStep1Title, style: AppTypography.h3),
+        AppDimensions.h6,
+        const Text(
+          AppStrings.mcpStep1Desc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          label: 'CLI Command',
+          code: AppStrings.mcpStep1Code,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpStep1Note,
+          style: AppTypography.captionTertiary,
+        ),
+        AppDimensions.h28,
+
+        // Step 2: Verify your setup
+        const Text(AppStrings.mcpStep2Title, style: AppTypography.h3),
+        AppDimensions.h6,
+        const Text(
+          AppStrings.mcpStep2Desc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          label: 'CLI Command',
+          code: AppStrings.mcpStep2Code,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpStep2Note,
+          style: AppTypography.captionTertiary,
+        ),
+        AppDimensions.h28,
+
+        // Step 3: Connect the browser toolbar
+        const Text(AppStrings.mcpStep3Title, style: AppTypography.h3),
+        AppDimensions.h6,
+        const Text(
+          AppStrings.mcpStep3Desc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          label: 'lib/main.dart',
+          code: AppStrings.mcpStep3Code,
+        ),
+        AppDimensions.h10,
+        const Text(
+          AppStrings.mcpStep3Note,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpStep3DoctorCallout,
+          style: AppTypography.captionTertiary,
+        ),
+        AppDimensions.h40,
+        const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+        AppDimensions.h40,
+
+        // ── 4. CLI Commands & Server Options ──
         Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.end,
-          spacing: AppDimensions.d16,
-          runSpacing: AppDimensions.d8,
+          spacing: AppDimensions.d24,
+          runSpacing: AppDimensions.d24,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('MCP Server & Endpoints', style: AppTypography.h3),
-                AppDimensions.h6,
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AppDimensions.d680),
-                  child: RichText(
-                    text: TextSpan(
-                      style: AppTypography.bodySmallSecondary,
-                      children: [
-                        const TextSpan(text: 'The built-in HTTP and SSE daemon binds to '),
-                        WidgetSpan(
-                          alignment: PlaceholderAlignment.middle,
-                          child: Container(
-                            padding: AppInsets.h4v1,
-                            decoration: BoxDecoration(
-                              color: AppColors.cardBackgroundAlt,
-                              borderRadius: AppRadii.rounded4,
-                            ),
-                            child: const Text('0.0.0.0', style: AppTypography.codeSmall),
-                          ),
-                        ),
-                        const TextSpan(text: ' (with '),
-                        WidgetSpan(
-                          alignment: PlaceholderAlignment.middle,
-                          child: Container(
-                            padding: AppInsets.h4v1,
-                            decoration: BoxDecoration(
-                              color: AppColors.cardBackgroundAlt,
-                              borderRadius: AppRadii.rounded4,
-                            ),
-                            child: const Text('127.0.0.1', style: AppTypography.codeSmall),
-                          ),
-                        ),
-                        const TextSpan(text: ' fallback). Port collisions automatically trigger monotonic allocation through 4757.'),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (!isMobile)
-              Row(
-                mainAxisSize: MainAxisSize.min,
+            SizedBox(
+              width: isMobile ? double.infinity : AppDimensions.d480,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: AppDimensions.d7,
-                    height: AppDimensions.d7,
-                    decoration: const BoxDecoration(
-                      color: AppColors.accentGreen,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  AppDimensions.w8,
-                  const Text(
-                    'JSON-RPC 2.0 SSE Core',
-                    style: AppTypography.bodySmallCodeDark,
+                  const Text(AppStrings.mcpCliCommandsTitle, style: AppTypography.h3),
+                  AppDimensions.h12,
+                  _buildSnippet(
+                    label: 'CLI Terminal',
+                    code: '''${AppStrings.mcpCliCommand1}\n${AppStrings.mcpCliCommand2}\n${AppStrings.mcpCliCommand3}\n${AppStrings.mcpCliCommand4}''',
                   ),
                 ],
               ),
-          ],
-        ),
-        AppDimensions.h20,
-
-        // Endpoints Table
-        Container(
-          decoration: BoxDecoration(
-            color: AppColors.textWhite,
-            borderRadius: AppRadii.rounded8,
-            border: Border.all(color: AppColors.borderSubtle),
-          ),
-          child: Column(
-            children: [
-              Padding(
-                padding: AppInsets.h16v12,
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: AppDimensions.d8,
-                  runSpacing: AppDimensions.d4,
-                  children: const [
-                    Text('HTTP & STREAM ENDPOINTS', style: AppTypography.overlineMini),
-                    Text('8 active routes', style: AppTypography.captionMuted),
-                  ],
-                ),
-              ),
-              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-              ...List.generate(endpoints.length, (index) {
-                final e = endpoints[index];
-                return Column(
-                  children: [
-                    Padding(
-                      padding: AppInsets.h16v12,
-                      child: isMobile
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    _buildMethodBadge(e.method),
-                                    AppDimensions.w10,
-                                    Expanded(
-                                      child: Text(
-                                        e.path,
-                                        style: AppTypography.codeMediumDarkBold,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                AppDimensions.h6,
-                                Text(e.desc, style: AppTypography.bodySmallTertiary),
-                              ],
-                            )
-                          : Row(
-                              children: [
-                                SizedBox(width: AppDimensions.d65, child: _buildMethodBadge(e.method)),
-                                SizedBox(
-                                  width: AppDimensions.d240,
-                                  child: Text(
-                                    e.path,
-                                    style: AppTypography.codeMediumDarkBold,
-                                  ),
-                                ),
-                                AppDimensions.w16,
-                                Expanded(
-                                  child: Text(e.desc, style: AppTypography.bodySmallTertiary),
-                                ),
-                              ],
-                            ),
-                    ),
-                    if (index < endpoints.length - 1)
-                      const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-                  ],
-                );
-              }),
-            ],
-          ),
-        ),
-        AppDimensions.h48,
-
-        // Webhook Section Header
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.end,
-          spacing: AppDimensions.d16,
-          runSpacing: AppDimensions.d8,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('Webhook Dispatcher & Resilience', style: AppTypography.h3),
-                AppDimensions.h6,
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: AppDimensions.d680),
-                  child: const Text(
-                    'Outbound event synchronization with exponential backoff, collision mitigation jitter, and RFC-compliant rate limit renegotiation.',
-                    style: AppTypography.bodySmallSecondary,
+            ),
+            SizedBox(
+              width: isMobile ? double.infinity : AppDimensions.d480,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(AppStrings.mcpServerOptionsTitle, style: AppTypography.h3),
+                  AppDimensions.h12,
+                  _buildSnippet(
+                    label: 'CLI Flags',
+                    code: '''${AppStrings.mcpServerOpt1}\n${AppStrings.mcpServerOpt2}\n${AppStrings.mcpServerOpt3}\n${AppStrings.mcpServerOpt4}''',
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
-        AppDimensions.h20,
+        AppDimensions.h48,
 
-        // Webhook Delivery Flow Container
+        // ── 5. Browser Origins & Resilient Delivery ──
+        const Text(AppStrings.mcpOriginsDeliveryTitle, style: AppTypography.h3),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpOriginsBody1,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          label: 'Environment Variable / CLI',
+          code: AppStrings.mcpOriginsCode,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpOriginsBody2,
+          style: AppTypography.captionTertiary,
+        ),
+        AppDimensions.h10,
+        const Text(
+          AppStrings.mcpDeliveryBody,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h24,
+
+        // Webhook Delivery Flow & Reliability Stats
         Container(
           decoration: BoxDecoration(
             color: AppColors.textWhite,
@@ -384,50 +356,6 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: AppInsets.h16v12,
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: AppDimensions.d8,
-                  runSpacing: AppDimensions.d4,
-                  children: const [
-                    Text('WEBHOOK DELIVERY FLOW', style: AppTypography.overlineMini),
-                    Text('Automatic retry loop', style: AppTypography.captionMuted),
-                  ],
-                ),
-              ),
-              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-              Padding(
-                padding: AppInsets.all20,
-                child: isMobile
-                    ? Column(
-                        children: [
-                          _buildWebhookStep('01', 'Event Trigger', 'Annotation created, updated, or status resolved in Flutter canvas.', AgentationIcons.listSparkle(size: AppDimensions.d16, color: AppColors.textTertiary)),
-                          AppDimensions.h16,
-                          _buildWebhookStep('02', 'Payload Assembly', 'Serializes widget type, RenderBox bounding rect, and exact Dart source line.', AgentationIcons.component(size: AppDimensions.d16, color: AppColors.textTertiary)),
-                          AppDimensions.h16,
-                          _buildWebhookStep('03', 'Resilient Dispatch', 'Exponential backoff (base * 2^n) with 0-25% jitter mitigation on 429 / 5xx.', AgentationIcons.gear(size: AppDimensions.d16, color: AppColors.textTertiary)),
-                          AppDimensions.h16,
-                          _buildWebhookStep('04', 'Subscriber Ingest', 'IDE daemon or CI pipeline ingests payload with idempotency guarantee.', AgentationIcons.check(size: AppDimensions.d16, color: AppColors.textTertiary)),
-                        ],
-                      )
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: _buildWebhookStep('01', 'Event Trigger', 'Annotation created, updated, or status resolved in Flutter canvas.', AgentationIcons.listSparkle(size: AppDimensions.d16, color: AppColors.textTertiary))),
-                          AppDimensions.w16,
-                          Expanded(child: _buildWebhookStep('02', 'Payload Assembly', 'Serializes widget type, RenderBox bounding rect, and exact Dart source line.', AgentationIcons.component(size: AppDimensions.d16, color: AppColors.textTertiary))),
-                          AppDimensions.w16,
-                          Expanded(child: _buildWebhookStep('03', 'Resilient Dispatch', 'Exponential backoff (base * 2^n) with 0-25% jitter mitigation on 429 / 5xx.', AgentationIcons.gear(size: AppDimensions.d16, color: AppColors.textTertiary))),
-                          AppDimensions.w16,
-                          Expanded(child: _buildWebhookStep('04', 'Subscriber Ingest', 'IDE daemon or CI pipeline ingests payload with idempotency guarantee.', AgentationIcons.check(size: AppDimensions.d16, color: AppColors.textTertiary))),
-                        ],
-                      ),
-              ),
-              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-
-              // Reliability Stats Grid
               Padding(
                 padding: AppInsets.h16v12,
                 child: Wrap(
@@ -560,7 +488,352 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
             ],
           ),
         ),
+        AppDimensions.h48,
+
+        // ── 6. Nine MCP Tools Section (Matching Official Agentation) ──
+        const Text(AppStrings.mcpToolsTitle, style: AppTypography.h2),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpToolsSubtitle,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h20,
+
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.textWhite,
+            borderRadius: AppRadii.rounded8,
+            border: Border.all(color: AppColors.borderSubtle),
+          ),
+          child: Column(
+            children: [
+              Padding(
+                padding: AppInsets.h16v12,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppDimensions.d8,
+                  runSpacing: AppDimensions.d4,
+                  children: const [
+                    Text('MCP TOOLS SUITE', style: AppTypography.overlineMini),
+                    Text('9 native inspection tools', style: AppTypography.captionMuted),
+                  ],
+                ),
+              ),
+              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+              ...List.generate(tools.length, (index) {
+                final t = tools[index];
+                return Column(
+                  children: [
+                    Padding(
+                      padding: AppInsets.h16v12,
+                      child: isMobile
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  t.name,
+                                  style: AppTypography.codeMediumDarkBold,
+                                ),
+                                AppDimensions.h6,
+                                Text(t.desc, style: AppTypography.bodySmallTertiary),
+                              ],
+                            )
+                          : Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  width: AppDimensions.d240,
+                                  child: Text(
+                                    t.name,
+                                    style: AppTypography.codeMediumDarkBold,
+                                  ),
+                                ),
+                                AppDimensions.w16,
+                                Expanded(
+                                  child: Text(t.desc, style: AppTypography.bodySmallSecondary),
+                                ),
+                              ],
+                            ),
+                    ),
+                    if (index < tools.length - 1)
+                      const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+                  ],
+                );
+              }),
+            ],
+          ),
+        ),
+        AppDimensions.h48,
+
+        // ── 7. HTTP Endpoints Table ──
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: AppDimensions.d16,
+          runSpacing: AppDimensions.d8,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(AppStrings.mcpServerEndpoints, style: AppTypography.h3),
+                AppDimensions.h6,
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: AppDimensions.d680),
+                  child: RichText(
+                    text: TextSpan(
+                      style: AppTypography.bodySmallSecondary,
+                      children: [
+                        const TextSpan(text: AppStrings.mcpDaemonBindPrefix),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Container(
+                            padding: AppInsets.h4v1,
+                            decoration: BoxDecoration(
+                              color: AppColors.cardBackgroundAlt,
+                              borderRadius: AppRadii.rounded4,
+                            ),
+                            child: const Text(AppStrings.mcpIpAll, style: AppTypography.codeSmall),
+                          ),
+                        ),
+                        const TextSpan(text: AppStrings.mcpDaemonBindWith),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Container(
+                            padding: AppInsets.h4v1,
+                            decoration: BoxDecoration(
+                              color: AppColors.cardBackgroundAlt,
+                              borderRadius: AppRadii.rounded4,
+                            ),
+                            child: const Text(AppStrings.mcpIpLocal, style: AppTypography.codeSmall),
+                          ),
+                        ),
+                        const TextSpan(text: AppStrings.mcpDaemonBindSuffix),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (!isMobile)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: AppDimensions.d7,
+                    height: AppDimensions.d7,
+                    decoration: const BoxDecoration(
+                      color: AppColors.accentGreen,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  AppDimensions.w8,
+                  const Text(
+                    'JSON-RPC 2.0 SSE Core',
+                    style: AppTypography.bodySmallCodeDark,
+                  ),
+                ],
+              ),
+          ],
+        ),
+        AppDimensions.h20,
+
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.textWhite,
+            borderRadius: AppRadii.rounded8,
+            border: Border.all(color: AppColors.borderSubtle),
+          ),
+          child: Column(
+            children: [
+              Padding(
+                padding: AppInsets.h16v12,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppDimensions.d8,
+                  runSpacing: AppDimensions.d4,
+                  children: const [
+                    Text('HTTP & STREAM ENDPOINTS', style: AppTypography.overlineMini),
+                    Text('8 active routes', style: AppTypography.captionMuted),
+                  ],
+                ),
+              ),
+              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+              ...List.generate(endpoints.length, (index) {
+                final e = endpoints[index];
+                return Column(
+                  children: [
+                    Padding(
+                      padding: AppInsets.h16v12,
+                      child: isMobile
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    _buildMethodBadge(e.method),
+                                    AppDimensions.w10,
+                                    Expanded(
+                                      child: Text(
+                                        e.path,
+                                        style: AppTypography.codeMediumDarkBold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                AppDimensions.h6,
+                                Text(e.desc, style: AppTypography.bodySmallTertiary),
+                              ],
+                            )
+                          : Row(
+                              children: [
+                                SizedBox(width: AppDimensions.d65, child: _buildMethodBadge(e.method)),
+                                SizedBox(
+                                  width: AppDimensions.d240,
+                                  child: Text(
+                                    e.path,
+                                    style: AppTypography.codeMediumDarkBold,
+                                  ),
+                                ),
+                                AppDimensions.w16,
+                                Expanded(
+                                  child: Text(e.desc, style: AppTypography.bodySmallTertiary),
+                                ),
+                              ],
+                            ),
+                    ),
+                    if (index < endpoints.length - 1)
+                      const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+                  ],
+                );
+              }),
+            ],
+          ),
+        ),
+        AppDimensions.h48,
+
+        // ── 8. Agent Execution Modes (Official Agentation Adapted) ──
+        const Text(AppStrings.mcpModesTitle, style: AppTypography.h2),
+        AppDimensions.h24,
+
+        // Hands-Free Mode
+        _buildModeCard(
+          title: AppStrings.mcpModeHandsFreeTitle,
+          desc: AppStrings.mcpModeHandsFreeDesc,
+          steps: [
+            AppStrings.mcpModeHandsFreeStep1,
+            AppStrings.mcpModeHandsFreeStep2,
+            AppStrings.mcpModeHandsFreeStep3,
+            AppStrings.mcpModeHandsFreeStep4,
+            AppStrings.mcpModeHandsFreeStep5,
+          ],
+          exampleTitle: AppStrings.mcpModeHandsFreeExampleTitle,
+          exampleSnippet: AppStrings.mcpModeHandsFreeExample,
+        ),
+        AppDimensions.h32,
+
+        // Critique Mode
+        _buildModeCard(
+          title: AppStrings.mcpModeCritiqueTitle,
+          desc: AppStrings.mcpModeCritiqueDesc,
+          steps: [
+            AppStrings.mcpModeCritiqueStep1,
+            AppStrings.mcpModeCritiqueStep2,
+            AppStrings.mcpModeCritiqueStep3,
+            AppStrings.mcpModeCritiqueStep4,
+            AppStrings.mcpModeCritiqueStep5,
+          ],
+        ),
+        AppDimensions.h32,
+
+        // Self-Driving Mode
+        _buildModeCard(
+          title: AppStrings.mcpModeSelfDrivingTitle,
+          desc: AppStrings.mcpModeSelfDrivingDesc,
+          steps: [
+            AppStrings.mcpModeSelfDrivingStep1,
+            AppStrings.mcpModeSelfDrivingStep2,
+            AppStrings.mcpModeSelfDrivingStep3,
+            AppStrings.mcpModeSelfDrivingStep4,
+            AppStrings.mcpModeSelfDrivingStep5,
+            AppStrings.mcpModeSelfDrivingStep6,
+          ],
+        ),
+        AppDimensions.h48,
+
+        // ── 9. Dart Types & Schemas ──
+        const Text(AppStrings.mcpTypesTitle, style: AppTypography.h2),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpTypesDesc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h14,
+        _buildSnippet(
+          label: 'lib/src/models/annotation.dart',
+          code: AppStrings.mcpTypesCodeSnippet,
+        ),
       ],
+    );
+  }
+
+  Widget _buildModeCard({
+    required String title,
+    required String desc,
+    required List<String> steps,
+    String? exampleTitle,
+    String? exampleSnippet,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: AppTypography.h3),
+        AppDimensions.h8,
+        Text(desc, style: AppTypography.bodySmallSecondary),
+        AppDimensions.h12,
+        ...List.generate(steps.length, (idx) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 6.0, right: 10.0),
+                  width: AppDimensions.d5,
+                  height: AppDimensions.d5,
+                  decoration: const BoxDecoration(
+                    color: AppColors.textTertiary,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    steps[idx],
+                    style: AppTypography.bodySmallSecondary.copyWith(height: 1.5),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+        if (exampleTitle != null && exampleSnippet != null) ...[
+          AppDimensions.h14,
+          Text(exampleTitle, style: AppTypography.sectionItemTitle),
+          AppDimensions.h8,
+          _buildSnippet(
+            label: 'CLAUDE.md / AGENTS.md',
+            code: exampleSnippet,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildSnippet({required String label, required String code}) {
+    return CodeSnippetBox(
+      label: label,
+      code: code,
     );
   }
 
@@ -603,25 +876,6 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
       padding: AppInsets.h6v2,
       decoration: BoxDecoration(color: bg, borderRadius: AppRadii.rounded4),
       child: Text(method, style: AppTypography.codeMicro.copyWith(fontWeight: FontWeight.w500, color: fg)),
-    );
-  }
-
-  Widget _buildWebhookStep(String num, String title, String desc, Widget iconWidget) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(num, style: AppTypography.cardTitleSmall),
-            iconWidget,
-          ],
-        ),
-        AppDimensions.h8,
-        Text(title, style: AppTypography.sectionItemTitlePrimaryBold),
-        AppDimensions.h4,
-        Text(desc, style: AppTypography.bodySmallSecondary.copyWith(height: 1.4)),
-      ],
     );
   }
 
@@ -676,140 +930,278 @@ X-Agentation-Signature: sha256=d3f789ab5c81...''';
       ),
     );
   }
+}
 
-  Widget _buildSequenceDiagram(bool isMobile) {
-    const double diagramWidth = 720.0;
-    const double diagramHeight = 360.0;
+class _DiagramActor {
+  final String label;
+  final String sublabel;
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: SizedBox(
-        width: diagramWidth,
-        height: diagramHeight,
-        child: Stack(
-          children: [
-            // Actor Nodes Header Row
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  _ActorNode('Flutter App', 'Toolbar'),
-                  _ActorNode('HTTP', 'Server'),
-                  _ActorNode('MCP', 'Server'),
-                  _ActorNode('AI Agent', 'Claude / Cursor'),
-                ],
-              ),
+  const _DiagramActor({required this.label, required this.sublabel});
+}
+
+class _DiagramMessage {
+  final int from;
+  final int to;
+  final String label;
+  final String direction; // 'left' | 'right'
+  final String type; // 'request' | 'response'
+
+  const _DiagramMessage({
+    required this.from,
+    required this.to,
+    required this.label,
+    required this.direction,
+    required this.type,
+  });
+}
+
+class McpSequenceDiagram extends StatefulWidget {
+  const McpSequenceDiagram({super.key});
+
+  @override
+  State<McpSequenceDiagram> createState() => _McpSequenceDiagramState();
+}
+
+class _McpSequenceDiagramState extends State<McpSequenceDiagram>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  static const List<_DiagramActor> _actors = [
+    _DiagramActor(label: 'Flutter App', sublabel: 'Toolbar'),
+    _DiagramActor(label: 'HTTP', sublabel: 'Server'),
+    _DiagramActor(label: 'MCP', sublabel: 'Server'),
+    _DiagramActor(label: 'AI Agent', sublabel: 'Claude'),
+  ];
+
+  static const List<_DiagramMessage> _messages = [
+    _DiagramMessage(from: 0, to: 1, label: 'POST /annotations', direction: 'right', type: 'request'),
+    _DiagramMessage(from: 1, to: 2, label: 'Store annotation', direction: 'right', type: 'request'),
+    _DiagramMessage(from: 3, to: 2, label: 'get_pending', direction: 'left', type: 'request'),
+    _DiagramMessage(from: 2, to: 3, label: 'annotations', direction: 'right', type: 'response'),
+    _DiagramMessage(from: 3, to: 2, label: 'resolve', direction: 'left', type: 'request'),
+    _DiagramMessage(from: 2, to: 1, label: 'status', direction: 'left', type: 'response'),
+    _DiagramMessage(from: 1, to: 0, label: 'resolved', direction: 'left', type: 'response'),
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    // 7 steps * 1000ms = 7000ms continuous loop
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 7000),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        final double animVal = _controller.value;
+        final double rawStep = animVal * _messages.length;
+        final int activeIndex = rawStep.floor().clamp(0, _messages.length - 1);
+        final double stepProgress = (rawStep - activeIndex).clamp(0.0, 1.0);
+        final currentMsg = _messages[activeIndex];
+
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520.0),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final double width = constraints.maxWidth;
+                final double padding = width < 420.0 ? 36.0 : 52.0;
+                final double actorSpacing = (width - padding * 2) / 3.0;
+                final actorPositions = [
+                  padding,
+                  padding + actorSpacing,
+                  padding + actorSpacing * 2,
+                  width - padding,
+                ];
+
+                final double pillWidth = (padding * 2 - 8.0).clamp(72.0, 96.0);
+                final double halfPill = pillWidth / 2.0;
+
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Actor pills row
+                    SizedBox(
+                      height: 56.0,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          for (int i = 0; i < _actors.length; i++)
+                            Positioned(
+                              left: actorPositions[i] - halfPill,
+                              width: pillWidth,
+                              child: _ActorPill(
+                                actor: _actors[i],
+                                isSending: currentMsg.from == i && stepProgress < 0.45,
+                                isReceiving: currentMsg.to == i && stepProgress > 0.55,
+                                isActiveStep: currentMsg.from == i || currentMsg.to == i,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+
+                    // SVG-style canvas for vertical lifelines and animated flowing arrows
+                    SizedBox(
+                      width: width,
+                      height: 270.0,
+                      child: CustomPaint(
+                        size: Size(width, 270.0),
+                        painter: _McpDiagramPainter(
+                          actorPositions: actorPositions,
+                          messages: _messages,
+                          animationValue: animVal,
+                        ),
+                      ),
+                    ),
+
+                    // Legend
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomPaint(
+                            size: const Size(24, 2),
+                            painter: const _SolidLinePainter(
+                              color: Color(0x42000000), // diagram-request rgba(0,0,0,0.26)
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          const Text(
+                            'request',
+                            style: TextStyle(
+                              fontSize: 10.0,
+                              color: Color(0x66000000),
+                              fontFamily: 'SF Mono',
+                            ),
+                          ),
+                          const SizedBox(width: 20),
+                          CustomPaint(
+                            size: const Size(24, 2),
+                            painter: const _DashedLinePainter(
+                              color: Color(0x2E000000), // diagram-response rgba(0,0,0,0.18)
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          const Text(
+                            'response',
+                            style: TextStyle(
+                              fontSize: 10.0,
+                              color: Color(0x66000000),
+                              fontFamily: 'SF Mono',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
-
-            // Canvas with vertical dashed lifelines and horizontal message arrows
-            Positioned.fill(
-              top: 50,
-              bottom: 30,
-              child: CustomPaint(
-                painter: _SequenceDiagramPainter(),
-              ),
-            ),
-
-            // Message Label Pills positioned along the diagram
-            // Step 1: POST /annotations (Node 0 to 1 at y = 80)
-            const Positioned(
-              top: 80,
-              left: 140,
-              child: _MessageBadge('POST /annotations'),
-            ),
-
-            // Step 2: Store annotation (Node 1 to 2 at y = 120)
-            const Positioned(
-              top: 120,
-              left: 310,
-              child: _MessageBadge('Store annotation'),
-            ),
-
-            // Step 3: get_pending (Node 2 to 3 at y = 160)
-            const Positioned(
-              top: 160,
-              left: 490,
-              child: _MessageBadge('get_pending'),
-            ),
-
-            // Step 4: annotations (Node 3 to 2 at y = 200, return)
-            const Positioned(
-              top: 200,
-              left: 490,
-              child: _MessageBadge('annotations'),
-            ),
-
-            // Step 5: resolve (Node 3 to 2 at y = 240)
-            const Positioned(
-              top: 240,
-              left: 495,
-              child: _MessageBadge('resolve'),
-            ),
-
-            // Step 6: status (Node 2 to 1 at y = 280, return)
-            const Positioned(
-              top: 280,
-              left: 330,
-              child: _MessageBadge('status'),
-            ),
-
-            // Step 7: resolved (Node 1 to 0 at y = 310, return)
-            const Positioned(
-              top: 310,
-              left: 170,
-              child: _MessageBadge('resolved'),
-            ),
-
-            // Legend at bottom
-            Positioned(
-              bottom: 4,
-              left: 0,
-              right: 0,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Text('—>  request', style: AppTypography.codeSmallSecondary),
-                  AppDimensions.w32,
-                  Text('- - ->  response', style: AppTypography.codeSmallMuted),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
 
-class _ActorNode extends StatelessWidget {
-  const _ActorNode(this.title, this.subtitle);
+class _ActorPill extends StatelessWidget {
+  const _ActorPill({
+    required this.actor,
+    required this.isSending,
+    required this.isReceiving,
+    required this.isActiveStep,
+  });
 
-  final String title;
-  final String subtitle;
+  final _DiagramActor actor;
+  final bool isSending;
+  final bool isReceiving;
+  final bool isActiveStep;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: AppDimensions.d125,
-      padding: AppInsets.v8,
-      decoration: BoxDecoration(
-        color: AppColors.textWhite,
-        borderRadius: AppRadii.rounded8,
-        border: Border.all(color: AppColors.borderSubtle),
-      ),
+    Color bgColor = Colors.white;
+    Color borderColor = const Color(0x0F000000);
+    Color textColor = const Color(0xFF444444);
+    double scale = 1.0;
+
+    if (isReceiving) {
+      bgColor = const Color(0xFFEEF2FF);
+      borderColor = const Color(0xFF3B82F6);
+      textColor = const Color(0xFF1D4ED8);
+      scale = 1.04;
+    } else if (isSending) {
+      bgColor = const Color(0xFFF3F4F6);
+      borderColor = const Color(0xFF6B7280);
+      textColor = AppColors.textDark;
+      scale = 1.02;
+    } else if (isActiveStep) {
+      bgColor = const Color(0xFFF9FAFB);
+      borderColor = const Color(0x1F000000);
+      textColor = AppColors.textDark;
+    }
+
+    return Transform.scale(
+      scale: scale,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            title,
-            style: AppTypography.itemTitleSmall,
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+            decoration: BoxDecoration(
+              color: bgColor,
+              borderRadius: BorderRadius.circular(9.0),
+              border: Border.all(
+                color: borderColor,
+                width: isReceiving ? 1.4 : 1.0,
+              ),
+              boxShadow: isReceiving
+                  ? [
+                      BoxShadow(
+                        color: const Color(0xFF3B82F6).withValues(alpha: 0.18),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ]
+                  : null,
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              actor.label,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              softWrap: false,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: isReceiving || isSending ? FontWeight.w600 : FontWeight.w500,
+                color: textColor,
+              ),
+            ),
           ),
-          AppDimensions.h2,
+          const SizedBox(height: 3),
           Text(
-            subtitle,
-            style: AppTypography.microTertiary,
+            actor.sublabel,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 10.0,
+              color: Color(0x66000000),
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ],
       ),
@@ -817,119 +1209,256 @@ class _ActorNode extends StatelessWidget {
   }
 }
 
-class _MessageBadge extends StatelessWidget {
-  const _MessageBadge(this.text);
+class _McpDiagramPainter extends CustomPainter {
+  const _McpDiagramPainter({
+    required this.actorPositions,
+    required this.messages,
+    required this.animationValue,
+  });
 
-  final String text;
+  final List<double> actorPositions;
+  final List<_DiagramMessage> messages;
+  final double animationValue;
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: AppInsets.h8v3,
-      decoration: BoxDecoration(
-        color: AppColors.textWhite,
-        borderRadius: AppRadii.rounded4,
-        border: Border.all(color: AppColors.borderSubtle),
-      ),
-      child: Text(
-        text,
-        style: AppTypography.codeMicro,
-      ),
-    );
-  }
-}
-
-class _SequenceDiagramPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    // 4 Column centers based on ActorNode width (125) and diagram width (720)
-    // 0: ~62.5, 1: ~255.0, 2: ~465.0, 3: ~657.5
-    final double col0 = 62.5;
-    final double col1 = (size.width - 250) / 3 + 62.5;
-    final double col2 = (size.width - 250) * 2 / 3 + 125 + 62.5 / 2;
-    final double col3 = size.width - 62.5;
+    final double rawStep = animationValue * messages.length;
+    final int activeIndex = rawStep.floor().clamp(0, messages.length - 1);
+    final double stepProgress = (rawStep - activeIndex).clamp(0.0, 1.0);
+    final double travelProgress = Curves.easeInOutCubic.transform(stepProgress);
 
-    final cols = [col0, col1, col2, col3];
-
-    // Draw vertical dashed lifelines
-    final dashPaint = Paint()
-      ..color = AppColors.borderLight
+    // 1. Vertical lifelines
+    final lifelinePaint = Paint()
+      ..color = const Color(0x14000000)
       ..strokeWidth = 1.0;
 
-    for (final col in cols) {
-      double startY = 0;
-      while (startY < size.height) {
-        canvas.drawLine(Offset(col, startY), Offset(col, startY + 5), dashPaint);
-        startY += 9;
+    for (final x in actorPositions) {
+      double startY = 8.0;
+      while (startY < size.height - 8.0) {
+        canvas.drawLine(
+          Offset(x, startY),
+          Offset(x, (startY + 3.0).clamp(0.0, size.height - 8.0)),
+          lifelinePaint,
+        );
+        startY += 6.0;
       }
     }
 
-    // Horizontal arrow painter
-    final solidPaint = Paint()
-      ..color = AppColors.textSecondary
-      ..strokeWidth = 1.2;
+    // 2. Message arrows & animated traveling packet
+    const double startY = 24.0;
+    const double stepY = 36.0;
 
-    final responsePaint = Paint()
-      ..color = AppColors.textMuted
-      ..strokeWidth = 1.0;
+    for (int i = 0; i < messages.length; i++) {
+      final msg = messages[i];
+      final double y = startY + i * stepY;
+      final double fromX = actorPositions[msg.from];
+      final double toX = actorPositions[msg.to];
+      final bool isActive = (i == activeIndex);
+      final bool isResponse = (msg.type == 'response');
+      final bool isLeft = (msg.direction == 'left');
 
-    void drawArrow({
-      required double fromX,
-      required double toX,
-      required double y,
-      required bool isDashed,
-      required bool isReverse,
-    }) {
-      final p = isDashed ? responsePaint : solidPaint;
-      if (!isDashed) {
-        canvas.drawLine(Offset(fromX, y), Offset(toX, y), p);
-      } else {
+      // Base line
+      final baseColor = isResponse ? const Color(0x22000000) : const Color(0x38000000);
+      final basePaint = Paint()
+        ..color = baseColor
+        ..strokeWidth = 1.2
+        ..strokeCap = StrokeCap.round;
+
+      if (isResponse) {
         final double minX = fromX < toX ? fromX : toX;
         final double maxX = fromX < toX ? toX : fromX;
         double currX = minX;
         while (currX < maxX) {
-          canvas.drawLine(Offset(currX, y), Offset(currX + 5 > maxX ? maxX : currX + 5, y), p);
-          currX += 8;
+          final double segmentEnd = (currX + 5.0).clamp(minX, maxX);
+          canvas.drawLine(Offset(currX, y), Offset(segmentEnd, y), basePaint);
+          currX += 9.0;
+        }
+      } else {
+        canvas.drawLine(Offset(fromX, y), Offset(toX, y), basePaint);
+      }
+
+      // Base arrowhead at toX
+      final baseHeadColor = isActive && stepProgress > 0.85
+          ? const Color(0xFF2563EB)
+          : (isActive ? const Color(0x8A000000) : baseColor);
+      final headPath = Path();
+      if (isLeft) {
+        headPath.moveTo(toX, y);
+        headPath.lineTo(toX + 5.5, y - 4.0);
+        headPath.lineTo(toX + 5.5, y + 4.0);
+      } else {
+        headPath.moveTo(toX, y);
+        headPath.lineTo(toX - 5.5, y - 4.0);
+        headPath.lineTo(toX - 5.5, y + 4.0);
+      }
+      headPath.close();
+      canvas.drawPath(headPath, Paint()..color = baseHeadColor..style = PaintingStyle.fill);
+
+      // ACTIVE STEP ANIMATION (Flowing Beam & Particle)
+      if (isActive) {
+        final double currentX = ui.lerpDouble(fromX, toX, travelProgress)!;
+
+        // Flowing illuminated line from fromX to currentX
+        final activeBeamPaint = Paint()
+          ..shader = ui.Gradient.linear(
+            Offset(fromX, y),
+            Offset(currentX, y),
+            [
+              const Color(0xFF2563EB).withValues(alpha: 0.15),
+              const Color(0xFF2563EB),
+            ],
+          )
+          ..strokeWidth = 2.2
+          ..strokeCap = StrokeCap.round;
+
+        canvas.drawLine(Offset(fromX, y), Offset(currentX, y), activeBeamPaint);
+
+        // Glowing Orb (Particle Head)
+        // Outer halo
+        canvas.drawCircle(
+          Offset(currentX, y),
+          7.0,
+          Paint()..color = const Color(0xFF2563EB).withValues(alpha: 0.28),
+        );
+        // Mid ring
+        canvas.drawCircle(
+          Offset(currentX, y),
+          4.0,
+          Paint()..color = const Color(0xFF2563EB),
+        );
+        // Inner white shine
+        canvas.drawCircle(
+          Offset(currentX, y),
+          1.8,
+          Paint()..color = Colors.white,
+        );
+
+        // Destination impact ripple when arriving (travelProgress > 0.85)
+        if (travelProgress > 0.85) {
+          final double impactT = (travelProgress - 0.85) / 0.15;
+          final double rippleRadius = 4.0 + impactT * 9.0;
+          final double rippleAlpha = (1.0 - impactT).clamp(0.0, 1.0);
+          canvas.drawCircle(
+            Offset(toX, y),
+            rippleRadius,
+            Paint()
+              ..color = const Color(0xFF2563EB).withValues(alpha: rippleAlpha * 0.45)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1.2,
+          );
         }
       }
 
-      // Draw Arrow Head
-      final path = Path();
-      if (!isReverse) {
-        // Pointing Right
-        path.moveTo(toX, y);
-        path.lineTo(toX - 6, y - 3.5);
-        path.lineTo(toX - 6, y + 3.5);
+      // Draw centered text label above the arrow
+      final double midX = (fromX + toX) / 2.0;
+      final double labelY = y - 8.0;
+
+      final textSpan = TextSpan(
+        text: msg.label,
+        style: TextStyle(
+          fontFamily: 'SF Mono',
+          fontSize: 10.0,
+          fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
+          color: isActive
+              ? const Color(0xFF1E3A8A) // deep blue
+              : const Color(0x73000000), // muted black
+        ),
+      );
+
+      final textPainter = TextPainter(
+        text: textSpan,
+        textDirection: TextDirection.ltr,
+      )..layout();
+
+      if (isActive) {
+        final bgRect = RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(midX, labelY),
+            width: textPainter.width + 10,
+            height: textPainter.height + 4,
+          ),
+          const Radius.circular(5),
+        );
+        // Glowing pill background for active label
+        canvas.drawRRect(
+          bgRect,
+          Paint()..color = const Color(0xFFEEF2FF), // soft indigo tint
+        );
+        canvas.drawRRect(
+          bgRect,
+          Paint()
+            ..color = const Color(0xFF93C5FD).withValues(alpha: 0.6)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.0,
+        );
       } else {
-        // Pointing Left
-        path.moveTo(toX, y);
-        path.lineTo(toX + 6, y - 3.5);
-        path.lineTo(toX + 6, y + 3.5);
+        final bgRect = RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(midX, labelY),
+            width: textPainter.width + 6,
+            height: textPainter.height + 2,
+          ),
+          const Radius.circular(3),
+        );
+        canvas.drawRRect(
+          bgRect,
+          Paint()..color = Colors.white.withValues(alpha: 0.85),
+        );
       }
-      path.close();
-      canvas.drawPath(path, p..style = PaintingStyle.fill);
+
+      textPainter.paint(
+        canvas,
+        Offset(midX - textPainter.width / 2.0, labelY - textPainter.height / 2.0),
+      );
     }
+  }
 
-    // Arrow 1: POST /annotations (col0 -> col1 at y=40)
-    drawArrow(fromX: col0, toX: col1, y: 40, isDashed: false, isReverse: false);
+  @override
+  bool shouldRepaint(covariant _McpDiagramPainter oldDelegate) {
+    return oldDelegate.animationValue != animationValue ||
+        oldDelegate.actorPositions != actorPositions;
+  }
+}
 
-    // Arrow 2: Store annotation (col1 -> col2 at y=80)
-    drawArrow(fromX: col1, toX: col2, y: 80, isDashed: false, isReverse: false);
+class _SolidLinePainter extends CustomPainter {
+  const _SolidLinePainter({required this.color});
+  final Color color;
 
-    // Arrow 3: get_pending (col2 -> col3 at y=120)
-    drawArrow(fromX: col2, toX: col3, y: 120, isDashed: false, isReverse: false);
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawLine(
+      Offset(0, size.height / 2),
+      Offset(size.width, size.height / 2),
+      Paint()
+        ..color = color
+        ..strokeWidth = 1.25,
+    );
+  }
 
-    // Arrow 4: annotations (col3 -> col2 at y=160, return)
-    drawArrow(fromX: col3, toX: col2, y: 160, isDashed: true, isReverse: true);
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
 
-    // Arrow 5: resolve (col3 -> col2 at y=200)
-    drawArrow(fromX: col3, toX: col2, y: 200, isDashed: false, isReverse: true);
+class _DashedLinePainter extends CustomPainter {
+  const _DashedLinePainter({required this.color});
+  final Color color;
 
-    // Arrow 6: status (col2 -> col1 at y=240, return)
-    drawArrow(fromX: col2, toX: col1, y: 240, isDashed: true, isReverse: true);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.25;
 
-    // Arrow 7: resolved (col1 -> col0 at y=270, return)
-    drawArrow(fromX: col1, toX: col0, y: 270, isDashed: true, isReverse: true);
+    double x = 0;
+    while (x < size.width) {
+      final double nextX = (x + 6.0).clamp(0.0, size.width);
+      canvas.drawLine(
+        Offset(x, size.height / 2),
+        Offset(nextX, size.height / 2),
+        paint,
+      );
+      x += 10.0;
+    }
   }
 
   @override

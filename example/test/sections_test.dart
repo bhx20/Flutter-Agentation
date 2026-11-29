@@ -93,7 +93,7 @@ void main() {
       );
 
       expect(find.text('localhost:3000'), findsOneWidget);
-      expect(find.text('Benji\'s dashboard'), findsOneWidget);
+      expect(find.text('Sanket\'s dashboard'), findsOneWidget);
       expect(find.text('Change to primary style'), findsOneWidget);
 
       // Close the pin popup

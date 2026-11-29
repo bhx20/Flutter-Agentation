@@ -36,19 +36,9 @@ class ChangelogPage extends StatelessWidget {
               spacing: AppDimensions.d16,
               runSpacing: AppDimensions.d8,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      AppStrings.changelogOverline,
-                      style: AppTypography.overline,
-                    ),
-                    AppDimensions.h6,
-                    Text(
-                      AppStrings.changelogTitle,
-                      style: isMobile ? AppTypography.h3 : AppTypography.h2,
-                    ),
-                  ],
+                Text(
+                  AppStrings.changelogTitle,
+                  style: isMobile ? AppTypography.h3 : AppTypography.h2,
                 ),
                 Wrap(
                   spacing: AppDimensions.d8,
@@ -127,19 +117,22 @@ class ChangelogPage extends StatelessWidget {
                             Container(
                               padding: AppInsets.h8v2,
                               decoration: BoxDecoration(
-                                color: release.badge == 'Latest Release'
+                                color: release.badge == AppStrings.changelogBadgeLatest
                                     ? AppColors.accentBlueLight
                                     : AppColors.cardBackgroundAlt,
                                 borderRadius: AppRadii.rounded4,
                                 border: Border.all(
-                                  color: release.badge == 'Latest Release'
+                                  color: release.badge == AppStrings.changelogBadgeLatest
                                       ? AppColors.codeKeyword
                                       : AppColors.borderSubtle,
                                 ),
                               ),
                               child: Text(
                                 release.badge,
-                                style: AppTypography.badgeTag.copyWith(color: release.badge == 'Latest Release' ? AppColors.accentBlueDark : AppColors.textSecondary),
+                                style: AppTypography.badgeTag.copyWith(
+                                    color: release.badge == AppStrings.changelogBadgeLatest
+                                        ? AppColors.accentBlueDark
+                                        : AppColors.textSecondary),
                               ),
                             ),
                           ],
@@ -174,7 +167,9 @@ class ChangelogPage extends StatelessWidget {
                                 borderRadius: AppRadii.rounded3,
                               ),
                               child: Text(
-                                change.isAdded ? 'ADDED' : 'IMPROVED',
+                                change.isAdded
+                                    ? AppStrings.changelogTagAdded
+                                    : AppStrings.changelogTagImproved,
                                 style: AppTypography.badgeMicro.copyWith(color: change.isAdded ? AppColors.accentGreenDark : AppColors.accentAmberDark),
                               ),
                             ),

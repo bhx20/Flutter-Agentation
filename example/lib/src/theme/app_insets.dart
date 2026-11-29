@@ -123,8 +123,8 @@ abstract final class AppInsets {
   static const EdgeInsets playgroundPaddingDesktop = EdgeInsets.symmetric(horizontal: 28.0, vertical: 36.0);
   static const EdgeInsets footerDesktop = v40;
   static const EdgeInsets footerMobile = v28;
-  static const EdgeInsets sidebarVertical = EdgeInsets.only(left: 28.0, right: 16.0, top: 36.0, bottom: 32.0);
-  static const EdgeInsets modalScroll = EdgeInsets.only(top: 36.0, bottom: 64.0, right: 16.0);
+  static const EdgeInsets sidebarVertical = EdgeInsets.only(left: 16.0, right: 12.0, top: 36.0, bottom: 32.0);
+  static const EdgeInsets modalScroll = EdgeInsets.only(top: 36.0, bottom: 64.0, left: 14.0, right: 14.0);
   static const EdgeInsets tagRow = EdgeInsets.only(left: 16.0, top: 4.0, bottom: 4.0);
   static const EdgeInsets sectionVertical = v24;
 }

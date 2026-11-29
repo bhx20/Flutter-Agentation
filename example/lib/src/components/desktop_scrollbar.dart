@@ -21,6 +21,7 @@ class DesktopScrollbar extends StatelessWidget {
     required this.child,
     this.width = 14.0,
     this.buttonHeight = 16.0,
+    this.enabled = true,
   });
 
   /// The scroll controller linked to the scrollable child.
@@ -35,8 +36,14 @@ class DesktopScrollbar extends StatelessWidget {
   /// Height of the top and bottom stepper buttons. Defaults to 16.0px.
   final double buttonHeight;
 
+  /// Whether the desktop scrollbar rail is active and visible.
+  final bool enabled;
+
   @override
   Widget build(BuildContext context) {
+    if (!enabled) {
+      return child;
+    }
     return Stack(
       children: [
         Positioned.fill(
@@ -103,13 +110,14 @@ class _ScrollbarRailState extends State<_ScrollbarRail> {
   }
 
   void _scrollStep({required bool isUp, double step = 48.0}) {
-    if (!widget.controller.hasClients || !widget.controller.position.hasContentDimensions) return;
-    final position = widget.controller.position;
+    final positions = widget.controller.positions;
+    if (positions.length != 1 || !positions.single.hasContentDimensions) return;
+    final position = positions.single;
     final target = isUp
-        ? (widget.controller.offset - step).clamp(0.0, position.maxScrollExtent)
-        : (widget.controller.offset + step).clamp(0.0, position.maxScrollExtent);
+        ? (position.pixels - step).clamp(0.0, position.maxScrollExtent)
+        : (position.pixels + step).clamp(0.0, position.maxScrollExtent);
 
-    widget.controller.animateTo(
+    position.animateTo(
       target,
       duration: const Duration(milliseconds: 70),
       curve: Curves.easeOut,
@@ -117,19 +125,20 @@ class _ScrollbarRailState extends State<_ScrollbarRail> {
   }
 
   void _pageScroll(double clickY, double thumbTop, double thumbBottom) {
-    if (!widget.controller.hasClients || !widget.controller.position.hasContentDimensions) return;
-    final position = widget.controller.position;
+    final positions = widget.controller.positions;
+    if (positions.length != 1 || !positions.single.hasContentDimensions) return;
+    final position = positions.single;
     final pageSize = position.viewportDimension * 0.8;
 
     if (clickY < thumbTop) {
-      widget.controller.animateTo(
-        (widget.controller.offset - pageSize).clamp(0.0, position.maxScrollExtent),
+      position.animateTo(
+        (position.pixels - pageSize).clamp(0.0, position.maxScrollExtent),
         duration: const Duration(milliseconds: 140),
         curve: Curves.easeOut,
       );
     } else if (clickY > thumbBottom) {
-      widget.controller.animateTo(
-        (widget.controller.offset + pageSize).clamp(0.0, position.maxScrollExtent),
+      position.animateTo(
+        (position.pixels + pageSize).clamp(0.0, position.maxScrollExtent),
         duration: const Duration(milliseconds: 140),
         curve: Curves.easeOut,
       );
@@ -153,24 +162,22 @@ class _ScrollbarRailState extends State<_ScrollbarRail> {
     return AnimatedBuilder(
       animation: widget.controller,
       builder: (context, _) {
-        final hasDimensions = widget.controller.hasClients &&
-            widget.controller.position.hasContentDimensions;
-        final maxScroll = hasDimensions
-            ? widget.controller.position.maxScrollExtent
-            : 0.0;
-        final viewport = hasDimensions
-            ? widget.controller.position.viewportDimension
-            : 1.0;
-        final offset = hasDimensions
-            ? widget.controller.offset.clamp(0.0, maxScroll)
+        final positions = widget.controller.positions;
+        final hasDimensions = positions.length == 1 &&
+            positions.single.hasContentDimensions;
+        final position = hasDimensions ? positions.single : null;
+        final maxScroll = position != null ? position.maxScrollExtent : 0.0;
+        final viewport = position != null ? position.viewportDimension : 1.0;
+        final offset = position != null
+            ? position.pixels.clamp(0.0, maxScroll)
             : 0.0;
 
         return Listener(
           onPointerSignal: (pointerSignal) {
             if (pointerSignal is PointerScrollEvent && hasDimensions && maxScroll > 0) {
-              final newOffset = (widget.controller.offset + pointerSignal.scrollDelta.dy)
+              final newOffset = (positions.single.pixels + pointerSignal.scrollDelta.dy)
                   .clamp(0.0, maxScroll);
-              widget.controller.jumpTo(newOffset);
+              positions.single.jumpTo(newOffset);
             }
           },
           child: Container(
@@ -255,10 +262,13 @@ class _ScrollbarRailState extends State<_ScrollbarRail> {
                                         final deltaScroll =
                                             (details.delta.dy / effectiveTrack) *
                                                 maxScroll;
-                                        widget.controller.jumpTo(
-                                          (widget.controller.offset + deltaScroll)
-                                              .clamp(0.0, maxScroll),
-                                        );
+                                        final positions = widget.controller.positions;
+                                        if (positions.length == 1) {
+                                          positions.single.jumpTo(
+                                            (positions.single.pixels + deltaScroll)
+                                                .clamp(0.0, maxScroll),
+                                          );
+                                        }
                                       }
                                     },
                                     onVerticalDragEnd: (_) {

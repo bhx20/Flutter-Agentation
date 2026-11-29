@@ -763,26 +763,29 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
                             }
                             return KeyEventResult.ignored;
                           },
-                          child: TextField(
-                            controller: _commentController,
-                            focusNode: _focusNode,
-                            maxLines: 3,
-                            minLines: 1,
-                            textInputAction: TextInputAction.send,
-                            style: AgentationTypography.input.copyWith(color: textColor),
-                            cursorColor: activeColor,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
-                              isDense: true,
-                              hintText: placeholder,
-                              hintStyle: AgentationTypography.inputHint.copyWith(color: subtextColor),
-                              border: InputBorder.none,
+                          child: ScrollConfiguration(
+                            behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                            child: TextField(
+                              controller: _commentController,
+                              focusNode: _focusNode,
+                              maxLines: 3,
+                              minLines: 1,
+                              textInputAction: TextInputAction.send,
+                              style: AgentationTypography.input.copyWith(color: textColor),
+                              cursorColor: activeColor,
+                              decoration: InputDecoration(
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
+                                isDense: true,
+                                hintText: placeholder,
+                                hintStyle: AgentationTypography.inputHint.copyWith(color: subtextColor),
+                                border: InputBorder.none,
+                              ),
+                              onSubmitted: (_) {
+                                if (_hasTextNotifier.value && !_isSavingNotifier.value) {
+                                  _handleSave();
+                                }
+                              },
                             ),
-                            onSubmitted: (_) {
-                              if (_hasTextNotifier.value && !_isSavingNotifier.value) {
-                                _handleSave();
-                              }
-                            },
                           ),
                         ),
                       );

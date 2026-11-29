@@ -29,40 +29,34 @@ class _FaqPageState extends State<FaqPage> {
 
   static const List<_FaqData> _faqs = [
     _FaqData(
-      category: 'BASICS',
-      question: 'What is Flutter Agentation?',
-      answer:
-          'Flutter Agentation is an in-app visual feedback overlay and MCP server runtime designed for Flutter. It lets developers and reviewers click any live widget in a running Flutter application, capture exact RenderBox bounds and Dart source file locations, add actionable notes, and stream structured context directly to AI coding agents.',
+      category: AppStrings.faqCatBasics,
+      question: AppStrings.faqQ1,
+      answer: AppStrings.faqA1,
     ),
     _FaqData(
-      category: 'BASICS',
-      question: 'Why not just take a screenshot and annotate?',
-      answer:
-          'Screenshots lose the direct connection to source code. When annotating a screenshot, an AI agent must guess what "the blue button" refers to. Flutter Agentation generates direct Dart source locations (e.g. lib/src/screens/dashboard.dart:42) and runtime widget hierarchy that agents can grep for and modify directly.',
+      category: AppStrings.faqCatBasics,
+      question: AppStrings.faqQ2,
+      answer: AppStrings.faqA2,
     ),
     _FaqData(
-      category: 'SETUP',
-      question: 'How do I install and enable it in my app?',
-      answer:
-          'Add flutter_agentation to your pubspec.yaml dependencies. Then wrap your MaterialApp in builder: FlutterAgentation.builder(). The floating inspection launcher will automatically appear across Web, macOS, Windows, Linux, iOS, and Android.',
+      category: AppStrings.faqCatSetup,
+      question: AppStrings.faqQ3,
+      answer: AppStrings.faqA3,
     ),
     _FaqData(
-      category: 'MCP & AGENTS',
-      question: 'How do AI coding agents connect to the feedback stream?',
-      answer:
-          'Run the agentation_mcp daemon or connect your agent to http://localhost:4747. Coding agents such as Claude Code, Codex, and Google Gemini CLI use standard Model Context Protocol (MCP) tools to query open pins, inspect widget properties, and mark items resolved.',
+      category: AppStrings.faqCatMcp,
+      question: AppStrings.faqQ4,
+      answer: AppStrings.faqA4,
     ),
     _FaqData(
-      category: 'WORKFLOW',
-      question: 'Can I pause animations to inspect dynamic elements?',
-      answer:
-          'Yes. The floating inspection toolbar includes an instant animation pause toggle. Clicking pause freezes all Flutter tickers and transition controllers, letting you inspect and pin ephemeral toasts, dialogs, or motion states with ease.',
+      category: AppStrings.faqCatWorkflow,
+      question: AppStrings.faqQ5,
+      answer: AppStrings.faqA5,
     ),
     _FaqData(
-      category: 'OUTPUT',
-      question: 'What output formats are supported?',
-      answer:
-          'You can copy structured Markdown formatted for coding agents, or export JSON conforming to the Agentation Feedback Schema (AFS 1.1) containing widget names, element keys, text values, and exact bounding boxes.',
+      category: AppStrings.faqCatOutput,
+      question: AppStrings.faqQ6,
+      answer: AppStrings.faqA6,
     ),
   ];
 
@@ -90,19 +84,9 @@ class _FaqPageState extends State<FaqPage> {
           spacing: AppDimensions.d16,
           runSpacing: AppDimensions.d8,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const AppText(
-                  AppStrings.faqOverline,
-                  style: AppTypography.overline,
-                ),
-                AppDimensions.h6,
-                AppText(
-                  AppStrings.faqTitle,
-                  style: isMobile ? AppTypography.h3 : AppTypography.h2,
-                ),
-              ],
+            AppText(
+              AppStrings.faqTitle,
+              style: isMobile ? AppTypography.h3 : AppTypography.h2,
             ),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: AppDimensions.d480),

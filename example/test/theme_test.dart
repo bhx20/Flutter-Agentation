@@ -38,15 +38,15 @@ void main() {
 
   group('AppTypography Tests', () {
     test('verifies typography scales and weights', () {
-      expect(AppTypography.display.fontSize, 28);
-      expect(AppTypography.display.fontWeight, FontWeight.w500);
-      expect(AppTypography.displayMobile.fontSize, 22);
-      expect(AppTypography.h1.fontSize, 26);
-      expect(AppTypography.h2.fontSize, 20);
-      expect(AppTypography.h3.fontSize, 16);
-      expect(AppTypography.body.fontSize, 14);
+      expect(AppTypography.display.fontSize, 20);
+      expect(AppTypography.display.fontWeight, FontWeight.w600);
+      expect(AppTypography.displayMobile.fontSize, 18);
+      expect(AppTypography.h1.fontSize, 18);
+      expect(AppTypography.h2.fontSize, 16);
+      expect(AppTypography.h3.fontSize, 15);
+      expect(AppTypography.body.fontSize, 13);
       expect(AppTypography.overline.fontSize, 12);
-      expect(AppTypography.code.fontFamily, 'monospace');
+      expect(AppTypography.code.fontFamily, 'JetBrains Mono');
     });
   });
 }

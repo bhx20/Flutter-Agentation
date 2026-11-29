@@ -15,6 +15,7 @@ abstract final class AppDimensions {
   static const double d6 = 6.0;
   static const double d7 = 7.0;
   static const double d8 = 8.0;
+  static const double d9 = 9.0;
   static const double d10 = 10.0;
   static const double d11 = 11.0;
   static const double d12 = 12.0;
@@ -27,6 +28,7 @@ abstract final class AppDimensions {
   static const double d22 = 22.0;
   static const double d24 = 24.0;
   static const double d25 = 25.0;
+  static const double d26 = 26.0;
   static const double d28 = 28.0;
   static const double d30 = 30.0;
   static const double d32 = 32.0;
@@ -116,6 +118,45 @@ abstract final class AppDimensions {
   static const double maxTextWidth = d680;
   static const double maxCardWidth = d480;
   static const double modalMaxWidth = d640;
+
+  // ── Typography Dimensions (Font Sizes, Letter Spacing, Line Heights) ──
+  static const double fontDisplay = d20;
+  static const double fontDisplayMedium = d18;
+  static const double fontDisplayMobile = d18;
+  static const double fontH1 = d18;
+  static const double fontH2 = d16;
+  static const double fontH3 = d15;
+  static const double fontTitle = d15;
+  static const double fontMetric = d16;
+  static const double fontBody = d13;
+  static const double fontSmall = d12;
+  static const double fontCaption = d11;
+  static const double fontMicro = d9;
+
+  static const double trackingTight10 = -1.0;
+  static const double trackingTight8 = -0.8;
+  static const double trackingTight6 = -0.6;
+  static const double trackingTight5 = -0.5;
+  static const double trackingTight3 = -0.3;
+  static const double trackingTight2 = -0.2;
+  static const double trackingTight1 = -0.1;
+  static const double trackingTight08 = -0.084;
+  static const double trackingTight06 = -0.065;
+  static const double trackingNormal = 0.0;
+  static const double trackingWide22 = 0.22;
+  static const double trackingWide5 = 0.5;
+  static const double trackingWide8 = 0.8;
+
+  static const double lineHeightTight15 = 1.15;
+  static const double lineHeightTight20 = 1.20;
+  static const double lineHeightTight25 = 1.25;
+  static const double lineHeightNormal30 = 1.30;
+  static const double lineHeightNormal33 = 1.33;
+  static const double lineHeightNormal35 = 1.35;
+  static const double lineHeightNormal40 = 1.40;
+  static const double lineHeightNormal45 = 1.45;
+  static const double lineHeightLoose50 = 1.50;
+  static const double lineHeightLoose55 = 1.55;
 
   // Predefined Horizontal & Vertical Spacers (SizedBox)
   static const SizedBox none = SizedBox.shrink();

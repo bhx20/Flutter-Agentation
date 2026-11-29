@@ -58,7 +58,7 @@ class SectionHeader extends StatelessWidget {
         if (isMobile) ...[
           AppText(title, style: AppTypography.h1),
           AppDimensions.h8,
-          AppText(description, style: AppTypography.lead.copyWith(fontSize: 16)),
+          AppText(description, style: AppTypography.lead),
           if (trailing != null) ...[
             AppDimensions.h12,
             trailing!,
@@ -80,7 +80,7 @@ class SectionHeader extends StatelessWidget {
                     Expanded(
                       child: AppText(
                         description,
-                        style: AppTypography.lead.copyWith(fontSize: 16),
+                        style: AppTypography.lead,
                       ),
                     ),
                     if (trailing != null) ...[

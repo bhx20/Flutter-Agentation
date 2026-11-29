@@ -205,24 +205,14 @@ class _ToolbarPlatformsPageState extends State<ToolbarPlatformsPage> {
           spacing: AppDimensions.d16,
           runSpacing: AppDimensions.d8,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  AppStrings.toolbarPlatformsOverline,
-                  style: AppTypography.overline,
-                ),
-                AppDimensions.h6,
-                Text(
-                  AppStrings.toolbarSubheader,
-                  style: isMobile ? AppTypography.h3 : AppTypography.h2,
-                ),
-              ],
+            Text(
+              AppStrings.toolbarSubheader,
+              style: isMobile ? AppTypography.h3 : AppTypography.h2,
             ),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: AppDimensions.d480),
               child: const Text(
-                '5 interactive inspection modes, rapid action shortcuts, and zero-config local sockets across all 6 Flutter runtime targets.',
+                AppStrings.toolbarPlatformsSubtitle,
                 style: AppTypography.bodyMedium,
               ),
             ),
@@ -247,7 +237,7 @@ class _ToolbarPlatformsPageState extends State<ToolbarPlatformsPage> {
                 AppDimensions.w8,
                 const Flexible(
                   child: Text(
-                    'Layout Mode Active • Press L',
+                    AppStrings.toolbarLayoutModeBadge,
                     style: AppTypography.badgeSmall,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -261,7 +251,7 @@ class _ToolbarPlatformsPageState extends State<ToolbarPlatformsPage> {
               spacing: AppDimensions.d12,
               runSpacing: AppDimensions.d4,
               children: [
-                const Text('Flutter Skeleton Wireframe Palette', style: AppTypography.h3),
+                const Text(AppStrings.toolbarPaletteTitle, style: AppTypography.h3),
                 if (!isMobile)
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -269,7 +259,7 @@ class _ToolbarPlatformsPageState extends State<ToolbarPlatformsPage> {
                       AgentationIcons.layout(size: AppDimensions.d16, color: AppColors.textTertiary),
                       AppDimensions.w4,
                       const Text(
-                        'Drag to live screen canvas',
+                        AppStrings.toolbarDragCanvas,
                         style: AppTypography.bodySmallTertiary,
                       ),
                     ],

@@ -2,8 +2,20 @@ import 'package:flutter/material.dart';
 
 /// Centralized standard typography and text styles for Agentation UI elements.
 abstract final class AgentationTypography {
-  static const String fontFamily = 'Inter';
-  static const String monospaceFamily = 'monospace';
+  static const String fontFamily = 'JetBrains Mono';
+  static const String monospaceFamily = 'JetBrains Mono';
+
+  static const List<String> fontMonoFallback = [
+    'JetBrains Mono',
+    'ui-monospace',
+    'SFMono-Regular',
+    'Menlo',
+    'Monaco',
+    'Consolas',
+    'Liberation Mono',
+    'Courier New',
+    'monospace',
+  ];
 
   // ── Headings & Titles ──
   /// Standard title and heading style (14.0, normal weight).
@@ -22,10 +34,10 @@ abstract final class AgentationTypography {
     letterSpacing: -0.1,
   );
 
-  /// Bold title for top-level headers and sheet titles (15.0, w700).
+  /// Bold title for top-level headers and sheet titles (16.0, w700).
   static const TextStyle header = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 15.0,
+    fontSize: 16.0,
     fontWeight: FontWeight.w700,
   );
 
@@ -52,63 +64,63 @@ abstract final class AgentationTypography {
   );
 
   // ── Subtext & Secondary Labels ──
-  /// Secondary label and version text (12.0, normal weight).
+  /// Secondary label and version text (11.0, normal weight).
   static const TextStyle subtext = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 12.0,
+    fontSize: 11.0,
     fontWeight: FontWeight.normal,
   );
 
-  /// Italic element hierarchy label (12.5, normal weight, italic).
+  /// Italic element hierarchy label (11.5, normal weight, italic).
   static const TextStyle italicLabel = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 12.5,
+    fontSize: 11.5,
     fontStyle: FontStyle.italic,
     fontWeight: FontWeight.normal,
     decoration: TextDecoration.none,
   );
 
-  /// Element preview label in card header (12.5, w600).
+  /// Element preview label in card header (11.5, w600).
   static const TextStyle elementLabel = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 12.5,
+    fontSize: 11.5,
     fontWeight: FontWeight.w600,
   );
 
   // ── Captions & Footnotes ──
-  /// Small caption style (11.0, normal weight).
+  /// Small caption style (10.0, normal weight).
   static const TextStyle caption = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 11.0,
+    fontSize: 10.0,
     fontWeight: FontWeight.normal,
   );
 
-  /// Semi-bold caption style (11.0, w600).
+  /// Semi-bold caption style (10.0, w600).
   static const TextStyle captionSemiBold = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 11.0,
+    fontSize: 10.0,
     fontWeight: FontWeight.w600,
   );
 
-  /// Bold caption style for pins and count markers (11.0, bold).
+  /// Bold caption style for pins and count markers (10.0, bold).
   static const TextStyle captionBold = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 11.0,
+    fontSize: 10.0,
     fontWeight: FontWeight.bold,
     decoration: TextDecoration.none,
   );
 
-  /// Footnote style for timestamps and metadata (10.0, normal weight).
+  /// Footnote style for timestamps and metadata (9.0, normal weight).
   static const TextStyle footnote = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 10.0,
+    fontSize: 9.0,
     fontWeight: FontWeight.normal,
   );
 
-  /// Bold footnote style for author names and chips (10.0, bold).
+  /// Bold footnote style for author names and chips (9.0, bold).
   static const TextStyle footnoteBold = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 10.0,
+    fontSize: 9.0,
     fontWeight: FontWeight.bold,
   );
 
@@ -196,25 +208,25 @@ abstract final class AgentationTypography {
   );
 
   // ── Controls & Actions ──
-  /// Button action text style (13.0, w500).
+  /// Button action text style (12.0, w500).
   static const TextStyle button = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 13.0,
+    fontSize: 12.0,
     fontWeight: FontWeight.w500,
     decoration: TextDecoration.none,
   );
 
-  /// Textfield input style (13.0, w400).
+  /// Textfield input style (12.0, w400).
   static const TextStyle input = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 13.0,
+    fontSize: 12.0,
     fontWeight: FontWeight.w400,
   );
 
-  /// Textfield placeholder / hint style (13.0, normal weight).
+  /// Textfield placeholder / hint style (12.0, normal weight).
   static const TextStyle inputHint = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 13.0,
+    fontSize: 12.0,
     fontWeight: FontWeight.normal,
   );
 

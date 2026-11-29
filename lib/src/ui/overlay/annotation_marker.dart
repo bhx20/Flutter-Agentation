@@ -679,20 +679,23 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                         }
                         return KeyEventResult.ignored;
                       },
-                      child: TextField(
-                        controller: _commentController,
-                        focusNode: _commentFocusNode,
-                        maxLines: 3,
-                        minLines: 1,
-                        style: TextStyle(
-                          color: textColor,
-                          fontSize: 13.0,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        decoration: const InputDecoration(
-                          contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
-                          border: InputBorder.none,
-                          isDense: true,
+                      child: ScrollConfiguration(
+                        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                        child: TextField(
+                          controller: _commentController,
+                          focusNode: _commentFocusNode,
+                          maxLines: 3,
+                          minLines: 1,
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 13.0,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
+                            border: InputBorder.none,
+                            isDense: true,
+                          ),
                         ),
                       ),
                     ),
@@ -778,19 +781,22 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                               }
                               return KeyEventResult.ignored;
                             },
-                            child: TextField(
-                              controller: _replyController,
-                              style: TextStyle(color: textColor, fontSize: 12.0),
-                              onSubmitted: (_) => _sendReply(),
-                              decoration: InputDecoration(
-                                hintText: 'Reply to thread...',
-                                hintStyle: TextStyle(color: subtextColor, fontSize: 11.0),
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
-                                filled: true,
-                                fillColor: theme.inputBackground,
-                                border: OutlineInputBorder(
-                                  borderRadius: AgentationRadii.br8,
-                                  borderSide: BorderSide.none,
+                            child: ScrollConfiguration(
+                              behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                              child: TextField(
+                                controller: _replyController,
+                                style: TextStyle(color: textColor, fontSize: 12.0),
+                                onSubmitted: (_) => _sendReply(),
+                                decoration: InputDecoration(
+                                  hintText: 'Reply to thread...',
+                                  hintStyle: TextStyle(color: subtextColor, fontSize: 11.0),
+                                  contentPadding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
+                                  filled: true,
+                                  fillColor: theme.inputBackground,
+                                  border: OutlineInputBorder(
+                                    borderRadius: AgentationRadii.br8,
+                                    borderSide: BorderSide.none,
+                                  ),
                                 ),
                               ),
                             ),

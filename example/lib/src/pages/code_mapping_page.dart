@@ -8,6 +8,7 @@ import 'package:flutter_agentation/flutter_agentation.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
+import 'try_it_section.dart';
 
 class CodeMappingPage extends StatelessWidget {
   const CodeMappingPage({super.key});
@@ -15,12 +16,11 @@ class CodeMappingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = Breakpoints.isMobile(context);
-    final isTablet = Breakpoints.isTablet(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section Header
+        // ── 1. Spatial Telemetry & Deterministic Resolution Header ──
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.end,
@@ -52,75 +52,30 @@ class CodeMappingPage extends StatelessWidget {
         ),
         AppDimensions.h24,
         const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
-        AppDimensions.h24,
+        AppDimensions.h28,
 
-        // Comparison Box (Single Card with 2 columns)
-        Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.cardBackground,
-            borderRadius: AppRadii.rounded8,
-            border: Border.all(color: AppColors.borderSubtle),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Top overline inside box
-              Padding(
-                padding: AppInsets.h20v14,
-                child: Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: AppDimensions.d12,
-                  runSpacing: AppDimensions.d6,
-                  children: const [
-                    Text(
-                      AppStrings.codeMappingComparisonOverline1,
-                      style: AppTypography.overline,
-                    ),
-                    Text(
-                      AppStrings.codeMappingComparisonOverline2,
-                      style: AppTypography.overline,
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+        // ── 2. Feature Bullets (Clean & Uncongested, No Card Boxes) ──
+        _buildFeatureBullets(),
+        AppDimensions.h32,
 
-              // Two Comparison Columns
-              Padding(
-                padding: AppInsets.all20,
-                child: isMobile
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildWithoutAgentation(),
-                          AppDimensions.h20,
-                          const Divider(color: AppColors.borderSubtle),
-                          AppDimensions.h20,
-                          _buildWithAgentation(),
-                        ],
-                      )
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: _buildWithoutAgentation()),
-                          Container(
-                            width: AppDimensions.d1,
-                            height: AppDimensions.d160,
-                            color: AppColors.borderSubtle,
-                            margin: AppInsets.h24,
-                          ),
-                          Expanded(child: _buildWithAgentation()),
-                        ],
-                      ),
-              ),
-            ],
-          ),
+        // ── 3. Direct Comparison (WITHOUT vs WITH Flutter Agentation, Single Column) ──
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildWithoutAgentation(),
+            AppDimensions.h24,
+            const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+            AppDimensions.h24,
+            _buildWithAgentation(),
+          ],
         ),
         AppDimensions.h48,
 
-        // Bidirectional Agent Loop Header
+        // ── 4. Try It & Animation Pause Demo (Placed ABOVE Bidirectional Agent Dialogue) ──
+        const TryItSection(),
+        AppDimensions.h48,
+
+        // ── 5. Bidirectional Agent Dialogue Header ──
         Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.end,
@@ -152,52 +107,14 @@ class CodeMappingPage extends StatelessWidget {
         ),
         AppDimensions.h24,
 
-        // 4 Columns Loop with top & bottom borders
-        Container(
-          decoration: const BoxDecoration(
-            border: Border(
-              top: BorderSide(color: AppColors.borderSubtle),
-              bottom: BorderSide(color: AppColors.borderSubtle),
-            ),
-          ),
-          child: isMobile
-              ? Column(
-                  children: [
-                    _buildLoopColumn(AppStrings.codeMappingLoop1Label, AppStrings.codeMappingLoop1Title, AppStrings.codeMappingLoop1Desc, isLast: false),
-                    _buildLoopColumn(AppStrings.codeMappingLoop2Label, AppStrings.codeMappingLoop2Title, AppStrings.codeMappingLoop2Desc, isLast: false),
-                    _buildLoopColumn(AppStrings.codeMappingLoop3Label, AppStrings.codeMappingLoop3Title, AppStrings.codeMappingLoop3Desc, isLast: false),
-                    _buildLoopColumn(AppStrings.codeMappingLoop4Label, AppStrings.codeMappingLoop4Title, AppStrings.codeMappingLoop4Desc, isLast: true),
-                  ],
-                )
-              : isTablet
-                  ? LayoutBuilder(
-                      builder: (context, constraints) {
-                        final itemWidth = (constraints.maxWidth - 24) / 2;
-                        return Wrap(
-                          spacing: AppDimensions.d24,
-                          runSpacing: AppDimensions.d16,
-                          children: [
-                            SizedBox(width: itemWidth, child: _buildLoopColumn(AppStrings.codeMappingLoop1Label, AppStrings.codeMappingLoop1Title, AppStrings.codeMappingLoop1Desc, isLast: false)),
-                            SizedBox(width: itemWidth, child: _buildLoopColumn(AppStrings.codeMappingLoop2Label, AppStrings.codeMappingLoop2Title, AppStrings.codeMappingLoop2Desc, isLast: false)),
-                            SizedBox(width: itemWidth, child: _buildLoopColumn(AppStrings.codeMappingLoop3Label, AppStrings.codeMappingLoop3Title, AppStrings.codeMappingLoop3Desc, isLast: false)),
-                            SizedBox(width: itemWidth, child: _buildLoopColumn(AppStrings.codeMappingLoop4Label, AppStrings.codeMappingLoop4Title, AppStrings.codeMappingLoop4Desc, isLast: true)),
-                          ],
-                        );
-                      },
-                    )
-                  : Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: _buildLoopColumn(AppStrings.codeMappingLoop1Label, AppStrings.codeMappingLoop1Title, AppStrings.codeMappingLoop1Desc, isLast: false)),
-                        Expanded(child: _buildLoopColumn(AppStrings.codeMappingLoop2Label, AppStrings.codeMappingLoop2Title, AppStrings.codeMappingLoop2Desc, isLast: false)),
-                        Expanded(child: _buildLoopColumn(AppStrings.codeMappingLoop3Label, AppStrings.codeMappingLoop3Title, AppStrings.codeMappingLoop3Desc, isLast: false)),
-                        Expanded(child: _buildLoopColumn(AppStrings.codeMappingLoop4Label, AppStrings.codeMappingLoop4Title, AppStrings.codeMappingLoop4Desc, isLast: true)),
-                      ],
-                    ),
-        ),
+        // ── 6. 4-Step Vertical Process Flow ──
+        _buildLoopStep(1, AppStrings.codeMappingLoop1Label, AppStrings.codeMappingLoop1Title, AppStrings.codeMappingLoop1Desc, isLast: false),
+        _buildLoopStep(2, AppStrings.codeMappingLoop2Label, AppStrings.codeMappingLoop2Title, AppStrings.codeMappingLoop2Desc, isLast: false),
+        _buildLoopStep(3, AppStrings.codeMappingLoop3Label, AppStrings.codeMappingLoop3Title, AppStrings.codeMappingLoop3Desc, isLast: false),
+        _buildLoopStep(4, AppStrings.codeMappingLoop4Label, AppStrings.codeMappingLoop4Title, AppStrings.codeMappingLoop4Desc, isLast: true),
         AppDimensions.h16,
 
-        // Bottom Info Note
+        // ── 7. Bottom Info Note ──
         Row(
           children: [
             AgentationIcons.help(size: AppDimensions.d15, color: AppColors.textTertiary),
@@ -209,6 +126,80 @@ class CodeMappingPage extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFeatureBullets() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildFeatureBullet(
+          title: AppStrings.codeMappingFeature1Title,
+          description: AppStrings.codeMappingFeature1Desc,
+        ),
+        AppDimensions.h12,
+        _buildFeatureBullet(
+          title: AppStrings.codeMappingFeature2Title,
+          description: AppStrings.codeMappingFeature2Desc,
+        ),
+        AppDimensions.h12,
+        _buildFeatureBullet(
+          title: AppStrings.codeMappingFeature3Title,
+          description: AppStrings.codeMappingFeature3Desc,
+        ),
+        AppDimensions.h12,
+        _buildFeatureBullet(
+          title: AppStrings.codeMappingFeature4Title,
+          description: AppStrings.codeMappingFeature4Desc,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFeatureBullet({
+    required String title,
+    required String description,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          margin: const EdgeInsets.only(top: 7, right: 10),
+          width: AppDimensions.d6,
+          height: AppDimensions.d6,
+          decoration: const BoxDecoration(
+            color: AppColors.accentBlue,
+            shape: BoxShape.circle,
+          ),
+        ),
+        Expanded(
+          child: RichText(
+            text: TextSpan(
+              style: AppTypography.bodyMedium.copyWith(
+                height: 1.5,
+                fontSize: 13.5,
+              ),
+              children: [
+                TextSpan(
+                  text: '$title: ',
+                  style: AppTypography.bodyMedium.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                    fontSize: 13.5,
+                  ),
+                ),
+                TextSpan(
+                  text: description,
+                  style: AppTypography.bodyMedium.copyWith(
+                    color: AppColors.textSecondary,
+                    fontSize: 13.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ],
     );
@@ -238,7 +229,7 @@ class CodeMappingPage extends StatelessWidget {
                 AppDimensions.w8,
                 const Flexible(
                   child: Text(
-                    'WITHOUT FLUTTER AGENTATION',
+                    AppStrings.codeMappingWithoutTitle,
                     style: AppTypography.badgeSmallRed,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -246,29 +237,15 @@ class CodeMappingPage extends StatelessWidget {
               ],
             ),
             const Text(
-              'Ambiguous NL Prompt',
+              AppStrings.codeMappingWithoutPromptBadge,
               style: AppTypography.captionMuted,
             ),
           ],
         ),
         AppDimensions.h12,
         const Text(
-          'Describe widgets subjectively ("the blue rounded button in the bottom navigation") and hope the agent guesses the correct nested build() method.',
+          AppStrings.codeMappingWithoutBody,
           style: AppTypography.bodyMedium,
-        ),
-        AppDimensions.h16,
-        Container(
-          width: double.infinity,
-          padding: AppInsets.h14v10,
-          decoration: BoxDecoration(
-            color: AppColors.accentRedSubtle,
-            borderRadius: AppRadii.rounded6,
-            border: Border.all(color: AppColors.accentRedBorder),
-          ),
-          child: const Text(
-            '> prompt: "Fix the blue button in the sidebar"',
-            style: AppTypography.codeMediumRed,
-          ),
         ),
       ],
     );
@@ -298,7 +275,7 @@ class CodeMappingPage extends StatelessWidget {
                 AppDimensions.w8,
                 const Flexible(
                   child: Text(
-                    'WITH FLUTTER AGENTATION',
+                    AppStrings.codeMappingWithTitle,
                     style: AppTypography.badgeSmallSpaced,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -306,7 +283,7 @@ class CodeMappingPage extends StatelessWidget {
               ],
             ),
             const Text(
-              'Direct Dart Source Line',
+              AppStrings.codeMappingWithSourceBadge,
               style: AppTypography.badgeSmallSemiBold,
             ),
           ],
@@ -316,7 +293,7 @@ class CodeMappingPage extends StatelessWidget {
           text: TextSpan(
             style: AppTypography.bodyMedium,
             children: [
-              const TextSpan(text: 'Pin the exact RenderBox with breadcrumb ancestry '),
+              const TextSpan(text: AppStrings.codeMappingWithBodyPrefix),
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
                 child: Container(
@@ -327,57 +304,73 @@ class CodeMappingPage extends StatelessWidget {
                     border: Border.all(color: AppColors.borderSubtle),
                   ),
                   child: const Text(
-                    'Scaffold > SafeArea > ElevatedButton',
+                    AppStrings.codeMappingWithBodyTag,
                     style: AppTypography.codeSmallDarkBold,
                   ),
                 ),
               ),
-              const TextSpan(text: ' and jump straight to the source definition.'),
+              const TextSpan(text: AppStrings.codeMappingWithBodySuffix),
             ],
-          ),
-        ),
-        AppDimensions.h16,
-        Container(
-          width: double.infinity,
-          padding: AppInsets.h14v10,
-          decoration: BoxDecoration(
-            color: AppColors.accentBlueSubtle,
-            borderRadius: AppRadii.rounded6,
-            border: Border.all(color: AppColors.accentBlueBorder),
-          ),
-          child: const Text(
-            '> resolved: ElevatedButton [lib/screens/dashboard.dart:64] Key(\'action_btn\')',
-            style: AppTypography.codeMediumBlue,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildLoopColumn(String label, String title, String desc, {required bool isLast}) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border(
-          right: isLast ? BorderSide.none : const BorderSide(color: AppColors.borderSubtle),
-        ),
-      ),
-      padding: AppInsets.h16v20,
-      child: Column(
+  Widget _buildLoopStep(int number, String label, String title, String desc, {required bool isLast}) {
+    return IntrinsicHeight(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: AppTypography.overlineMini,
+          // Left: number circle + connector line
+          SizedBox(
+            width: 32,
+            child: Column(
+              children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.borderSubtle),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    '$number',
+                    style: AppTypography.overlineMini.copyWith(
+                      color: AppColors.textSecondary,
+                      fontSize: 11,
+                    ),
+                  ),
+                ),
+                if (!isLast)
+                  Expanded(
+                    child: Container(
+                      width: 1,
+                      color: AppColors.borderSubtle,
+                      margin: const EdgeInsets.symmetric(vertical: 4),
+                    ),
+                  ),
+              ],
+            ),
           ),
-          AppDimensions.h10,
-          Text(
-            title,
-            style: AppTypography.cardTitleSmall,
-          ),
-          AppDimensions.h6,
-          Text(
-            desc,
-            style: AppTypography.bodySmallTertiary.copyWith(height: 1.4),
+          const SizedBox(width: 16),
+          // Right: label + title + desc
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(bottom: isLast ? 0 : 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 4),
+                  Text(label, style: AppTypography.overlineMini),
+                  const SizedBox(height: 6),
+                  Text(title, style: AppTypography.cardTitleSmall),
+                  const SizedBox(height: 4),
+                  Text(desc, style: AppTypography.bodySmallTertiary.copyWith(height: 1.4)),
+                ],
+              ),
+            ),
           ),
         ],
       ),
