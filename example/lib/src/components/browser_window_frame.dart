@@ -130,7 +130,11 @@ class BrowserWindowFrame extends StatelessWidget {
                         Flexible(
                           child: Text(
                             url,
-                            style: AppTypography.codeMedium.copyWith(color: AppColors.textCodeDark),
+                            style: AppTypography.codeMedium.copyWith(
+                              fontFamily: AppTypography.fontInter,
+                              fontFamilyFallback: AppTypography.fontInterFallback,
+                              color: AppColors.textCodeDark,
+                            ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -144,7 +148,10 @@ class BrowserWindowFrame extends StatelessWidget {
                   Flexible(
                     child: Text(
                       title!,
-                      style: AppTypography.codeSmallMuted,
+                      style: AppTypography.codeSmallMuted.copyWith(
+                        fontFamily: AppTypography.fontInter,
+                        fontFamilyFallback: AppTypography.fontInterFallback,
+                      ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -158,13 +165,19 @@ class BrowserWindowFrame extends StatelessWidget {
             ),
           ),
 
-          // Window Body Container with built-in background & padding
-          Container(
-            width: double.infinity,
-            color: bodyColor,
-            padding: bodyPadding ??
-                (isMobile ? AppInsets.cardCompact : AppInsets.all16),
-            child: child,
+          // Window Body Container with built-in background, padding, and Inter font
+          DefaultTextStyle.merge(
+            style: const TextStyle(
+              fontFamily: AppTypography.fontInter,
+              fontFamilyFallback: AppTypography.fontInterFallback,
+            ),
+            child: Container(
+              width: double.infinity,
+              color: bodyColor,
+              padding: bodyPadding ??
+                  (isMobile ? AppInsets.cardCompact : AppInsets.all16),
+              child: child,
+            ),
           ),
         ],
       ),

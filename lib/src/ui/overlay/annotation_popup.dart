@@ -312,7 +312,13 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
 
     // Exact card width matching agentation-main (280px, clamped to screen - 24px)
     final cardWidth = math.min(280.0, screenSize.width - 24.0);
-    final estimatedCardHeight = _isCodeExpandedNotifier.value ? 210.0 : 95.0;
+    final rawSelectedText =
+        (widget.result.metadata['selectedText'] as String?)?.trim();
+    final hasSelectedText =
+        rawSelectedText != null && rawSelectedText.isNotEmpty;
+    final estimatedCardHeight =
+        (_isCodeExpandedNotifier.value ? 210.0 : 95.0) +
+            (hasSelectedText ? 40.0 : 0.0);
 
     final controller = AgentationScope.maybeOf(context);
     final isDark = controller?.settings.isDarkMode ?? true;
@@ -387,8 +393,18 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
       elementLabel = 'Multi-selection (${controller?.multiSelection.length ?? 0} elements)';
     } else if (isRearrange) {
       elementLabel = 'Rearrange ${widget.result.identity.widgetType}';
+    } else if (hasSelectedText) {
+      final rawElementText = ((widget.result.metadata['elementText'] as String?) ??
+              widget.result.text ??
+              rawSelectedText)
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      final headerExcerpt = rawElementText.length > 28
+          ? '${rawElementText.substring(0, 28)}...'
+          : rawElementText;
+      elementLabel = '${widget.result.identity.widgetType}: "$headerExcerpt"';
     } else {
-      elementLabel = widget.result.identity.widgetType;
+      elementLabel = widget.result.identity.smartLabel;
     }
 
     final hasCode = !isArea && !isMulti && _displayCode.trim().isNotEmpty;
@@ -519,31 +535,32 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
                                 ),
                                 const SizedBox(width: 5.0),
                                 Expanded(
-                                  child: SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Text(
+                                  child: Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
                                           elementLabel,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: AgentationTypography.elementLabel.copyWith(color: textColor),
                                         ),
-                                        if (widget.result.sourceLocation?.isAvailable == true) ...[
-                                          const SizedBox(width: 6.0),
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 1.5),
-                                            decoration: BoxDecoration(
-                                              color: isDark ? AgentationColors.darkCodeTagBg : AgentationColors.lightBorderSlate,
-                                              borderRadius: AgentationRadii.br4,
-                                            ),
-                                            child: Text(
-                                              '${widget.result.sourceLocation!.fileString}:${widget.result.sourceLocation!.lineString}',
-                                              style: AgentationTypography.codeLocation.copyWith(color: subtextColor),
-                                            ),
+                                      ),
+                                      if (!hasSelectedText &&
+                                          widget.result.sourceLocation?.isAvailable == true) ...[
+                                        const SizedBox(width: 6.0),
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 1.5),
+                                          decoration: BoxDecoration(
+                                            color: isDark ? AgentationColors.darkCodeTagBg : AgentationColors.lightBorderSlate,
+                                            borderRadius: AgentationRadii.br4,
                                           ),
-                                        ],
+                                          child: Text(
+                                            '${widget.result.sourceLocation!.fileString}:${widget.result.sourceLocation!.lineString}',
+                                            style: AgentationTypography.codeLocation.copyWith(color: subtextColor),
+                                          ),
+                                        ),
                                       ],
-                                    ),
+                                    ],
                                   ),
                                 ),
                               ],
@@ -719,7 +736,38 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
                       },
                     ),
 
-                  const SizedBox(height: 10.0),
+                    // ── Quoted selected text pill (matching upstream AnnotationEditor styles.quote) ──
+                    if (hasSelectedText) ...[
+                      const SizedBox(height: 8.0),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8.0,
+                          vertical: 6.5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? Colors.white.withValues(alpha: 0.05)
+                              : Colors.black.withValues(alpha: 0.04),
+                          borderRadius: AgentationRadii.br4,
+                        ),
+                        child: Text(
+                          '\u201C${rawSelectedText.length > 80 ? '${rawSelectedText.substring(0, 80)}...' : rawSelectedText}\u201D',
+                          style: TextStyle(
+                            fontFamily: AgentationTypography.fontFamily,
+                            fontSize: 12.0,
+                            fontStyle: FontStyle.italic,
+                            height: 1.45,
+                            color: isDark
+                                ? Colors.white.withValues(alpha: 0.6)
+                                : Colors.black.withValues(alpha: 0.55),
+                            decoration: TextDecoration.none,
+                          ),
+                        ),
+                      ),
+                    ],
+
+                  SizedBox(height: hasSelectedText ? 8.0 : 10.0),
 
                   // ── Textarea with dynamic action border & placeholder (matches agentation-main) ──
                   ValueListenableBuilder<AnnotationIntent>(

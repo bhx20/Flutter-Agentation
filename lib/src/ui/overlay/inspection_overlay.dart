@@ -9,6 +9,7 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import '../../core/agentation_controller.dart';
 import '../../core/agentation_keymap.dart';
 import '../../core/agentation_logger.dart';
@@ -119,6 +120,14 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   Timer? _hoverThrottleTimer;
   final ValueNotifier<Offset?> _hoverPositionNotifier = ValueNotifier<Offset?>(null);
   final ValueNotifier<String?> _hoveredAnnotationIdNotifier = ValueNotifier<String?>(null);
+  final ValueNotifier<List<Rect>> _activeTextSelectionRectsNotifier =
+      ValueNotifier<List<Rect>>(const []);
+  final ValueNotifier<MouseCursor> _hoverCursorNotifier =
+      ValueNotifier<MouseCursor>(SystemMouseCursors.precise);
+  RenderParagraph? _activeTextParagraph;
+  RenderParagraph? _selectedTextParagraph;
+  Offset? _selectedTextLocalStart;
+  Offset? _selectedTextLocalEnd;
   Timer? _hoverClearTimer;
 
   void _setHoveredAnnotation(String? id, {bool delayClear = false}) {
@@ -164,14 +173,15 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
         type == 'TextFormField';
   }
 
-  MouseCursor get _currentInspectionCursor {
-    if (!widget.controller.isInspecting || widget.controller.isToolbarMinimized) {
-      return MouseCursor.defer;
-    }
-    if (_isTextWidget(widget.controller.hoveredResult)) {
-      return SystemMouseCursors.text;
-    }
-    return SystemMouseCursors.precise;
+  bool _isInteractiveControlWidget(String type) {
+    return type.contains('Button') ||
+        type.contains('Chip') ||
+        type == 'Switch' ||
+        type == 'Checkbox' ||
+        type == 'Radio' ||
+        type == 'Slider' ||
+        type == 'ListTile' ||
+        type == 'Tab';
   }
 
   ScrollPosition? _findScrollPositionAt(
@@ -282,6 +292,20 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _hasScheduledScrollPostFrameCallback = false;
       if (mounted) {
+        if (_selectedTextParagraph != null &&
+            _selectedTextParagraph!.attached &&
+            _selectedTextLocalStart != null &&
+            _selectedTextLocalEnd != null) {
+          final updatedBoxes =
+              widget.controller.engine.textResolver.getSelectionBoxes(
+            _selectedTextParagraph!,
+            _selectedTextParagraph!.localToGlobal(_selectedTextLocalStart!),
+            _selectedTextParagraph!.localToGlobal(_selectedTextLocalEnd!),
+          );
+          if (updatedBoxes.isNotEmpty) {
+            _activeTextSelectionRectsNotifier.value = updatedBoxes;
+          }
+        }
         _scrollVersion.value++;
       }
     });
@@ -585,9 +609,18 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     }
   }
 
+  void _clearActiveTextSelection() {
+    _selectedTextParagraph = null;
+    _selectedTextLocalStart = null;
+    _selectedTextLocalEnd = null;
+    _activeTextSelectionRectsNotifier.value = const [];
+  }
+
   void _handlePointerCancel(PointerCancelEvent event) {
     _isDraggingToScroll = false;
     _isMarqueeDragging = false;
+    _activeTextParagraph = null;
+    _clearActiveTextSelection();
     _activeMarqueeBoundsNotifier.value = null;
     _pointerDownPosition = null;
     _lastDragPosition = null;
@@ -609,6 +642,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   void _handleMarkersVisibilityChange() {
     _showComponentPaletteNotifier.value = widget.controller.isLayoutModeOpen ||
         widget.controller.toolMode == AnnotationToolMode.design;
+    if (widget.controller.selectedResult == null &&
+        _activeTextSelectionRectsNotifier.value.isNotEmpty) {
+      _clearActiveTextSelection();
+    }
     final shouldShow = widget.controller.shouldShowMarkers;
     if (shouldShow == _lastShouldShowMarkers) return;
     _lastShouldShowMarkers = shouldShow;
@@ -665,8 +702,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     _hoverThrottleTimer?.cancel();
     _hoverClearTimer?.cancel();
     _hoverPositionNotifier.dispose();
+    _hoverCursorNotifier.dispose();
     _drawingNotifier.dispose();
     _activeMarqueeBoundsNotifier.dispose();
+    _activeTextSelectionRectsNotifier.dispose();
     _showComponentPaletteNotifier.dispose();
     _selectedTemplateNotifier.dispose();
     _activeRearrangeTargetNotifier.dispose();
@@ -698,6 +737,9 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     _dragScrollPosition = null;
     _isDraggingToScroll = false;
     _isMarqueeDragging = false;
+    _activeTextParagraph = null;
+    _clearActiveTextSelection();
+    _hoverCursorNotifier.value = SystemMouseCursors.precise;
     _activeMarqueeBoundsNotifier.value = null;
     _draggedTemplateOffsetNotifier.value = null;
     widget.controller.clearCaches();
@@ -744,6 +786,52 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     final fBounds = widget.controller.flyoutBounds;
     if (fBounds != null && fBounds.inflate(8.0).contains(position)) return true;
     return false;
+  }
+
+  RenderParagraph? _findTextParagraphAt(Offset position) {
+    return widget.controller.engine.hitTestEngine.findTextParagraphAt(
+      position,
+      rootRenderObject: _hostRenderObject,
+      ignoredRenderObjects: widget.controller.engine.ignoredRenderObjects,
+    );
+  }
+
+  void _selectMultiGroup(
+    List<WidgetInspectionResult> targets, {
+    Offset? tapPosition,
+  }) {
+    if (targets.isEmpty) return;
+    double minX = double.infinity;
+    double minY = double.infinity;
+    double maxX = double.negativeInfinity;
+    double maxY = double.negativeInfinity;
+    for (final t in targets) {
+      minX = math.min(minX, t.bounds.x);
+      minY = math.min(minY, t.bounds.y);
+      maxX = math.max(maxX, t.bounds.x + t.bounds.width);
+      maxY = math.max(maxY, t.bounds.y + t.bounds.height);
+    }
+    final first = targets.first;
+    final groupResult = WidgetInspectionResult(
+      identity: WidgetIdentity(
+        id: 'multi_${targets.length}_${DateTime.now().millisecondsSinceEpoch}',
+        widgetType: 'MultiSelect',
+      ),
+      bounds: WidgetBounds(
+        x: minX,
+        y: minY,
+        width: maxX - minX,
+        height: maxY - minY,
+      ),
+      context: first.context,
+      route: first.route,
+      text: '${targets.length} widgets selected',
+      ancestors: first.ancestors,
+      sourceLocation: first.sourceLocation,
+      tapPosition: tapPosition ?? Offset(maxX, minY),
+    );
+    widget.controller.selectResult(groupResult);
+    widget.onWidgetSelected?.call(groupResult);
   }
 
   void _handlePointerDown(PointerDownEvent event) {
@@ -802,11 +890,17 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       return;
     }
 
-    // Pointer & MultiSelect modes: prepare for potential drag-to-select, drag-to-scroll, or tap-selection
+    // Pointer & MultiSelect modes: prepare for text-range drag, marquee selection, drag-to-scroll, or tap-selection
     _pointerDownPosition = event.position;
     _lastDragPosition = event.position;
     _isDraggingToScroll = false;
     _isMarqueeDragging = false;
+    _activeTextParagraph = (event.kind == PointerDeviceKind.mouse &&
+            toolMode == AnnotationToolMode.pointer &&
+            !HardwareKeyboard.instance.isShiftPressed)
+        ? _findTextParagraphAt(event.position)
+        : null;
+    _clearActiveTextSelection();
     _dragScrollPosition = _findScrollPositionAt(event.position) ?? _findAnyScrollPosition();
   }
 
@@ -837,10 +931,37 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     }
 
     // Drag handling for pointer and multiSelect modes:
-    // Mouse drag initiates area marquee selection (matching agentation-main desktop/web flow).
+    // Mouse drag over text highlights exact text range; otherwise initiates marquee selection.
     // Touch drag initiates natural list scrolling (preserving mobile scroll tests).
     if (_pointerDownPosition != null) {
       final totalDelta = (event.position - _pointerDownPosition!).distance;
+
+      if (event.kind == PointerDeviceKind.mouse &&
+          _activeTextParagraph != null &&
+          _activeTextParagraph!.attached &&
+          !_isMarqueeDragging) {
+        final localMove = _activeTextParagraph!.globalToLocal(event.position);
+        final hasSelection = _activeTextSelectionRectsNotifier.value.isNotEmpty;
+        final tolerance = hasSelection ? 40.0 : 20.0;
+        final withinParagraphBand = _activeTextParagraph!.paintBounds
+            .inflate(tolerance)
+            .contains(localMove);
+        if ((withinParagraphBand || hasSelection) && totalDelta > 4.0) {
+          final boxes = widget.controller.engine.textResolver.getSelectionBoxes(
+            _activeTextParagraph!,
+            _pointerDownPosition!,
+            event.position,
+          );
+          if (boxes.isNotEmpty) {
+            _activeTextSelectionRectsNotifier.value = boxes;
+            return;
+          }
+        } else if (!withinParagraphBand && !hasSelection && totalDelta > 20.0) {
+          // User dragged well outside text paragraph -> switch cleanly to marquee
+          _activeTextParagraph = null;
+          _activeTextSelectionRectsNotifier.value = const [];
+        }
+      }
 
       if (event.kind == PointerDeviceKind.mouse) {
         if (!_isMarqueeDragging && totalDelta > 8.0) {
@@ -1035,8 +1156,68 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       return;
     }
 
+    // Text range selection completion (Text mode)
+    final activePara = _activeTextParagraph;
+    final selRects = _activeTextSelectionRectsNotifier.value;
+    _activeTextParagraph = null;
+
+    if (activePara != null &&
+        _pointerDownPosition != null &&
+        !_isMarqueeDragging &&
+        (event.position - _pointerDownPosition!).distance > 4.0) {
+      final selectedText =
+          widget.controller.engine.textResolver.extractSelectedText(
+        activePara,
+        _pointerDownPosition!,
+        event.position,
+      );
+      if (selectedText != null && selectedText.isNotEmpty) {
+        final downPos = _pointerDownPosition!;
+        _pointerDownPosition = null;
+        _lastDragPosition = null;
+        _dragScrollPosition = null;
+
+        try {
+          final hierarchy = widget.controller.engine.inspectHierarchyAt(
+            downPos,
+            rootRenderObject: _hostRenderObject,
+            rootElement: _hostAppKey.currentContext as Element?,
+            targetOverride: activePara,
+          );
+          final rawPrimary = hierarchy.primaryTarget;
+          if (rawPrimary.isAvailable) {
+            final fullParaText = widget.controller.engine.textResolver
+                    .extractParagraphText(activePara) ??
+                rawPrimary.text ??
+                selectedText;
+            final enriched = rawPrimary.copyWith(
+              text: fullParaText,
+              tapPosition: event.position,
+              metadata: {
+                ...rawPrimary.metadata,
+                'selectedText': selectedText,
+                'elementText': fullParaText,
+              },
+            );
+            _selectedTextParagraph = activePara;
+            _selectedTextLocalStart = activePara.globalToLocal(downPos);
+            _selectedTextLocalEnd = activePara.globalToLocal(event.position);
+            if (selRects.isNotEmpty) {
+              _activeTextSelectionRectsNotifier.value = selRects;
+            }
+            widget.controller.selectTargetHierarchy(enriched, hierarchy);
+            widget.onWidgetSelected?.call(enriched);
+            return;
+          }
+        } catch (e, stack) {
+          AgentationLogger.error('Text selection failed', e, stack);
+        }
+      }
+    }
+    _clearActiveTextSelection();
+
     // Pointer and MultiSelect modes:
-    // If this was a marquee drag selection, finalize and select the area
+    // If this was a marquee drag selection, check for Multi-Select widgets first, else fall back to AreaSelection
     if (_isMarqueeDragging) {
       final completed = _activeMarqueeBoundsNotifier.value;
       _activeMarqueeBoundsNotifier.value = null;
@@ -1046,6 +1227,43 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       _dragScrollPosition = null;
 
       if (completed != null && completed.width > 20.0 && completed.height > 20.0) {
+        final completedRect = Rect.fromLTWH(
+          completed.x,
+          completed.y,
+          completed.width,
+          completed.height,
+        );
+        if (toolMode != AnnotationToolMode.area) {
+          final candidateBoxes =
+              widget.controller.engine.hitTestEngine.findRenderBoxesInRect(
+            completedRect,
+            rootRenderObject: _hostRenderObject,
+            ignoredRenderObjects: widget.controller.engine.ignoredRenderObjects,
+          );
+          final collected = <WidgetInspectionResult>[];
+          final seenIds = <String>{};
+          for (final box in candidateBoxes.take(24)) {
+            if (!box.attached || !box.hasSize) continue;
+            final center = box.localToGlobal(Offset.zero) +
+                Offset(box.size.width / 2, box.size.height / 2);
+            if (!completedRect.contains(center)) continue;
+            final res = widget.controller.engine.inspectAt(
+              center,
+              rootRenderObject: _hostRenderObject,
+              rootElement: _hostAppKey.currentContext as Element?,
+            );
+            if (res.isAvailable && seenIds.add(res.identity.id)) {
+              collected.add(res);
+              if (collected.length >= 8) break;
+            }
+          }
+          if (collected.length >= 2) {
+            widget.controller.setMultiSelection(collected);
+            _selectMultiGroup(collected, tapPosition: event.position);
+            return;
+          }
+        }
+
         final scrollPos = _findScrollPositionAt(Offset(completed.x, completed.y)) ?? _findAnyScrollPosition();
         final centerPos = Offset(completed.x + completed.width / 2, completed.y + completed.height / 2);
         final underlying = widget.controller.engine.inspectAt(
@@ -1096,7 +1314,7 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
 
     if (_isEventOnInteractiveOverlay(event.position)) return;
 
-    // Direct tap selection
+    // Direct tap selection (or Shift/MultiSelect toggle)
     try {
       final hierarchy = widget.controller.engine.inspectHierarchyAt(
         event.position,
@@ -1108,11 +1326,26 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           ? rawPrimary.copyWith(tapPosition: event.position)
           : rawPrimary;
 
-      if (toolMode == AnnotationToolMode.multiSelect) {
+      final bool isShiftPressed = HardwareKeyboard.instance.isShiftPressed;
+      if (toolMode == AnnotationToolMode.multiSelect || isShiftPressed) {
         if (primary.isAvailable) {
           widget.controller.toggleMultiSelection(primary);
+          final multi = widget.controller.multiSelection;
+          if (multi.length >= 2 ||
+              (toolMode == AnnotationToolMode.multiSelect && multi.isNotEmpty)) {
+            _selectMultiGroup(multi, tapPosition: event.position);
+          } else if (multi.length == 1) {
+            widget.controller.selectTargetHierarchy(multi.first, hierarchy);
+            widget.onWidgetSelected?.call(multi.first);
+          } else {
+            widget.controller.clearSelection();
+          }
         }
         return;
+      }
+
+      if (widget.controller.multiSelection.isNotEmpty) {
+        widget.controller.clearMultiSelection();
       }
 
       if (primary.isAvailable) {
@@ -1164,13 +1397,43 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
 
   void _executeHoverInspection(Offset position) {
     try {
-      final result = widget.controller.engine.inspectAt(
+      var result = widget.controller.engine.inspectAt(
         position,
         rootRenderObject: _hostRenderObject,
         rootElement: _hostAppKey.currentContext as Element?,
         resolveSourceLocation: false,
         lightweight: true,
       );
+
+      bool hoveringTextPara = false;
+      if (widget.controller.toolMode == AnnotationToolMode.pointer &&
+          !HardwareKeyboard.instance.isShiftPressed &&
+          (!result.isAvailable ||
+              !_isInteractiveControlWidget(result.identity.widgetType))) {
+        final textPara = _findTextParagraphAt(position);
+        if (textPara != null && textPara.attached && textPara.hasSize) {
+          hoveringTextPara = true;
+          if (!result.isAvailable || !_isTextWidget(result)) {
+            final paraResult = widget.controller.engine.inspectRenderObject(
+              textPara,
+              rootElement: _hostAppKey.currentContext as Element?,
+              resolveSourceLocation: false,
+              lightweight: true,
+            );
+            if (paraResult.isAvailable) {
+              result = paraResult;
+            }
+          }
+        }
+      }
+
+      _hoverCursorNotifier.value =
+          (hoveringTextPara || _isTextWidget(result)) &&
+                  widget.controller.toolMode == AnnotationToolMode.pointer &&
+                  !HardwareKeyboard.instance.isShiftPressed
+              ? SystemMouseCursors.text
+              : SystemMouseCursors.precise;
+
       if (result.isAvailable) {
         final current = widget.controller.hoveredResult;
         if (current == null ||
@@ -1262,14 +1525,21 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
             Positioned.fill(
               child: IgnorePointer(
                 ignoring: !isInspecting,
-                child: MouseRegion(
-                  opaque: settings.blockInteractions,
-                  cursor: _currentInspectionCursor,
-                  onExit: (_) {
-                    _hoverThrottleTimer?.cancel();
-                    _lastHoverPosition = null;
-                    _hoverPositionNotifier.value = null;
-                    widget.controller.setHoveredResult(null);
+                child: ValueListenableBuilder<MouseCursor>(
+                  valueListenable: _hoverCursorNotifier,
+                  builder: (context, hoverCursor, gestureChild) {
+                    return MouseRegion(
+                      opaque: settings.blockInteractions,
+                      cursor: isInspecting ? hoverCursor : MouseCursor.defer,
+                      onExit: (_) {
+                        _hoverThrottleTimer?.cancel();
+                        _lastHoverPosition = null;
+                        _hoverPositionNotifier.value = null;
+                        _hoverCursorNotifier.value = SystemMouseCursors.precise;
+                        widget.controller.setHoveredResult(null);
+                      },
+                      child: gestureChild,
+                    );
                   },
                   child: GestureDetector(
                     behavior: settings.blockInteractions
@@ -1309,6 +1579,33 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
                           strokes: drawingState.completedStrokes,
                           currentStrokePoints: drawingState.activeStrokePoints,
                         ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+
+            // Live dragged text range highlight rects
+            if (isInspecting)
+              ValueListenableBuilder<List<Rect>>(
+                valueListenable: _activeTextSelectionRectsNotifier,
+                builder: (context, textRects, _) {
+                  if (textRects.isEmpty) return const SizedBox.shrink();
+                  return Positioned.fill(
+                    child: IgnorePointer(
+                      child: Stack(
+                        children: textRects.map((rect) {
+                          return Positioned.fromRect(
+                            rect: rect,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: AgentationColors.platformBlue
+                                    .withValues(alpha: 0.24),
+                                borderRadius: BorderRadius.circular(2.0),
+                              ),
+                            ),
+                          );
+                        }).toList(),
                       ),
                     ),
                   );
@@ -1363,8 +1660,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
                   if (hoverPos == null || _isMarqueeDragging) return const SizedBox.shrink();
                   final screenSize = MediaQuery.of(context).size;
                   final hovered = widget.controller.hoveredResult!;
-                  final label = hovered.identity.widgetType;
-                  final left = math.max(8.0, math.min(hoverPos.dx, screenSize.width - 160.0));
+                  final label = hovered.identity.smartLabel;
+                  final left = math.max(8.0, math.min(hoverPos.dx, screenSize.width - 240.0));
                   final preferredTop = hoverPos.dy - 28.0 - 8.0;
                   final top = math.max(8.0, math.min(preferredTop, screenSize.height - 36.0));
 
@@ -1372,29 +1669,34 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
                     left: left,
                     top: top,
                     child: IgnorePointer(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7.5, vertical: 3.5),
-                        decoration: BoxDecoration(
-                          color: AgentationColors.shadowIntense, // rgba(0, 0, 0, 0.85)
-                          borderRadius: AgentationRadii.br3_5,
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            width: 1.0,
-                          ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: AgentationColors.shadowHeavy,
-                              blurRadius: 4.0,
-                              offset: Offset(0, 2),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 260.0),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 7.5, vertical: 3.5),
+                          decoration: BoxDecoration(
+                            color: AgentationColors.shadowIntense, // rgba(0, 0, 0, 0.85)
+                            borderRadius: AgentationRadii.br3_5,
+                            border: Border.all(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              width: 1.0,
                             ),
-                          ],
-                        ),
-                        child: Text(
-                          label,
-                          style: AgentationTypography.captionSemiBold.copyWith(
-                            color: Colors.white,
-                            decoration: TextDecoration.none,
-                            letterSpacing: -0.1,
+                            boxShadow: const [
+                              BoxShadow(
+                                color: AgentationColors.shadowHeavy,
+                                blurRadius: 4.0,
+                                offset: Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AgentationTypography.captionSemiBold.copyWith(
+                              color: Colors.white,
+                              decoration: TextDecoration.none,
+                              letterSpacing: -0.1,
+                            ),
                           ),
                         ),
                       ),
@@ -1438,17 +1740,25 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
                       }(),
                     ],
 
-                    // Multi-selected items highlights
-                    if (isInspecting && toolMode == AnnotationToolMode.multiSelect)
+                    // Multi-selected items highlights (active in MultiSelect mode OR Shift+Click / group drag)
+                    if (isInspecting && widget.controller.multiSelection.isNotEmpty)
                       for (final selected in widget.controller.multiSelection) ...[
                         () {
                           final liveMulti = _resolveLiveResult(selected);
                           if (liveMulti == null) return const SizedBox.shrink();
+                          final multiStyle = widget.controller.multiSelection.length > 1
+                              ? HighlightStyle(
+                                  strokeColor: AgentationColors.success,
+                                  fillColor: AgentationColors.success.withValues(alpha: 0.08),
+                                  strokeWidth: 1.5,
+                                  borderRadius: 4.0,
+                                )
+                              : effectiveHighlightStyle;
                           return RepaintBoundary(
                             key: ValueKey('agentation_multiselect_${liveMulti.identity.id}'),
                             child: WidgetHighlight(
                               result: liveMulti,
-                              style: effectiveHighlightStyle,
+                              style: multiStyle,
                               isHover: false,
                             ),
                           );
@@ -1865,4 +2175,3 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     );
   }
 }
-

@@ -814,7 +814,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
         child: Text(
           number,
           style: TextStyle(
-            fontFamily: AppTypography.fontMono,
+            fontFamily: AppTypography.fontInter,
             fontSize: isMobile ? 8.5 : 10.0,
             fontWeight: FontWeight.w700,
             color: AppColors.textWhite,
@@ -975,7 +975,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                   Text(
                     message,
                     style: const TextStyle(
-                      fontFamily: AppTypography.fontMono,
+                      fontFamily: AppTypography.fontInter,
                       fontSize: 10.0,
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
@@ -992,7 +992,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                       child: Text(
                         shortcut,
                         style: const TextStyle(
-                          fontFamily: AppTypography.fontMono,
+                          fontFamily: AppTypography.fontInter,
                           fontSize: 9.0,
                           fontWeight: FontWeight.w600,
                           color: Colors.white70,
@@ -1067,7 +1067,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                 child: Text(
                   state.popupHeader,
                   style: TextStyle(
-                    fontFamily: AppTypography.fontMono,
+                    fontFamily: AppTypography.fontInter,
                     fontSize: isMobile ? 10.5 : 12.0,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -1085,7 +1085,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                 child: Text(
                   state.popupSourceTag,
                   style: TextStyle(
-                    fontFamily: AppTypography.fontMono,
+                    fontFamily: AppTypography.fontInter,
                     fontSize: isMobile ? 8.5 : 9.5,
                     color: const Color(0xFF8E929E),
                   ),
@@ -1125,7 +1125,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                     child: Text(
                       'What should change?',
                       style: TextStyle(
-                        fontFamily: AppTypography.fontMono,
+                        fontFamily: AppTypography.fontInter,
                         fontSize: isMobile ? 10.0 : 11.5,
                         color: const Color(0xFF6C707B),
                       ),
@@ -1138,7 +1138,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                     child: Text(
                       state.popupText,
                       style: TextStyle(
-                        fontFamily: AppTypography.fontMono,
+                        fontFamily: AppTypography.fontInter,
                         fontSize: isMobile ? 10.0 : 11.5,
                         color: Colors.white,
                       ),
@@ -1164,7 +1164,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
               Text(
                 'Cancel',
                 style: TextStyle(
-                  fontFamily: AppTypography.fontMono,
+                  fontFamily: AppTypography.fontInter,
                   fontSize: isMobile ? 10.5 : 11.5,
                   fontWeight: FontWeight.w500,
                   color: const Color(0xFFCCCCCC),
@@ -1190,7 +1190,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                 child: Text(
                   'Add',
                   style: TextStyle(
-                    fontFamily: AppTypography.fontMono,
+                    fontFamily: AppTypography.fontInter,
                     fontSize: isMobile ? 10.5 : 11.5,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -1241,7 +1241,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                   child: Text(
                     'Feedback for your agent',
                     style: TextStyle(
-                      fontFamily: AppTypography.fontMono,
+                      fontFamily: AppTypography.fontInter,
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
@@ -1261,7 +1261,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                 child: Text.rich(
                   TextSpan(
                     style: const TextStyle(
-                      fontFamily: AppTypography.fontMono,
+                      fontFamily: AppTypography.fontInter,
                       fontSize: 10.5,
                       height: 1.5,
                       color: AppColors.textPrimary,

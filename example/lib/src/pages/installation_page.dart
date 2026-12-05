@@ -24,11 +24,6 @@ class InstallationPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              AppStrings.installTitle,
-              style: isMobile ? AppTypography.displayMobile : AppTypography.display,
-            ),
-            AppDimensions.h10,
-            Text(
               AppStrings.installHeadline,
               style: isMobile ? AppTypography.h3 : AppTypography.h2,
             ),
@@ -427,6 +422,8 @@ class InstallationPage extends StatelessWidget {
     return CodeSnippetBox(
       label: label,
       code: code,
+      maxHeight: null,
+      scrollable: false,
     );
   }
 }

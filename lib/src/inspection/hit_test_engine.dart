@@ -149,6 +149,63 @@ class HitTestEngine {
     }
   }
 
+  /// Finds the deepest non-empty [RenderParagraph] under [globalPosition]
+  /// using pruned spatial render-tree traversal, independent of native pointer
+  /// hit-testing so plain [Text] and [RichText] nodes inside wrappers are always found.
+  RenderParagraph? findTextParagraphAt(
+    Offset globalPosition, {
+    RenderObject? rootRenderObject,
+    Set<RenderObject>? ignoredRenderObjects,
+  }) {
+    try {
+      final renderViews = RendererBinding.instance.renderViews;
+      final root = rootRenderObject ??
+          WidgetsBinding.instance.rootElement?.renderObject ??
+          (renderViews.isNotEmpty ? renderViews.first : null);
+      final searchRoot =
+          root is RenderBox ? root : (root is RenderView ? root.child : null);
+      if (searchRoot == null || !searchRoot.hasSize || !searchRoot.attached) {
+        return null;
+      }
+
+      RenderParagraph? exactMatch;
+      RenderParagraph? inflatedMatch;
+
+      void walk(RenderObject node) {
+        if (ignoredRenderObjects != null && ignoredRenderObjects.contains(node)) {
+          return;
+        }
+        if (_isScrollbarRenderBox(node)) return;
+
+        if (node is RenderBox && node.hasSize && node.attached) {
+          if (node.size.isEmpty) return;
+          try {
+            final localPos = node.globalToLocal(globalPosition);
+            if (!node.paintBounds.inflate(10.0).contains(localPos)) {
+              return;
+            }
+            if (node is RenderParagraph &&
+                node.text.toPlainText().replaceAll('\uFFFC', '').trim().isNotEmpty) {
+              if (node.paintBounds.contains(localPos)) {
+                exactMatch = node;
+              } else if (node.paintBounds.inflate(4.0).contains(localPos)) {
+                inflatedMatch = node;
+              }
+            }
+          } catch (_) {
+            return;
+          }
+        }
+        node.visitChildren(walk);
+      }
+
+      walk(searchRoot);
+      return exactMatch ?? inflatedMatch;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Finds the primary front-most [RenderBox] under [globalPosition].
   RenderBox? findTargetRenderBox(
     Offset globalPosition, {
@@ -162,6 +219,68 @@ class HitTestEngine {
     );
     if (candidates.isEmpty) return null;
     return candidates.first;
+  }
+
+  /// Collects leaf [RenderBox] nodes whose global bounds meaningfully overlap
+  /// [globalRect], sorted smallest-first for clean multi-select hit resolution.
+  List<RenderBox> findRenderBoxesInRect(
+    Rect globalRect, {
+    RenderObject? rootRenderObject,
+    Set<RenderObject>? ignoredRenderObjects,
+  }) {
+    try {
+      final renderViews = RendererBinding.instance.renderViews;
+      final root = rootRenderObject ??
+          WidgetsBinding.instance.rootElement?.renderObject ??
+          (renderViews.isNotEmpty ? renderViews.first : null);
+      final searchRoot =
+          root is RenderBox ? root : (root is RenderView ? root.child : null);
+      if (searchRoot == null || !searchRoot.hasSize || !searchRoot.attached) {
+        return const [];
+      }
+
+      final double rootArea = searchRoot.size.width * searchRoot.size.height;
+      final matches = <RenderBox>[];
+
+      void walk(RenderObject node) {
+        if (ignoredRenderObjects != null && ignoredRenderObjects.contains(node)) {
+          return;
+        }
+        if (_isScrollbarRenderBox(node)) return;
+
+        if (node is RenderBox && node.hasSize && node.attached) {
+          if (node.size.isEmpty) return;
+          try {
+            final topLeft = node.localToGlobal(Offset.zero);
+            final bounds = topLeft & node.size;
+            if (!bounds.overlaps(globalRect)) {
+              return;
+            }
+            final area = bounds.width * bounds.height;
+            // Skip oversized root/page containers; collect leaf/small interactive boxes
+            if (area < rootArea * 0.65 &&
+                bounds.width >= 12.0 &&
+                bounds.height >= 12.0 &&
+                (globalRect.contains(bounds.center) ||
+                    bounds.intersect(globalRect).width >= 12.0 &&
+                        bounds.intersect(globalRect).height >= 12.0)) {
+              matches.add(node);
+            }
+          } catch (_) {
+            return;
+          }
+        }
+        node.visitChildren(walk);
+      }
+
+      walk(searchRoot);
+      matches.sort((a, b) => (a.size.width * a.size.height)
+          .compareTo(b.size.width * b.size.height));
+      return matches;
+    } catch (e, st) {
+      AgentationLogger.error('Rect hit test failed for $globalRect', e, st);
+      return const [];
+    }
   }
 
   static bool _isScrollbarRenderBox(RenderObject node) {

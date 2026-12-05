@@ -12,7 +12,10 @@ abstract final class AppStrings {
   // ── Navigation & Sections ──
   static const String navOverview = 'Overview';
   static const String navInstallation = 'Installation';
-  static const String navMcp = 'MCP & Webhooks';
+  static const String navFeatures = 'Features';
+  static const String navOutput = 'Output';
+  static const String navMcp = 'MCP Server';
+  static const String navWebhooks = 'Webhooks';
   static const String navPlatforms = 'Toolbar & Platforms';
   static const String navChangelog = 'Changelog';
   static const String navFaq = 'FAQ';
@@ -68,7 +71,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'My App',
-      // Attach at the builder level to persist across all navigator routes and modals:
+      // Wrap MaterialApp to persist across all routes:
       builder: FlutterAgentation.builder(),
       home: const HomeScreen(),
     );
@@ -375,105 +378,106 @@ class MyApp extends StatelessWidget {
 
   // CLI Commands & Server Options
   static const String mcpCliCommandsTitle = 'CLI Commands';
-  static const String mcpCliCommand1 = 'dart run flutter_agentation:setupmcp # Setup wizard & IDE registration';
-  static const String mcpCliCommand2 = 'dart run flutter_agentation:mcp # Start standalone MCP daemon';
-  static const String mcpCliCommand3 = 'dart run flutter_agentation:setupmcp --verify # Verify server status & ports';
-  static const String mcpCliCommand4 = 'dart run flutter_agentation:setupmcp --help # Show CLI help';
+  static const String mcpCliCommand1 = '# Setup wizard & IDE registration\ndart run flutter_agentation:setupmcp';
+  static const String mcpCliCommand2 = '# Start standalone MCP daemon\ndart run flutter_agentation:mcp';
+  static const String mcpCliCommand3 = '# Verify server status & ports\ndart run flutter_agentation:setupmcp --verify';
+  static const String mcpCliCommand4 = '# Show CLI help\ndart run flutter_agentation:setupmcp --help';
 
   static const String mcpServerOptionsTitle = 'Server Options';
-  static const String mcpServerOpt1 = '--port <port> # HTTP & SSE port (default: 4747)';
-  static const String mcpServerOpt2 = '--mcp-only # Skip HTTP server, only run MCP on stdio';
-  static const String mcpServerOpt3 = '--http-url <url> # HTTP server URL for MCP to fetch from';
-  static const String mcpServerOpt4 = '--host <address> # Interface to bind (default: loopback only)';
+  static const String mcpServerOpt1 = '# HTTP, SSE & bridge port (default: 4747)\n--port <port>';
+  static const String mcpServerOpt2 = '# Initialize workspace & start MCP daemon immediately\n--serve';
 
-  // Origins & Delivery
-  static const String mcpOriginsDeliveryTitle = 'Browser & App Origins and Delivery';
-  static const String mcpOriginsBody1 = 'Set AGENTATION_CORS_ORIGINS to a comma-separated list of exact HTTP(S) origins, including ports. The policy also applies to event streams and errors:';
-  static const String mcpOriginsCode = 'AGENTATION_CORS_ORIGINS=\'http://localhost:3000,http://127.0.0.1:4747\' dart run flutter_agentation:mcp';
-  static const String mcpOriginsBody2 = 'When unset, dev-server origins are allowed: localhost, *.localhost, loopback, and private LAN IP addresses. Set the variable for public origins, or to * to allow every origin.';
-  static const String mcpDeliveryBody = 'Server webhooks retry network failures, timeouts, HTTP 429 and 5xx responses. Each retry keeps the same X-Agentation-Delivery-Id so receivers can deduplicate. Delivery is best effort and in memory; pending deliveries do not survive a restart.';
+  // Webhook Delivery & Retries
+  static const String mcpOriginsDeliveryTitle = 'Webhook Delivery & Retries';
+  static const String webhooksHeadline = 'Receive real-time annotation events over HTTP webhooks';
+  static const String webhooksOverviewBody = 'Configure an HTTP webhook URL on FlutterAgentation or inside the running toolbar Settings panel to push live visual feedback payloads, thread replies, and status changes to external endpoints, CI pipelines, Slack, or Discord relays.';
+  static const String webhooksConfigTitle = 'Configure Webhook Endpoint';
+  static const String webhooksConfigDesc = 'Pass webhookUrl to FlutterAgentation.builder() (or the FlutterAgentation widget) and optionally handle onSubmit callbacks:';
+  static const String webhooksConfigSnippet = '''MaterialApp(
+  builder: FlutterAgentation.builder(
+    webhookUrl: 'https://api.example.com/webhooks',
+    onSubmit: (output, annotations) {
+      debugPrint('Submitted \${annotations.length} pins');
+    },
+  ),
+  home: const MyHomePage(),
+)''';
+  static const String mcpDeliveryBody = 'Server webhooks retry network failures, timeouts, HTTP 429, and 5xx responses using exponential backoff with jitter. Each retry keeps the same X-Agentation-Delivery-Id header so receivers can deduplicate safely.';
 
-  // MCP Tools (9 Tools)
+  // MCP Tools (11 Primary Tools + Direct Aliases)
   static const String mcpToolsTitle = 'MCP Tools';
-  static const String mcpToolsSubtitle = 'Nine tools are exposed to AI agents via the Model Context Protocol:';
-
-  static const String mcpTool1Name = 'agentation_list_sessions';
-  static const String mcpTool1Desc = 'List all active annotation sessions. Use this to discover which Flutter screens or routes have feedback.';
-
-  static const String mcpTool2Name = 'agentation_get_session';
-  static const String mcpTool2Desc = 'Get a session with all its annotations. Input: sessionId.';
-
-  static const String mcpTool3Name = 'agentation_get_pending';
-  static const String mcpTool3Desc = 'Get all pending (unacknowledged) annotations for a session. Returns feedback, placement, and rearrange annotations with exact Dart AST source locations (file:line) and RenderBox bounds. Input: sessionId.';
-
-  static const String mcpTool4Name = 'agentation_get_all_pending';
-  static const String mcpTool4Desc = 'Get all pending annotations across ALL sessions. Returns all three annotation kinds: feedback, placement, and rearrange. Use this to see all unaddressed feedback and design requests from the developer.';
-
-  static const String mcpTool5Name = 'agentation_acknowledge';
-  static const String mcpTool5Desc = 'Mark an annotation as acknowledged. Use this to let the developer know you\'ve seen their feedback and will address it. Input: annotationId.';
-
-  static const String mcpTool6Name = 'agentation_resolve';
-  static const String mcpTool6Desc = 'Mark an annotation as resolved. Use this after you\'ve addressed the feedback in source code. Optionally include a summary of what you did. Input: annotationId, optional summary.';
-
-  static const String mcpTool7Name = 'agentation_dismiss';
-  static const String mcpTool7Desc = 'Dismiss an annotation. Use this when you\'ve decided not to address the feedback, with a reason why. Input: annotationId, reason.';
-
-  static const String mcpTool8Name = 'agentation_reply';
-  static const String mcpTool8Desc = 'Add a reply to an annotation\'s thread. Use this to ask clarifying questions or provide updates to the developer. Input: annotationId, message.';
-
-  static const String mcpTool9Name = 'agentation_watch_annotations';
-  static const String mcpTool9Desc = 'Block until new annotations appear, then collect a batch and return them. Picks up all annotation kinds. Use in a loop for hands-free feedback processing. Input: optional sessionId, optional batchWindowSeconds (default: 10, max: 60), optional timeoutSeconds (default: 120, max: 300).';
+  static const String mcpToolsSubtitle = 'Eleven primary JSON-RPC 2.0 tools are exposed to AI coding agents over SSE and stdio, covering live queries, triage actions, long-poll watching, and canvas pin creation.';
 
   // Agent Execution Modes
   static const String mcpModesTitle = 'Agent Execution Modes';
 
-  static const String mcpModeHandsFreeTitle = 'Hands-Free Mode';
-  static const String mcpModeHandsFreeDesc = 'Use agentation_watch_annotations in a loop for automatic feedback processing — the agent automatically picks up new annotations as they\'re created:';
-  static const String mcpModeHandsFreeStep1 = 'Agent calls agentation_watch_annotations (blocks until annotations appear)';
-  static const String mcpModeHandsFreeStep2 = 'Annotations arrive, and the agent receives the batch after the collection window';
-  static const String mcpModeHandsFreeStep3 = 'Agent processes each annotation: marks acknowledged, edits Dart files, and hot reloads';
-  static const String mcpModeHandsFreeStep4 = 'Agent calls agentation_resolve: mark verified work as done (annotation disappears from app)';
-  static const String mcpModeHandsFreeStep5 = 'Agent calls agentation_watch_annotations again (continuous loop)';
+  static const String mcpModeHandsFreeTitle = 'Hands-Free Watch Mode';
+  static const String mcpModeHandsFreeDesc =
+      'Use agentation_watch_annotations in a loop to process submitted feedback pins automatically as developers create them in the running Flutter app:';
+  static const String mcpModeHandsFreeStep1 =
+      'Agent calls agentation_watch_annotations (drains existing pending pins or waits up to timeoutSeconds, default 120s)';
+  static const String mcpModeHandsFreeStep2 =
+      'New pins are collected across batchWindowSeconds (default 10s) and returned as a JSON batch';
+  static const String mcpModeHandsFreeStep3 =
+      'Agent reads sourceFile, sourceLocation, bounds, and targetWidget, calls agentation_acknowledge, and edits Dart files';
+  static const String mcpModeHandsFreeStep4 =
+      'After hot reload and verification, agent calls agentation_resolve (with optional summary) to mark the pin resolved';
+  static const String mcpModeHandsFreeStep5 =
+      'Agent calls agentation_watch_annotations again to wait for the next batch';
   static const String mcpModeHandsFreeExampleTitle = 'Example CLAUDE.md / AGENTS.md instructions';
-  static const String mcpModeHandsFreeExample = 'When I say "watch mode", call agentation_watch_annotations in a loop. For each annotation: read its thread, acknowledge actionable work, make the fix, and verify it before resolving with a summary. Leave questions and unverified work unresolved. Continue watching until I say stop or timeout is reached.';
+  static const String mcpModeHandsFreeExample = '''When I say "watch mode", call
+`agentation_watch_annotations` in a loop:
+1. Call `agentation_acknowledge` on actionable pins
+2. Read `sourceFile` & `sourceLocation`, edit Dart code
+3. Verify changes and call `agentation_resolve`
+4. Use `agentation_reply` for follow-up questions
+5. Loop until stopped or `timeoutSeconds` expires''';
 
-  static const String mcpModeCritiqueTitle = 'Critique Mode';
-  static const String mcpModeCritiqueDesc = 'Hands-free mode waits for you to annotate. Critique mode flips that — the agent traverses the running Flutter widget tree top-to-bottom and adds design, accessibility, and token annotations through the toolbar on your behalf:';
-  static const String mcpModeCritiqueStep1 = 'Agent connects to the running Flutter app instance at http://localhost:4747';
-  static const String mcpModeCritiqueStep2 = 'Traverses widget hierarchy, checking typography tokens, contrast ratios, and layout padding';
-  static const String mcpModeCritiqueStep3 = 'Pinpoints exact widgets and creates structured feedback annotations with RenderBox coordinates';
-  static const String mcpModeCritiqueStep4 = 'Submits 5–8 focused annotations across hierarchy, spacing, typography, and accessibility';
-  static const String mcpModeCritiqueStep5 = 'Developer reviews the pins in the floating toolbar and decides what to refactor';
-
-  static const String mcpModeSelfDrivingTitle = 'Self-Driving Mode';
-  static const String mcpModeSelfDrivingDesc = 'Critique mode leaves annotations for you to review. Self-driving mode goes further — the same agent also fixes each issue after annotating it:';
-  static const String mcpModeSelfDrivingStep1 = 'Agent traverses Flutter UI and creates a critique annotation';
-  static const String mcpModeSelfDrivingStep2 = 'Agent reads the exact Dart source file:line location generated by AST resolution';
-  static const String mcpModeSelfDrivingStep3 = 'Edits source code to resolve the token or layout inconsistency';
-  static const String mcpModeSelfDrivingStep4 = 'Hot reload triggers state reconciliation in the running Flutter app';
-  static const String mcpModeSelfDrivingStep5 = 'Calls agentation_resolve: annotation disappears from the toolbar';
-  static const String mcpModeSelfDrivingStep6 = 'Moves to next target widget and repeats autonomously';
+  static const String mcpModeTriageTitle = 'On-Demand Triage & Pinning';
+  static const String mcpModeTriageDesc =
+      'Pull pending annotations on request to inspect widget context, collaborate in threads, update status, or post pins directly onto the live canvas:';
+  static const String mcpModeTriageStep1 =
+      'Query open feedback with agentation_get_all_pending or agentation_get_pending, and read runtime metadata via agentation_get_app_info';
+  static const String mcpModeTriageStep2 =
+      'Post clarifying questions or status updates into an annotation thread with agentation_reply';
+  static const String mcpModeTriageStep3 =
+      'Update status with agentation_acknowledge, agentation_resolve, or agentation_dismiss (with a required reason)';
+  static const String mcpModeTriageStep4 =
+      'Create programmatic pins on the running Flutter canvas with agentation_create_annotation (comment, optional x/y coordinates, and severity)';
 
   // Dart Types & Schemas
   static const String mcpTypesTitle = 'Dart Types & Schema Reference';
-  static const String mcpTypesDesc = 'Core data models for building your own MCP clients, custom tools, or pipeline integrations:';
+  static const String mcpTypesDesc =
+      'Domain models exported by package:flutter_agentation/flutter_agentation.dart for custom tooling and MCP integrations:';
   static const String mcpTypesCodeSnippet = '''import 'package:flutter_agentation/flutter_agentation.dart';
 
-// Core telemetry data models
-typedef AnnotationIntent = String; // 'fix' | 'change' | 'question' | 'approve'
-typedef AnnotationSeverity = String; // 'blocking' | 'important' | 'suggestion'
-typedef AnnotationStatus = String; // 'pending' | 'acknowledged' | 'resolved' | 'dismissed'
+// Exported from lib/src/domain/
+enum AnnotationKind { feedback, placement, rearrange }
+enum AnnotationIntent {
+  change, bug, suggestion, question, note,
+}
+enum AnnotationSeverity {
+  low, suggestion, medium, high, critical,
+}
+enum AnnotationStatus {
+  pending, inProgress, resolved, rejected,
+}
 
 class Annotation {
   final String id;
   final String comment;
-  final String element;
-  final String elementPath; // e.g. 'Scaffold > SafeArea > ElevatedButton'
-  final String sourceLocation; // e.g. 'lib/screens/dashboard.dart:64'
-  final RenderBoxBounds bounds;
+  final DateTime timestamp;
+  final WidgetIdentity targetWidget;
+  final WidgetBounds bounds;
+  final AnnotationKind kind;
   final AnnotationIntent intent;
   final AnnotationSeverity severity;
   final AnnotationStatus status;
+  final String? route;
+  final String? sourceFile; // 'lib/views/home.dart:42'
+  final WidgetSourceLocation? sourceLocation;
+  final String? sessionId;
+  final List<ThreadMessage> thread;
 }''';
 
   // ── MCP & Webhooks Section ──

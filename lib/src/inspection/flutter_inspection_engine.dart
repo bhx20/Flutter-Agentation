@@ -197,6 +197,7 @@ class FlutterInspectionEngine {
     Offset globalPosition, {
     RenderObject? rootRenderObject,
     Element? rootElement,
+    RenderBox? targetOverride,
   }) {
     try {
       final candidates = hitTestEngine.hitTest(
@@ -205,7 +206,8 @@ class FlutterInspectionEngine {
         ignoredRenderObjects: ignoredRenderObjects,
       );
 
-      final targetBox = candidates.isNotEmpty ? candidates.first : null;
+      final targetBox =
+          targetOverride ?? (candidates.isNotEmpty ? candidates.first : null);
 
       final primary = targetBox != null
           ? inspectRenderObject(

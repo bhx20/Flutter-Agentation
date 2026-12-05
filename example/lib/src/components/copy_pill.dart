@@ -77,6 +77,8 @@ class _CopyPillState extends State<CopyPill> {
                         widget.label!,
                         mouseCursor: SystemMouseCursors.click,
                         style: AppTypography.codeSmall.copyWith(
+                          fontFamily: AppTypography.fontInter,
+                          fontFamilyFallback: AppTypography.fontInterFallback,
                           color: AppColors.textTertiary,
                         ),
                       ),
@@ -87,6 +89,8 @@ class _CopyPillState extends State<CopyPill> {
                         widget.command,
                         mouseCursor: SystemMouseCursors.click,
                         style: AppTypography.codeSmall.copyWith(
+                          fontFamily: AppTypography.fontInter,
+                          fontFamilyFallback: AppTypography.fontInterFallback,
                           color: copied ? AppColors.accentGreen : AppColors.textPrimary,
                           fontWeight: FontWeight.w500,
                         ),

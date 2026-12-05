@@ -88,6 +88,32 @@ class MobileDrawer extends StatelessWidget {
                     },
                   ),
                   _DrawerTile(
+                    label: AppStrings.navFeatures,
+                    routeKey: AppRouter.features,
+                    isActive: activeRoute == AppRouter.features,
+                    icon: AgentationIcons.layout(
+                      size: AppDimensions.d18,
+                      color: activeRoute == AppRouter.features ? AppColors.accentBlue : AppColors.textPrimary,
+                    ),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onNavigate(AppRouter.features);
+                    },
+                  ),
+                  _DrawerTile(
+                    label: AppStrings.navOutput,
+                    routeKey: AppRouter.output,
+                    isActive: activeRoute == AppRouter.output,
+                    icon: AgentationIcons.copy(
+                      size: AppDimensions.d18,
+                      color: activeRoute == AppRouter.output ? AppColors.accentBlue : AppColors.textPrimary,
+                    ),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onNavigate(AppRouter.output);
+                    },
+                  ),
+                  _DrawerTile(
                     label: AppStrings.navMcp,
                     routeKey: AppRouter.mcp,
                     isActive: activeRoute == AppRouter.mcp,
@@ -98,6 +124,19 @@ class MobileDrawer extends StatelessWidget {
                     onTap: () {
                       Navigator.of(context).pop();
                       onNavigate(AppRouter.mcp);
+                    },
+                  ),
+                  _DrawerTile(
+                    label: AppStrings.navWebhooks,
+                    routeKey: AppRouter.webhooks,
+                    isActive: activeRoute == AppRouter.webhooks,
+                    icon: AgentationIcons.send(
+                      size: AppDimensions.d18,
+                      color: activeRoute == AppRouter.webhooks ? AppColors.accentBlue : AppColors.textPrimary,
+                    ),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onNavigate(AppRouter.webhooks);
                     },
                   ),
                   _DrawerTile(

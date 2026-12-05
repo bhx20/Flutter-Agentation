@@ -15,11 +15,14 @@ import '../utils/web_loader_controller.dart';
 import 'changelog_page.dart';
 import 'code_mapping_page.dart';
 import 'faq_page.dart';
+import 'features_page.dart';
 import 'installation_page.dart';
 import 'interactive_preview_page.dart';
 import 'mcp_webhooks_page.dart';
+import 'output_page.dart';
 import 'overview_page.dart';
 import 'toolbar_platforms_page.dart';
+import 'webhooks_page.dart';
 import 'workflow_page.dart';
 
 /// Responsive multi-route page shell for Flutter Agentation.
@@ -43,6 +46,13 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
   final ValueNotifier<bool> _isMobileMenuOpenNotifier =
       ValueNotifier<bool>(false);
 
+  final ValueNotifier<String> _activeFeatureSectionNotifier =
+      ValueNotifier<String>(kFeatureSections.first.id);
+
+  late final Map<String, GlobalKey> _featureSectionKeys = {
+    for (final sec in kFeatureSections) sec.id: GlobalKey(),
+  };
+
   final ScrollController _scrollController = SmoothScrollController(
     damping: 4.2,
     speedMultiplier: 1.35,
@@ -52,6 +62,7 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _scrollController.addListener(_syncFeatureSectionOnScroll);
     // Fetch live real-time package metrics from pub.dev APIs
     PubDevService.instance.fetchPackageData();
 
@@ -95,10 +106,62 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _scrollController.removeListener(_syncFeatureSectionOnScroll);
     _scrollController.dispose();
     _activeRouteNotifier.dispose();
+    _activeFeatureSectionNotifier.dispose();
     _isMobileMenuOpenNotifier.dispose();
     super.dispose();
+  }
+
+  void _syncFeatureSectionOnScroll() {
+    if (_activeRouteNotifier.value != AppRouter.features) return;
+    final positions = _scrollController.positions;
+    if (positions.length == 1 &&
+        positions.single.hasContentDimensions &&
+        positions.single.pixels >= positions.single.maxScrollExtent - 24.0) {
+      final lastId = kFeatureSections.last.id;
+      if (_activeFeatureSectionNotifier.value != lastId) {
+        _activeFeatureSectionNotifier.value = lastId;
+      }
+      return;
+    }
+
+    String activeId = kFeatureSections.first.id;
+    for (final sec in kFeatureSections) {
+      final ctx = _featureSectionKeys[sec.id]?.currentContext;
+      if (ctx == null) continue;
+      final box = ctx.findRenderObject() as RenderBox?;
+      if (box == null || !box.hasSize) continue;
+      final top = box.localToGlobal(Offset.zero).dy;
+      if (top <= 160.0) {
+        activeId = sec.id;
+      } else {
+        break;
+      }
+    }
+    if (_activeFeatureSectionNotifier.value != activeId) {
+      _activeFeatureSectionNotifier.value = activeId;
+    }
+  }
+
+  void _scrollToFeatureSection(BuildContext context, String sectionId) {
+    _activeFeatureSectionNotifier.value = sectionId;
+    if (_activeRouteNotifier.value != AppRouter.features) {
+      _activeRouteNotifier.value = AppRouter.features;
+      AppRouter.updateUrl(AppRouter.features);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final targetCtx = _featureSectionKeys[sectionId]?.currentContext;
+      if (targetCtx != null) {
+        Scrollable.ensureVisible(
+          targetCtx,
+          duration: const Duration(milliseconds: 420),
+          curve: Curves.easeOutCubic,
+          alignment: 0.05,
+        );
+      }
+    });
   }
 
   void _forwardPointerScroll(PointerSignalEvent pointerSignal) {
@@ -138,8 +201,14 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
     switch (activeRoute) {
       case AppRouter.installation:
         return const InstallationPage();
+      case AppRouter.features:
+        return FeaturesPage(sectionKeys: _featureSectionKeys);
+      case AppRouter.output:
+        return const OutputPage();
       case AppRouter.mcp:
         return const McpWebhooksPage();
+      case AppRouter.webhooks:
+        return const WebhooksPage();
       case AppRouter.platforms:
         return const ToolbarPlatformsPage();
       case AppRouter.changelog:
@@ -222,10 +291,22 @@ class _LandingPageState extends State<LandingPage> with WidgetsBindingObserver {
                                    ),
                                   SizedBox(
                                     width: sidebarWidth,
-                                    child: NavbarSection(
-                                      isVertical: true,
-                                      onNavigate: (r) => _navigateToRoute(context, r),
-                                      activeSection: activeRoute,
+                                    child: ValueListenableBuilder<String>(
+                                      valueListenable:
+                                          _activeFeatureSectionNotifier,
+                                      builder: (context, activeFeatureSec, _) {
+                                        return NavbarSection(
+                                          isVertical: true,
+                                          onNavigate: (r) =>
+                                              _navigateToRoute(context, r),
+                                          activeSection: activeRoute,
+                                          activeFeatureSection:
+                                              activeFeatureSec,
+                                          onSelectFeatureSection: (secId) =>
+                                              _scrollToFeatureSection(
+                                                  context, secId),
+                                        );
+                                      },
                                     ),
                                   ),
                                   const SizedBox(width: gap),
@@ -368,7 +449,7 @@ class _MobileMenuView extends StatelessWidget {
     _MobileMenuSpec(label: 'Schema', routeKey: AppRouter.codeMapping),
     _MobileMenuSpec(label: 'MCP', routeKey: AppRouter.mcp),
     _MobileMenuSpec(label: 'API', routeKey: AppRouter.mcp),
-    _MobileMenuSpec(label: 'Webhooks', routeKey: AppRouter.mcp),
+    _MobileMenuSpec(label: 'Webhooks', routeKey: AppRouter.webhooks),
     _MobileMenuSpec(label: 'Changelog', routeKey: AppRouter.changelog),
     _MobileMenuSpec(label: 'Blog', routeKey: AppRouter.overview),
     _MobileMenuSpec(label: 'FAQ', routeKey: AppRouter.faq),

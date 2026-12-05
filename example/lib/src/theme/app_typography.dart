@@ -5,9 +5,19 @@ import 'app_dimensions.dart';
 /// Single source of truth typography hierarchy for the Flutter Agentation design system.
 /// All typography attributes are strictly derived from [AppDimensions] and [AppColors].
 abstract final class AppTypography {
-  // Brand Fonts - JetBrains Mono globally
+  // Brand Fonts - JetBrains Mono globally, Inter for UI tabs/pills
   static const String fontSans = 'JetBrains Mono';
   static const String fontMono = 'JetBrains Mono';
+  static const String fontInter = 'Inter';
+
+  static const List<String> fontInterFallback = [
+    'Inter',
+    'system-ui',
+    '-apple-system',
+    'Segoe UI',
+    'Roboto',
+    'sans-serif',
+  ];
 
   static const List<String> fontMonoFallback = [
     'JetBrains Mono',

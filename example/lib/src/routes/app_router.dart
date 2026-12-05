@@ -8,7 +8,10 @@ abstract final class AppRouter {
   // Canonical section identifiers
   static const String overview = 'overview';
   static const String installation = 'installation';
+  static const String features = 'features';
+  static const String output = 'output';
   static const String mcp = 'mcp';
+  static const String webhooks = 'webhooks';
   static const String platforms = 'platforms';
   static const String changelog = 'changelog';
   static const String faq = 'faq';
@@ -27,10 +30,18 @@ abstract final class AppRouter {
       case 'installation':
       case 'install':
         return installation;
+      case 'features':
+      case 'feature':
+        return features;
+      case 'output':
+      case 'formats':
+        return output;
       case 'mcp':
-      case 'webhooks':
       case 'mcp-webhooks':
         return mcp;
+      case 'webhooks':
+      case 'webhook':
+        return webhooks;
       case 'platforms':
       case 'toolbar':
       case 'toolbar-platforms':

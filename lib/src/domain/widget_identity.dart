@@ -13,13 +13,22 @@ class WidgetIdentity {
   /// The concrete Dart class name of the widget (e.g. 'ElevatedButton').
   final String widgetType;
 
+  /// Human-readable smart identifier resolved from widget label, text, key,
+  /// asset name, or semantics (e.g. `ElevatedButton "Save"` or `Text "Title"`).
+  final String? displayName;
+
   /// Whether this widget was explicitly instrumented with an explicit target identifier.
   final bool isExplicitTarget;
+
+  /// Returns [displayName] when available, otherwise falls back to [widgetType].
+  String get smartLabel =>
+      (displayName != null && displayName!.isNotEmpty) ? displayName! : widgetType;
 
   const WidgetIdentity({
     required this.id,
     this.keyString,
     required this.widgetType,
+    this.displayName,
     this.isExplicitTarget = false,
   });
 
@@ -28,6 +37,7 @@ class WidgetIdentity {
       : id = '',
         keyString = null,
         widgetType = 'Unknown',
+        displayName = null,
         isExplicitTarget = false;
 
   /// Converts this identity model into a serializable JSON map.
@@ -35,6 +45,7 @@ class WidgetIdentity {
         'id': id,
         'keyString': keyString,
         'widgetType': widgetType,
+        if (displayName != null) 'displayName': displayName,
         'isExplicitTarget': isExplicitTarget,
       };
 
@@ -44,6 +55,7 @@ class WidgetIdentity {
       id: json['id'] as String? ?? '',
       keyString: json['keyString'] as String?,
       widgetType: json['widgetType'] as String? ?? 'Unknown',
+      displayName: json['displayName'] as String?,
       isExplicitTarget: json['isExplicitTarget'] as bool? ?? false,
     );
   }
@@ -56,10 +68,12 @@ class WidgetIdentity {
           id == other.id &&
           keyString == other.keyString &&
           widgetType == other.widgetType &&
+          displayName == other.displayName &&
           isExplicitTarget == other.isExplicitTarget;
 
   @override
-  int get hashCode => Object.hash(id, keyString, widgetType, isExplicitTarget);
+  int get hashCode =>
+      Object.hash(id, keyString, widgetType, displayName, isExplicitTarget);
 
   @override
   String toString() =>

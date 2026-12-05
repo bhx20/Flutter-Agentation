@@ -241,6 +241,9 @@ class _AnnotationMarkerState extends State<AnnotationMarker>
                   valueListenable: _localHoverNotifier,
                   builder: (context, localHover, _) {
                     final effectiveHover = !widget.isExiting && (widget.isHovered || localHover);
+                    final isSquareGroup = widget.annotation.isMultiSelect ||
+                        widget.annotation.targetWidget.widgetType ==
+                            'AreaSelection';
                     return AnimatedContainer(
                       duration: const Duration(milliseconds: 140),
                       transform: effectiveHover
@@ -251,7 +254,12 @@ class _AnnotationMarkerState extends State<AnnotationMarker>
                       height: 24.0,
                       decoration: BoxDecoration(
                         color: baseColor,
-                        shape: BoxShape.circle,
+                        shape: isSquareGroup
+                            ? BoxShape.rectangle
+                            : BoxShape.circle,
+                        borderRadius: isSquareGroup
+                            ? BorderRadius.circular(6.0)
+                            : null,
                         boxShadow: [
                           BoxShadow(
                             color: baseColor.withValues(alpha: 0.4),
@@ -363,15 +371,26 @@ class AnnotationHoverPreviewCard extends StatelessWidget {
     );
 
     // Measure actual content dimensions to accurately size and center the preview card directly under anchorCenterX
+    final selectedSnippet = annotation.selectedText?.trim();
+    final previewExcerpt = (selectedSnippet != null && selectedSnippet.isNotEmpty)
+        ? ' "${selectedSnippet.length > 24 ? '${selectedSnippet.substring(0, 24)}...' : selectedSnippet}"'
+        : '';
+    final smartBase = annotation.targetWidget.displayName?.isNotEmpty == true
+        ? annotation.targetWidget.displayName!
+        : formatWidgetLabel(annotation.targetWidget.widgetType);
+    final displayLabel = '$smartBase$previewExcerpt';
+
     final textScaler = MediaQuery.textScalerOf(context);
     final labelPainter = TextPainter(
       text: TextSpan(
-        text: formatWidgetLabel(annotation.targetWidget.widgetType),
+        text: displayLabel,
         style: labelStyle,
       ),
       textDirection: TextDirection.ltr,
       textScaler: textScaler,
-    )..layout();
+      maxLines: 1,
+      ellipsis: '...',
+    )..layout(maxWidth: cardMaxWidth - 28.0);
 
     final commentPainter = TextPainter(
       text: TextSpan(
@@ -427,7 +446,9 @@ class AnnotationHoverPreviewCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    formatWidgetLabel(annotation.targetWidget.widgetType),
+                    displayLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: labelStyle,
                   ),
                   const SizedBox(height: 3.0),
@@ -613,6 +634,11 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                 Builder(
                   builder: (context) {
                     final widgetType = widget.annotation.targetWidget.widgetType;
+                    final smartHeader =
+                        widget.annotation.targetWidget.displayName?.isNotEmpty ==
+                                true
+                            ? widget.annotation.targetWidget.displayName!
+                            : formatWidgetLabel(widgetType);
                     return GestureDetector(
                       behavior: HitTestBehavior.translucent,
                       onPanUpdate: (details) {
@@ -628,7 +654,7 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                           const SizedBox(width: 2.0),
                           Expanded(
                             child: Text(
-                              formatWidgetLabel(widgetType),
+                              smartHeader,
                               style: TextStyle(
                                 color: subtextColor,
                                 fontStyle: FontStyle.italic,
@@ -644,7 +670,42 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                     );
                   },
                 ),
-                const SizedBox(height: 10.0),
+                // Quoted selected text (when annotation was created on highlighted text)
+                if (widget.annotation.selectedText != null &&
+                    widget.annotation.selectedText!.trim().isNotEmpty) ...[
+                  const SizedBox(height: 8.0),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8.0,
+                      vertical: 6.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.05)
+                          : Colors.black.withValues(alpha: 0.04),
+                      borderRadius: AgentationRadii.br4,
+                    ),
+                    child: Text(
+                      () {
+                        final q = widget.annotation.selectedText!.trim();
+                        return '\u201C${q.length > 80 ? '${q.substring(0, 80)}...' : q}\u201D';
+                      }(),
+                      style: TextStyle(
+                        fontFamily: AgentationTypography.fontFamily,
+                        fontSize: 12.0,
+                        fontStyle: FontStyle.italic,
+                        height: 1.45,
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.6)
+                            : Colors.black.withValues(alpha: 0.55),
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                ] else
+                  const SizedBox(height: 10.0),
 
                 if (widget.annotation.thread.isEmpty)
                   // Editable text box with light blue border (matching Screenshot 2)
@@ -714,6 +775,41 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
 
                 // Conversational Thread Messages (if thread active)
                 if (widget.annotation.thread.isNotEmpty) ...[
+                  // Quoted selected text (when annotation was created on highlighted text)
+                if (widget.annotation.selectedText != null &&
+                    widget.annotation.selectedText!.trim().isNotEmpty) ...[
+                  const SizedBox(height: 8.0),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8.0,
+                      vertical: 6.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.05)
+                          : Colors.black.withValues(alpha: 0.04),
+                      borderRadius: AgentationRadii.br4,
+                    ),
+                    child: Text(
+                      () {
+                        final q = widget.annotation.selectedText!.trim();
+                        return '\u201C${q.length > 80 ? '${q.substring(0, 80)}...' : q}\u201D';
+                      }(),
+                      style: TextStyle(
+                        fontFamily: AgentationTypography.fontFamily,
+                        fontSize: 12.0,
+                        fontStyle: FontStyle.italic,
+                        height: 1.45,
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.6)
+                            : Colors.black.withValues(alpha: 0.55),
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8.0),
+                ] else
                   const SizedBox(height: 10.0),
                   Container(
                     constraints: const BoxConstraints(maxHeight: 120.0),

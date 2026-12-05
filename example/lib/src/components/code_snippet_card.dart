@@ -72,7 +72,13 @@ class _CodeSnippetCardState extends State<CodeSnippetCard> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  AppText(widget.title!, style: AppTypography.codeSnippetTitle),
+                  AppText(
+                    widget.title!,
+                    style: AppTypography.codeSnippetTitle.copyWith(
+                      fontFamily: AppTypography.fontInter,
+                      fontFamilyFallback: AppTypography.fontInterFallback,
+                    ),
+                  ),
                   InkWell(
                     onTap: _handleCopy,
                     child: Padding(
@@ -105,11 +111,16 @@ class _CodeSnippetCardState extends State<CodeSnippetCard> {
                               AppDimensions.w4,
                               AppText(
                                 copied ? 'Copied' : 'Copy',
-                                style: copied
-                                    ? AppTypography.codeSnippetCopy.copyWith(
-                                        color: AppColors.accentGreen,
-                                      )
-                                    : AppTypography.codeSnippetCopy,
+                                style: (copied
+                                        ? AppTypography.codeSnippetCopy.copyWith(
+                                            color: AppColors.accentGreen,
+                                          )
+                                        : AppTypography.codeSnippetCopy)
+                                    .copyWith(
+                                  fontFamily: AppTypography.fontInter,
+                                  fontFamilyFallback:
+                                      AppTypography.fontInterFallback,
+                                ),
                               ),
                             ],
                           );
@@ -125,7 +136,13 @@ class _CodeSnippetCardState extends State<CodeSnippetCard> {
             padding: AppInsets.all14,
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              child: AppText(widget.code, style: AppTypography.code),
+              child: AppText(
+                widget.code,
+                style: AppTypography.code.copyWith(
+                  fontFamily: AppTypography.fontInter,
+                  fontFamilyFallback: AppTypography.fontInterFallback,
+                ),
+              ),
             ),
           ),
         ],

@@ -407,6 +407,12 @@ class AgentationController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Replaces active multi-selected widgets with [targets] and notifies listeners.
+  void setMultiSelection(List<WidgetInspectionResult> targets) {
+    _multiSelection = List<WidgetInspectionResult>.from(targets);
+    notifyListeners();
+  }
+
   /// Clears multi-selection items.
   void clearMultiSelection() {
     if (_multiSelection.isEmpty) return;
@@ -858,6 +864,13 @@ class AgentationController extends ChangeNotifier {
     final resolvedScrollX = scrollX ?? 0.0;
     final resolvedTapPosition = tapPosition ?? result?.tapPosition;
 
+    final String? selectedTextParam =
+        result?.metadata['selectedText'] as String?;
+    final List<WidgetIdentity> selectedWidgetsList =
+        _multiSelection.isNotEmpty
+            ? _multiSelection.map((m) => m.identity).toList()
+            : const [];
+
     final annotation = Annotation(
       id: 'ann_${DateTime.now().millisecondsSinceEpoch}',
       comment: comment,
@@ -866,6 +879,8 @@ class AgentationController extends ChangeNotifier {
       bounds: bounds,
       route: result?.route,
       text: result?.text,
+      selectedText: selectedTextParam,
+      selectedWidgets: selectedWidgetsList,
       intent: intent,
       severity: severity,
       status: status,
@@ -904,6 +919,7 @@ class AgentationController extends ChangeNotifier {
 
     await _storage.save(annotation);
     _annotations = await _storage.getAll();
+    _multiSelection = [];
     _redoStack.clear();
     AgentationLogger.debug('Created annotation: ${annotation.id}');
 
