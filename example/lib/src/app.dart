@@ -38,9 +38,9 @@ class _AgentationExampleAppState extends State<AgentationExampleApp> {
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         scrollbars: false,
       ),
-      // Wrap MaterialApp with FlutterAgentation.builder() to enable the
-      // in-app visual inspection toolbar, skeleton palette, and live MCP daemon.
-      builder: FlutterAgentation.builder(),
+      // Wrap MaterialApp with FlutterAgentation.builder(debugOnly: false) so
+      // the in-app visual inspection toolbar stays active in release showcase builds.
+      builder: FlutterAgentation.builder(debugOnly: false),
       initialRoute: '/',
       onGenerateRoute: AppRouter.onGenerateRoute,
     );

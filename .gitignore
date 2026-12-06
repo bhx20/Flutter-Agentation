@@ -32,6 +32,14 @@ doc/api/
 
 # Tooling and specifications
 .agents/
+.firebase/
+.firebaserc
+firebase.json
+firebase-debug*.log
+.firebase/
+.firebaserc
+firebase.json
+firebase-debug*.log
 .flutter_agentation/
 .specify/
 specs/

@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:example/src/theme/app_dimensions.dart';
 
 import '../constants/app_strings.dart';
-import '../components/app_icons.dart';
-import '../components/native_link_wrapper.dart';
+import '../components/copy_pill.dart';
 import '../routes/app_router.dart';
 import '../services/pub_dev_service.dart';
 import '../theme/app_colors.dart';
@@ -64,115 +63,34 @@ class HeroSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMobile = Breakpoints.isMobile(context);
 
-    return ValueListenableBuilder<PubPackageData>(
-      valueListenable: PubDevService.instance.packageNotifier,
-      builder: (context, data, _) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Top quick CTA pill
-            Align(
-              alignment: isMobile ? Alignment.centerLeft : Alignment.centerRight,
-              child: _InstallPill(
-                url: data.homepageUrl,
-                onTap: onGetStarted,
-              ),
-            ),
-            isMobile ? AppDimensions.h20 : AppDimensions.h32,
-
-            // Display Headline
-            Text(
-              AppStrings.heroDisplay,
-              style: isMobile ? AppTypography.displayMobile : AppTypography.display,
-            ),
-            AppDimensions.h10,
-
-            // Subtitle / Description paragraph
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppDimensions.d720),
-              child: Text(
-                AppStrings.heroSubtitle,
-                style: isMobile ? AppTypography.body : AppTypography.lead,
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _InstallPill extends StatefulWidget {
-  const _InstallPill({this.url, this.onTap});
-
-  final String? url;
-  final VoidCallback? onTap;
-
-  @override
-  State<_InstallPill> createState() => _InstallPillState();
-}
-
-class _InstallPillState extends State<_InstallPill> {
-  final ValueNotifier<bool> _isHoveredNotifier = ValueNotifier<bool>(false);
-
-  @override
-  void dispose() {
-    _isHoveredNotifier.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final targetUrl = widget.url ?? AppStrings.defaultHomepageUrl;
-
-    return SelectionContainer.disabled(
-      child: NativeLinkWrapper(
-        url: targetUrl,
-        target: LinkTarget.blank,
-        onTap: widget.onTap,
-        hoverNotifier: _isHoveredNotifier,
-        child: Padding(
-          padding: AppInsets.v4,
-          child: ValueListenableBuilder<bool>(
-            valueListenable: _isHoveredNotifier,
-            builder: (context, isHovered, _) {
-              return Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 150),
-                      curve: Curves.easeOut,
-                      style: AppTypography.codeMedium.copyWith(
-                        color: isHovered
-                            ? AppColors.primaryButton
-                            : AppColors.textCodeDark,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      child: const Text(
-                        AppStrings.heroCtaGetStarted,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
-                  AppDimensions.w8,
-                  AnimatedSlide(
-                    duration: const Duration(milliseconds: 150),
-                    curve: Curves.easeOut,
-                    offset: isHovered ? const Offset(0.3, 0) : Offset.zero,
-                    child: AppIcons.arrowRight(
-                      size: AppDimensions.d13,
-                      color: isHovered
-                          ? AppColors.primaryButton
-                          : AppColors.textTertiary,
-                    ),
-                  ),
-                ],
-              );
-            },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Top quick install copy pill
+        Align(
+          alignment: isMobile ? Alignment.centerLeft : Alignment.centerRight,
+          child: const CopyPill(
+            command: AppStrings.installStep1CliCode,
           ),
         ),
-      ),
+        isMobile ? AppDimensions.h20 : AppDimensions.h32,
+
+        // Display Headline
+        Text(
+          AppStrings.heroDisplay,
+          style: isMobile ? AppTypography.displayMobile : AppTypography.display,
+        ),
+        AppDimensions.h10,
+
+        // Subtitle / Description paragraph
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppDimensions.d720),
+          child: Text(
+            AppStrings.heroSubtitle,
+            style: isMobile ? AppTypography.body : AppTypography.lead,
+          ),
+        ),
+      ],
     );
   }
 }
