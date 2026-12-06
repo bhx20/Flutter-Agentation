@@ -179,7 +179,7 @@ abstract final class AppTheme {
         cursorColor: AppColors.textPrimary,
         selectionHandleColor: AppColors.textPrimary,
       ),
-      fontFamily: 'JetBrains Mono',
+      fontFamily: AppTypography.fontSans,
       colorScheme: const ColorScheme.light(
         primary: AppColors.primaryButton,
         onPrimary: AppColors.textWhite,
@@ -204,8 +204,8 @@ abstract final class AppTheme {
         labelMedium: AppTypography.badge,
         labelSmall: AppTypography.caption,
       ).apply(
-        fontFamily: 'JetBrains Mono',
-        fontFamilyFallback: AppTypography.fontMonoFallback,
+        fontFamily: AppTypography.fontSans,
+        fontFamilyFallback: AppTypography.fontSansFallback,
       ),
       scrollbarTheme: ScrollbarThemeData(
         thumbVisibility: const WidgetStatePropertyAll(true),

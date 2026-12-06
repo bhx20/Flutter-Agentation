@@ -2,8 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_insets.dart';
+import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 import 'browser_window_frame.dart';
 
@@ -56,31 +59,31 @@ class SmartIdentificationDemo extends StatefulWidget {
 class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
     with SingleTickerProviderStateMixin {
   static const double _designWidth = 590.0;
-  static const double _stageHeight = 322.0;
+  static const double _stageHeight = 338.0;
 
   static const List<_SidStepSpec> _steps = [
     _SidStepSpec(
       target: _SidTarget.openToBtn,
-      cursorPos: Offset(58.0, 286.0),
-      highlightRect: Rect.fromLTWH(20.0, 272.0, 76.0, 28.0),
+      cursorPos: Offset(68.0, 304.0),
+      highlightRect: Rect.fromLTWH(20.0, 290.0, 96.0, 28.0),
       highlightRadius: 14.0,
-      badgeLabel: 'ElevatedButton "Open to"',
+      badgeLabel: 'ElevatedButton "View GitHub"',
       caption: 'Buttons are named by their child Text label or Semantics.',
       badgeAbove: true,
     ),
     _SidStepSpec(
       target: _SidTarget.ctaLink,
-      cursorPos: Offset(78.0, 234.0),
-      highlightRect: Rect.fromLTWH(18.0, 224.0, 128.0, 18.0),
+      cursorPos: Offset(164.0, 269.0),
+      highlightRect: Rect.fromLTWH(76.0, 260.0, 178.0, 18.0),
       highlightRadius: 3.0,
-      badgeLabel: 'InkWell#profile_cta_link',
+      badgeLabel: 'InkWell#featured_project_link',
       caption: 'Explicit AgentationTarget IDs take highest priority.',
       badgeAbove: true,
     ),
     _SidStepSpec(
       target: _SidTarget.nameHeading,
-      cursorPos: Offset(76.0, 143.0),
-      highlightRect: Rect.fromLTWH(18.0, 131.0, 130.0, 22.0),
+      cursorPos: Offset(76.0, 197.0),
+      highlightRect: Rect.fromLTWH(18.0, 185.0, 130.0, 22.0),
       highlightRadius: 3.0,
       badgeLabel: 'Text "Sanket Kalathiya"',
       caption: 'Text widgets are identified by their displayed content.',
@@ -88,9 +91,9 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
     ),
     _SidStepSpec(
       target: _SidTarget.avatar,
-      cursorPos: Offset(58.0, 82.0),
-      highlightRect: Rect.fromLTWH(20.0, 44.0, 78.0, 78.0),
-      highlightRadius: 39.0,
+      cursorPos: Offset(68.0, 130.0),
+      highlightRect: Rect.fromLTWH(20.0, 82.0, 96.0, 96.0),
+      highlightRadius: 48.0,
       badgeLabel: 'Image[semantic="sanket_avatar"]',
       caption: 'Images and avatars use Semantics labels, asset paths, or Keys.',
       badgeAbove: true,
@@ -106,8 +109,8 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
     ),
     _SidStepSpec(
       target: _SidTarget.banner,
-      cursorPos: Offset(280.0, 46.0),
-      highlightRect: Rect.fromLTWH(0.0, 0.0, 590.0, 96.0),
+      cursorPos: Offset(280.0, 70.0),
+      highlightRect: Rect.fromLTWH(0.0, 0.0, 590.0, 148.0),
       highlightRadius: 0.0,
       badgeLabel: 'Container[cover_banner]',
       caption: 'Containers use developer Keys or parent widget class names.',
@@ -173,9 +176,9 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
           children: [
             SelectionContainer.disabled(
               child: BrowserWindowFrame(
-                url: 'localhost:3000/in/sanket-kalathiya',
-                margin: EdgeInsets.zero,
-                bodyPadding: EdgeInsets.zero,
+                url: AppStrings.demoProfileUrl,
+                margin: AppInsets.none,
+                bodyPadding: AppInsets.none,
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     return FittedBox(
@@ -201,11 +204,11 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
                                     decoration: BoxDecoration(
                                       color: AppColors.accentBlue
                                           .withValues(alpha: 0.05),
-                                      borderRadius: BorderRadius.circular(
+                                      borderRadius: AppRadii.circular(
                                         activeSpec.highlightRadius,
                                       ),
                                       border: Border.all(
-                                        color: const Color(0xFF3B82F6),
+                                        color: AppColors.demoBrightBlue,
                                         width: 2.0,
                                       ),
                                     ),
@@ -247,10 +250,8 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
                 width: double.infinity,
                 child: Text(
                   frame.caption,
-                  style: const TextStyle(
+                  style: AppTypography.bodySmallTertiary.copyWith(
                     fontSize: 12.5,
-                    height: 1.45,
-                    color: AppColors.textTertiary,
                   ),
                 ),
               ),
@@ -278,13 +279,13 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
       top: top,
       child: IgnorePointer(
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 9.0, vertical: 4.5),
+          padding: AppInsets.h9v4,
           decoration: BoxDecoration(
-            color: const Color(0xFF141416),
-            borderRadius: BorderRadius.circular(6.0),
+            color: AppColors.demoDarkCard,
+            borderRadius: AppRadii.rounded6,
             boxShadow: const [
               BoxShadow(
-                color: Color(0x38000000),
+                color: AppColors.black22,
                 blurRadius: 8.0,
                 offset: Offset(0, 2),
               ),
@@ -292,12 +293,10 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
           ),
           child: Text(
             spec.badgeLabel,
-            style: const TextStyle(
-              fontFamily: AppTypography.fontInter,
-              fontFamilyFallback: AppTypography.fontInterFallback,
+            style: AppTypography.demoMiniSans.copyWith(
               fontSize: 10.5,
               fontWeight: FontWeight.w500,
-              color: Colors.white,
+              color: AppColors.white,
               letterSpacing: -0.1,
             ),
           ),
@@ -307,19 +306,25 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
   }
 
   Widget _buildProfilePage() {
-    const Color linkedinBlue = Color(0xFF0A66C2);
+    const Color linkedinBlue = AppColors.demoLinkedinBlue;
 
     return Container(
-      color: Colors.white,
+      color: AppColors.white,
       child: Stack(
         children: [
-          // Top misty mountain + glowing green sun banner
-          const Positioned(
+          // Top cover image from assets (4:1 banner framing so white fade meets card cleanly)
+          Positioned(
             left: 0.0,
             right: 0.0,
             top: 0.0,
-            height: 96.0,
-            child: CustomPaint(painter: _MountainSunriseBannerPainter()),
+            height: 148.0,
+            child: Image.asset(
+              'assets/cover image.png',
+              fit: BoxFit.cover,
+              alignment: const Alignment(0.0, 0.30),
+              filterQuality: FilterQuality.high,
+              isAntiAlias: true,
+            ),
           ),
 
           // Top-right banner edit circle button
@@ -330,11 +335,11 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
             height: 26.0,
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.92),
+                color: AppColors.white.withValues(alpha: 0.92),
                 shape: BoxShape.circle,
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x14000000),
+                    color: AppColors.black08,
                     blurRadius: 4.0,
                     offset: Offset(0, 1),
                   ),
@@ -342,33 +347,36 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
               ),
               child: const Icon(
                 Icons.edit_outlined,
-                size: 13.0,
-                color: Color(0xFF334155),
+                size: AppDimensions.d13,
+                color: AppColors.textCodeDark,
               ),
             ),
           ),
 
-          // Avatar overlapping banner
+          // Avatar overlapping banner with clean crisp white LinkedIn border
           Positioned(
             left: 20.0,
-            top: 44.0,
-            width: 78.0,
-            height: 78.0,
+            top: 82.0,
+            width: 96.0,
+            height: 96.0,
             child: Container(
-              padding: const EdgeInsets.all(3.0),
+              padding: AppInsets.all4,
               decoration: const BoxDecoration(
-                color: Colors.white,
+                color: AppColors.white,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0x14000000),
-                    blurRadius: 6.0,
-                    offset: Offset(0, 2),
-                  ),
-                ],
               ),
-              child: const ClipOval(
-                child: CustomPaint(painter: _ProfileAvatarPainter()),
+              child: ClipOval(
+                child: Transform.scale(
+                  scale: 1.15,
+                  alignment: const Alignment(0.0, -0.25),
+                  child: Image.asset(
+                    'assets/profile.png',
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0.0, -0.25),
+                    filterQuality: FilterQuality.high,
+                    isAntiAlias: true,
+                  ),
+                ),
               ),
             ),
           ),
@@ -376,42 +384,43 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
           // Right profile edit icon below banner
           const Positioned(
             right: 22.0,
-            top: 108.0,
+            top: 162.0,
             child: Icon(
               Icons.edit_outlined,
-              size: 15.0,
-              color: Color(0xFF475569),
+              size: AppDimensions.d15,
+              color: AppColors.textSecondary,
             ),
           ),
 
           // Name + Verified badge + Pronouns
-          const Positioned(
+          Positioned(
             left: 20.0,
-            top: 132.0,
+            top: 186.0,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  'Sanket Kalathiya',
-                  style: TextStyle(
+                  AppStrings.demoProfileName,
+                  style: AppTypography.cardTitle.copyWith(
                     fontSize: 16.0,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF191919),
+                    color: AppColors.demoDarkCharcoal,
                     height: 1.25,
+                    letterSpacing: 0,
                   ),
                 ),
-                SizedBox(width: 6.0),
-                Icon(
+                AppDimensions.w6,
+                const Icon(
                   Icons.verified_user_outlined,
-                  size: 14.0,
-                  color: Color(0xFF4B5563),
+                  size: AppDimensions.d14,
+                  color: AppColors.demoGray600,
                 ),
-                SizedBox(width: 5.0),
+                AppDimensions.w5,
                 Text(
-                  'He/Him',
-                  style: TextStyle(
+                  AppStrings.demoProfilePronouns,
+                  style: AppTypography.microTertiary.copyWith(
                     fontSize: 11.0,
-                    color: Color(0xFF666666),
+                    color: AppColors.demoGray500,
                   ),
                 ),
               ],
@@ -419,63 +428,43 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
           ),
 
           // Headline (3 crisp lines matching screenshot)
-          const Positioned(
+          Positioned(
             left: 20.0,
             right: 20.0,
-            top: 157.0,
+            top: 211.0,
             child: Text(
-              'Software Engineer & Architecture Specialist | 7+ Years Turning\n'
-              'Complex Problems into Scalable Systems | AI Engineering •\n'
-              'Intelligent Products | Performance & Open Source Builder',
-              style: TextStyle(
+              AppStrings.demoProfileHeadline,
+              style: AppTypography.demoMiniSans.copyWith(
                 fontSize: 10.5,
                 height: 1.38,
-                color: Color(0xFF1F2937),
+                color: AppColors.demoGray800,
               ),
             ),
           ),
 
-          // Location · Contact info
-          const Positioned(
+          // Featured open-source project link
+          Positioned(
             left: 20.0,
-            top: 206.0,
+            top: 262.0,
             child: Row(
               children: [
                 Text(
-                  'Gujarat, India  ·  ',
-                  style: TextStyle(
+                  AppStrings.demoProfileBuilding,
+                  style: AppTypography.microTertiary.copyWith(
                     fontSize: 10.5,
-                    color: Color(0xFF666666),
+                    color: AppColors.slateMuted,
                   ),
                 ),
                 Text(
-                  'Contact info',
-                  style: TextStyle(
+                  AppStrings.demoProfileProject,
+                  style: AppTypography.microTertiary.copyWith(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w600,
                     color: linkedinBlue,
                   ),
                 ),
-              ],
-            ),
-          ),
-
-          // Learn more about me ↗
-          const Positioned(
-            left: 20.0,
-            top: 226.0,
-            child: Row(
-              children: [
-                Text(
-                  'Learn more about me',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: linkedinBlue,
-                  ),
-                ),
-                SizedBox(width: 4.0),
-                Icon(
+                AppDimensions.w4,
+                const Icon(
                   Icons.open_in_new_rounded,
                   size: 11.5,
                   color: linkedinBlue,
@@ -484,114 +473,68 @@ class _SmartIdentificationDemoState extends State<SmartIdentificationDemo>
             ),
           ),
 
-          // Followers · Connections
-          const Positioned(
-            left: 20.0,
-            top: 247.0,
-            child: Row(
-              children: [
-                Text(
-                  '2,985 followers',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: linkedinBlue,
-                  ),
-                ),
-                Text(
-                  '  ·  ',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF666666)),
-                ),
-                Text(
-                  '500+ connections',
-                  style: TextStyle(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    color: linkedinBlue,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
           // Action buttons row
           Positioned(
             left: 20.0,
-            top: 272.0,
+            top: 290.0,
             child: Row(
               children: [
                 Container(
-                  width: 76.0,
+                  width: 96.0,
                   height: 28.0,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: linkedinBlue,
-                    borderRadius: BorderRadius.circular(14.0),
+                    borderRadius: AppRadii.rounded14,
                   ),
-                  child: const Text(
-                    'Open to',
-                    style: TextStyle(
+                  child: Text(
+                    AppStrings.demoProfileActionGithub,
+                    style: AppTypography.buttonSmall.copyWith(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white,
+                      color: AppColors.white,
                     ),
                   ),
                 ),
-                const SizedBox(width: 8.0),
+                AppDimensions.w8,
                 Container(
                   height: 28.0,
-                  padding: const EdgeInsets.symmetric(horizontal: 13.0),
+                  padding: AppInsets.h13,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(14.0),
+                    color: AppColors.white,
+                    borderRadius: AppRadii.rounded14,
                     border: Border.all(color: linkedinBlue, width: 1.2),
                   ),
-                  child: const Text(
-                    'Add section',
-                    style: TextStyle(
+                  child: Text(
+                    AppStrings.demoProfileActionDocs,
+                    style: AppTypography.buttonSmall.copyWith(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
                       color: linkedinBlue,
                     ),
                   ),
                 ),
-                const SizedBox(width: 8.0),
+                AppDimensions.w8,
                 Container(
                   height: 28.0,
-                  padding: const EdgeInsets.symmetric(horizontal: 13.0),
+                  padding: AppInsets.h13,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(14.0),
-                    border: Border.all(color: linkedinBlue, width: 1.2),
-                  ),
-                  child: const Text(
-                    'Enhance profile',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w600,
-                      color: linkedinBlue,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8.0),
-                Container(
-                  width: 28.0,
-                  height: 28.0,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
+                    color: AppColors.white,
+                    borderRadius: AppRadii.rounded14,
                     border: Border.all(
-                      color: const Color(0xFF4B5563),
+                      color: AppColors.borderMedium,
                       width: 1.1,
                     ),
                   ),
-                  child: const Icon(
-                    Icons.more_horiz,
-                    size: 14.0,
-                    color: Color(0xFF374151),
+                  child: Text(
+                    AppStrings.demoProfileActionCopy,
+                    style: AppTypography.buttonSmall.copyWith(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.slateText,
+                    ),
                   ),
                 ),
               ],
@@ -607,175 +550,12 @@ class _CrosshairCursorPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.black
+      ..color = AppColors.black
       ..strokeWidth = 1.25;
     final cx = size.width / 2.0;
     final cy = size.height / 2.0;
     canvas.drawLine(Offset(cx, 0.0), Offset(cx, size.height), paint);
     canvas.drawLine(Offset(0.0, cy), Offset(size.width, cy), paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _MountainSunriseBannerPainter extends CustomPainter {
-  const _MountainSunriseBannerPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    // Sky gradient
-    final skyPaint = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0xFFEDF5FC), Color(0xFFDAE9F6)],
-      ).createShader(Rect.fromLTWH(0, 0, w, h));
-    canvas.drawRect(Rect.fromLTWH(0, 0, w, h), skyPaint);
-
-    // Glowing pastel green sunrise dome in upper center
-    final sunCenter = Offset(w * 0.50, h * 0.62);
-    final sunPaint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          const Color(0xFF6EE77B),
-          const Color(0xFFA7F3AC).withValues(alpha: 0.72),
-          const Color(0xFFDAE9F6).withValues(alpha: 0.0),
-        ],
-        stops: const [0.25, 0.72, 1.0],
-      ).createShader(Rect.fromCircle(center: sunCenter, radius: 66.0));
-    canvas.drawCircle(sunCenter, 66.0, sunPaint);
-
-    // Distant mountain layer
-    final backMountain = Path()
-      ..moveTo(0, h * 0.72)
-      ..lineTo(w * 0.16, h * 0.56)
-      ..lineTo(w * 0.34, h * 0.68)
-      ..lineTo(w * 0.50, h * 0.48)
-      ..lineTo(w * 0.66, h * 0.66)
-      ..lineTo(w * 0.84, h * 0.52)
-      ..lineTo(w, h * 0.64)
-      ..lineTo(w, h)
-      ..lineTo(0, h)
-      ..close();
-    canvas.drawPath(
-      backMountain,
-      Paint()..color = const Color(0xFFBDD4EA).withValues(alpha: 0.75),
-    );
-
-    // Foreground ridge layer
-    final frontMountain = Path()
-      ..moveTo(0, h * 0.84)
-      ..quadraticBezierTo(w * 0.22, h * 0.62, w * 0.44, h * 0.82)
-      ..quadraticBezierTo(w * 0.72, h * 0.65, w, h * 0.80)
-      ..lineTo(w, h)
-      ..lineTo(0, h)
-      ..close();
-    canvas.drawPath(
-      frontMountain,
-      Paint()..color = const Color(0xFFE4EFF9),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _ProfileAvatarPainter extends CustomPainter {
-  const _ProfileAvatarPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    // Warm indoor wall backdrop
-    canvas.drawRect(
-      Rect.fromLTWH(0, 0, w, h),
-      Paint()..color = const Color(0xFFE9DFD3),
-    );
-
-    // Soft plant accent on bottom-left
-    canvas.drawCircle(
-      Offset(w * 0.12, h * 0.76),
-      w * 0.18,
-      Paint()..color = const Color(0xFF6B7F46).withValues(alpha: 0.45),
-    );
-
-    // Dark navy polo shirt shoulders
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.50, h * 0.94),
-        width: w * 0.76,
-        height: h * 0.48,
-      ),
-      Paint()..color = const Color(0xFF1F2937),
-    );
-
-    // Neck
-    canvas.drawRect(
-      Rect.fromCenter(
-        center: Offset(w * 0.50, h * 0.68),
-        width: w * 0.22,
-        height: h * 0.18,
-      ),
-      Paint()..color = const Color(0xFFD99B6C),
-    );
-
-    // Face
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.50, h * 0.47),
-        width: w * 0.42,
-        height: h * 0.48,
-      ),
-      Paint()..color = const Color(0xFFE2A87C),
-    );
-
-    // Beard & mustache contour
-    final beard = Path()
-      ..moveTo(w * 0.30, h * 0.50)
-      ..quadraticBezierTo(w * 0.32, h * 0.72, w * 0.50, h * 0.73)
-      ..quadraticBezierTo(w * 0.68, h * 0.72, w * 0.70, h * 0.50)
-      ..quadraticBezierTo(w * 0.63, h * 0.62, w * 0.50, h * 0.63)
-      ..quadraticBezierTo(w * 0.37, h * 0.62, w * 0.30, h * 0.50)
-      ..close();
-    canvas.drawPath(beard, Paint()..color = const Color(0xFF1E1B18));
-
-    // Short dark textured hair
-    final hair = Path()
-      ..moveTo(w * 0.28, h * 0.44)
-      ..quadraticBezierTo(w * 0.28, h * 0.20, w * 0.50, h * 0.20)
-      ..quadraticBezierTo(w * 0.72, h * 0.20, w * 0.72, h * 0.44)
-      ..quadraticBezierTo(w * 0.62, h * 0.33, w * 0.50, h * 0.34)
-      ..quadraticBezierTo(w * 0.37, h * 0.34, w * 0.28, h * 0.44)
-      ..close();
-    canvas.drawPath(hair, Paint()..color = const Color(0xFF181615));
-
-    // Eyes & smile
-    final eyePaint = Paint()..color = const Color(0xFF181615);
-    canvas.drawCircle(Offset(w * 0.42, h * 0.46), w * 0.024, eyePaint);
-    canvas.drawCircle(Offset(w * 0.58, h * 0.46), w * 0.024, eyePaint);
-
-    final smilePaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      Rect.fromCenter(
-        center: Offset(w * 0.50, h * 0.57),
-        width: w * 0.14,
-        height: h * 0.06,
-      ),
-      0.15,
-      math.pi - 0.3,
-      false,
-      smilePaint,
-    );
   }
 
   @override

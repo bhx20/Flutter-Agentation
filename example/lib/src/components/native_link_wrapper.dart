@@ -1,9 +1,8 @@
-import 'dart:js_interop';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-// ignore: depend_on_referenced_packages
-import 'package:web/web.dart' as web;
+
+import 'native_link_wrapper_stub.dart'
+    if (dart.library.js_interop) 'native_link_wrapper_web.dart' as platform;
 
 enum LinkTarget { blank, self }
 
@@ -29,73 +28,20 @@ class NativeLinkWrapper extends StatelessWidget {
   Widget build(BuildContext context) {
     if (url.isEmpty) return child;
 
-    Widget content = child;
-
     final isBlank = target == LinkTarget.blank;
-
-    if (kIsWeb) {
-      content = Stack(
-        fit: StackFit.passthrough,
-        children: [
-          child,
-          Positioned.fill(
-            child: HtmlElementView.fromTagName(
-              key: ValueKey('native-link-$url-$target'),
-              tagName: 'a',
-              hitTestBehavior: PlatformViewHitTestBehavior.opaque,
-              onElementCreated: (Object element) {
-                try {
-                  final anchor = element as web.HTMLAnchorElement;
-                  anchor.href = url;
-                  if (isBlank) {
-                    anchor.target = '_blank';
-                    anchor.rel = 'noopener noreferrer';
-                  } else {
-                    anchor.target = '_self';
-                  }
-                  anchor.style
-                    ..display = 'block'
-                    ..width = '100%'
-                    ..height = '100%'
-                    ..cursor = 'pointer'
-                    ..opacity = '0';
-
-                  anchor.addEventListener(
-                    'click',
-                    (web.MouseEvent event) {
-                      if (!isBlank) {
-                        event.preventDefault();
-                      }
-                      onTap?.call();
-                    }.toJS,
-                  );
-
-                  anchor.addEventListener(
-                    'mouseenter',
-                    (web.MouseEvent event) {
-                      hoverNotifier?.value = true;
-                    }.toJS,
-                  );
-
-                  anchor.addEventListener(
-                    'mouseleave',
-                    (web.MouseEvent event) {
-                      hoverNotifier?.value = false;
-                    }.toJS,
-                  );
-                } catch (_) {}
-              },
-            ),
-          ),
-        ],
-      );
-    } else {
-      content = GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: child,
-      );
-    }
+    final Widget content = kIsWeb
+        ? platform.buildPlatformLink(
+            url: url,
+            isBlank: isBlank,
+            onTap: onTap,
+            hoverNotifier: hoverNotifier,
+            child: child,
+          )
+        : GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: child,
+          );
 
     Widget result = MouseRegion(
       cursor: SystemMouseCursors.click,

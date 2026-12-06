@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:http/http.dart' as http;
+
+import '../constants/app_strings.dart';
 
 /// Minimal HTTP client interface decoupling network operations from external packages.
 abstract class SimpleHttpClient {
@@ -16,13 +19,18 @@ class SimpleHttpResponse {
   final Map<String, String> headers;
 }
 
-/// Default no-op / fallback HTTP client when external network libraries are excluded.
+/// Default HTTP client using `package:http` across Web, Desktop, and Mobile.
 class DefaultSimpleHttpClient implements SimpleHttpClient {
   const DefaultSimpleHttpClient();
 
   @override
   Future<SimpleHttpResponse> get(Uri uri, {Map<String, String>? headers}) async {
-    return const SimpleHttpResponse(503, 'Network client disabled');
+    final response = await http.get(uri, headers: headers);
+    return SimpleHttpResponse(
+      response.statusCode,
+      response.body,
+      headers: response.headers,
+    );
   }
 
   @override
@@ -79,6 +87,11 @@ class PubPackageData {
     required this.flutterConstraint,
     required this.versions,
     required this.releases,
+    this.versionDates = const {},
+    this.topics = const [],
+    this.dependencies = const {},
+    this.executables = const {},
+    this.scoreTags = const [],
     this.isLoading = false,
     this.error,
   });
@@ -100,11 +113,15 @@ class PubPackageData {
   final String flutterConstraint;
   final List<String> versions;
   final List<PackageRelease> releases;
+  final Map<String, DateTime> versionDates;
+  final List<String> topics;
+  final Map<String, String> dependencies;
+  final Map<String, String> executables;
+  final List<String> scoreTags;
   final bool isLoading;
   final String? error;
 
-  /// Default baseline initialized with verified pub.dev package snapshot and real changelog.
-  /// Guarantees instant rendering and fallback if network or browser CORS limits live calls.
+  /// Initial empty baseline prior to fetching live pub.dev package & changelog data.
   static final PubPackageData initial = PubPackageData(
     name: 'flutter_agentation',
     version: '1.0.0',
@@ -123,86 +140,14 @@ class PubPackageData {
     dartConstraint: '^3.12.2',
     flutterConstraint: '>=3.16.0',
     versions: const ['1.0.0', '0.1.0'],
-    releases: const [
-      PackageRelease(
-        version: 'v1.0.0',
-        date: 'November 2026',
-        badge: 'Latest Release',
-        description:
-            'First official stable release of Flutter Agentation with production MCP daemon and full multi-platform engine.',
-        changes: [
-          PackageChange(
-            isAdded: true,
-            title: 'Model Context Protocol (MCP) Server Daemon',
-            description:
-                'Built-in MCP engine supporting stdio and HTTP/SSE transport on localhost:4747. Exposes visual feedback pins, widget attributes, and status resolver tools to AI coding agents.',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Spec-Kit Native Slash Commands',
-            description:
-                'Promptless workflow registering /flutter-agentation-check-mcp and /flutter-agentation-review-feedback directly for Cursor and AI agent environments.',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Visual Wireframing & Layout Mode',
-            description:
-                'Realistic skeleton wireframe components and interactive counter-question dialogs for clarifying UI intent.',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Deep Widget Inspection',
-            description:
-                'Resolves exact RenderBox bounds, ancestor breadcrumbs, and exact Dart source line mapping for immediate grep and code patching.',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Draft Annotation Protection',
-            description:
-                'Prevents unsent feedback from leaking to AI agents when Auto-Send is disabled.',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Cross-Platform Runtime Support',
-            description:
-                'Complete support across Flutter Web, macOS, Windows, Linux, iOS, and Android (with ADB reverse port forwarding).',
-          ),
-        ],
-      ),
-      PackageRelease(
-        version: 'v0.1.0',
-        date: 'November 2026',
-        badge: 'Initial Release',
-        description:
-            'Initial public release introducing visual UI feedback overlay, morphing toolbar, and real-time webhook engine.',
-        changes: [
-          PackageChange(
-            isAdded: true,
-            title: 'Visual UI Inspection Engine',
-            description:
-                'Click or hover any widget to inspect bounding boxes, exact source file, line number, and widget hierarchy.',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Floating Annotation Toolbar',
-            description:
-                'Morphing pill toolbar with Inspection, Drawing/Sketching, Wireframe Placement, Layout Rearrange, and Settings panels.',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Auto-Send & Draft Control',
-            description:
-                'Support for both instant streaming (Auto-Send ON) and manual batch submission (Auto-Send OFF with toolbar Send button and badge counter).',
-          ),
-          PackageChange(
-            isAdded: true,
-            title: 'Webhook & Export Integrations',
-            description:
-                'Real-time webhook dispatching and clipboard exports (Markdown, JSON, HTML).',
-          ),
-        ],
-      ),
-    ],
+    releases: const [],
+    versionDates: {
+      '1.0.0': DateTime.parse('2026-11-02T15:12:26.912328Z'),
+    },
+    topics: const ['flutter', 'devtools', 'ui-feedback', 'mcp', 'ai-agents'],
+    dependencies: const {'flutter': 'sdk', 'http': '^1.2.0'},
+    executables: const {'mcp': 'mcp', 'setupmcp': 'setupmcp'},
+    scoreTags: const ['is:dart3-compatible', 'is:wasm-ready', 'license:mit'],
     isLoading: false,
     error: null,
   );
@@ -225,6 +170,11 @@ class PubPackageData {
     String? flutterConstraint,
     List<String>? versions,
     List<PackageRelease>? releases,
+    Map<String, DateTime>? versionDates,
+    List<String>? topics,
+    Map<String, String>? dependencies,
+    Map<String, String>? executables,
+    List<String>? scoreTags,
     bool? isLoading,
     String? error,
   }) {
@@ -246,6 +196,11 @@ class PubPackageData {
       flutterConstraint: flutterConstraint ?? this.flutterConstraint,
       versions: versions ?? this.versions,
       releases: releases ?? this.releases,
+      versionDates: versionDates ?? this.versionDates,
+      topics: topics ?? this.topics,
+      dependencies: dependencies ?? this.dependencies,
+      executables: executables ?? this.executables,
+      scoreTags: scoreTags ?? this.scoreTags,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
     );
@@ -303,6 +258,11 @@ class PubDevService {
       String dartConstraint = current.dartConstraint;
       String flutterConstraint = current.flutterConstraint;
       List<String> versions = List.from(current.versions);
+      final Map<String, DateTime> versionDates =
+          Map<String, DateTime>.from(current.versionDates);
+      List<String> topics = List.from(current.topics);
+      Map<String, String> dependencies = Map.from(current.dependencies);
+      Map<String, String> executables = Map.from(current.executables);
 
       if (pkgResponse.statusCode == 200) {
         final Map<String, dynamic> pkgJson =
@@ -332,15 +292,49 @@ class PubDevService {
               flutterConstraint =
                   (env['flutter'] as String?) ?? flutterConstraint;
             }
+
+            final rawTopics = pubspec['topics'] as List<dynamic>?;
+            if (rawTopics != null && rawTopics.isNotEmpty) {
+              topics = rawTopics.map((e) => e.toString()).toList();
+            }
+
+            final rawDeps = pubspec['dependencies'] as Map<String, dynamic>?;
+            if (rawDeps != null && rawDeps.isNotEmpty) {
+              dependencies = rawDeps.map((k, v) {
+                if (v is Map && v.containsKey('sdk')) {
+                  return MapEntry(k, 'sdk (${v['sdk']})');
+                }
+                return MapEntry(k, v?.toString() ?? 'any');
+              });
+            }
+
+            final rawExecs = pubspec['executables'] as Map<String, dynamic>?;
+            if (rawExecs != null && rawExecs.isNotEmpty) {
+              executables = rawExecs.map(
+                (k, v) => MapEntry(k, v?.toString() ?? k),
+              );
+            }
           }
         }
 
         final rawVersions = pkgJson['versions'] as List<dynamic>?;
         if (rawVersions != null && rawVersions.isNotEmpty) {
-          versions = rawVersions
-              .map((v) => (v as Map<String, dynamic>)['version'] as String?)
-              .whereType<String>()
-              .toList();
+          final parsedVersions = <String>[];
+          for (final entry in rawVersions) {
+            final map = entry as Map<String, dynamic>;
+            final v = map['version'] as String?;
+            if (v != null && v.isNotEmpty) {
+              parsedVersions.add(v);
+              final pubStr = map['published'] as String?;
+              final dt = pubStr == null ? null : DateTime.tryParse(pubStr);
+              if (dt != null) {
+                versionDates[v] = dt;
+              }
+            }
+          }
+          if (parsedVersions.isNotEmpty) {
+            versions = parsedVersions;
+          }
         }
       }
 
@@ -358,6 +352,7 @@ class PubDevService {
       List<String> platforms = List.from(current.platforms);
       bool isWasmReady = current.isWasmReady;
       String publisherId = current.publisherId;
+      List<String> scoreTags = List.from(current.scoreTags);
 
       if (scoreResponse.statusCode == 200) {
         final Map<String, dynamic> scoreJson =
@@ -374,6 +369,9 @@ class PubDevService {
                 ?.map((t) => t.toString())
                 .toList() ??
             [];
+        if (tags.isNotEmpty) {
+          scoreTags = tags;
+        }
 
         final foundPlatforms = tags
             .where((t) => t.startsWith('platform:'))
@@ -411,23 +409,25 @@ class PubDevService {
         // Publisher endpoint is optional
       }
 
-      // 4. Fetch dynamic CHANGELOG.md from repository (recommended approach per pub.dev API spec)
-      List<PackageRelease> releases = List.from(current.releases);
+      // 4. Fetch dynamic CHANGELOG.md resolved from pub.dev repository metadata
+      List<PackageRelease> releases = const [];
+      String? changelogError;
       try {
-        final changelogUri = Uri.parse(changelogRawUrl);
+        final changelogUri = _resolveChangelogUri(repositoryUrl);
         final changelogResponse = await httpClient.get(changelogUri);
         if (changelogResponse.statusCode == 200 &&
             changelogResponse.body.isNotEmpty) {
-          final parsed = parseChangelogMarkdown(
+          releases = parseChangelogMarkdown(
             changelogResponse.body,
             latestPublishedDate: publishedDate,
+            versionDates: versionDates,
           );
-          if (parsed.isNotEmpty) {
-            releases = parsed;
-          }
+        } else {
+          changelogError =
+              'Failed to load changelog (HTTP ${changelogResponse.statusCode})';
         }
-      } catch (_) {
-        // Fallback to verified baseline releases
+      } catch (e) {
+        changelogError = e.toString();
       }
 
       // Update state with newly fetched dynamic metrics and changelog
@@ -449,8 +449,13 @@ class PubDevService {
         flutterConstraint: flutterConstraint,
         versions: versions,
         releases: releases,
+        versionDates: versionDates,
+        topics: topics,
+        dependencies: dependencies,
+        executables: executables,
+        scoreTags: scoreTags,
         isLoading: false,
-        error: null,
+        error: changelogError,
       );
     } catch (e) {
       if (kDebugMode) {
@@ -467,10 +472,24 @@ class PubDevService {
     }
   }
 
+  static Uri _resolveChangelogUri(String repositoryUrl) {
+    final ghMatch = RegExp(r'^https?://github\.com/([^/]+)/([^/#?]+)')
+        .firstMatch(repositoryUrl.trim());
+    if (ghMatch != null) {
+      final owner = ghMatch.group(1)!;
+      final repo = ghMatch.group(2)!.replaceAll(RegExp(r'\.git$'), '');
+      return Uri.parse(
+        'https://raw.githubusercontent.com/$owner/$repo/main/CHANGELOG.md',
+      );
+    }
+    return Uri.parse(changelogRawUrl);
+  }
+
   /// Parses Markdown CHANGELOG format into structured [PackageRelease] items.
   static List<PackageRelease> parseChangelogMarkdown(
     String markdown, {
     DateTime? latestPublishedDate,
+    Map<String, DateTime> versionDates = const {},
   }) {
     final releases = <PackageRelease>[];
     final lines = markdown.split('\n');
@@ -480,20 +499,25 @@ class PubDevService {
     void commitRelease() {
       if (currentVersion.isNotEmpty) {
         final isLatest = releases.isEmpty;
-        final releaseDate = isLatest && latestPublishedDate != null
-            ? '${_monthName(latestPublishedDate.month)} ${latestPublishedDate.year}'
-            : 'November 2026';
+        final normalizedVersion = currentVersion.startsWith('v')
+            ? currentVersion.substring(1)
+            : currentVersion;
+        final matchedDate = versionDates[normalizedVersion] ??
+            (isLatest ? latestPublishedDate : null);
+        final releaseDate = matchedDate != null
+            ? '${_monthName(matchedDate.month)} ${matchedDate.day}, ${matchedDate.year}'
+            : '';
 
         releases.add(
           PackageRelease(
-            version: currentVersion.startsWith('v')
-                ? currentVersion
-                : 'v$currentVersion',
+            version: normalizedVersion,
             date: releaseDate,
-            badge: isLatest ? 'Latest Release' : 'Release',
+            badge: isLatest
+                ? AppStrings.changelogBadgeLatest
+                : AppStrings.changelogBadgeRelease,
             description: currentChanges.isNotEmpty
                 ? currentChanges.first.title
-                : 'Release $currentVersion',
+                : '${AppStrings.changelogBadgeRelease} $normalizedVersion',
             changes: List.from(currentChanges),
           ),
         );

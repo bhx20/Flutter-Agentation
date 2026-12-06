@@ -70,7 +70,7 @@ class _TryItSectionState extends State<TryItSection> {
               onTap: () {
                 ScaffoldMessenger.maybeOf(context)?.showSnackBar(
                   const SnackBar(
-                    content: Text('Primary action clicked! Try annotating this button.'),
+                    content: Text(AppStrings.tryItPrimaryClicked),
                     duration: Duration(seconds: 2),
                   ),
                 );
@@ -82,7 +82,7 @@ class _TryItSectionState extends State<TryItSection> {
               onTap: () {
                 ScaffoldMessenger.maybeOf(context)?.showSnackBar(
                   const SnackBar(
-                    content: Text('Secondary action clicked! Try annotating this button.'),
+                    content: Text(AppStrings.tryItSecondaryClicked),
                     duration: Duration(seconds: 2),
                   ),
                 );
@@ -110,7 +110,7 @@ class _TryItSectionState extends State<TryItSection> {
             style: AppTypography.bodyMedium,
             decoration: InputDecoration(
               isDense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              contentPadding: AppInsets.h14v12,
               filled: true,
               fillColor: AppColors.cardBackground,
               hintText: AppStrings.tryItInputHint,
@@ -190,7 +190,7 @@ class _TryItSectionState extends State<TryItSection> {
               WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3.0),
+                  padding: AppInsets.h3,
                   child: AgentationIcons.pause(
                     size: 13.0,
                     color: AppColors.textPrimary,
@@ -220,7 +220,7 @@ class _TryItSectionState extends State<TryItSection> {
               minHeight: 4.0,
               backgroundColor: AppColors.borderSubtle,
               valueColor: AlwaysStoppedAnimation<Color>(AppColors.accentBlue),
-              borderRadius: BorderRadius.all(Radius.circular(6.0)),
+              borderRadius: AppRadii.rounded6,
             ),
           ),
         ),
@@ -232,15 +232,12 @@ class _TryItSectionState extends State<TryItSection> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Modal Annotation Demo'),
-        content: const Text(
-          'This modal persists within the MaterialApp builder overlay.\n\n'
-          'You can activate the Flutter Agentation toolbar and add feedback directly on this dialog!',
-        ),
+        title: const Text(AppStrings.tryItModalTitle),
+        content: const Text(AppStrings.tryItModalBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Close'),
+            child: const Text(AppStrings.tryItModalClose),
           ),
         ],
       ),
@@ -251,53 +248,60 @@ class _TryItSectionState extends State<TryItSection> {
     showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: Colors.transparent,
-        child: Container(
-          width: 360,
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: AppColors.cardBackground,
-            borderRadius: AppRadii.rounded12,
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.accentPurple.withValues(alpha: 0.35),
-                blurRadius: 28,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text('Shadow Modal Demo', style: AppTypography.cardTitle),
-                  IconButton(
-                    icon: const Icon(Icons.close, size: 20),
-                    onPressed: () => Navigator.of(ctx).pop(),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Demonstrates deep box-shadows and elevated surfaces for spatial feedback inspection.',
-                style: AppTypography.bodyMedium,
-              ),
-              const SizedBox(height: 20),
-              Align(
-                alignment: Alignment.centerRight,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.accentPurple,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: () => Navigator.of(ctx).pop(),
-                  child: const Text('Done'),
+        backgroundColor: AppColors.transparent,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 360),
+          child: Container(
+            padding: AppInsets.all24,
+            decoration: BoxDecoration(
+              color: AppColors.cardBackground,
+              borderRadius: AppRadii.rounded12,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.accentPurple.withValues(alpha: 0.35),
+                  blurRadius: 28,
+                  offset: const Offset(0, 10),
                 ),
-              ),
-            ],
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Flexible(
+                      child: Text(
+                        AppStrings.tryItShadowTitle,
+                        style: AppTypography.cardTitle,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 20),
+                      onPressed: () => Navigator.of(ctx).pop(),
+                    ),
+                  ],
+                ),
+                AppDimensions.h12,
+                const Text(
+                  AppStrings.tryItShadowBody,
+                  style: AppTypography.bodyMedium,
+                ),
+                AppDimensions.h20,
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.accentPurple,
+                      foregroundColor: AppColors.white,
+                    ),
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: const Text(AppStrings.tryItShadowDone),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -354,7 +358,7 @@ class _DemoButtonState extends State<_DemoButton> {
     switch (widget.style) {
       case _ButtonStyle.primary:
         return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          padding: AppInsets.h16v9,
           decoration: BoxDecoration(
             color: hovered ? AppColors.accentBlueDark : AppColors.textPrimary,
             borderRadius: AppRadii.rounded6,
@@ -367,7 +371,7 @@ class _DemoButtonState extends State<_DemoButton> {
 
       case _ButtonStyle.secondary:
         return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          padding: AppInsets.h16v9,
           decoration: BoxDecoration(
             color: hovered ? AppColors.borderSubtle : AppColors.cardBackground,
             borderRadius: AppRadii.rounded6,
@@ -381,7 +385,7 @@ class _DemoButtonState extends State<_DemoButton> {
 
       case _ButtonStyle.modal:
         return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          padding: AppInsets.h16v9,
           decoration: BoxDecoration(
             color: hovered ? AppColors.accentBlueDark : AppColors.accentBlue,
             borderRadius: AppRadii.rounded6,
@@ -394,7 +398,7 @@ class _DemoButtonState extends State<_DemoButton> {
 
       case _ButtonStyle.shadowModal:
         return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+          padding: AppInsets.h16v9,
           decoration: BoxDecoration(
             color: hovered
                 ? AppColors.accentPurple.withValues(alpha: 0.85)

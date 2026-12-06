@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:example/src/theme/app_dimensions.dart';
 
@@ -11,10 +9,31 @@ import 'package:flutter_agentation/flutter_agentation.dart';
 import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
 import '../components/code_snippet_box.dart';
+import '../components/flow_diagram_nodes.dart';
 import '../components/segmented_tab_bar.dart';
+import '../routes/app_router.dart';
+
+/// Ordered subsections displayed in [McpWebhooksPage] and the sidebar tree.
+const List<DocSubSection> kMcpSections = [
+  DocSubSection(id: 'overview', title: AppStrings.navOverview),
+  DocSubSection(id: 'installation', title: AppStrings.mcpSecInstallation),
+  DocSubSection(id: 'quick-start', title: AppStrings.mcpSecQuickStart),
+  DocSubSection(id: 'cli-commands', title: AppStrings.mcpSecCliCommands),
+  DocSubSection(id: 'server-options', title: AppStrings.mcpSecServerOptions),
+  DocSubSection(id: 'browser-origins', title: AppStrings.mcpSecBrowserOrigins),
+  DocSubSection(id: 'mcp-tools', title: AppStrings.mcpSecTools),
+  DocSubSection(id: 'hands-free-mode', title: AppStrings.mcpSecHandsFree),
+  DocSubSection(id: 'critique-mode', title: AppStrings.mcpSecCritique),
+  DocSubSection(id: 'self-driving-mode', title: AppStrings.mcpSecSelfDriving),
+  DocSubSection(id: 'dart-types', title: AppStrings.mcpSecDartTypes),
+];
 
 class McpWebhooksPage extends StatelessWidget {
-  const McpWebhooksPage({super.key});
+  const McpWebhooksPage({super.key, this.sectionKeys = const {}});
+
+  final Map<String, GlobalKey> sectionKeys;
+
+  Key? _keyFor(String id) => sectionKeys[id];
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +47,7 @@ class McpWebhooksPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
+              key: _keyFor('overview'),
               AppStrings.mcpHeadline,
               style: isMobile ? AppTypography.h3 : AppTypography.h2,
             ),
@@ -64,7 +84,10 @@ class McpWebhooksPage extends StatelessWidget {
               spacing: AppDimensions.d10,
               runSpacing: AppDimensions.d4,
               children: [
-                AgentationIcons.layout(size: AppDimensions.d18, color: AppColors.textDark),
+                AgentationIcons.layout(
+                  size: AppDimensions.d18,
+                  color: AppColors.textDark,
+                ),
                 const Text(
                   AppStrings.mcpArchTitle,
                   style: AppTypography.sectionItemTitleBold,
@@ -75,16 +98,36 @@ class McpWebhooksPage extends StatelessWidget {
                 ),
               ],
             ),
-            const Padding(
-              padding: EdgeInsets.only(top: 16.0),
-              child: McpSequenceDiagram(),
-            ),
+            const Padding(padding: AppInsets.t16, child: McpSequenceDiagram()),
           ],
         ),
         AppDimensions.h48,
 
+        // ── 2b. Installation ──
+        Text(
+          AppStrings.mcpInstallTitle,
+          key: _keyFor('installation'),
+          style: AppTypography.h2,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpInstallDesc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          label: AppStrings.installStep1CliLabel,
+          code: AppStrings.installStep1CliCode,
+          maxHeight: null,
+        ),
+        AppDimensions.h48,
+
         // ── 3. Quick Start Section (Matching Official Agentation) ──
-        const Text(AppStrings.mcpQuickStartTitle, style: AppTypography.h2),
+        Text(
+          AppStrings.mcpQuickStartTitle,
+          key: _keyFor('quick-start'),
+          style: AppTypography.h2,
+        ),
         AppDimensions.h20,
 
         // Step 1: Add to your agent
@@ -96,7 +139,7 @@ class McpWebhooksPage extends StatelessWidget {
         ),
         AppDimensions.h12,
         _buildSnippet(
-          label: 'CLI Command',
+          label: AppStrings.installStep1CliLabel,
           code: AppStrings.mcpStep1Code,
         ),
         AppDimensions.h8,
@@ -115,7 +158,7 @@ class McpWebhooksPage extends StatelessWidget {
         ),
         AppDimensions.h12,
         _buildSnippet(
-          label: 'CLI Command',
+          label: AppStrings.installStep1CliLabel,
           code: AppStrings.mcpStep2Code,
         ),
         AppDimensions.h8,
@@ -134,7 +177,7 @@ class McpWebhooksPage extends StatelessWidget {
         ),
         AppDimensions.h12,
         _buildSnippet(
-          label: 'lib/main.dart',
+          label: AppStrings.installStep2File,
           code: AppStrings.mcpStep3Code,
         ),
         AppDimensions.h10,
@@ -158,11 +201,16 @@ class McpWebhooksPage extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(AppStrings.mcpCliCommandsTitle, style: AppTypography.h3),
+                Text(
+                  AppStrings.mcpCliCommandsTitle,
+                  key: _keyFor('cli-commands'),
+                  style: AppTypography.h3,
+                ),
                 AppDimensions.h12,
                 _buildSnippet(
-                  label: 'CLI Terminal',
-                  code: '''${AppStrings.mcpCliCommand1}\n\n${AppStrings.mcpCliCommand2}\n\n${AppStrings.mcpCliCommand3}\n\n${AppStrings.mcpCliCommand4}''',
+                  label: AppStrings.mcpCliTerminalLabel,
+                  code:
+                      '''${AppStrings.mcpCliCommand1}\n\n${AppStrings.mcpCliCommand2}\n\n${AppStrings.mcpCliCommand3}\n\n${AppStrings.mcpCliCommand4}''',
                 ),
               ],
             ),
@@ -170,11 +218,16 @@ class McpWebhooksPage extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(AppStrings.mcpServerOptionsTitle, style: AppTypography.h3),
+                Text(
+                  AppStrings.mcpServerOptionsTitle,
+                  key: _keyFor('server-options'),
+                  style: AppTypography.h3,
+                ),
                 AppDimensions.h12,
                 _buildSnippet(
-                  label: 'CLI Flags',
-                  code: '''${AppStrings.mcpServerOpt1}\n\n${AppStrings.mcpServerOpt2}''',
+                  label: AppStrings.mcpCliFlagsLabel,
+                  code:
+                      '''${AppStrings.mcpServerOpt1}\n\n${AppStrings.mcpServerOpt2}''',
                 ),
               ],
             ),
@@ -182,8 +235,31 @@ class McpWebhooksPage extends StatelessWidget {
         ),
         AppDimensions.h48,
 
+        // ── 4b. Browser Origins & Delivery ──
+        Text(
+          AppStrings.mcpBrowserOriginsTitle,
+          key: _keyFor('browser-origins'),
+          style: AppTypography.h2,
+        ),
+        AppDimensions.h8,
+        const Text(
+          AppStrings.mcpBrowserOriginsDesc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h12,
+        _buildSnippet(
+          label: AppStrings.mcpBridgeLabel,
+          code: AppStrings.mcpBridgeCode,
+          maxHeight: null,
+        ),
+        AppDimensions.h48,
+
         // ── 5. MCP Tools Catalog (11 Primary JSON-RPC Tools) ──
-        const Text(AppStrings.mcpToolsTitle, style: AppTypography.h2),
+        Text(
+          AppStrings.mcpToolsTitle,
+          key: _keyFor('mcp-tools'),
+          style: AppTypography.h2,
+        ),
         AppDimensions.h8,
         const Text(
           AppStrings.mcpToolsSubtitle,
@@ -214,7 +290,10 @@ class McpWebhooksPage extends StatelessWidget {
                           color: AppColors.cardBackgroundAlt,
                           borderRadius: AppRadii.rounded4,
                         ),
-                        child: const Text(AppStrings.mcpIpAll, style: AppTypography.codeSmall),
+                        child: const Text(
+                          AppStrings.mcpIpAll,
+                          style: AppTypography.codeSmall,
+                        ),
                       ),
                     ),
                     const TextSpan(text: AppStrings.mcpDaemonBindWith),
@@ -226,7 +305,10 @@ class McpWebhooksPage extends StatelessWidget {
                           color: AppColors.cardBackgroundAlt,
                           borderRadius: AppRadii.rounded4,
                         ),
-                        child: const Text(AppStrings.mcpIpLocal, style: AppTypography.codeSmall),
+                        child: const Text(
+                          AppStrings.mcpIpLocal,
+                          style: AppTypography.codeSmall,
+                        ),
                       ),
                     ),
                     const TextSpan(text: AppStrings.mcpDaemonBindSuffix),
@@ -245,8 +327,9 @@ class McpWebhooksPage extends StatelessWidget {
         const Text(AppStrings.mcpModesTitle, style: AppTypography.h2),
         AppDimensions.h24,
 
-        // Hands-Free Watch Mode
+        // Hands-Free Mode
         _buildModeCard(
+          headingKey: _keyFor('hands-free-mode'),
           title: AppStrings.mcpModeHandsFreeTitle,
           desc: AppStrings.mcpModeHandsFreeDesc,
           steps: [
@@ -262,21 +345,33 @@ class McpWebhooksPage extends StatelessWidget {
         ),
         AppDimensions.h32,
 
-        // On-Demand Triage & Pinning
+        // Critique Mode
         _buildModeCard(
-          title: AppStrings.mcpModeTriageTitle,
-          desc: AppStrings.mcpModeTriageDesc,
-          steps: [
-            AppStrings.mcpModeTriageStep1,
-            AppStrings.mcpModeTriageStep2,
-            AppStrings.mcpModeTriageStep3,
-            AppStrings.mcpModeTriageStep4,
-          ],
+          headingKey: _keyFor('critique-mode'),
+          title: AppStrings.mcpModeCritiqueTitle,
+          desc: AppStrings.mcpModeCritiqueDesc,
+          steps: AppStrings.mcpModeCritiqueSteps,
+          exampleTitle: AppStrings.mcpModeCritiqueExampleTitle,
+          exampleSnippet: AppStrings.mcpModeCritiqueExample,
+          exampleMinHeight: 68.0,
+        ),
+        AppDimensions.h32,
+
+        // Self-Driving Mode
+        _buildModeCard(
+          headingKey: _keyFor('self-driving-mode'),
+          title: AppStrings.mcpModeSelfDrivingTitle,
+          desc: AppStrings.mcpModeSelfDrivingDesc,
+          steps: AppStrings.mcpModeSelfDrivingSteps,
         ),
         AppDimensions.h48,
 
         // ── 9. Dart Types & Schemas ──
-        const Text(AppStrings.mcpTypesTitle, style: AppTypography.h2),
+        Text(
+          AppStrings.mcpTypesTitle,
+          key: _keyFor('dart-types'),
+          style: AppTypography.h2,
+        ),
         AppDimensions.h8,
         const Text(
           AppStrings.mcpTypesDesc,
@@ -284,7 +379,7 @@ class McpWebhooksPage extends StatelessWidget {
         ),
         AppDimensions.h14,
         _buildSnippet(
-          label: 'lib/src/domain/annotation.dart',
+          label: AppStrings.mcpDartModelLabel,
           code: AppStrings.mcpTypesCodeSnippet,
           minHeight: 420.0,
           maxHeight: 680.0,
@@ -294,6 +389,7 @@ class McpWebhooksPage extends StatelessWidget {
   }
 
   Widget _buildModeCard({
+    Key? headingKey,
     required String title,
     required String desc,
     required List<String> steps,
@@ -304,18 +400,18 @@ class McpWebhooksPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppTypography.h3),
+        Text(title, key: headingKey, style: AppTypography.h3),
         AppDimensions.h8,
         Text(desc, style: AppTypography.bodySmallSecondary),
         AppDimensions.h12,
         ...List.generate(steps.length, (idx) {
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            padding: AppInsets.docStep,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  margin: const EdgeInsets.only(top: 6.0, right: 10.0),
+                  margin: AppInsets.t6r10,
                   width: AppDimensions.d5,
                   height: AppDimensions.d5,
                   decoration: const BoxDecoration(
@@ -326,7 +422,9 @@ class McpWebhooksPage extends StatelessWidget {
                 Expanded(
                   child: Text(
                     steps[idx],
-                    style: AppTypography.bodySmallSecondary.copyWith(height: 1.5),
+                    style: AppTypography.bodySmallSecondary.copyWith(
+                      height: 1.5,
+                    ),
                   ),
                 ),
               ],
@@ -338,7 +436,7 @@ class McpWebhooksPage extends StatelessWidget {
           Text(exampleTitle, style: AppTypography.sectionItemTitle),
           AppDimensions.h8,
           _buildSnippet(
-            label: 'CLAUDE.md / AGENTS.md',
+            label: AppStrings.mcpAgentRulesLabel,
             code: exampleSnippet,
             minHeight: exampleMinHeight,
           ),
@@ -361,8 +459,6 @@ class McpWebhooksPage extends StatelessWidget {
     );
   }
 }
-
-
 
 class McpSequenceDiagram extends StatefulWidget {
   const McpSequenceDiagram({super.key});
@@ -410,10 +506,12 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    SegmentedTabBar(
-                      tabs: const ['All', 'Inbound', 'Outbound'],
-                      selectedIndex: flowMode,
-                      onSelected: (idx) => _flowModeNotifier.value = idx,
+                    Flexible(
+                      child: SegmentedTabBar(
+                        tabs: AppStrings.mcpDiagramTabs,
+                        selectedIndex: flowMode,
+                        onSelected: (idx) => _flowModeNotifier.value = idx,
+                      ),
                     ),
                   ],
                 ),
@@ -445,17 +543,21 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
                   spacing: AppDimensions.d16,
                   runSpacing: AppDimensions.d6,
                   children: [
-                    _buildLegendItem(
-                      color: showInbound ? AppColors.accentBlue : AppColors.borderMedium,
-                      label: '→  Inbound (App to Agent)',
+                    FlowLegendItem(
+                      color: showInbound
+                          ? AppColors.accentBlue
+                          : AppColors.borderMedium,
+                      label: AppStrings.mcpDiagLegendInbound,
                     ),
-                    _buildLegendItem(
-                      color: showOutbound ? AppColors.textPrimary : AppColors.borderMedium,
-                      label: '←  Outbound (Agent to App)',
+                    FlowLegendItem(
+                      color: showOutbound
+                          ? AppColors.textPrimary
+                          : AppColors.borderMedium,
+                      label: AppStrings.mcpDiagLegendOutbound,
                     ),
-                    _buildLegendItem(
+                    const FlowLegendItem(
                       color: AppColors.slateMuted,
-                      label: '↕  Shared Store',
+                      label: AppStrings.mcpDiagLegendStore,
                     ),
                   ],
                 ),
@@ -464,27 +566,6 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
           },
         ),
       ),
-    );
-  }
-
-  Widget _buildLegendItem({required Color color, required String label}) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 10,
-          height: 2,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(1),
-          ),
-        ),
-        AppDimensions.w6,
-        Text(
-          label,
-          style: AppTypography.captionTertiary.copyWith(fontSize: 11.0),
-        ),
-      ],
     );
   }
 
@@ -504,9 +585,9 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
         SizedBox(
           width: cardW,
           height: 60.0,
-          child: _MinimalNodeBox(
-            title: 'Flutter App',
-            subtitle: 'Toolbar :3000',
+          child: FlowNodeBox(
+            title: AppStrings.mcpDiagFlutterTitle,
+            subtitle: AppStrings.mcpDiagFlutterSub,
             icon: Icons.widgets_outlined,
             animation: _streamController,
             borderColor: showInbound
@@ -517,11 +598,11 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
         ),
 
         // ── Connector 1: Client ↔ HTTP ──
-        _HorizontalBridgeConnector(
+        HorizontalFlowConnector(
           width: connW,
           height: 60.0,
-          topLabel: 'POST /annotations',
-          bottomLabel: 'SSE /events',
+          topLabel: AppStrings.mcpDiagPostLabel,
+          bottomLabel: AppStrings.mcpDiagSseLabel,
           animation: _streamController,
           showInbound: showInbound,
           showOutbound: showOutbound,
@@ -538,11 +619,11 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
         ),
 
         // ── Connector 2: MCP ↔ Agent ──
-        _HorizontalBridgeConnector(
+        HorizontalFlowConnector(
           width: connW,
           height: 60.0,
-          topLabel: 'get_pending',
-          bottomLabel: 'resolve',
+          topLabel: AppStrings.mcpDiagPendingLabel,
+          bottomLabel: AppStrings.mcpDiagResolveLabel,
           animation: _streamController,
           showInbound: showInbound,
           showOutbound: showOutbound,
@@ -552,9 +633,9 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
         SizedBox(
           width: cardW,
           height: 60.0,
-          child: _MinimalNodeBox(
-            title: 'AI Agent',
-            subtitle: 'Claude / Cursor',
+          child: FlowNodeBox(
+            title: AppStrings.mcpDiagAgentTitle,
+            subtitle: AppStrings.mcpDiagAgentSub,
             icon: Icons.auto_awesome_outlined,
             animation: _streamController,
             borderColor: showOutbound
@@ -579,15 +660,14 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // HTTP & MCP Server Cards (Filled inner boxes)
         Row(
           children: [
             SizedBox(
               width: subCardW,
               height: 60.0,
-              child: _MinimalNodeBox(
-                title: 'HTTP',
-                subtitle: ':4747',
+              child: FlowNodeBox(
+                title: AppStrings.mcpDiagHttpTitle,
+                subtitle: AppStrings.mcpDiagHttpSub,
                 icon: Icons.dns_outlined,
                 animation: _streamController,
                 borderColor: AppColors.slateMuted.withValues(alpha: 0.55),
@@ -595,13 +675,13 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
                 radius: 8.0,
               ),
             ),
-            const SizedBox(width: gap),
+            AppDimensions.w22,
             SizedBox(
               width: subCardW,
               height: 60.0,
-              child: _MinimalNodeBox(
-                title: 'MCP',
-                subtitle: 'stdio / sse',
+              child: FlowNodeBox(
+                title: AppStrings.mcpDiagMcpTitle,
+                subtitle: AppStrings.mcpDiagMcpSub,
                 icon: Icons.hub_outlined,
                 animation: _streamController,
                 borderColor: AppColors.slateMuted.withValues(alpha: 0.55),
@@ -612,31 +692,22 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
           ],
         ),
 
-        // Vertical Dual-Stream Connectors to Shared Store
-        SizedBox(
+        DualVerticalStoreConnector(
           width: width,
           height: 48.0,
-          child: RepaintBoundary(
-            child: CustomPaint(
-              size: Size(width, 48.0),
-              painter: _ServerStoreVerticalPainter(
-                animation: _streamController,
-                leftCenterX: subCardW / 2.0,
-                rightCenterX: subCardW + gap + subCardW / 2.0,
-                showInbound: showInbound,
-                showOutbound: showOutbound,
-              ),
-            ),
-          ),
+          animation: _streamController,
+          leftCenterX: subCardW / 2.0,
+          rightCenterX: subCardW + gap + subCardW / 2.0,
+          showInbound: showInbound,
+          showOutbound: showOutbound,
         ),
 
-        // Unified Shared Session Store (Filled inner box)
         SizedBox(
           width: width,
           height: 46.0,
-          child: _MinimalNodeBox(
-            title: 'Shared Session Store',
-            subtitle: 'Annotations · AST · Status',
+          child: FlowNodeBox(
+            title: AppStrings.mcpDiagStoreTitle,
+            subtitle: AppStrings.mcpDiagStoreSub,
             animation: _streamController,
             borderColor: AppColors.accentBlue.withValues(alpha: 0.55),
             fillColor: AppColors.accentBlueSubtle,
@@ -657,18 +728,18 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
         SizedBox(
           width: double.infinity,
           height: 58.0,
-          child: _MinimalNodeBox(
-            title: 'Flutter App',
-            subtitle: 'Toolbar :3000',
+          child: FlowNodeBox(
+            title: AppStrings.mcpDiagFlutterTitle,
+            subtitle: AppStrings.mcpDiagFlutterSub,
             icon: Icons.widgets_outlined,
             animation: _streamController,
             borderColor: AppColors.accentBlue.withValues(alpha: 0.7),
             radius: 8.0,
           ),
         ),
-        _MobileVerticalConnector(
-          leftLabel: 'POST /annotations',
-          rightLabel: 'SSE /events',
+        MobileVerticalFlowConnector(
+          leftLabel: AppStrings.mcpDiagPostLabel,
+          rightLabel: AppStrings.mcpDiagSseLabel,
           animation: _streamController,
           showInbound: showInbound,
           showOutbound: showOutbound,
@@ -680,9 +751,9 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
             showOutbound: showOutbound,
           ),
         ),
-        _MobileVerticalConnector(
-          leftLabel: 'get_pending',
-          rightLabel: 'resolve',
+        MobileVerticalFlowConnector(
+          leftLabel: AppStrings.mcpDiagPendingLabel,
+          rightLabel: AppStrings.mcpDiagResolveLabel,
           animation: _streamController,
           showInbound: showInbound,
           showOutbound: showOutbound,
@@ -690,9 +761,9 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
         SizedBox(
           width: double.infinity,
           height: 58.0,
-          child: _MinimalNodeBox(
-            title: 'AI Agent',
-            subtitle: 'Claude / Cursor',
+          child: FlowNodeBox(
+            title: AppStrings.mcpDiagAgentTitle,
+            subtitle: AppStrings.mcpDiagAgentSub,
             icon: Icons.auto_awesome_outlined,
             animation: _streamController,
             borderColor: AppColors.textPrimary.withValues(alpha: 0.65),
@@ -704,789 +775,10 @@ class _McpSequenceDiagramState extends State<McpSequenceDiagram>
   }
 }
 
-class _MinimalNodeBox extends StatelessWidget {
-  const _MinimalNodeBox({
-    required this.title,
-    required this.subtitle,
-    required this.animation,
-    required this.borderColor,
-    required this.radius,
-    this.fillColor = AppColors.cardBackground,
-    this.icon,
-    this.compact = false,
-    this.reverseBorder = false,
-  });
-
-  final String title;
-  final String subtitle;
-  final IconData? icon;
-  final Animation<double> animation;
-  final Color borderColor;
-  final Color fillColor;
-  final double radius;
-  final bool compact;
-  final bool reverseBorder;
-
-  @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: CustomPaint(
-        foregroundPainter: _FastCornerDottedBorderPainter(
-          animation: animation,
-          color: borderColor,
-          baseBorderColor: AppColors.borderSubtle,
-          radius: radius,
-          strokeWidth: 1.25,
-          reverse: reverseBorder,
-        ),
-        child: Container(
-          decoration: BoxDecoration(
-            color: fillColor,
-            borderRadius: BorderRadius.circular(radius),
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: compact ? 4.0 : 6.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: 13.0, color: AppColors.textPrimary),
-                    const SizedBox(width: 5.0),
-                  ],
-                  Flexible(
-                    child: Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: compact ? 11.0 : 12.0,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 2.0),
-              Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'SF Mono',
-                  fontSize: compact ? 9.0 : 9.5,
-                  color: AppColors.textTertiary,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HorizontalBridgeConnector extends StatelessWidget {
-  const _HorizontalBridgeConnector({
-    required this.width,
-    required this.height,
-    required this.topLabel,
-    required this.bottomLabel,
-    required this.animation,
-    required this.showInbound,
-    required this.showOutbound,
-  });
-
-  final double width;
-  final double height;
-  final String topLabel;
-  final String bottomLabel;
-  final Animation<double> animation;
-  final bool showInbound;
-  final bool showOutbound;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: Size(width, height),
-                painter: _HorizontalDualArrowPainter(
-                  animation: animation,
-                  showInbound: showInbound,
-                  showOutbound: showOutbound,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 3.0,
-            left: 2.0,
-            right: 2.0,
-            child: Text(
-              topLabel,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'SF Mono',
-                fontSize: 9.0,
-                fontWeight: showInbound ? FontWeight.w600 : FontWeight.w400,
-                color: showInbound ? AppColors.accentBlue : AppColors.textMuted,
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: 3.0,
-            left: 2.0,
-            right: 2.0,
-            child: Text(
-              bottomLabel,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'SF Mono',
-                fontSize: 9.0,
-                fontWeight: showOutbound ? FontWeight.w600 : FontWeight.w400,
-                color: showOutbound ? AppColors.textPrimary : AppColors.textMuted,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MobileVerticalConnector extends StatelessWidget {
-  const _MobileVerticalConnector({
-    required this.leftLabel,
-    required this.rightLabel,
-    required this.animation,
-    required this.showInbound,
-    required this.showOutbound,
-  });
-
-  final String leftLabel;
-  final String rightLabel;
-  final Animation<double> animation;
-  final bool showInbound;
-  final bool showOutbound;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 60.0,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SizedBox(
-            width: 18.0,
-            height: 60.0,
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: const Size(18.0, 60.0),
-                painter: _SingleVerticalArrowPainter(
-                  animation: animation,
-                  isDown: true,
-                  isActive: showInbound,
-                  color: showInbound ? AppColors.accentBlue : AppColors.borderSubtle,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 6.0),
-          Flexible(
-            child: Text(
-              leftLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'SF Mono',
-                fontSize: 9.5,
-                color: showInbound ? AppColors.accentBlue : AppColors.textMuted,
-              ),
-            ),
-          ),
-          const SizedBox(width: 28.0),
-          Flexible(
-            child: Text(
-              rightLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: 'SF Mono',
-                fontSize: 9.5,
-                color: showOutbound ? AppColors.textPrimary : AppColors.textMuted,
-              ),
-            ),
-          ),
-          const SizedBox(width: 6.0),
-          SizedBox(
-            width: 18.0,
-            height: 60.0,
-            child: RepaintBoundary(
-              child: CustomPaint(
-                size: const Size(18.0, 60.0),
-                painter: _SingleVerticalArrowPainter(
-                  animation: animation,
-                  isDown: false,
-                  isActive: showOutbound,
-                  color: showOutbound ? AppColors.textPrimary : AppColors.borderSubtle,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HorizontalDualArrowPainter extends CustomPainter {
-  final Animation<double> animation;
-  final bool showInbound;
-  final bool showOutbound;
-
-  _HorizontalDualArrowPainter({
-    required this.animation,
-    required this.showInbound,
-    required this.showOutbound,
-  }) : super(repaint: animation);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double pattern = 9.0;
-    const double dash = 4.5;
-    final double offset = (animation.value * 3.0 * pattern) % pattern;
-
-    final Color inColor = showInbound ? AppColors.accentBlue : AppColors.borderSubtle;
-    final Color outColor = showOutbound ? AppColors.textPrimary : AppColors.borderSubtle;
-
-    final double topY = size.height * 0.34;
-    final double botY = size.height * 0.66;
-    const double padX = 6.0;
-
-    // Top Inbound Arrow (Left → Right)
-    _drawStreamingHorizontalArrow(
-      canvas: canvas,
-      fromX: padX,
-      toX: size.width - padX,
-      y: topY,
-      isRight: true,
-      streamOffset: showInbound ? offset : 0.0,
-      pattern: pattern,
-      dash: dash,
-      color: inColor,
-      strokeWidth: showInbound ? 1.8 : 1.1,
-    );
-
-    // Bottom Outbound Arrow (Right → Left)
-    _drawStreamingHorizontalArrow(
-      canvas: canvas,
-      fromX: size.width - padX,
-      toX: padX,
-      y: botY,
-      isRight: false,
-      streamOffset: showOutbound ? offset : 0.0,
-      pattern: pattern,
-      dash: dash,
-      color: outColor,
-      strokeWidth: showOutbound ? 1.8 : 1.1,
-    );
-  }
-
-  void _drawStreamingHorizontalArrow({
-    required Canvas canvas,
-    required double fromX,
-    required double toX,
-    required double y,
-    required bool isRight,
-    required double streamOffset,
-    required double pattern,
-    required double dash,
-    required Color color,
-    required double strokeWidth,
-  }) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    const double headMargin = 6.5;
-    if (isRight) {
-      final double limitX = toX - headMargin;
-      double x = fromX + streamOffset - pattern;
-      while (x < limitX) {
-        final double s = math.max(fromX, x);
-        final double e = math.min(limitX, x + dash);
-        if (e > s) canvas.drawLine(Offset(s, y), Offset(e, y), paint);
-        x += pattern;
-      }
-      final head = Path()
-        ..moveTo(toX, y)
-        ..lineTo(toX - 6.0, y - 4.0)
-        ..lineTo(toX - 6.0, y + 4.0)
-        ..close();
-      canvas.drawPath(head, Paint()..color = color..style = PaintingStyle.fill);
-    } else {
-      final double limitX = toX + headMargin;
-      double x = fromX - streamOffset + pattern;
-      while (x > limitX) {
-        final double s = math.min(fromX, x);
-        final double e = math.max(limitX, x - dash);
-        if (s > e) canvas.drawLine(Offset(s, y), Offset(e, y), paint);
-        x -= pattern;
-      }
-      final head = Path()
-        ..moveTo(toX, y)
-        ..lineTo(toX + 6.0, y - 4.0)
-        ..lineTo(toX + 6.0, y + 4.0)
-        ..close();
-      canvas.drawPath(head, Paint()..color = color..style = PaintingStyle.fill);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _HorizontalDualArrowPainter oldDelegate) {
-    return oldDelegate.showInbound != showInbound || oldDelegate.showOutbound != showOutbound;
-  }
-}
-
-void _drawVerticalDottedArrow({
-  required Canvas canvas,
-  required double x,
-  required double startY,
-  required double endY,
-  required bool isDown,
-  required double streamOffset,
-  required double pattern,
-  required double dash,
-  required Color color,
-  required double strokeWidth,
-}) {
-  final paint = Paint()
-    ..color = color
-    ..strokeWidth = strokeWidth
-    ..strokeCap = StrokeCap.round;
-
-  const double headMargin = 6.5;
-  if (isDown) {
-    final double limitY = endY - headMargin;
-    double y = startY + streamOffset - pattern;
-    while (y < limitY) {
-      final double s = math.max(startY, y);
-      final double e = math.min(limitY, y + dash);
-      if (e > s) canvas.drawLine(Offset(x, s), Offset(x, e), paint);
-      y += pattern;
-    }
-    final head = Path()
-      ..moveTo(x, endY)
-      ..lineTo(x - 4.2, endY - 6.0)
-      ..lineTo(x + 4.2, endY - 6.0)
-      ..close();
-    canvas.drawPath(head, Paint()..color = color..style = PaintingStyle.fill);
-  } else {
-    final double limitY = startY + headMargin;
-    double y = endY - streamOffset + pattern;
-    while (y > limitY) {
-      final double s = math.min(endY, y);
-      final double e = math.max(limitY, y - dash);
-      if (s > e) canvas.drawLine(Offset(x, s), Offset(x, e), paint);
-      y -= pattern;
-    }
-    final head = Path()
-      ..moveTo(x, startY)
-      ..lineTo(x - 4.2, startY + 6.0)
-      ..lineTo(x + 4.2, startY + 6.0)
-      ..close();
-    canvas.drawPath(head, Paint()..color = color..style = PaintingStyle.fill);
-  }
-}
-
-class _SingleVerticalArrowPainter extends CustomPainter {
-  final Animation<double> animation;
-  final bool isDown;
-  final bool isActive;
-  final Color color;
-
-  _SingleVerticalArrowPainter({
-    required this.animation,
-    required this.isDown,
-    required this.isActive,
-    required this.color,
-  }) : super(repaint: animation);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double pattern = 9.0;
-    const double dash = 4.5;
-    final double offset = isActive ? (animation.value * 3.0 * pattern) % pattern : 0.0;
-
-    _drawVerticalDottedArrow(
-      canvas: canvas,
-      x: size.width / 2.0,
-      startY: 6.0,
-      endY: size.height - 6.0,
-      isDown: isDown,
-      streamOffset: offset,
-      pattern: pattern,
-      dash: dash,
-      color: color,
-      strokeWidth: isActive ? 1.8 : 1.1,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _SingleVerticalArrowPainter oldDelegate) {
-    return oldDelegate.isDown != isDown ||
-        oldDelegate.isActive != isActive ||
-        oldDelegate.color != color;
-  }
-}
-
-class _ServerStoreVerticalPainter extends CustomPainter {
-  final Animation<double> animation;
-  final double leftCenterX;
-  final double rightCenterX;
-  final bool showInbound;
-  final bool showOutbound;
-
-  _ServerStoreVerticalPainter({
-    required this.animation,
-    required this.leftCenterX,
-    required this.rightCenterX,
-    required this.showInbound,
-    required this.showOutbound,
-  }) : super(repaint: animation);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double pattern = 9.0;
-    const double dash = 4.5;
-    final double offset = (animation.value * 3.0 * pattern) % pattern;
-
-    final Color inColor = showInbound ? AppColors.accentBlue : AppColors.borderSubtle;
-    final Color outColor = showOutbound ? AppColors.textPrimary : AppColors.borderSubtle;
-
-    const double padY = 6.0;
-    final double startY = padY;
-    final double endY = size.height - padY;
-
-    // Left pair under HTTP: left sub-track ↓ (inbound write), right sub-track ↑ (outbound notify)
-    _drawVerticalDottedArrow(
-      canvas: canvas,
-      x: leftCenterX - 11.0,
-      startY: startY,
-      endY: endY,
-      isDown: true,
-      streamOffset: showInbound ? offset : 0.0,
-      pattern: pattern,
-      dash: dash,
-      color: inColor,
-      strokeWidth: showInbound ? 1.7 : 1.1,
-    );
-    _drawVerticalDottedArrow(
-      canvas: canvas,
-      x: leftCenterX + 11.0,
-      startY: startY,
-      endY: endY,
-      isDown: false,
-      streamOffset: showOutbound ? offset : 0.0,
-      pattern: pattern,
-      dash: dash,
-      color: outColor,
-      strokeWidth: showOutbound ? 1.7 : 1.1,
-    );
-
-    // Right pair under MCP: left sub-track ↑ (inbound watch), right sub-track ↓ (outbound resolve)
-    _drawVerticalDottedArrow(
-      canvas: canvas,
-      x: rightCenterX - 11.0,
-      startY: startY,
-      endY: endY,
-      isDown: false,
-      streamOffset: showInbound ? offset : 0.0,
-      pattern: pattern,
-      dash: dash,
-      color: inColor,
-      strokeWidth: showInbound ? 1.7 : 1.1,
-    );
-    _drawVerticalDottedArrow(
-      canvas: canvas,
-      x: rightCenterX + 11.0,
-      startY: startY,
-      endY: endY,
-      isDown: true,
-      streamOffset: showOutbound ? offset : 0.0,
-      pattern: pattern,
-      dash: dash,
-      color: outColor,
-      strokeWidth: showOutbound ? 1.7 : 1.1,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _ServerStoreVerticalPainter oldDelegate) {
-    return oldDelegate.showInbound != showInbound ||
-        oldDelegate.showOutbound != showOutbound ||
-        oldDelegate.leftCenterX != leftCenterX ||
-        oldDelegate.rightCenterX != rightCenterX;
-  }
-}
-
-/// Zero-allocation streaming dotted border painter that renders continuous
-/// edges AND complete rounded box corners seamlessly.
-class _FastCornerDottedBorderPainter extends CustomPainter {
-  final Animation<double> animation;
-  final Color color;
-  final Color baseBorderColor;
-  final double radius;
-  final double strokeWidth;
-  final bool reverse;
-
-  _FastCornerDottedBorderPainter({
-    required this.animation,
-    required this.color,
-    required this.baseBorderColor,
-    this.radius = 8.0,
-    this.strokeWidth = 1.25,
-    this.reverse = false,
-  }) : super(repaint: animation);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double w = size.width;
-    final double h = size.height;
-    if (w <= 0 || h <= 0) return;
-
-    final double r = radius.clamp(0.0, math.min(w, h) / 2.0);
-    final rrect = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(r));
-
-    // Crisp hairline cornered box base so box corners are always sharp
-    canvas.drawRRect(
-      rrect,
-      Paint()
-        ..color = baseBorderColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.85,
-    );
-
-    final double topLen = math.max(0.0, w - 2.0 * r);
-    final double sideLen = math.max(0.0, h - 2.0 * r);
-    final double arcLen = (math.pi / 2.0) * r;
-    final double total = 2.0 * topLen + 2.0 * sideLen + 4.0 * arcLen;
-    if (total <= 0) return;
-
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = strokeWidth
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-
-    final int count = (total / 9.0).round().clamp(8, 240);
-    final double pattern = total / count;
-    final double dash = pattern * 0.45;
-    final double phase = (animation.value * 3.0 * pattern) % pattern;
-    final double shift = reverse ? (pattern - phase) : phase;
-
-    double d = shift - pattern;
-    while (d < total) {
-      final double s = math.max(0.0, d);
-      final double e = math.min(total, d + dash);
-      if (e > s) {
-        _drawPerimeterInterval(canvas, w, h, r, topLen, sideLen, arcLen, s, e, paint);
-      }
-      d += pattern;
-    }
-  }
-
-  void _drawPerimeterInterval(
-    Canvas canvas,
-    double w,
-    double h,
-    double r,
-    double topLen,
-    double sideLen,
-    double arcLen,
-    double s,
-    double e,
-    Paint paint,
-  ) {
-    final double b1 = topLen;
-    final double b2 = b1 + arcLen;
-    final double b3 = b2 + sideLen;
-    final double b4 = b3 + arcLen;
-    final double b5 = b4 + topLen;
-    final double b6 = b5 + arcLen;
-    final double b7 = b6 + sideLen;
-    final double b8 = b7 + arcLen;
-
-    // 1. Top edge
-    if (topLen > 0 && s < b1 && e > 0.0) {
-      final double o0 = math.max(s, 0.0);
-      final double o1 = math.min(e, b1);
-      if (o1 > o0) canvas.drawLine(Offset(r + o0, 0.0), Offset(r + o1, 0.0), paint);
-    }
-
-    // 2. Top-Right corner arc
-    if (r > 0 && s < b2 && e > b1) {
-      final double o0 = math.max(s, b1) - b1;
-      final double o1 = math.min(e, b2) - b1;
-      if (o1 > o0) {
-        canvas.drawArc(
-          Rect.fromLTWH(w - 2.0 * r, 0.0, 2.0 * r, 2.0 * r),
-          -math.pi / 2.0 + o0 / r,
-          (o1 - o0) / r,
-          false,
-          paint,
-        );
-      }
-    }
-
-    // 3. Right edge
-    if (sideLen > 0 && s < b3 && e > b2) {
-      final double o0 = math.max(s, b2) - b2;
-      final double o1 = math.min(e, b3) - b2;
-      if (o1 > o0) canvas.drawLine(Offset(w, r + o0), Offset(w, r + o1), paint);
-    }
-
-    // 4. Bottom-Right corner arc
-    if (r > 0 && s < b4 && e > b3) {
-      final double o0 = math.max(s, b3) - b3;
-      final double o1 = math.min(e, b4) - b3;
-      if (o1 > o0) {
-        canvas.drawArc(
-          Rect.fromLTWH(w - 2.0 * r, h - 2.0 * r, 2.0 * r, 2.0 * r),
-          o0 / r,
-          (o1 - o0) / r,
-          false,
-          paint,
-        );
-      }
-    }
-
-    // 5. Bottom edge
-    if (topLen > 0 && s < b5 && e > b4) {
-      final double o0 = math.max(s, b4) - b4;
-      final double o1 = math.min(e, b5) - b4;
-      if (o1 > o0) canvas.drawLine(Offset(w - r - o0, h), Offset(w - r - o1, h), paint);
-    }
-
-    // 6. Bottom-Left corner arc
-    if (r > 0 && s < b6 && e > b5) {
-      final double o0 = math.max(s, b5) - b5;
-      final double o1 = math.min(e, b6) - b5;
-      if (o1 > o0) {
-        canvas.drawArc(
-          Rect.fromLTWH(0.0, h - 2.0 * r, 2.0 * r, 2.0 * r),
-          math.pi / 2.0 + o0 / r,
-          (o1 - o0) / r,
-          false,
-          paint,
-        );
-      }
-    }
-
-    // 7. Left edge
-    if (sideLen > 0 && s < b7 && e > b6) {
-      final double o0 = math.max(s, b6) - b6;
-      final double o1 = math.min(e, b7) - b6;
-      if (o1 > o0) canvas.drawLine(Offset(0.0, h - r - o0), Offset(0.0, h - r - o1), paint);
-    }
-
-    // 8. Top-Left corner arc
-    if (r > 0 && s < b8 && e > b7) {
-      final double o0 = math.max(s, b7) - b7;
-      final double o1 = math.min(e, b8) - b7;
-      if (o1 > o0) {
-        canvas.drawArc(
-          Rect.fromLTWH(0.0, 0.0, 2.0 * r, 2.0 * r),
-          math.pi + o0 / r,
-          (o1 - o0) / r,
-          false,
-          paint,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _FastCornerDottedBorderPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.baseBorderColor != baseBorderColor ||
-        oldDelegate.strokeWidth != strokeWidth ||
-        oldDelegate.reverse != reverse;
-  }
-}
-
-class _McpEndpointSpec {
-  const _McpEndpointSpec({
-    required this.method,
-    required this.path,
-    required this.description,
-  });
-
-  final String method;
-  final String path;
-  final String description;
-}
+typedef _McpEndpointSpec = ({String method, String path, String description});
 
 class _McpEndpointsTable extends StatelessWidget {
   const _McpEndpointsTable();
-
-  static const List<_McpEndpointSpec> _endpoints = [
-    _McpEndpointSpec(
-      method: 'GET',
-      path: '/health, /status',
-      description: 'Server health check, active platform, port, and connected client count.',
-    ),
-    _McpEndpointSpec(
-      method: 'GET',
-      path: '/sse, /events',
-      description: 'Server-Sent Events stream for live annotation additions, status changes, and action requests.',
-    ),
-    _McpEndpointSpec(
-      method: 'POST',
-      path: '/mcp, /messages',
-      description: 'JSON-RPC 2.0 protocol endpoint for agent tool invocations and initialization.',
-    ),
-    _McpEndpointSpec(
-      method: 'GET',
-      path: '/pending',
-      description: 'Retrieves all active, submitted annotations across sessions.',
-    ),
-    _McpEndpointSpec(
-      method: 'POST',
-      path: '/sessions/{id}/action',
-      description: 'Triggers a sync action and dispatches configured webhooks.',
-    ),
-    _McpEndpointSpec(
-      method: 'POST',
-      path: '/annotations/{id}/thread',
-      description: 'Appends a comment from an agent or developer into the annotation thread.',
-    ),
-    _McpEndpointSpec(
-      method: 'PATCH',
-      path: '/annotations/{id}',
-      description: 'Updates annotation status (open, in_progress, resolved, rejected).',
-    ),
-    _McpEndpointSpec(
-      method: 'DELETE',
-      path: '/annotations/{id}',
-      description: 'Deletes a resolved or dismissed annotation.',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -1508,30 +800,43 @@ class _McpEndpointsTable extends StatelessWidget {
                 if (!isNarrow) ...[
                   Container(
                     color: AppColors.surfaceLight,
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+                    padding: AppInsets.h16v10,
                     child: const Row(
                       children: [
                         SizedBox(
                           width: 64.0,
-                          child: Text('METHOD', style: AppTypography.overlineMiniMuted),
+                          child: Text(
+                            AppStrings.mcpColMethod,
+                            style: AppTypography.overlineMiniMuted,
+                          ),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         SizedBox(
                           width: 210.0,
-                          child: Text('ENDPOINT', style: AppTypography.overlineMiniMuted),
+                          child: Text(
+                            AppStrings.mcpColEndpoint,
+                            style: AppTypography.overlineMiniMuted,
+                          ),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         Expanded(
-                          child: Text('DESCRIPTION', style: AppTypography.overlineMiniMuted),
+                          child: Text(
+                            AppStrings.mcpColDescription,
+                            style: AppTypography.overlineMiniMuted,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+                  const Divider(
+                    color: AppColors.borderSubtle,
+                    height: AppDimensions.d1,
+                  ),
                 ],
-                ...List.generate(_endpoints.length, (idx) {
-                  final endpoint = _endpoints[idx];
+                ...List.generate(AppStrings.mcpEndpoints.length, (idx) {
+                  final endpoint = AppStrings.mcpEndpoints[idx];
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Padding(
                         padding: AppInsets.h16v12,
@@ -1539,8 +844,11 @@ class _McpEndpointsTable extends StatelessWidget {
                             ? _buildMobileRow(endpoint)
                             : _buildDesktopRow(endpoint),
                       ),
-                      if (idx < _endpoints.length - 1)
-                        const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+                      if (idx < AppStrings.mcpEndpoints.length - 1)
+                        const Divider(
+                          color: AppColors.borderSubtle,
+                          height: AppDimensions.d1,
+                        ),
                     ],
                   );
                 }),
@@ -1556,16 +864,13 @@ class _McpEndpointsTable extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: 64.0,
-          child: _buildMethodText(endpoint.method),
-        ),
-        const SizedBox(width: 14.0),
+        SizedBox(width: 64.0, child: _buildMethodText(endpoint.method)),
+        AppDimensions.w14,
         SizedBox(
           width: 210.0,
           child: Text(endpoint.path, style: AppTypography.codeMediumDarkBold),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         Expanded(
           child: Text(
             endpoint.description,
@@ -1583,13 +888,16 @@ class _McpEndpointsTable extends StatelessWidget {
         Row(
           children: [
             _buildMethodText(endpoint.method),
-            const SizedBox(width: 10.0),
+            AppDimensions.w10,
             Expanded(
-              child: Text(endpoint.path, style: AppTypography.codeMediumDarkBold),
+              child: Text(
+                endpoint.path,
+                style: AppTypography.codeMediumDarkBold,
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 6.0),
+        AppDimensions.h6,
         Text(
           endpoint.description,
           style: AppTypography.bodySmallSecondary.copyWith(height: 1.45),
@@ -1609,8 +917,7 @@ class _McpEndpointsTable extends StatelessWidget {
 
     return Text(
       method,
-      style: TextStyle(
-        fontFamily: 'SF Mono',
+      style: AppTypography.tableMonoCell.copyWith(
         fontSize: 11.0,
         height: 1.45,
         fontWeight: FontWeight.w600,
@@ -1621,78 +928,10 @@ class _McpEndpointsTable extends StatelessWidget {
   }
 }
 
-class _McpToolSpec {
-  const _McpToolSpec({
-    required this.name,
-    required this.params,
-    required this.description,
-  });
-
-  final String name;
-  final String params;
-  final String description;
-}
+typedef _McpToolSpec = ({String name, String params, String description});
 
 class _McpToolsCatalog extends StatelessWidget {
   const _McpToolsCatalog();
-
-  static const List<_McpToolSpec> _tools = [
-    _McpToolSpec(
-      name: 'agentation_list_sessions',
-      params: '—',
-      description: 'List all active Flutter sessions and routes.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_get_session',
-      params: 'sessionId?',
-      description: 'Get a session and all of its annotations.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_get_pending',
-      params: 'sessionId?',
-      description: 'Get pending items for a session with source locations and bounds.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_get_all_pending',
-      params: '—',
-      description: 'Get all pending feedback, placement, and rearrange items across sessions.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_get_app_info',
-      params: '—',
-      description: 'Return app name, platform, viewport size, theme mode, and counts.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_acknowledge',
-      params: 'annotationId*',
-      description: 'Mark an annotation as acknowledged in the toolbar.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_resolve',
-      params: 'annotationId*, summary?',
-      description: 'Mark an annotation resolved with an optional summary.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_dismiss',
-      params: 'annotationId*, reason*',
-      description: 'Dismiss an annotation with a reason.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_reply',
-      params: 'annotationId*, message*',
-      description: 'Append a reply message to an annotation thread.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_watch_annotations',
-      params: 'sessionId?, batchWindowSeconds?, timeoutSeconds?',
-      description: 'Long-poll until new annotations arrive and return them as a batch.',
-    ),
-    _McpToolSpec(
-      name: 'agentation_create_annotation',
-      params: 'comment*, x?, y?, severity?',
-      description: 'Create a pin on the live canvas with optional coordinates and severity.',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -1717,30 +956,43 @@ class _McpToolsCatalog extends StatelessWidget {
                     if (!isNarrow) ...[
                       Container(
                         color: AppColors.surfaceLight,
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+                        padding: AppInsets.h16v10,
                         child: const Row(
                           children: [
                             SizedBox(
                               width: 208.0,
-                              child: Text('TOOL', style: AppTypography.overlineMiniMuted),
+                              child: Text(
+                                AppStrings.mcpColTool,
+                                style: AppTypography.overlineMiniMuted,
+                              ),
                             ),
-                            SizedBox(width: 14.0),
+                            AppDimensions.w14,
                             SizedBox(
                               width: 120.0,
-                              child: Text('PARAMETERS', style: AppTypography.overlineMiniMuted),
+                              child: Text(
+                                AppStrings.mcpColParams,
+                                style: AppTypography.overlineMiniMuted,
+                              ),
                             ),
-                            SizedBox(width: 14.0),
+                            AppDimensions.w14,
                             Expanded(
-                              child: Text('DESCRIPTION', style: AppTypography.overlineMiniMuted),
+                              child: Text(
+                                AppStrings.mcpColDescription,
+                                style: AppTypography.overlineMiniMuted,
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+                      const Divider(
+                        color: AppColors.borderSubtle,
+                        height: AppDimensions.d1,
+                      ),
                     ],
-                    ...List.generate(_tools.length, (idx) {
-                      final tool = _tools[idx];
+                    ...List.generate(AppStrings.mcpTools.length, (idx) {
+                      final tool = AppStrings.mcpTools[idx];
                       return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Padding(
                             padding: AppInsets.h16v12,
@@ -1748,8 +1000,11 @@ class _McpToolsCatalog extends StatelessWidget {
                                 ? _buildMobileRow(tool)
                                 : _buildDesktopRow(tool),
                           ),
-                          if (idx < _tools.length - 1)
-                            const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+                          if (idx < AppStrings.mcpTools.length - 1)
+                            const Divider(
+                              color: AppColors.borderSubtle,
+                              height: AppDimensions.d1,
+                            ),
                         ],
                       );
                     }),
@@ -1757,9 +1012,9 @@ class _McpToolsCatalog extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 10.0),
+            AppDimensions.h10,
             const Text(
-              'Aliases: get_annotations · get_latest_annotation · resolve_annotation · clear_annotations   (* required, ? optional)',
+              AppStrings.mcpToolsAliasesNote,
               style: AppTypography.captionMuted,
             ),
           ],
@@ -1769,7 +1024,7 @@ class _McpToolsCatalog extends StatelessWidget {
   }
 
   Widget _buildDesktopRow(_McpToolSpec tool) {
-    final bool hasParams = tool.params != '—';
+    final bool hasParams = tool.params != AppStrings.mcpDashNone;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1777,20 +1032,19 @@ class _McpToolsCatalog extends StatelessWidget {
           width: 208.0,
           child: Text(tool.name, style: AppTypography.codeMediumDarkBold),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         SizedBox(
           width: 120.0,
           child: Text(
             tool.params,
-            style: TextStyle(
-              fontFamily: 'SF Mono',
+            style: AppTypography.tableMonoCell.copyWith(
               fontSize: 11.0,
               height: 1.45,
               color: hasParams ? AppColors.textTertiary : AppColors.textMuted,
             ),
           ),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         Expanded(
           child: Text(
             tool.description,
@@ -1802,23 +1056,22 @@ class _McpToolsCatalog extends StatelessWidget {
   }
 
   Widget _buildMobileRow(_McpToolSpec tool) {
-    final bool hasParams = tool.params != '—';
+    final bool hasParams = tool.params != AppStrings.mcpDashNone;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(tool.name, style: AppTypography.codeMediumDarkBold),
         if (hasParams) ...[
-          const SizedBox(height: 4.0),
+          AppDimensions.h4,
           Text(
             tool.params,
-            style: const TextStyle(
-              fontFamily: 'SF Mono',
+            style: AppTypography.tableMonoCell.copyWith(
               fontSize: 11.0,
               color: AppColors.textTertiary,
             ),
           ),
         ],
-        const SizedBox(height: 6.0),
+        AppDimensions.h6,
         Text(
           tool.description,
           style: AppTypography.bodySmallSecondary.copyWith(height: 1.45),

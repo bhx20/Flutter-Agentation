@@ -123,7 +123,7 @@ class InstallationPage extends StatelessWidget {
 
         // Note text without outer box or bullet
         Padding(
-          padding: const EdgeInsets.only(top: 4.0),
+          padding: AppInsets.t4,
           child: RichText(
             text: TextSpan(
               style: AppTypography.captionSecondaryLoose,
@@ -208,7 +208,7 @@ class InstallationPage extends StatelessWidget {
         AppDimensions.h12,
         _buildSnippet(
           context,
-          label: 'lib/main.dart',
+          label: AppStrings.installStep2File,
           code: AppStrings.installStep3Sub3Code,
         ),
         AppDimensions.h10,
@@ -266,12 +266,12 @@ class InstallationPage extends StatelessWidget {
 
         // Shortcut info without outer box
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4.0),
+          padding: AppInsets.docStep,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 2.0),
+                padding: AppInsets.t2,
                 child: AgentationIcons.listSparkle(
                   size: AppDimensions.d16,
                   color: AppColors.textSecondary,
@@ -382,12 +382,12 @@ class InstallationPage extends StatelessWidget {
 
   Widget _buildCleanScaffoldItem(String title, String desc) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: AppInsets.docStep,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsets.only(top: 7.0, right: 10.0),
+            margin: AppInsets.t7r10,
             width: AppDimensions.d5,
             height: AppDimensions.d5,
             decoration: const BoxDecoration(

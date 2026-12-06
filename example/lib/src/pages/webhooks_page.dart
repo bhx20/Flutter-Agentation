@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_agentation/flutter_agentation.dart';
 
 import '../components/code_snippet_box.dart';
+import '../components/flow_diagram_nodes.dart';
 import '../components/segmented_tab_bar.dart';
 import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
@@ -28,91 +30,15 @@ class _WebhooksPageState extends State<WebhooksPage> {
     super.dispose();
   }
 
-  static const List<String> _tabs = [
-    'Generic JSON',
-    'Slack Incoming',
-    'Discord Webhook',
-  ];
-
-  static const String _customDispatchSnippet = '''// Dispatch custom webhook events via AgentationController
-final ok = await controller.notifyWebhook(
-  'review.requested',
-  {
-    'sessionId': 'sess_mobile_checkout',
-    'reviewer': 'design-team',
-  },
-);''';
-
-  static const String _httpHeaders = '''Content-Type: application/json; charset=utf-8
-User-Agent: Agentation-Webhook/1.0
-X-Agentation-Delivery-Id: del_1747578720000_48219
-X-Agentation-Event: annotation.created''';
-
-  static const String _genericJson = '''{
-  "event": "annotation.created",
-  "timestamp": 1747578720000,
-  "id": "ann_1729864200000",
-  "targetWidget": {
-    "widgetType": "ElevatedButton",
-    "keyString": "action_btn"
-  },
-  "bounds": {
-    "x": 140.0,
-    "y": 280.0,
-    "width": 190.0,
-    "height": 56.0
-  },
-  "sourceFile": "lib/screens/dashboard.dart:64",
-  "comment": "Use primary style with 24.0 padding"
-}''';
-
-  static const String _slackJson = '''{
-  "text": "New UI pin on ElevatedButton",
-  "blocks": [
-    {
-      "type": "section",
-      "text": {
-        "type": "mrkdwn",
-        "text": "*Pin:* `dashboard.dart:64`\\nUse 24.0 padding"
-      }
-    }
-  ]
-}''';
-
-  static const String _discordJson = '''{
-  "content": "**Flutter Agentation Feedback Event**",
-  "embeds": [
-    {
-      "title": "ElevatedButton (dashboard.dart:64)",
-      "description": "Use primary style with 24.0 padding",
-      "color": 2451950
-    }
-  ]
-}''';
-
-  static const String _receiverSnippet = '''// Deduplicate retries with X-Agentation-Delivery-Id
-final seenIds = <String>{};
-
-void handleWebhook(HttpRequest req, String body) {
-  final event = req.headers.value('x-agentation-event');
-  final id = req.headers.value('x-agentation-delivery-id');
-  if (id != null && !seenIds.add(id)) {
-    req.response.statusCode = HttpStatus.ok;
-    return;
-  }
-  final json = jsonDecode(body) as Map<String, dynamic>;
-  debugPrint('Webhook \$event: \${json['event']}');
-}''';
-
   String _getActivePayloadJson(int selectedTab) {
     switch (selectedTab) {
       case 1:
-        return _slackJson;
+        return AppStrings.webhooksSlackJsonSnippet;
       case 2:
-        return _discordJson;
+        return AppStrings.webhooksDiscordJsonSnippet;
       case 0:
       default:
-        return _genericJson;
+        return AppStrings.webhooksGenericJsonSnippet;
     }
   }
 
@@ -145,7 +71,38 @@ void handleWebhook(HttpRequest req, String body) {
         const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
         AppDimensions.h28,
 
-        // ── 2. Configure & Test Webhook Endpoint ──
+        // ── 2. Visual Webhook Architecture Sequence Flow ──
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppDimensions.d10,
+              runSpacing: AppDimensions.d4,
+              children: [
+                AgentationIcons.layout(
+                  size: AppDimensions.d18,
+                  color: AppColors.textDark,
+                ),
+                const Text(
+                  AppStrings.webhooksFlowTitle,
+                  style: AppTypography.sectionItemTitleBold,
+                ),
+                const Text(
+                  AppStrings.webhooksFlowSubtitle,
+                  style: AppTypography.bodySmallTertiary,
+                ),
+              ],
+            ),
+            const Padding(
+              padding: AppInsets.t16,
+              child: WebhookSequenceDiagram(),
+            ),
+          ],
+        ),
+        AppDimensions.h48,
+
+        // ── 3. Configure & Test Webhook Endpoint ──
         const Text(AppStrings.webhooksConfigTitle, style: AppTypography.h2),
         AppDimensions.h8,
         const Text(
@@ -154,46 +111,42 @@ void handleWebhook(HttpRequest req, String body) {
         ),
         AppDimensions.h14,
         const CodeSnippetBox(
-          label: 'lib/main.dart',
+          label: AppStrings.installStep2File,
           code: AppStrings.webhooksConfigSnippet,
         ),
         AppDimensions.h24,
 
         // Step 2: Runtime Toolbar Config & Test Ping
-        const Text('Runtime Configuration & Test Ping', style: AppTypography.h3),
+        const Text(AppStrings.webhooksRuntimeTitle, style: AppTypography.h3),
         AppDimensions.h8,
         const Text(
-          'You can also update and verify webhook URLs live without rebuilding:',
+          AppStrings.webhooksRuntimeDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h10,
-        ...const [
-          _WebhookBullet('Open the floating toolbar and navigate to Settings > MCP & Webhooks'),
-          _WebhookBullet('Enter your target HTTP/HTTPS URL in the Webhook URL field to persist it in app settings'),
-          _WebhookBullet('Click Test Webhook Ping to dispatch a live test.ping payload (message, timestamp, platform)'),
-          _WebhookBullet('Confirm the panel reports Success (200 OK) before sending real feedback annotations'),
-        ],
+        for (final bullet in AppStrings.webhooksRuntimeBullets)
+          _WebhookBullet(bullet),
         AppDimensions.h24,
 
         // Step 3: Programmatic Dispatch
-        const Text('Programmatic Event Dispatch', style: AppTypography.h3),
+        const Text(AppStrings.webhooksProgrammaticTitle, style: AppTypography.h3),
         AppDimensions.h8,
         const Text(
-          'Send custom events directly from your app using AgentationController.notifyWebhook:',
+          AppStrings.webhooksProgrammaticDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h12,
         const CodeSnippetBox(
-          label: 'Dart Controller API',
-          code: _customDispatchSnippet,
+          label: AppStrings.webhooksProgrammaticLabel,
+          code: AppStrings.webhooksCustomDispatchSnippet,
         ),
         AppDimensions.h48,
 
         // ── 3. HTTP Headers Reference ──
-        const Text('HTTP Request Headers', style: AppTypography.h2),
+        const Text(AppStrings.webhooksHeadersTitle, style: AppTypography.h2),
         AppDimensions.h8,
         const Text(
-          'Every outbound POST sets standard identification and deduplication headers:',
+          AppStrings.webhooksHeadersDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h20,
@@ -201,10 +154,10 @@ void handleWebhook(HttpRequest req, String body) {
         AppDimensions.h48,
 
         // ── 4. Headers & Payload Examples ──
-        const Text('Payload Format & Examples', style: AppTypography.h2),
+        const Text(AppStrings.webhooksPayloadTitle, style: AppTypography.h2),
         AppDimensions.h8,
         const Text(
-          'AgentSyncClient wraps each dispatch with event, timestamp (Unix ms), top-level event keys, and a data alias. Switch tabs to preview standard JSON or relay templates:',
+          AppStrings.webhooksPayloadDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
@@ -215,18 +168,18 @@ void handleWebhook(HttpRequest req, String body) {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SegmentedTabBar(
-                  tabs: _tabs,
+                  tabs: AppStrings.webhooksPayloadTabs,
                   selectedIndex: selectedTab,
                   onSelected: (idx) => _selectedPayloadTab.value = idx,
                 ),
                 AppDimensions.h16,
                 const CodeSnippetBox(
-                  label: 'HTTP Headers',
-                  code: _httpHeaders,
+                  label: AppStrings.webhooksHttpHeadersLabel,
+                  code: AppStrings.webhooksHttpHeadersSnippet,
                 ),
                 AppDimensions.h16,
                 CodeSnippetBox(
-                  label: 'Payload Schema (application/json)',
+                  label: AppStrings.webhooksPayloadSchemaLabel,
                   code: _getActivePayloadJson(selectedTab),
                   maxHeight: 420.0,
                 ),
@@ -248,10 +201,10 @@ void handleWebhook(HttpRequest req, String body) {
         AppDimensions.h48,
 
         // ── 6. Webhook Events Reference ──
-        const Text('Webhook Events', style: AppTypography.h2),
+        const Text(AppStrings.webhooksEventsTitle, style: AppTypography.h2),
         AppDimensions.h8,
         const Text(
-          'All lifecycle and toolbar events dispatched with their payload fields and X-Agentation-Event header:',
+          AppStrings.webhooksEventsDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h20,
@@ -259,16 +212,16 @@ void handleWebhook(HttpRequest req, String body) {
         AppDimensions.h48,
 
         // ── 7. Receiver Deduplication Example ──
-        const Text('Handling Retries on Your Server', style: AppTypography.h2),
+        const Text(AppStrings.webhooksRetriesServerTitle, style: AppTypography.h2),
         AppDimensions.h8,
         const Text(
-          'Track X-Agentation-Delivery-Id values in memory or Redis and return HTTP 2xx quickly so transient retries never create duplicate tickets:',
+          AppStrings.webhooksRetriesServerDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h14,
         const CodeSnippetBox(
-          label: 'webhook_handler.dart',
-          code: _receiverSnippet,
+          label: AppStrings.webhooksHandlerFile,
+          code: AppStrings.webhooksReceiverSnippet,
         ),
       ],
     );
@@ -283,12 +236,12 @@ class _WebhookBullet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: AppInsets.docStep,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsets.only(top: 6.0, right: 10.0),
+            margin: AppInsets.t6r10,
             width: AppDimensions.d5,
             height: AppDimensions.d5,
             decoration: const BoxDecoration(
@@ -308,43 +261,10 @@ class _WebhookBullet extends StatelessWidget {
   }
 }
 
-class _WebhookHeaderSpec {
-  const _WebhookHeaderSpec({
-    required this.header,
-    required this.example,
-    required this.purpose,
-  });
-
-  final String header;
-  final String example;
-  final String purpose;
-}
+typedef _WebhookHeaderSpec = ({String header, String example, String purpose});
 
 class _WebhookHeadersTable extends StatelessWidget {
   const _WebhookHeadersTable();
-
-  static const List<_WebhookHeaderSpec> _headers = [
-    _WebhookHeaderSpec(
-      header: 'Content-Type',
-      example: 'application/json',
-      purpose: 'UTF-8 JSON payload encoding for all outbound requests.',
-    ),
-    _WebhookHeaderSpec(
-      header: 'User-Agent',
-      example: 'Agentation-Webhook/1.0',
-      purpose: 'Identifies traffic originating from the Flutter Agentation client.',
-    ),
-    _WebhookHeaderSpec(
-      header: 'X-Agentation-Delivery-Id',
-      example: 'del_1747578720_48219',
-      purpose: 'Stable ID per logical dispatch, reused on retries for deduplication.',
-    ),
-    _WebhookHeaderSpec(
-      header: 'X-Agentation-Event',
-      example: 'annotation.created',
-      purpose: 'Matches the dispatched event name for fast receiver routing.',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -366,33 +286,31 @@ class _WebhookHeadersTable extends StatelessWidget {
                 if (!isNarrow) ...[
                   Container(
                     color: AppColors.surfaceLight,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 10.0,
-                    ),
+                    padding: AppInsets.h16v10,
                     child: const Row(
                       children: [
                         SizedBox(
                           width: 196.0,
-                          child: Text('HEADER', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColHeader, style: AppTypography.overlineMiniMuted),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         SizedBox(
                           width: 148.0,
-                          child: Text('EXAMPLE', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColExample, style: AppTypography.overlineMiniMuted),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         Expanded(
-                          child: Text('PURPOSE', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColPurpose, style: AppTypography.overlineMiniMuted),
                         ),
                       ],
                     ),
                   ),
                   const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
                 ],
-                ...List.generate(_headers.length, (idx) {
-                  final item = _headers[idx];
+                ...List.generate(AppStrings.webhooksHeaders.length, (idx) {
+                  final item = AppStrings.webhooksHeaders[idx];
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Padding(
                         padding: AppInsets.h16v12,
@@ -400,7 +318,7 @@ class _WebhookHeadersTable extends StatelessWidget {
                             ? _buildMobileRow(item)
                             : _buildDesktopRow(item),
                       ),
-                      if (idx < _headers.length - 1)
+                      if (idx < AppStrings.webhooksHeaders.length - 1)
                         const Divider(
                           color: AppColors.borderSubtle,
                           height: AppDimensions.d1,
@@ -424,20 +342,18 @@ class _WebhookHeadersTable extends StatelessWidget {
           width: 196.0,
           child: Text(item.header, style: AppTypography.codeMediumDarkBold),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         SizedBox(
           width: 148.0,
           child: Text(
             item.example,
-            style: const TextStyle(
-              fontFamily: 'SF Mono',
+            style: AppTypography.tableMonoCellMuted.copyWith(
               fontSize: 11.0,
               height: 1.45,
-              color: AppColors.textTertiary,
             ),
           ),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         Expanded(
           child: Text(
             item.purpose,
@@ -453,16 +369,12 @@ class _WebhookHeadersTable extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(item.header, style: AppTypography.codeMediumDarkBold),
-        const SizedBox(height: 4.0),
+        AppDimensions.h4,
         Text(
           item.example,
-          style: const TextStyle(
-            fontFamily: 'SF Mono',
-            fontSize: 11.0,
-            color: AppColors.textTertiary,
-          ),
+          style: AppTypography.tableMonoCellMuted.copyWith(fontSize: 11.0),
         ),
-        const SizedBox(height: 6.0),
+        AppDimensions.h6,
         Text(
           item.purpose,
           style: AppTypography.bodySmallSecondary.copyWith(height: 1.45),
@@ -472,53 +384,10 @@ class _WebhookHeadersTable extends StatelessWidget {
   }
 }
 
-class _RetryPolicySpec {
-  const _RetryPolicySpec({
-    required this.setting,
-    required this.value,
-    required this.behavior,
-  });
-
-  final String setting;
-  final String value;
-  final String behavior;
-}
+typedef _RetryPolicySpec = ({String setting, String value, String behavior});
 
 class _RetryPolicyTable extends StatelessWidget {
   const _RetryPolicyTable();
-
-  static const List<_RetryPolicySpec> _policies = [
-    _RetryPolicySpec(
-      setting: 'maxRetries',
-      value: '3 retries',
-      behavior: '1 initial delivery plus up to 3 retry attempts (4 total).',
-    ),
-    _RetryPolicySpec(
-      setting: 'backoff',
-      value: 'Exponential',
-      behavior: 'Scales from 1000ms base delay (base * 2^attempt) with 0%–25% jitter.',
-    ),
-    _RetryPolicySpec(
-      setting: 'maxDelayMs',
-      value: '30000 ms',
-      behavior: 'Caps per-retry backoff and parsed Retry-After header delays at 30s.',
-    ),
-    _RetryPolicySpec(
-      setting: 'timeoutMs',
-      value: '10000 ms',
-      behavior: 'Aborts each webhook POST attempt after a 10-second timeout.',
-    ),
-    _RetryPolicySpec(
-      setting: 'retryTriggers',
-      value: '429 & 5xx',
-      behavior: 'Retries network errors, timeouts, HTTP 429, and 5xx server responses.',
-    ),
-    _RetryPolicySpec(
-      setting: 'deduplication',
-      value: 'Delivery ID',
-      behavior: 'Reuses the same X-Agentation-Delivery-Id header across all retries.',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -540,33 +409,31 @@ class _RetryPolicyTable extends StatelessWidget {
                 if (!isNarrow) ...[
                   Container(
                     color: AppColors.surfaceLight,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 10.0,
-                    ),
+                    padding: AppInsets.h16v10,
                     child: const Row(
                       children: [
                         SizedBox(
                           width: 140.0,
-                          child: Text('SETTING', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColSetting, style: AppTypography.overlineMiniMuted),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         SizedBox(
                           width: 100.0,
-                          child: Text('DEFAULT', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColDefault, style: AppTypography.overlineMiniMuted),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         Expanded(
-                          child: Text('BEHAVIOR', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColBehavior, style: AppTypography.overlineMiniMuted),
                         ),
                       ],
                     ),
                   ),
                   const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
                 ],
-                ...List.generate(_policies.length, (idx) {
-                  final policy = _policies[idx];
+                ...List.generate(AppStrings.webhooksRetryPolicies.length, (idx) {
+                  final policy = AppStrings.webhooksRetryPolicies[idx];
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Padding(
                         padding: AppInsets.h16v12,
@@ -574,7 +441,7 @@ class _RetryPolicyTable extends StatelessWidget {
                             ? _buildMobileRow(policy)
                             : _buildDesktopRow(policy),
                       ),
-                      if (idx < _policies.length - 1)
+                      if (idx < AppStrings.webhooksRetryPolicies.length - 1)
                         const Divider(
                           color: AppColors.borderSubtle,
                           height: AppDimensions.d1,
@@ -598,13 +465,12 @@ class _RetryPolicyTable extends StatelessWidget {
           width: 140.0,
           child: Text(policy.setting, style: AppTypography.codeMediumDarkBold),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         SizedBox(
           width: 100.0,
           child: Text(
             policy.value,
-            style: const TextStyle(
-              fontFamily: 'SF Mono',
+            style: AppTypography.tableMonoCell.copyWith(
               fontSize: 11.0,
               height: 1.45,
               fontWeight: FontWeight.w600,
@@ -612,7 +478,7 @@ class _RetryPolicyTable extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         Expanded(
           child: Text(
             policy.behavior,
@@ -630,11 +496,10 @@ class _RetryPolicyTable extends StatelessWidget {
         Row(
           children: [
             Text(policy.setting, style: AppTypography.codeMediumDarkBold),
-            const SizedBox(width: 10.0),
+            AppDimensions.w10,
             Text(
               policy.value,
-              style: const TextStyle(
-                fontFamily: 'SF Mono',
+              style: AppTypography.tableMonoCell.copyWith(
                 fontSize: 11.0,
                 fontWeight: FontWeight.w600,
                 color: AppColors.accentBlueDark,
@@ -642,7 +507,7 @@ class _RetryPolicyTable extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 6.0),
+        AppDimensions.h6,
         Text(
           policy.behavior,
           style: AppTypography.bodySmallSecondary.copyWith(height: 1.45),
@@ -652,63 +517,10 @@ class _RetryPolicyTable extends StatelessWidget {
   }
 }
 
-class _WebhookEventSpec {
-  const _WebhookEventSpec({
-    required this.event,
-    required this.payloadKeys,
-    required this.description,
-  });
-
-  final String event;
-  final String payloadKeys;
-  final String description;
-}
+typedef _WebhookEventSpec = ({String event, String payloadKeys, String description});
 
 class _WebhookEventsTable extends StatelessWidget {
   const _WebhookEventsTable();
-
-  static const List<_WebhookEventSpec> _events = [
-    _WebhookEventSpec(
-      event: 'annotation.created',
-      payloadKeys: 'sessionId?, annotation',
-      description: 'Dispatched when a new UI feedback pin is created.',
-    ),
-    _WebhookEventSpec(
-      event: 'annotation.updated',
-      payloadKeys: 'sessionId?, annotation',
-      description: 'Dispatched when comment, intent, severity, or status changes.',
-    ),
-    _WebhookEventSpec(
-      event: 'annotation.deleted',
-      payloadKeys: 'id, annotation, sessionId?',
-      description: 'Dispatched when an annotation pin is removed.',
-    ),
-    _WebhookEventSpec(
-      event: 'thread.message_added',
-      payloadKeys: 'sessionId?, annotationId, message, annotation',
-      description: 'Dispatched when a human or agent adds a thread reply.',
-    ),
-    _WebhookEventSpec(
-      event: 'agent.action_requested',
-      payloadKeys: 'sessionId, result',
-      description: 'Dispatched when an AI action sync completes via Send.',
-    ),
-    _WebhookEventSpec(
-      event: 'submit',
-      payloadKeys: 'output, annotations, sessionId?',
-      description: 'Dispatched when draft annotations are submitted manually.',
-    ),
-    _WebhookEventSpec(
-      event: 'annotations.cleared',
-      payloadKeys: 'annotations, count',
-      description: 'Dispatched when all annotations in memory are cleared.',
-    ),
-    _WebhookEventSpec(
-      event: 'test.ping',
-      payloadKeys: 'message, timestamp, platform',
-      description: 'Dispatched from Settings > MCP & Webhooks > Test Webhook Ping.',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -730,33 +542,31 @@ class _WebhookEventsTable extends StatelessWidget {
                 if (!isNarrow) ...[
                   Container(
                     color: AppColors.surfaceLight,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 10.0,
-                    ),
+                    padding: AppInsets.h16v10,
                     child: const Row(
                       children: [
                         SizedBox(
                           width: 176.0,
-                          child: Text('EVENT', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColEvent, style: AppTypography.overlineMiniMuted),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         SizedBox(
                           width: 152.0,
-                          child: Text('PAYLOAD KEYS', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.webhooksColPayloadKeys, style: AppTypography.overlineMiniMuted),
                         ),
-                        SizedBox(width: 14.0),
+                        AppDimensions.w14,
                         Expanded(
-                          child: Text('DESCRIPTION', style: AppTypography.overlineMiniMuted),
+                          child: Text(AppStrings.mcpColDescription, style: AppTypography.overlineMiniMuted),
                         ),
                       ],
                     ),
                   ),
                   const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
                 ],
-                ...List.generate(_events.length, (idx) {
-                  final item = _events[idx];
+                ...List.generate(AppStrings.webhooksEvents.length, (idx) {
+                  final item = AppStrings.webhooksEvents[idx];
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Padding(
                         padding: AppInsets.h16v12,
@@ -764,7 +574,7 @@ class _WebhookEventsTable extends StatelessWidget {
                             ? _buildMobileRow(item)
                             : _buildDesktopRow(item),
                       ),
-                      if (idx < _events.length - 1)
+                      if (idx < AppStrings.webhooksEvents.length - 1)
                         const Divider(
                           color: AppColors.borderSubtle,
                           height: AppDimensions.d1,
@@ -788,20 +598,18 @@ class _WebhookEventsTable extends StatelessWidget {
           width: 176.0,
           child: Text(item.event, style: AppTypography.codeMediumDarkBold),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         SizedBox(
           width: 152.0,
           child: Text(
             item.payloadKeys,
-            style: const TextStyle(
-              fontFamily: 'SF Mono',
+            style: AppTypography.tableMonoCellMuted.copyWith(
               fontSize: 11.0,
               height: 1.45,
-              color: AppColors.textTertiary,
             ),
           ),
         ),
-        const SizedBox(width: 14.0),
+        AppDimensions.w14,
         Expanded(
           child: Text(
             item.description,
@@ -817,19 +625,312 @@ class _WebhookEventsTable extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(item.event, style: AppTypography.codeMediumDarkBold),
-        const SizedBox(height: 4.0),
+        AppDimensions.h4,
         Text(
           item.payloadKeys,
-          style: const TextStyle(
-            fontFamily: 'SF Mono',
-            fontSize: 11.0,
-            color: AppColors.textTertiary,
-          ),
+          style: AppTypography.tableMonoCellMuted.copyWith(fontSize: 11.0),
         ),
-        const SizedBox(height: 6.0),
+        AppDimensions.h6,
         Text(
           item.description,
           style: AppTypography.bodySmallSecondary.copyWith(height: 1.45),
+        ),
+      ],
+    );
+  }
+}
+
+/// Interactive animated Webhook dispatch, deduplication header, and retry backoff diagram,
+/// matching [McpSequenceDiagram] topology and streaming motion.
+class WebhookSequenceDiagram extends StatefulWidget {
+  const WebhookSequenceDiagram({super.key});
+
+  @override
+  State<WebhookSequenceDiagram> createState() => _WebhookSequenceDiagramState();
+}
+
+class _WebhookSequenceDiagramState extends State<WebhookSequenceDiagram>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _streamController;
+  final ValueNotifier<int> _flowModeNotifier = ValueNotifier<int>(0);
+
+  @override
+  void initState() {
+    super.initState();
+    _streamController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1400),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _streamController.dispose();
+    _flowModeNotifier.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720.0),
+        child: ValueListenableBuilder<int>(
+          valueListenable: _flowModeNotifier,
+          builder: (context, flowMode, _) {
+            final bool showDispatch = flowMode == 0 || flowMode == 1;
+            final bool showRetryAck = flowMode == 0 || flowMode == 2;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Flexible(
+                      child: SegmentedTabBar(
+                        tabs: AppStrings.webhooksDiagramTabs,
+                        selectedIndex: flowMode,
+                        onSelected: (idx) => _flowModeNotifier.value = idx,
+                      ),
+                    ),
+                  ],
+                ),
+                AppDimensions.h24,
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final double totalWidth = constraints.maxWidth;
+                    if (totalWidth < 600.0) {
+                      return _buildMobileBridge(
+                        showDispatch: showDispatch,
+                        showRetryAck: showRetryAck,
+                      );
+                    }
+                    return _buildDesktopBridge(
+                      width: totalWidth,
+                      showDispatch: showDispatch,
+                      showRetryAck: showRetryAck,
+                    );
+                  },
+                ),
+                AppDimensions.h20,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppDimensions.d16,
+                  runSpacing: AppDimensions.d6,
+                  children: [
+                    FlowLegendItem(
+                      color: showDispatch ? AppColors.accentBlue : AppColors.borderMedium,
+                      label: AppStrings.webhooksDiagLegendDispatch,
+                    ),
+                    FlowLegendItem(
+                      color: showRetryAck ? AppColors.textPrimary : AppColors.borderMedium,
+                      label: AppStrings.webhooksDiagLegendRetry,
+                    ),
+                    const FlowLegendItem(
+                      color: AppColors.slateMuted,
+                      label: AppStrings.webhooksDiagLegendBackoff,
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDesktopBridge({
+    required double width,
+    required bool showDispatch,
+    required bool showRetryAck,
+  }) {
+    final double cardW = (width * 0.17).clamp(104.0, 122.0);
+    final double centerW = (width * 0.34).clamp(216.0, 248.0);
+    final double connW = (width - 2.0 * cardW - centerW) / 2.0;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: cardW,
+          height: 60.0,
+          child: FlowNodeBox(
+            title: AppStrings.webhooksDiagAppTitle,
+            subtitle: AppStrings.webhooksDiagAppSub,
+            icon: Icons.widgets_outlined,
+            animation: _streamController,
+            borderColor: showDispatch
+                ? AppColors.accentBlue.withValues(alpha: 0.7)
+                : AppColors.slateMuted.withValues(alpha: 0.55),
+            radius: 8.0,
+          ),
+        ),
+        HorizontalFlowConnector(
+          width: connW,
+          height: 60.0,
+          topLabel: AppStrings.webhooksDiagNotifyLabel,
+          bottomLabel: AppStrings.webhooksDiagOkLabel,
+          animation: _streamController,
+          showInbound: showDispatch,
+          showOutbound: showRetryAck,
+        ),
+        SizedBox(
+          width: centerW,
+          child: _buildDispatcherZone(
+            width: centerW,
+            showDispatch: showDispatch,
+            showRetryAck: showRetryAck,
+          ),
+        ),
+        HorizontalFlowConnector(
+          width: connW,
+          height: 60.0,
+          topLabel: AppStrings.webhooksDiagPostLabel,
+          bottomLabel: AppStrings.webhooksDiagRetryCodesLabel,
+          animation: _streamController,
+          showInbound: showDispatch,
+          showOutbound: showRetryAck,
+        ),
+        SizedBox(
+          width: cardW,
+          height: 60.0,
+          child: FlowNodeBox(
+            title: AppStrings.webhooksDiagHostTitle,
+            subtitle: AppStrings.webhooksDiagHostSub,
+            icon: Icons.webhook_outlined,
+            animation: _streamController,
+            borderColor: showRetryAck
+                ? AppColors.textPrimary.withValues(alpha: 0.65)
+                : AppColors.accentBlue.withValues(alpha: 0.7),
+            radius: 8.0,
+            reverseBorder: showRetryAck && !showDispatch,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDispatcherZone({
+    required double width,
+    required bool showDispatch,
+    required bool showRetryAck,
+  }) {
+    const double gap = 22.0;
+    final double subCardW = (width - gap) / 2.0;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            SizedBox(
+              width: subCardW,
+              height: 60.0,
+              child: FlowNodeBox(
+                title: AppStrings.webhooksDiagDispatcherTitle,
+                subtitle: AppStrings.webhooksDiagDispatcherSub,
+                icon: Icons.send_outlined,
+                animation: _streamController,
+                borderColor: AppColors.slateMuted.withValues(alpha: 0.55),
+                fillColor: AppColors.surfaceMuted,
+                radius: 8.0,
+              ),
+            ),
+            AppDimensions.w22,
+            SizedBox(
+              width: subCardW,
+              height: 60.0,
+              child: FlowNodeBox(
+                title: AppStrings.webhooksDiagPolicyTitle,
+                subtitle: AppStrings.webhooksDiagPolicySub,
+                icon: Icons.sync_outlined,
+                animation: _streamController,
+                borderColor: AppColors.slateMuted.withValues(alpha: 0.55),
+                fillColor: AppColors.surfaceMuted,
+                radius: 8.0,
+              ),
+            ),
+          ],
+        ),
+        DualVerticalStoreConnector(
+          width: width,
+          height: 48.0,
+          animation: _streamController,
+          leftCenterX: subCardW / 2.0,
+          rightCenterX: subCardW + gap + subCardW / 2.0,
+          showInbound: showDispatch,
+          showOutbound: showRetryAck,
+        ),
+        SizedBox(
+          width: width,
+          height: 46.0,
+          child: FlowNodeBox(
+            title: AppStrings.webhooksDiagBackoffTitle,
+            subtitle: AppStrings.webhooksDiagBackoffSub,
+            animation: _streamController,
+            borderColor: AppColors.accentBlue.withValues(alpha: 0.55),
+            fillColor: AppColors.accentBlueSubtle,
+            radius: 8.0,
+            compact: true,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMobileBridge({
+    required bool showDispatch,
+    required bool showRetryAck,
+  }) {
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          height: 58.0,
+          child: FlowNodeBox(
+            title: AppStrings.webhooksDiagAppTitle,
+            subtitle: AppStrings.webhooksDiagAppSub,
+            icon: Icons.widgets_outlined,
+            animation: _streamController,
+            borderColor: AppColors.accentBlue.withValues(alpha: 0.7),
+            radius: 8.0,
+          ),
+        ),
+        MobileVerticalFlowConnector(
+          leftLabel: AppStrings.webhooksDiagNotifyLabel,
+          rightLabel: AppStrings.webhooksDiagOkLabel,
+          animation: _streamController,
+          showInbound: showDispatch,
+          showOutbound: showRetryAck,
+        ),
+        LayoutBuilder(
+          builder: (context, constraints) => _buildDispatcherZone(
+            width: constraints.maxWidth,
+            showDispatch: showDispatch,
+            showRetryAck: showRetryAck,
+          ),
+        ),
+        MobileVerticalFlowConnector(
+          leftLabel: AppStrings.webhooksDiagPostLabel,
+          rightLabel: AppStrings.webhooksDiagRetryCodesLabel,
+          animation: _streamController,
+          showInbound: showDispatch,
+          showOutbound: showRetryAck,
+        ),
+        SizedBox(
+          width: double.infinity,
+          height: 58.0,
+          child: FlowNodeBox(
+            title: AppStrings.webhooksDiagHostTitle,
+            subtitle: AppStrings.webhooksDiagHostSub,
+            icon: Icons.webhook_outlined,
+            animation: _streamController,
+            borderColor: AppColors.textPrimary.withValues(alpha: 0.65),
+            radius: 8.0,
+          ),
         ),
       ],
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:example/src/theme/app_dimensions.dart';
 
 import '../components/app_text.dart';
+import '../components/inline_doc_link.dart';
 import '../constants/app_strings.dart';
 import '../routes/app_router.dart';
 import '../theme/app_insets.dart';
@@ -56,7 +57,7 @@ class WorkflowPage extends StatelessWidget {
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                    padding: AppInsets.h2,
                     child: _buildMatchedLauncherIcon(),
                   ),
                 ),
@@ -96,7 +97,7 @@ class WorkflowPage extends StatelessWidget {
                 WidgetSpan(
                   alignment: PlaceholderAlignment.middle,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                    padding: AppInsets.h2,
                     child: _buildMatchedCopyIcon(),
                   ),
                 ),
@@ -132,7 +133,10 @@ class WorkflowPage extends StatelessWidget {
                     WidgetSpan(
                       alignment: PlaceholderAlignment.baseline,
                       baseline: TextBaseline.alphabetic,
-                      child: _McpLink(
+                      child: InlineDocLink(
+                        label: AppStrings.workflowMcpCalloutHighlight,
+                        url: AppRouter.pathFor(AppRouter.mcp),
+                        baseStyle: AppTypography.bodyMediumLooseAccent,
                         onTap: () => _handleMcpTap(context),
                       ),
                     ),
@@ -237,51 +241,6 @@ class WorkflowPage extends StatelessWidget {
     return AgentationIcons.copy(
       size: 13.0,
       color: AppColors.textSecondary,
-    );
-  }
-}
-
-/// Interactive MCP link that underlines and bolds on hover with same color and redirects to /mcp on tap.
-class _McpLink extends StatefulWidget {
-  final VoidCallback onTap;
-
-  const _McpLink({required this.onTap});
-
-  @override
-  State<_McpLink> createState() => _McpLinkState();
-}
-
-class _McpLinkState extends State<_McpLink> {
-  final ValueNotifier<bool> _hovered = ValueNotifier<bool>(false);
-
-  @override
-  void dispose() {
-    _hovered.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<bool>(
-      valueListenable: _hovered,
-      builder: (context, hovered, _) {
-        return MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (_) => _hovered.value = true,
-          onExit: (_) => _hovered.value = false,
-          child: GestureDetector(
-            onTap: widget.onTap,
-            child: Text(
-              AppStrings.workflowMcpCalloutHighlight,
-              style: AppTypography.bodyMediumLooseAccent.copyWith(
-                fontWeight: hovered ? FontWeight.bold : FontWeight.w500,
-                decoration: hovered ? TextDecoration.underline : TextDecoration.none,
-                decorationColor: AppColors.accentBlue,
-              ),
-            ),
-          ),
-        );
-      },
     );
   }
 }

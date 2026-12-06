@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../pages/landing_page.dart';
 
+/// Metadata for a navigable anchored subsection within a documentation page.
+class DocSubSection {
+  const DocSubSection({required this.id, required this.title});
+
+  final String id;
+  final String title;
+}
+
 /// Centralized route definitions, URL normalization, and page route generator
 /// for the Flutter Agentation showcase and documentation application.
 abstract final class AppRouter {
@@ -10,11 +18,13 @@ abstract final class AppRouter {
   static const String installation = 'installation';
   static const String features = 'features';
   static const String output = 'output';
+  static const String schema = 'schema';
   static const String mcp = 'mcp';
+  static const String api = 'api';
   static const String webhooks = 'webhooks';
-  static const String platforms = 'platforms';
   static const String changelog = 'changelog';
   static const String faq = 'faq';
+  static const String pubDev = 'store-presence';
   static const String preview = 'preview';
   static const String workflow = 'workflow';
   static const String codeMapping = 'code-mapping';
@@ -36,20 +46,32 @@ abstract final class AppRouter {
       case 'output':
       case 'formats':
         return output;
+      case 'schema':
+      case 'afs':
+        return schema;
       case 'mcp':
       case 'mcp-webhooks':
         return mcp;
+      case 'api':
+      case 'sdk':
+        return api;
       case 'webhooks':
       case 'webhook':
         return webhooks;
       case 'platforms':
       case 'toolbar':
       case 'toolbar-platforms':
-        return platforms;
+        return features;
       case 'changelog':
         return changelog;
       case 'faq':
         return faq;
+      case 'store-presence':
+      case 'store':
+      case 'pub-dev':
+      case 'pubdev':
+      case 'pub.dev':
+        return pubDev;
       case 'preview':
       case 'interactive-preview':
         return preview;

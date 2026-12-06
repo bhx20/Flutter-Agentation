@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 
+import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_insets.dart';
@@ -27,34 +28,29 @@ class _DemoTabSpec {
 
 const List<_DemoTabSpec> _demoTabs = [
   _DemoTabSpec(
-    label: 'Text',
-    url: 'localhost:3000/blog',
-    caption:
-        'Select text to annotate typos, content issues, or copy changes.\nThe quoted text is included in the output.',
+    label: AppStrings.demoModesTextLabel,
+    url: AppStrings.demoModesTextUrl,
+    caption: AppStrings.demoModesTextCaption,
   ),
   _DemoTabSpec(
-    label: 'Elements',
-    url: 'localhost:3000/account',
-    caption:
-        'Tap any widget to add feedback.\nFlutter Agentation identifies it by AgentationTarget, Key, or runtime type.',
+    label: AppStrings.demoModesElementsLabel,
+    url: AppStrings.demoModesElementsUrl,
+    caption: AppStrings.demoModesElementsCaption,
   ),
   _DemoTabSpec(
-    label: 'Multi-Select',
-    url: 'localhost:3000/tasks',
-    caption:
-        'Hold Shift+Click or drag across widgets to select multiple items.\nAll selected widgets are captured in a single group annotation.',
+    label: AppStrings.demoModesMultiLabel,
+    url: AppStrings.demoModesMultiUrl,
+    caption: AppStrings.demoModesMultiCaption,
   ),
   _DemoTabSpec(
-    label: 'Area',
-    url: 'localhost:3000/landing',
-    caption:
-        'Drag to select any region, even empty space.\nUseful for layout spacing feedback or proposing new components.',
+    label: AppStrings.demoModesAreaLabel,
+    url: AppStrings.demoModesAreaUrl,
+    caption: AppStrings.demoModesAreaCaption,
   ),
   _DemoTabSpec(
-    label: 'Animation',
-    url: 'localhost:3000/upload',
-    caption:
-        'Freeze animations to annotate specific states.\nTap pause (P) in the toolbar to stop active tickers and motion.',
+    label: AppStrings.demoModesAnimLabel,
+    url: AppStrings.demoModesAnimUrl,
+    caption: AppStrings.demoModesAnimCaption,
   ),
 ];
 
@@ -97,8 +93,8 @@ class _AnnotationModesDemoState extends State<AnnotationModesDemo> {
             SelectionContainer.disabled(
               child: BrowserWindowFrame(
                 url: spec.url,
-                margin: EdgeInsets.zero,
-                bodyPadding: EdgeInsets.zero,
+                margin: AppInsets.none,
+                bodyPadding: AppInsets.none,
                 child: _AnimatedBrowserStage(
                   key: ValueKey<int>(activeTab),
                   tabIndex: activeTab,
@@ -339,13 +335,13 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
     _frameNotifier.value = _frameNotifier.value.copyWith(
       showPopup: true,
-      popupHeader: '"simpl"',
+      popupHeader: AppStrings.demoModesTextPopupHeader,
       typedText: '',
     );
     if (!await _pause(260, token)) return;
 
     if (!await _typeText(
-      'Fix typo',
+      AppStrings.demoModesTextTyped,
       token,
       (t) => _frameNotifier.value.copyWith(typedText: t),
     )) {
@@ -383,13 +379,13 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
     _frameNotifier.value = _frameNotifier.value.copyWith(
       showPopup: true,
-      popupHeader: 'ElevatedButton',
+      popupHeader: AppStrings.demoModesElementsPopupHeader,
       typedText: '',
     );
     if (!await _pause(260, token)) return;
 
     if (!await _typeText(
-      'Make this more prominent',
+      AppStrings.demoModesElementsTyped,
       token,
       (t) => _frameNotifier.value.copyWith(typedText: t),
     )) {
@@ -446,13 +442,13 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
     _frameNotifier.value = _frameNotifier.value.copyWith(
       showPopup: true,
-      popupHeader: '3 widgets selected',
+      popupHeader: AppStrings.demoModesMultiPopupHeader,
       typedText: '',
     );
     if (!await _pause(260, token)) return;
 
     if (!await _typeText(
-      'Add priority labels',
+      AppStrings.demoModesMultiTyped,
       token,
       (t) => _frameNotifier.value.copyWith(typedText: t),
     )) {
@@ -506,13 +502,13 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
     _frameNotifier.value = _frameNotifier.value.copyWith(
       showPopup: true,
-      popupHeader: 'Area selection',
+      popupHeader: AppStrings.demoModesAreaPopupHeader,
       typedText: '',
     );
     if (!await _pause(260, token)) return;
 
     if (!await _typeText(
-      'Add chart here',
+      AppStrings.demoModesAreaTyped,
       token,
       (t) => _frameNotifier.value.copyWith(typedText: t),
     )) {
@@ -564,13 +560,13 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
     _frameNotifier.value = _frameNotifier.value.copyWith(
       showPopup: true,
-      popupHeader: 'SkeletonCard',
+      popupHeader: AppStrings.demoModesAnimPopupHeader,
       typedText: '',
     );
     if (!await _pause(260, token)) return;
 
     if (!await _typeText(
-      'Skeleton pulses too fast',
+      AppStrings.demoModesAnimTyped,
       token,
       (t) => _frameNotifier.value.copyWith(typedText: t),
     )) {
@@ -613,7 +609,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                         child: Container(
                           decoration: BoxDecoration(
                             color: AppColors.accentBlue.withValues(alpha: 0.22),
-                            borderRadius: BorderRadius.circular(2.0),
+                            borderRadius: AppRadii.rounded2,
                           ),
                         ),
                       ),
@@ -705,54 +701,48 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
     switch (widget.tabIndex) {
       case 0:
         return Padding(
-          padding: const EdgeInsets.fromLTRB(32.0, 36.0, 96.0, 20.0),
+          padding: AppInsets.demoStageWide,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text.rich(
                 TextSpan(
-                  style: const TextStyle(
-                    fontFamily: AppTypography.fontInter,
-                    fontFamilyFallback: AppTypography.fontInterFallback,
+                  style: AppTypography.demoMiniSans.copyWith(
                     fontStyle: FontStyle.italic,
                     fontSize: 12.0,
                     height: 1.55,
-                    color: Color(0xFF1E293B),
+                    color: AppColors.slateCard,
                   ),
                   children: [
                     const TextSpan(
-                      text:
-                          '"Simple can be harder than complex: You have to work hard to get your thinking clean to make it ',
+                      text: AppStrings.demoModesTextQuotePrefix,
                     ),
                     WidgetSpan(
                       alignment: PlaceholderAlignment.baseline,
                       baseline: TextBaseline.alphabetic,
                       child: SizedBox(
                         key: _simplKey,
-                        child: const Text(
-                          'simpl',
-                          style: TextStyle(
-                            fontFamily: AppTypography.fontInter,
-                            fontFamilyFallback: AppTypography.fontInterFallback,
+                        child: Text(
+                          AppStrings.demoModesTextTypoWord,
+                          style: AppTypography.demoMiniSans.copyWith(
                             fontStyle: FontStyle.italic,
                             fontSize: 12.0,
                             height: 1.55,
-                            color: Color(0xFF1E293B),
+                            color: AppColors.slateCard,
                           ),
                         ),
                       ),
                     ),
                     const TextSpan(
-                      text:
-                          '. But it\'s worth it in the end because once you get there, you can move mountains."',
+                      text: AppStrings.demoModesTextQuoteSuffix,
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 10.0),
-              const Text(
-                '— Steve Jobs',
-                style: TextStyle(
+              AppDimensions.h10,
+              Text(
+                AppStrings.demoModesTextQuoteAuthor,
+                style: AppTypography.demoMiniSans.copyWith(
                   fontSize: 11.0,
                   color: AppColors.textTertiary,
                 ),
@@ -763,7 +753,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
       case 1:
         return Padding(
-          padding: const EdgeInsets.fromLTRB(28.0, 22.0, 28.0, 18.0),
+          padding: AppInsets.demoStageDesktop,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -785,7 +775,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                         _FauxBar(width: 32.0, height: 7.0),
                       ],
                     ),
-                    const SizedBox(height: 8.0),
+                    AppDimensions.h8,
                     Container(
                       height: 4.0,
                       width: double.infinity,
@@ -803,16 +793,16 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10.0),
+                    AppDimensions.h10,
                     const _FauxBar(width: 112.0, height: 6.0),
-                    const SizedBox(height: 6.0),
+                    AppDimensions.h6,
                     const _FauxBar(width: 88.0, height: 6.0),
-                    const SizedBox(height: 6.0),
+                    AppDimensions.h6,
                     const _FauxBar(width: 100.0, height: 6.0),
                   ],
                 ),
               ),
-              const SizedBox(height: 10.0),
+              AppDimensions.h10,
               Container(
                 key: _upgradeBtnKey,
                 width: 196.0,
@@ -823,9 +813,9 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                   border: Border.all(color: AppColors.borderSubtle),
                 ),
                 alignment: Alignment.center,
-                child: const Text(
-                  'Upgrade Plan',
-                  style: TextStyle(
+                child: Text(
+                  AppStrings.demoModesElementsButton,
+                  style: AppTypography.demoMiniSans.copyWith(
                     fontSize: 10.0,
                     fontWeight: FontWeight.w500,
                     color: AppColors.textSecondary,
@@ -838,26 +828,18 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
       case 2:
         return Padding(
-          padding: const EdgeInsets.fromLTRB(28.0, 22.0, 28.0, 16.0),
+          padding: AppInsets.demoStageCompact,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const _FauxBar(width: 82.0, height: 8.0, strong: true),
-              const SizedBox(height: 12.0),
+              AppDimensions.h12,
               ...[0, 1, 2].map((idx) {
                 final selected = frame.selectedItems.contains(idx);
-                final labels = [
-                  'Review checkout spacing',
-                  'Update primary CTA token',
-                  'Verify tablet breakpoints',
-                ];
                 return Container(
                   width: 184.0,
-                  margin: const EdgeInsets.only(bottom: 7.0),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8.0,
-                    vertical: 5.0,
-                  ),
+                  margin: AppInsets.b7,
+                  padding: AppInsets.h8v5,
                   decoration: BoxDecoration(
                     color: selected
                         ? AppColors.accentGreenSubtle
@@ -875,7 +857,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                         width: 9.0,
                         height: 9.0,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(2.0),
+                          borderRadius: AppRadii.rounded2,
                           border: Border.all(
                             color: selected
                                 ? AppColors.accentGreenDark
@@ -883,10 +865,10 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                           ),
                         ),
                       ),
-                      const SizedBox(width: 7.0),
+                      AppDimensions.w7,
                       Text(
-                        labels[idx],
-                        style: const TextStyle(
+                        AppStrings.demoModesMultiTasks[idx],
+                        style: AppTypography.demoMiniSans.copyWith(
                           fontSize: 10.0,
                           color: AppColors.textSecondary,
                         ),
@@ -901,7 +883,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
 
       case 3:
         return Padding(
-          padding: const EdgeInsets.fromLTRB(28.0, 22.0, 28.0, 16.0),
+          padding: AppInsets.demoStageCompact,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -920,7 +902,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                             borderRadius: AppRadii.rounded4,
                           ),
                         ),
-                        const SizedBox(width: 7.0),
+                        AppDimensions.w7,
                         const _FauxBar(width: 68.0, height: 7.0, strong: true),
                       ],
                     ),
@@ -928,15 +910,15 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                   ],
                 ),
               ),
-              const SizedBox(height: 12.0),
+              AppDimensions.h12,
               SizedBox(
                 width: 290.0,
                 child: Row(
                   children: List.generate(3, (i) {
                     return Expanded(
                       child: Container(
-                        margin: EdgeInsets.only(right: i < 2 ? 8.0 : 0),
-                        padding: const EdgeInsets.all(8.0),
+                        margin: i < 2 ? AppInsets.r8 : AppInsets.none,
+                        padding: AppInsets.all8,
                         decoration: BoxDecoration(
                           color: AppColors.cardBackground,
                           borderRadius: AppRadii.rounded6,
@@ -946,7 +928,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: const [
                             _FauxBar(width: 32.0, height: 5.0),
-                            SizedBox(height: 5.0),
+                            AppDimensions.h5,
                             _FauxBar(width: 44.0, height: 8.0, strong: true),
                           ],
                         ),
@@ -955,7 +937,7 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
                   }),
                 ),
               ),
-              const SizedBox(height: 10.0),
+              AppDimensions.h10,
               Container(
                 key: _areaBoxKey,
                 width: 290.0,
@@ -978,12 +960,12 @@ class _AnimatedBrowserStageState extends State<_AnimatedBrowserStage>
             final double opacity =
                 frame.isPaused ? 0.65 : (0.35 + 0.55 * _pulseController.value);
             return Padding(
-              padding: const EdgeInsets.fromLTRB(28.0, 26.0, 28.0, 16.0),
+              padding: AppInsets.demoStagePulse,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _SkeletonCard(key: _skeletonCardKey, opacity: opacity),
-                  const SizedBox(height: 10.0),
+                  AppDimensions.h10,
                   const _SkeletonCard(opacity: 0.55),
                 ],
               ),
@@ -1028,7 +1010,7 @@ class _SkeletonCard extends StatelessWidget {
     return Container(
       width: 220.0,
       height: 46.0,
-      padding: const EdgeInsets.all(10.0),
+      padding: AppInsets.all10,
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
         borderRadius: AppRadii.rounded8,
@@ -1047,7 +1029,7 @@ class _SkeletonCard extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 9.0),
+          AppDimensions.w9,
           Expanded(
             child: Opacity(
               opacity: opacity,
@@ -1063,7 +1045,7 @@ class _SkeletonCard extends StatelessWidget {
                       borderRadius: AppRadii.rounded4,
                     ),
                   ),
-                  const SizedBox(height: 6.0),
+                  AppDimensions.h6,
                   Container(
                     height: 7.0,
                     width: 74.0,
@@ -1104,9 +1086,9 @@ class _DemoPinMarker extends StatelessWidget {
         ],
       ),
       alignment: Alignment.center,
-      child: const Text(
-        '1',
-        style: TextStyle(
+      child: Text(
+        AppStrings.demoPinOne,
+        style: AppTypography.demoMiniSans.copyWith(
           fontSize: 10.5,
           fontWeight: FontWeight.w600,
           color: AppColors.textWhite,
@@ -1131,13 +1113,13 @@ class _DemoAnnotationPopup extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 196.0,
-      padding: const EdgeInsets.all(9.0),
+      padding: AppInsets.all9,
       decoration: BoxDecoration(
-        color: const Color(0xFF18181B),
-        borderRadius: BorderRadius.circular(9.0),
+        color: AppColors.demoDarkZinc,
+        borderRadius: AppRadii.rounded9,
         boxShadow: const [
           BoxShadow(
-            color: Color(0x330F172A),
+            color: AppColors.black20Slate,
             blurRadius: 14,
             offset: Offset(0, 6),
           ),
@@ -1149,53 +1131,53 @@ class _DemoAnnotationPopup extends StatelessWidget {
         children: [
           Text(
             header,
-            style: const TextStyle(
-              fontFamily: AppTypography.fontInter,
-              fontFamilyFallback: AppTypography.fontInterFallback,
+            style: AppTypography.demoMiniSans.copyWith(
               fontSize: 10.0,
-              color: Color(0xFFA1A1AA),
+              color: AppColors.demoGray300,
             ),
           ),
-          const SizedBox(height: 5.0),
+          AppDimensions.h5,
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 7.0, vertical: 5.0),
+            padding: AppInsets.h7v3,
             decoration: BoxDecoration(
-              color: const Color(0xFF27272A),
-              borderRadius: BorderRadius.circular(5.0),
+              color: AppColors.demoDarkControl,
+              borderRadius: AppRadii.rounded5,
             ),
             child: Text(
               '$typedText|',
-              style: const TextStyle(
+              style: AppTypography.demoMiniSans.copyWith(
                 fontSize: 11.0,
-                color: Colors.white,
+                color: AppColors.white,
               ),
             ),
           ),
-          const SizedBox(height: 7.0),
+          AppDimensions.h7,
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              const Text(
-                'Cancel',
-                style: TextStyle(fontSize: 10.0, color: Color(0xFFA1A1AA)),
+              Text(
+                AppStrings.demoPopupCancel,
+                style: AppTypography.demoMiniSans.copyWith(
+                  fontSize: 10.0,
+                  color: AppColors.demoGray300,
+                ),
               ),
-              const SizedBox(width: 8.0),
+              AppDimensions.w8,
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 9.0, vertical: 3.5),
+                padding: AppInsets.demoPopupAdd,
                 decoration: BoxDecoration(
                   color: greenButton
                       ? AppColors.accentGreen
                       : AppColors.accentBlue,
-                  borderRadius: BorderRadius.circular(11.0),
+                  borderRadius: AppRadii.rounded11,
                 ),
-                child: const Text(
-                  'Add',
-                  style: TextStyle(
+                child: Text(
+                  AppStrings.demoPopupAdd,
+                  style: AppTypography.demoMiniSans.copyWith(
                     fontSize: 10.0,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                 ),
               ),
@@ -1222,13 +1204,13 @@ class _DemoPillToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 30.0,
-      padding: const EdgeInsets.symmetric(horizontal: 9.0),
+      padding: AppInsets.h9,
       decoration: BoxDecoration(
-        color: const Color(0xFF18181B),
-        borderRadius: BorderRadius.circular(15.0),
+        color: AppColors.demoDarkZinc,
+        borderRadius: AppRadii.roundedFull,
         boxShadow: const [
           BoxShadow(
-            color: Color(0x330F172A),
+            color: AppColors.black20Slate,
             blurRadius: 10,
             offset: Offset(0, 3),
           ),
@@ -1250,33 +1232,33 @@ class _DemoPillToolbar extends StatelessWidget {
             alignment: Alignment.center,
             child: isPaused
                 ? AgentationIcons.play(size: 13.5, color: AppColors.accentBlue)
-                : AgentationIcons.pause(size: 13.5, color: Colors.white),
+                : AgentationIcons.pause(size: 13.5, color: AppColors.white),
           ),
-          const SizedBox(width: 7.0),
+          AppDimensions.w7,
           Opacity(
             opacity: hasMarker ? 1.0 : 0.35,
-            child: AgentationIcons.eye(size: 13.5, color: Colors.white),
+            child: AgentationIcons.eye(size: 13.5, color: AppColors.white),
           ),
-          const SizedBox(width: 8.0),
+          AppDimensions.w8,
           Opacity(
             opacity: hasMarker ? 1.0 : 0.35,
-            child: AgentationIcons.copy(size: 13.5, color: Colors.white),
+            child: AgentationIcons.copy(size: 13.5, color: AppColors.white),
           ),
-          const SizedBox(width: 8.0),
+          AppDimensions.w8,
           Opacity(
             opacity: hasMarker ? 1.0 : 0.35,
-            child: AgentationIcons.trash(size: 13.5, color: Colors.white),
+            child: AgentationIcons.trash(size: 13.5, color: AppColors.white),
           ),
-          const SizedBox(width: 8.0),
-          AgentationIcons.gear(size: 13.5, color: Colors.white),
-          const SizedBox(width: 7.0),
+          AppDimensions.w8,
+          AgentationIcons.gear(size: 13.5, color: AppColors.white),
+          AppDimensions.w7,
           Container(
             width: 1.0,
             height: 14.0,
-            color: const Color(0xFF3F3F46),
+            color: AppColors.demoDarkHover,
           ),
-          const SizedBox(width: 7.0),
-          AgentationIcons.close(size: 13.5, color: Colors.white),
+          AppDimensions.w7,
+          AgentationIcons.close(size: 13.5, color: AppColors.white),
         ],
       ),
     );
@@ -1307,7 +1289,7 @@ class _DemoCursorPainter extends CustomPainter {
     switch (kind) {
       case DemoCursorKind.crosshair:
         final paint = Paint()
-          ..color = Colors.black
+          ..color = AppColors.black
           ..strokeWidth = 1.2
           ..strokeCap = StrokeCap.round;
         final c = size.center(Offset.zero);
@@ -1316,7 +1298,7 @@ class _DemoCursorPainter extends CustomPainter {
         break;
       case DemoCursorKind.textBeam:
         final paint = Paint()
-          ..color = Colors.black
+          ..color = AppColors.black
           ..strokeWidth = 1.2
           ..strokeCap = StrokeCap.round;
         final cx = size.width / 2;
@@ -1341,11 +1323,11 @@ class _DemoCursorPainter extends CustomPainter {
         canvas.drawPath(
           path,
           Paint()
-            ..color = Colors.white
+            ..color = AppColors.white
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2.0,
         );
-        canvas.drawPath(path, Paint()..color = Colors.black);
+        canvas.drawPath(path, Paint()..color = AppColors.black);
         break;
     }
   }

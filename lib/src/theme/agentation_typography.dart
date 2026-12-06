@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 /// Centralized standard typography and text styles for Agentation UI elements.
+///
+/// Uses Flutter's platform default font ([fontFamily] = `null`) and default
+/// system monospace font ([monospaceFamily] = `'monospace'`) so the package
+/// never depends on bundled custom font assets.
 abstract final class AgentationTypography {
-  static const String fontFamily = 'JetBrains Mono';
-  static const String monospaceFamily = 'JetBrains Mono';
+  static const String? fontFamily = null;
+  static const String monospaceFamily = 'monospace';
 
   static const List<String> fontMonoFallback = [
-    'JetBrains Mono',
     'ui-monospace',
     'SFMono-Regular',
     'Menlo',
@@ -396,4 +399,35 @@ abstract final class AgentationTypography {
     fontWeight: FontWeight.bold,
     decoration: TextDecoration.none,
   );
+}
+
+/// Isolates Flutter Agentation overlay UI from any custom [ThemeData.fontFamily]
+/// configured by the host application, ensuring package widgets always render
+/// using Flutter's default platform font.
+class AgentationDefaultFontScope extends StatelessWidget {
+  const AgentationDefaultFontScope({
+    super.key,
+    required this.isDark,
+    required this.child,
+  });
+
+  final bool isDark;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final defaultTheme = ThemeData(
+      brightness: isDark ? Brightness.dark : Brightness.light,
+      useMaterial3: true,
+    );
+    return Theme(
+      data: defaultTheme,
+      child: DefaultTextStyle(
+        style: (defaultTheme.textTheme.bodyMedium ?? const TextStyle()).copyWith(
+          decoration: TextDecoration.none,
+        ),
+        child: child,
+      ),
+    );
+  }
 }

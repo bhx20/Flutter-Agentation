@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_insets.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 
@@ -20,7 +21,7 @@ class SegmentedTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(3.0),
+      padding: AppInsets.all3,
       decoration: BoxDecoration(
         color: AppColors.surfaceMuted,
         borderRadius: AppRadii.roundedFull,
@@ -81,14 +82,11 @@ class _SegmentedTabItemState extends State<_SegmentedTabItem> {
             valueListenable: _hoverNotifier,
             builder: (context, isHovered, _) {
               return Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12.0,
-                  vertical: 5.0,
-                ),
+                padding: AppInsets.h12v5,
                 decoration: BoxDecoration(
                   color: widget.isSelected
                       ? AppColors.cardBackground
-                      : Colors.transparent,
+                      : AppColors.transparent,
                   borderRadius: AppRadii.roundedFull,
                   boxShadow: widget.isSelected
                       ? const [
@@ -102,11 +100,7 @@ class _SegmentedTabItemState extends State<_SegmentedTabItem> {
                 ),
                 child: Text(
                   widget.label,
-                  style: TextStyle(
-                    fontFamily: AppTypography.fontInter,
-                    fontFamilyFallback: AppTypography.fontInterFallback,
-                    fontSize: 12.0,
-                    letterSpacing: -0.1,
+                  style: AppTypography.segmentedTab.copyWith(
                     fontWeight:
                         widget.isSelected ? FontWeight.w600 : FontWeight.w500,
                     color: widget.isSelected || isHovered

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_insets.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 import '../utils/clipboard_helper.dart';
@@ -14,12 +16,7 @@ class DualAxisScrollView extends StatefulWidget {
     super.key,
     required this.child,
     this.maxHeight = 320.0,
-    this.padding = const EdgeInsets.only(
-      left: 16.0,
-      right: 48.0,
-      top: 14.0,
-      bottom: 14.0,
-    ),
+    this.padding = AppInsets.codeSnippetContent,
   });
 
   final Widget child;
@@ -62,7 +59,7 @@ class _DualAxisScrollViewState extends State<DualAxisScrollView> {
       thickness: 6.0,
       radius: AppRadii.r4,
       trackRadius: AppRadii.r4,
-      padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
+      padding: AppInsets.h4v2,
       thumbColor: AppColors.scrollbarThumb,
       trackColor: AppColors.scrollbarTrack,
       trackBorderColor: AppColors.borderSubtle,
@@ -79,7 +76,7 @@ class _DualAxisScrollViewState extends State<DualAxisScrollView> {
       thickness: 6.0,
       radius: AppRadii.r4,
       trackRadius: AppRadii.r4,
-      padding: const EdgeInsets.only(right: 2.0, top: 40.0, bottom: 4.0),
+      padding: AppInsets.codeSnippetScrollbarVertical,
       thumbColor: AppColors.scrollbarThumb,
       trackColor: AppColors.scrollbarTrack,
       trackBorderColor: AppColors.borderSubtle,
@@ -113,8 +110,8 @@ class CodeSnippetBox extends StatefulWidget {
     required this.code,
     this.label,
     this.showLineNumbers = false,
-    this.actionLabel = 'COPY CODE',
-    this.copiedLabel = 'COPIED TO CLIPBOARD',
+    this.actionLabel = AppStrings.copyCodeAction,
+    this.copiedLabel = AppStrings.copyCodeDone,
     this.minHeight,
     this.maxHeight = 320.0,
     this.scrollable = true,
@@ -154,13 +151,7 @@ class _CodeSnippetBoxState extends State<CodeSnippetBox> {
     });
   }
 
-  static const TextStyle _codeStyle = TextStyle(
-    fontFamily: AppTypography.fontInter,
-    fontFamilyFallback: AppTypography.fontInterFallback,
-    fontSize: 13.0,
-    height: 1.6,
-    color: AppColors.textPrimary,
-  );
+  static const TextStyle _codeStyle = AppTypography.codeBlockContent;
 
   List<TextSpan> _highlightSyntax(String code) {
     final spans = <TextSpan>[];
@@ -200,7 +191,7 @@ class _CodeSnippetBoxState extends State<CodeSnippetBox> {
           TextSpan(
             text: match.group(2),
             style: _codeStyle.copyWith(
-              color: const Color(0xFFD946EF),
+              color: AppColors.codeStringMagenta,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -221,7 +212,7 @@ class _CodeSnippetBoxState extends State<CodeSnippetBox> {
         spans.add(
           TextSpan(
             text: match.group(4),
-            style: _codeStyle.copyWith(color: const Color(0xFF0284C7)),
+            style: _codeStyle.copyWith(color: AppColors.codeNumberSky),
           ),
         );
       }
@@ -239,10 +230,7 @@ class _CodeSnippetBoxState extends State<CodeSnippetBox> {
   @override
   Widget build(BuildContext context) {
     return DefaultTextStyle.merge(
-      style: const TextStyle(
-        fontFamily: AppTypography.fontInter,
-        fontFamilyFallback: AppTypography.fontInterFallback,
-      ),
+      style: AppTypography.interMerge,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -257,133 +245,127 @@ class _CodeSnippetBoxState extends State<CodeSnippetBox> {
             AppDimensions.h6,
           ],
 
-        // Outer Code Box — hovers with theme border & copies anywhere on tap
-        SelectionContainer.disabled(
-          child: ValueListenableBuilder<bool>(
-            valueListenable: _copiedNotifier,
-            builder: (context, copied, _) {
-              return ValueListenableBuilder<bool>(
-                valueListenable: _hoveredNotifier,
-                builder: (context, isHovered, _) {
-                  final Color borderColor = copied
-                      ? AppColors.accentGreenBorder
-                      : (isHovered
-                            ? AppColors.accentBlueBorder
-                            : AppColors.accentBlueBorder.withValues(alpha: 0.0));
+          // Outer Code Box — hovers with theme border & copies anywhere on tap
+          SelectionContainer.disabled(
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _copiedNotifier,
+              builder: (context, copied, _) {
+                return ValueListenableBuilder<bool>(
+                  valueListenable: _hoveredNotifier,
+                  builder: (context, isHovered, _) {
+                    final Color borderColor = copied
+                        ? AppColors.accentGreenBorder
+                        : (isHovered
+                              ? AppColors.accentBlueBorder
+                              : AppColors.accentBlueBorder.withValues(
+                                  alpha: 0.0,
+                                ));
 
-                  return MouseRegion(
-                    onEnter: (_) => _hoveredNotifier.value = true,
-                    onExit: (_) => _hoveredNotifier.value = false,
-                    cursor: SystemMouseCursors.click,
-                    child: GestureDetector(
-                      onTap: _copyToClipboard,
-                      behavior: HitTestBehavior.opaque,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        curve: Curves.easeOut,
-                        width: double.infinity,
-                        constraints: widget.minHeight != null
-                            ? BoxConstraints(minHeight: widget.minHeight!)
-                            : null,
-                        decoration: BoxDecoration(
-                          color: copied
-                              ? AppColors.accentGreenSubtle
-                              : AppColors.cardBackgroundAlt,
-                          borderRadius: AppRadii.codeBlock,
-                          border: Border.all(
-                            color: borderColor,
-                            width: AppDimensions.d1,
+                    return MouseRegion(
+                      onEnter: (_) => _hoveredNotifier.value = true,
+                      onExit: (_) => _hoveredNotifier.value = false,
+                      cursor: SystemMouseCursors.click,
+                      child: GestureDetector(
+                        onTap: _copyToClipboard,
+                        behavior: HitTestBehavior.opaque,
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 150),
+                          curve: Curves.easeOut,
+                          width: double.infinity,
+                          constraints: widget.minHeight != null
+                              ? BoxConstraints(minHeight: widget.minHeight!)
+                              : null,
+                          decoration: BoxDecoration(
+                            color: copied
+                                ? AppColors.accentGreenSubtle
+                                : AppColors.cardBackgroundAlt,
+                            borderRadius: AppRadii.codeBlock,
+                            border: Border.all(
+                              color: borderColor,
+                              width: AppDimensions.d1,
+                            ),
                           ),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: Stack(
-                          children: [
-                            // Code Area (scrollable dual-axis or intrinsic non-scrolling block)
-                            if (widget.scrollable)
-                              DualAxisScrollView(
-                                maxHeight: widget.maxHeight,
-                                padding: const EdgeInsets.only(
-                                  left: 16.0,
-                                  right: 48.0,
-                                  top: 14.0,
-                                  bottom: 14.0,
-                                ),
-                                child: Text.rich(
-                                  TextSpan(
-                                    children: _highlightSyntax(widget.code),
-                                  ),
-                                  style: _codeStyle,
-                                ),
-                              )
-                            else
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                  left: 16.0,
-                                  right: 48.0,
-                                  top: 14.0,
-                                  bottom: 14.0,
-                                ),
-                                child: SizedBox(
-                                  width: double.infinity,
+                          clipBehavior: Clip.antiAlias,
+                          child: Stack(
+                            children: [
+                              // Code Area (scrollable dual-axis or intrinsic non-scrolling block)
+                              if (widget.scrollable)
+                                DualAxisScrollView(
+                                  maxHeight: widget.maxHeight,
+                                  padding: AppInsets.codeSnippetContent,
                                   child: Text.rich(
                                     TextSpan(
                                       children: _highlightSyntax(widget.code),
                                     ),
                                     style: _codeStyle,
                                   ),
-                                ),
-                              ),
-
-                            // Top-Right Corner Copy Indicator
-                            Positioned(
-                              top: 8.0,
-                              right: 10.0,
-                              child: ExcludeSemantics(
-                                child: AnimatedContainer(
-                                  duration: const Duration(milliseconds: 150),
-                                  curve: Curves.easeOut,
-                                  width: 28.0,
-                                  height: 28.0,
-                                  decoration: BoxDecoration(
-                                    color: copied
-                                        ? AppColors.accentGreenLight
-                                        : AppColors.cardBackgroundAlt,
-                                    borderRadius: AppRadii.rounded6,
+                                )
+                              else
+                                Padding(
+                                  padding: AppInsets.codeSnippetContent,
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    child: Text.rich(
+                                      TextSpan(
+                                        children: _highlightSyntax(widget.code),
+                                      ),
+                                      style: _codeStyle,
+                                    ),
                                   ),
-                                  alignment: Alignment.center,
-                                  child: AnimatedSwitcher(
+                                ),
+
+                              // Top-Right Corner Copy Indicator
+                              Positioned(
+                                top: 8.0,
+                                right: 10.0,
+                                child: ExcludeSemantics(
+                                  child: AnimatedContainer(
                                     duration: const Duration(milliseconds: 150),
-                                    transitionBuilder: (child, anim) =>
-                                        ScaleTransition(
-                                          scale: anim,
-                                          child: child,
-                                        ),
-                                    child: Icon(
-                                      copied
-                                          ? Icons.check_rounded
-                                          : Icons.copy_rounded,
-                                      key: ValueKey<bool>(copied),
-                                      size: 15.0,
+                                    curve: Curves.easeOut,
+                                    width: 28.0,
+                                    height: 28.0,
+                                    decoration: BoxDecoration(
                                       color: copied
-                                          ? AppColors.accentGreen
-                                          : AppColors.textPrimary,
+                                          ? AppColors.accentGreenLight
+                                          : AppColors.cardBackgroundAlt,
+                                      borderRadius: AppRadii.rounded6,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: AnimatedSwitcher(
+                                      duration: const Duration(
+                                        milliseconds: 150,
+                                      ),
+                                      transitionBuilder: (child, anim) =>
+                                          ScaleTransition(
+                                            scale: anim,
+                                            child: child,
+                                          ),
+                                      child: Icon(
+                                        copied
+                                            ? Icons.check_rounded
+                                            : Icons.copy_rounded,
+                                        key: ValueKey<bool>(copied),
+                                        size: 15.0,
+                                        color: copied
+                                            ? AppColors.accentGreen
+                                            : AppColors.textPrimary,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
-              );
-            },
+                    );
+                  },
+                );
+              },
+            ),
           ),
-        ),
-      ],
-    ),
+        ],
+      ),
     );
   }
 }

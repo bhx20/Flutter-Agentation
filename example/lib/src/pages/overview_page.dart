@@ -29,11 +29,13 @@ class OverviewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = Breakpoints.isMobile(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         HeroSection(onNavigate: onNavigate, activeSection: AppRouter.overview),
-        SizedBox(height: verticalSpacing),
+        isMobile ? AppDimensions.h24 : AppDimensions.h32,
         const InteractivePreviewPage(),
         SizedBox(height: verticalSpacing),
         WorkflowPage(onNavigate: onNavigate),
@@ -76,7 +78,7 @@ class HeroSection extends StatelessWidget {
                 onTap: onGetStarted,
               ),
             ),
-            AppDimensions.h16,
+            isMobile ? AppDimensions.h20 : AppDimensions.h32,
 
             // Display Headline
             Text(

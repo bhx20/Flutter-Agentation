@@ -15,7 +15,6 @@ export 'src/pages/interactive_preview_page.dart';
 export 'src/pages/landing_page.dart';
 export 'src/pages/mcp_webhooks_page.dart';
 export 'src/pages/overview_page.dart';
-export 'src/pages/toolbar_platforms_page.dart';
 export 'src/pages/workflow_page.dart';
 export 'src/routes/app_router.dart';
 

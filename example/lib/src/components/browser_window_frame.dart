@@ -30,7 +30,7 @@ class BrowserWindowFrame extends StatelessWidget {
     this.bodyColor = AppColors.pageBackground,
     this.bodyPadding,
     this.showTrafficLights = true,
-    this.margin = const EdgeInsets.only(left: 10.0, right: 10.0, top: 4.0, bottom: 20.0),
+    this.margin = AppInsets.browserFrameMargin,
   });
 
   final Widget child;
@@ -59,15 +59,15 @@ class BrowserWindowFrame extends StatelessWidget {
         borderRadius: borderRadius,
         boxShadow: const [
           BoxShadow(
-            color: AppColors.shadowMedium,
-            blurRadius: 24,
-            offset: Offset(0, 10),
+            color: AppColors.shadowLight,
+            blurRadius: 12,
+            offset: Offset(0, 4),
             spreadRadius: -2,
           ),
           BoxShadow(
-            color: AppColors.shadowLight,
-            blurRadius: 8,
-            offset: Offset(0, 2),
+            color: AppColors.shadowSubtle,
+            blurRadius: 4,
+            offset: Offset(0, 1),
           ),
         ],
       ),
@@ -167,10 +167,7 @@ class BrowserWindowFrame extends StatelessWidget {
 
           // Window Body Container with built-in background, padding, and Inter font
           DefaultTextStyle.merge(
-            style: const TextStyle(
-              fontFamily: AppTypography.fontInter,
-              fontFamilyFallback: AppTypography.fontInterFallback,
-            ),
+            style: AppTypography.interMerge,
             child: Container(
               width: double.infinity,
               color: bodyColor,

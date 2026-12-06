@@ -163,35 +163,44 @@ abstract final class AppDimensions {
 
   // Horizontal Spacers
   static const SizedBox w2 = SizedBox(width: d2);
+  static const SizedBox w3 = SizedBox(width: d3);
   static const SizedBox w4 = SizedBox(width: d4);
   static const SizedBox w5 = SizedBox(width: d5);
   static const SizedBox w6 = SizedBox(width: d6);
   static const SizedBox w7 = SizedBox(width: d7);
   static const SizedBox w8 = SizedBox(width: d8);
+  static const SizedBox w9 = SizedBox(width: d9);
   static const SizedBox w10 = SizedBox(width: d10);
   static const SizedBox w12 = SizedBox(width: d12);
   static const SizedBox w14 = SizedBox(width: d14);
+  static const SizedBox w15 = SizedBox(width: d15);
   static const SizedBox w16 = SizedBox(width: d16);
+  static const SizedBox w18 = SizedBox(width: d18);
   static const SizedBox w20 = SizedBox(width: d20);
+  static const SizedBox w22 = SizedBox(width: d22);
   static const SizedBox w24 = SizedBox(width: d24);
   static const SizedBox w28 = SizedBox(width: d28);
   static const SizedBox w32 = SizedBox(width: d32);
 
   // Vertical Spacers
   static const SizedBox h2 = SizedBox(height: d2);
+  static const SizedBox h3 = SizedBox(height: d3);
   static const SizedBox h4 = SizedBox(height: d4);
   static const SizedBox h5 = SizedBox(height: d5);
   static const SizedBox h6 = SizedBox(height: d6);
   static const SizedBox h7 = SizedBox(height: d7);
   static const SizedBox h8 = SizedBox(height: d8);
+  static const SizedBox h9 = SizedBox(height: d9);
   static const SizedBox h10 = SizedBox(height: d10);
   static const SizedBox h12 = SizedBox(height: d12);
   static const SizedBox h14 = SizedBox(height: d14);
+  static const SizedBox h15 = SizedBox(height: d15);
   static const SizedBox h16 = SizedBox(height: d16);
   static const SizedBox h18 = SizedBox(height: d18);
   static const SizedBox h20 = SizedBox(height: d20);
   static const SizedBox h22 = SizedBox(height: d22);
   static const SizedBox h24 = SizedBox(height: d24);
+  static const SizedBox h26 = SizedBox(height: d26);
   static const SizedBox h28 = SizedBox(height: d28);
   static const SizedBox h32 = SizedBox(height: d32);
   static const SizedBox h36 = SizedBox(height: d36);

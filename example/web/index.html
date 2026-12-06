@@ -52,18 +52,19 @@
     <title>Flutter Agentation</title>
     <link rel="manifest" href="manifest.json" />
 
-    <!-- Google Fonts: JetBrains Mono & Inter -->
+    <!-- Google Fonts matching agentation-main (Inter primary UI, Cascadia Code & JetBrains Mono code fallback) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Cascadia+Code:ital@1&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <style>
       html,
       body {
-        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         scroll-behavior: smooth;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -166,7 +167,7 @@
 
       .loader-logo-img {
         display: block;
-        height: 32px;
+        height: 36px;
         width: auto;
         object-fit: contain;
         filter: drop-shadow(0 2px 8px rgba(15, 23, 42, 0.08));
@@ -994,8 +995,8 @@
       <!-- Foreground Logo with smooth fade in/out pulse (Center is completely clear) -->
       <div class="logo-pulse">
         <img
-          src="logo.png"
-          height="32"
+          src="logo.png?v=2"
+          height="36"
           alt="Flutter Agentation"
           class="loader-logo-img"
         />

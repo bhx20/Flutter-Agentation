@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:example/src/theme/app_dimensions.dart';
 
 import '../constants/app_strings.dart';
+import '../pages/api_page.dart';
 import '../pages/features_page.dart';
+import '../pages/mcp_webhooks_page.dart';
+import '../pages/schema_page.dart';
 import '../routes/app_router.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_insets.dart';
+import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 import 'agentation_logo.dart';
+import 'app_icons.dart';
 import 'hover_tile.dart';
 import 'native_link_wrapper.dart';
 import '../services/pub_dev_service.dart';
@@ -22,8 +27,8 @@ class NavbarSection extends StatelessWidget {
     this.onNavigate,
     this.isVertical = false,
     this.activeSection = 'overview',
-    this.activeFeatureSection = 'annotation-modes',
-    this.onSelectFeatureSection,
+    this.activeSubSection = 'annotation-modes',
+    this.onSelectSubSection,
     this.isMobileMenuOpen = false,
     this.onToggleMobileMenu,
   });
@@ -31,8 +36,8 @@ class NavbarSection extends StatelessWidget {
   final ValueChanged<String>? onNavigate;
   final bool isVertical;
   final String activeSection;
-  final String activeFeatureSection;
-  final ValueChanged<String>? onSelectFeatureSection;
+  final String activeSubSection;
+  final ValueChanged<String>? onSelectSubSection;
   final bool isMobileMenuOpen;
   final VoidCallback? onToggleMobileMenu;
 
@@ -53,163 +58,134 @@ class NavbarSection extends StatelessWidget {
 
   Widget _buildVerticalSidebar(BuildContext context, PubPackageData data) {
     return Container(
-      width: AppDimensions.d220,
+      width: 188.0,
       color: AppColors.cardBackground,
       child: SingleChildScrollView(
         padding: AppInsets.sidebarVertical,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-          // Logo at top
-          NativeLinkWrapper(
-            url: AppRouter.pathFor(AppRouter.overview),
-            target: LinkTarget.self,
-            onTap: () => onNavigate?.call(AppRouter.overview),
-            child: const AgentationLogo(height: AppDimensions.d18),
-          ),
-          AppDimensions.h24,
-
-          // Working Primary Navigation Links
-          _SidebarLink(
-            label: AppStrings.navOverview,
-            routeKey: AppRouter.overview,
-            isActive: activeSection == AppRouter.overview,
-            onTap: () => onNavigate?.call(AppRouter.overview),
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navInstallation,
-            routeKey: AppRouter.installation,
-            isActive: activeSection == AppRouter.installation,
-            onTap: () => onNavigate?.call(AppRouter.installation),
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navFeatures,
-            routeKey: AppRouter.features,
-            isActive: activeSection == AppRouter.features,
-            onTap: () => onNavigate?.call(AppRouter.features),
-          ),
-          if (activeSection == AppRouter.features)
-            Padding(
-              padding: const EdgeInsets.only(left: 10.0, top: 6.0, bottom: 4.0),
-              child: _FeatureSubNavList(
-                sections: kFeatureSections,
-                activeSectionId: activeFeatureSection,
-                onSelect: (id) => onSelectFeatureSection?.call(id),
+        child: Center(
+          child: SizedBox(
+            width: AppDimensions.d160,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Logo at top
+              NativeLinkWrapper(
+                url: AppRouter.pathFor(AppRouter.overview),
+                target: LinkTarget.self,
+                onTap: () => onNavigate?.call(AppRouter.overview),
+                child: const AgentationLogo(
+                  height: AppDimensions.d24,
+                  alignment: Alignment.centerLeft,
+                ),
               ),
+            AppDimensions.h28,
+
+            // ── Primary Docs Group ──
+            _SidebarLink(
+              label: AppStrings.navOverview,
+              routeKey: AppRouter.overview,
+              isActive: activeSection == AppRouter.overview,
+              onTap: () => onNavigate?.call(AppRouter.overview),
             ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navOutput,
-            routeKey: AppRouter.output,
-            isActive: activeSection == AppRouter.output,
-            onTap: () => onNavigate?.call(AppRouter.output),
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navMcp,
-            routeKey: AppRouter.mcp,
-            isActive: activeSection == AppRouter.mcp,
-            onTap: () => onNavigate?.call(AppRouter.mcp),
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navWebhooks,
-            routeKey: AppRouter.webhooks,
-            isActive: activeSection == AppRouter.webhooks,
-            onTap: () => onNavigate?.call(AppRouter.webhooks),
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navPlatforms,
-            routeKey: AppRouter.platforms,
-            isActive: activeSection == AppRouter.platforms,
-            onTap: () => onNavigate?.call(AppRouter.platforms),
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navChangelog,
-            routeKey: AppRouter.changelog,
-            isActive: activeSection == AppRouter.changelog,
-            onTap: () => onNavigate?.call(AppRouter.changelog),
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: AppStrings.navFaq,
-            routeKey: AppRouter.faq,
-            isActive: activeSection == AppRouter.faq,
-            onTap: () => onNavigate?.call(AppRouter.faq),
-          ),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navInstallation,
+              routeKey: AppRouter.installation,
+              isActive: activeSection == AppRouter.installation,
+              onTap: () => onNavigate?.call(AppRouter.installation),
+            ),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navFeatures,
+              routeKey: AppRouter.features,
+              isActive: activeSection == AppRouter.features,
+              onTap: () => onNavigate?.call(AppRouter.features),
+            ),
+            if (activeSection == AppRouter.features)
+              _buildSubNav(kFeatureSections),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navOutput,
+              routeKey: AppRouter.output,
+              isActive: activeSection == AppRouter.output,
+              onTap: () => onNavigate?.call(AppRouter.output),
+            ),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navSchema,
+              routeKey: AppRouter.schema,
+              isActive: activeSection == AppRouter.schema,
+              onTap: () => onNavigate?.call(AppRouter.schema),
+            ),
+            if (activeSection == AppRouter.schema)
+              _buildSubNav(kSchemaSections),
 
-          AppDimensions.h24,
+            const SizedBox(height: 24.0),
 
-          // Resources Link
-          _SidebarLink(
-            label: AppStrings.navGitHub,
-            url: data.repositoryUrl,
-            target: LinkTarget.blank,
-            isActive: false,
-            onTap: () {
-              ClipboardHelper.copy(
-                context,
-                data.repositoryUrl,
-                successMessage: AppStrings.msgGithubCopied,
-              );
-            },
-          ),
-          AppDimensions.h10,
-          _SidebarLink(
-            label: 'pub.dev Package',
-            url: data.homepageUrl,
-            target: LinkTarget.blank,
-            isActive: false,
-            onTap: () {
-              ClipboardHelper.copy(
-                context,
-                data.homepageUrl,
-                successMessage: 'pub.dev package link copied to clipboard',
-              );
-            },
-          ),
+            // ── Tools Group ──
+            const _SidebarGroupHeader(AppStrings.navGroupTools),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navMcp,
+              routeKey: AppRouter.mcp,
+              isActive: activeSection == AppRouter.mcp,
+              onTap: () => onNavigate?.call(AppRouter.mcp),
+            ),
+            if (activeSection == AppRouter.mcp) _buildSubNav(kMcpSections),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navApi,
+              routeKey: AppRouter.api,
+              isActive: activeSection == AppRouter.api,
+              onTap: () => onNavigate?.call(AppRouter.api),
+            ),
+            if (activeSection == AppRouter.api) _buildSubNav(kApiSections),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navWebhooks,
+              routeKey: AppRouter.webhooks,
+              isActive: activeSection == AppRouter.webhooks,
+              onTap: () => onNavigate?.call(AppRouter.webhooks),
+            ),
 
-          AppDimensions.h24,
+            const SizedBox(height: 24.0),
 
-          // Version Tag at Bottom
-          HoverTile(
-            onTap: () {
-              ClipboardHelper.copy(
-                context,
-                data.homepageUrl,
-                successMessage: 'Package link copied to clipboard',
-              );
-            },
-            padding: AppInsets.v4,
-            builder: (context, isHovered, isSelected) {
-              return Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: AppDimensions.d4,
-                children: [
-                  Text(
-                    'v${data.version}',
-                    style: AppTypography.codeMedium.copyWith(
-                      color: isHovered
-                          ? AppColors.textPrimary
-                          : AppColors.textMuted,
-                    ),
-                  ),
-                  AgentationIcons.send(
-                    size: AppDimensions.d11,
-                    color: isHovered
-                        ? AppColors.accentBlue
-                        : AppColors.textMuted,
-                  ),
-                ],
-              );
-            },
-            child: const SizedBox.shrink(),
+            // ── Resources Group ──
+            const _SidebarGroupHeader(AppStrings.navGroupResources),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navChangelog,
+              routeKey: AppRouter.changelog,
+              isActive: activeSection == AppRouter.changelog,
+              onTap: () => onNavigate?.call(AppRouter.changelog),
+            ),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navFaq,
+              routeKey: AppRouter.faq,
+              isActive: activeSection == AppRouter.faq,
+              onTap: () => onNavigate?.call(AppRouter.faq),
+            ),
+            AppDimensions.h6,
+            _SidebarLink(
+              label: AppStrings.navPubDev,
+              routeKey: AppRouter.pubDev,
+              isActive: activeSection == AppRouter.pubDev,
+              onTap: () => onNavigate?.call(AppRouter.pubDev),
+            ),
+
+            AppDimensions.h12,
+
+            // ── Minimal Version & Repository Footer ──
+            _SidebarFooterMeta(
+              version: data.version,
+              homepageUrl: data.homepageUrl,
+              repositoryUrl: data.repositoryUrl,
+            ),
+          ],
+            ),
           ),
-        ],
         ),
       ),
     );
@@ -243,26 +219,21 @@ class NavbarSection extends StatelessWidget {
                     : AppInsets.navbarHorizontal,
                 child: Row(
                   children: [
-                    // Brand Logo on Left (Official SVG Logo)
+                    // Brand Logo on Left
                     Flexible(
-                      child: isMobile
-                          ? InkWell(
-                              onTap: onToggleMobileMenu,
-                              borderRadius: BorderRadius.circular(6),
-                              child: const Padding(
-                                padding: AppInsets.v4,
-                                child: AgentationLogo(height: AppDimensions.d18),
-                              ),
-                            )
-                          : NativeLinkWrapper(
-                              url: AppRouter.pathFor(AppRouter.overview),
-                              target: LinkTarget.self,
-                              onTap: () => onNavigate?.call(AppRouter.overview),
-                              child: const Padding(
-                                padding: AppInsets.v4,
-                                child: AgentationLogo(height: AppDimensions.d18),
-                              ),
-                            ),
+                      child: NativeLinkWrapper(
+                        url: AppRouter.pathFor(AppRouter.overview),
+                        target: LinkTarget.self,
+                        onTap: () => onNavigate?.call(AppRouter.overview),
+                        child: Padding(
+                          padding: AppInsets.v4,
+                          child: AgentationLogo(
+                            height: isMobile
+                                ? AppDimensions.d24
+                                : AppDimensions.d28,
+                          ),
+                        ),
+                      ),
                     ),
 
                     if (isMobile) ...[
@@ -331,6 +302,13 @@ class NavbarSection extends StatelessWidget {
                                 ),
                                 AppDimensions.w20,
                                 _NavLink(
+                                  label: AppStrings.navSchema,
+                                  routeKey: AppRouter.schema,
+                                  isActive: activeSection == AppRouter.schema,
+                                  onTap: () => onNavigate?.call(AppRouter.schema),
+                                ),
+                                AppDimensions.w20,
+                                _NavLink(
                                   label: AppStrings.navMcp,
                                   routeKey: AppRouter.mcp,
                                   isActive: activeSection == AppRouter.mcp,
@@ -338,19 +316,17 @@ class NavbarSection extends StatelessWidget {
                                 ),
                                 AppDimensions.w20,
                                 _NavLink(
+                                  label: AppStrings.navApi,
+                                  routeKey: AppRouter.api,
+                                  isActive: activeSection == AppRouter.api,
+                                  onTap: () => onNavigate?.call(AppRouter.api),
+                                ),
+                                AppDimensions.w20,
+                                _NavLink(
                                   label: AppStrings.navWebhooks,
                                   routeKey: AppRouter.webhooks,
                                   isActive: activeSection == AppRouter.webhooks,
                                   onTap: () => onNavigate?.call(AppRouter.webhooks),
-                                ),
-                                AppDimensions.w20,
-                                _NavLink(
-                                  label: AppStrings.navPlatforms,
-                                  routeKey: AppRouter.platforms,
-                                  isActive:
-                                      activeSection == AppRouter.platforms,
-                                  onTap: () =>
-                                      onNavigate?.call(AppRouter.platforms),
                                 ),
                                 AppDimensions.w20,
                                 _NavLink(
@@ -367,6 +343,14 @@ class NavbarSection extends StatelessWidget {
                                   routeKey: AppRouter.faq,
                                   isActive: activeSection == AppRouter.faq,
                                   onTap: () => onNavigate?.call(AppRouter.faq),
+                                ),
+                                AppDimensions.w20,
+                                _NavLink(
+                                  label: AppStrings.navPubDev,
+                                  routeKey: AppRouter.pubDev,
+                                  isActive: activeSection == AppRouter.pubDev,
+                                  onTap: () =>
+                                      onNavigate?.call(AppRouter.pubDev),
                                 ),
                               ],
                             ),
@@ -408,10 +392,21 @@ class NavbarSection extends StatelessWidget {
       },
     );
   }
+
+  Widget _buildSubNav(List<DocSubSection> sections) {
+    return Padding(
+      padding: AppInsets.sidebarSubList,
+      child: _SidebarSubNavList(
+        sections: sections,
+        activeSectionId: activeSubSection,
+        onSelect: (id) => onSelectSubSection?.call(id),
+      ),
+    );
+  }
 }
 
-class _FeatureSubNavList extends StatelessWidget {
-  const _FeatureSubNavList({
+class _SidebarSubNavList extends StatelessWidget {
+  const _SidebarSubNavList({
     required this.sections,
     required this.activeSectionId,
     required this.onSelect,
@@ -419,7 +414,7 @@ class _FeatureSubNavList extends StatelessWidget {
 
   static const double _itemHeight = 25.0;
 
-  final List<FeatureSection> sections;
+  final List<DocSubSection> sections;
   final String activeSectionId;
   final ValueChanged<String> onSelect;
 
@@ -449,15 +444,15 @@ class _FeatureSubNavList extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               color: AppColors.textPrimary,
-              borderRadius: BorderRadius.circular(1.0),
+              borderRadius: AppRadii.rounded1,
             ),
           ),
         ),
-        // Subfeature items
+        // Sub-navigation items
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: sections.map((sec) {
-            return _FeatureSubLink(
+            return _SidebarSubLink(
               title: sec.title,
               height: _itemHeight,
               isSelected: sec.id == activeSectionId,
@@ -470,8 +465,8 @@ class _FeatureSubNavList extends StatelessWidget {
   }
 }
 
-class _FeatureSubLink extends StatefulWidget {
-  const _FeatureSubLink({
+class _SidebarSubLink extends StatefulWidget {
+  const _SidebarSubLink({
     required this.title,
     required this.height,
     required this.isSelected,
@@ -484,10 +479,10 @@ class _FeatureSubLink extends StatefulWidget {
   final VoidCallback onTap;
 
   @override
-  State<_FeatureSubLink> createState() => _FeatureSubLinkState();
+  State<_SidebarSubLink> createState() => _SidebarSubLinkState();
 }
 
-class _FeatureSubLinkState extends State<_FeatureSubLink> {
+class _SidebarSubLinkState extends State<_SidebarSubLink> {
   final ValueNotifier<bool> _hoveredNotifier = ValueNotifier<bool>(false);
 
   @override
@@ -517,13 +512,13 @@ class _FeatureSubLinkState extends State<_FeatureSubLink> {
                 width: double.infinity,
                 height: widget.height,
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 12.0),
+                  padding: AppInsets.l10,
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: AnimatedDefaultTextStyle(
                       duration: const Duration(milliseconds: 160),
                       curve: Curves.easeOut,
-                      style: AppTypography.sidebarLink.copyWith(
+                      style: AppTypography.sidebarSubNav.copyWith(
                         fontSize: 11.5,
                         height: 1.25,
                         color: textColor,
@@ -548,21 +543,34 @@ class _FeatureSubLinkState extends State<_FeatureSubLink> {
   }
 }
 
+class _SidebarGroupHeader extends StatelessWidget {
+  const _SidebarGroupHeader(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: AppInsets.b2,
+      child: Text(
+        title,
+        style: AppTypography.sidebarGroupHeader,
+      ),
+    );
+  }
+}
+
 class _SidebarLink extends StatefulWidget {
   const _SidebarLink({
     required this.label,
     required this.isActive,
     this.routeKey,
-    this.url,
-    this.target = LinkTarget.self,
     this.onTap,
   });
 
   final String label;
   final bool isActive;
   final String? routeKey;
-  final String? url;
-  final LinkTarget target;
   final VoidCallback? onTap;
 
   @override
@@ -580,13 +588,13 @@ class _SidebarLinkState extends State<_SidebarLink> {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveUrl = widget.url ??
-        (widget.routeKey != null ? AppRouter.pathFor(widget.routeKey!) : '');
+    final effectiveUrl =
+        widget.routeKey != null ? AppRouter.pathFor(widget.routeKey!) : '';
 
     return SelectionContainer.disabled(
       child: NativeLinkWrapper(
         url: effectiveUrl,
-        target: widget.target,
+        target: LinkTarget.self,
         onTap: widget.onTap,
         hoverNotifier: _isHovered,
         child: HoverTile(
@@ -594,14 +602,14 @@ class _SidebarLinkState extends State<_SidebarLink> {
           onTap: widget.onTap,
           hoverNotifier: _isHovered,
           cursor: SystemMouseCursors.click,
-          padding: AppInsets.v4,
+          padding: AppInsets.v3,
           builder: (context, isHovered, isSelected) {
             final Color textColor;
             final FontWeight fontWeight;
 
             if (isSelected) {
-              textColor = AppColors.accentBlue;
-              fontWeight = FontWeight.w500;
+              textColor = AppColors.textPrimary;
+              fontWeight = FontWeight.w600;
             } else if (isHovered) {
               textColor = AppColors.textPrimary;
               fontWeight = FontWeight.w500;
@@ -613,6 +621,10 @@ class _SidebarLinkState extends State<_SidebarLink> {
             return Text(
               widget.label,
               style: AppTypography.sidebarLink.copyWith(
+                fontFamily: AppTypography.fontInter,
+                fontFamilyFallback: AppTypography.fontInterFallback,
+                fontSize: 13.0,
+                letterSpacing: -0.1,
                 color: textColor,
                 fontWeight: fontWeight,
               ),
@@ -655,6 +667,97 @@ class _NavLink extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _SidebarFooterMeta extends StatefulWidget {
+  const _SidebarFooterMeta({
+    required this.version,
+    required this.homepageUrl,
+    required this.repositoryUrl,
+  });
+
+  final String version;
+  final String homepageUrl;
+  final String repositoryUrl;
+
+  @override
+  State<_SidebarFooterMeta> createState() => _SidebarFooterMetaState();
+}
+
+class _SidebarFooterMetaState extends State<_SidebarFooterMeta> {
+  final ValueNotifier<bool> _versionHovered = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> _githubHovered = ValueNotifier<bool>(false);
+
+  @override
+  void dispose() {
+    _versionHovered.dispose();
+    _githubHovered.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: AppInsets.v4,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          NativeLinkWrapper(
+            url: widget.homepageUrl,
+            target: LinkTarget.blank,
+            hoverNotifier: _versionHovered,
+            onTap: () {
+              ClipboardHelper.copy(
+                context,
+                widget.homepageUrl,
+                successMessage: AppStrings.msgPubDevPkgCopied,
+              );
+            },
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _versionHovered,
+              builder: (context, hovered, _) {
+                final color = hovered ? AppColors.black40 : AppColors.black25;
+                return Text(
+                  'v${widget.version}',
+                  style: AppTypography.sidebarFooterVersion.copyWith(
+                    color: color,
+                    decorationColor: color,
+                  ),
+                );
+              },
+            ),
+          ),
+          const Padding(
+            padding: AppInsets.h4,
+            child: Text('·', style: AppTypography.sidebarFooterDot),
+          ),
+          NativeLinkWrapper(
+            url: widget.repositoryUrl,
+            target: LinkTarget.blank,
+            tooltip: AppStrings.navGitHub,
+            hoverNotifier: _githubHovered,
+            onTap: () {
+              ClipboardHelper.copy(
+                context,
+                widget.repositoryUrl,
+                successMessage: AppStrings.msgGithubCopied,
+              );
+            },
+            child: ValueListenableBuilder<bool>(
+              valueListenable: _githubHovered,
+              builder: (context, hovered, _) {
+                return AppIcons.github(
+                  size: AppDimensions.d12,
+                  color: hovered ? AppColors.black40 : AppColors.black20,
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

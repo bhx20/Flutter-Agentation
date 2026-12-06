@@ -3,6 +3,7 @@ import 'package:example/src/theme/app_dimensions.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 
 import '../components/app_text.dart';
+import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
@@ -13,8 +14,8 @@ class CopyActionButton extends StatefulWidget {
   const CopyActionButton({
     super.key,
     required this.text,
-    this.label = 'Copy',
-    this.copiedLabel = 'Copied',
+    this.label = AppStrings.actionCopy,
+    this.copiedLabel = AppStrings.actionCopied,
     this.iconSize = AppDimensions.d12,
     this.color,
   });

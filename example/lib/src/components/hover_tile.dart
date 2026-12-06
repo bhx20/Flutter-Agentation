@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_insets.dart';
 import '../theme/app_radii.dart';
+import '../theme/app_typography.dart';
 
 /// A universal, reusable hover & selection state wrapper widget.
 ///
@@ -20,7 +22,7 @@ class HoverTile extends StatefulWidget {
     this.cursor,
     this.isSelected = false,
     this.showBox = false,
-    this.padding = EdgeInsets.zero,
+    this.padding = AppInsets.none,
     this.margin,
     this.borderRadius = AppRadii.rounded6,
     this.defaultTextColor,
@@ -158,7 +160,7 @@ class _HoverTileState extends State<HoverTile> {
             } else {
               content = AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 140),
-                style: TextStyle(
+                style: AppTypography.body.copyWith(
                   color: currentColor,
                   fontWeight: currentWeight,
                 ),

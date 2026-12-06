@@ -46,7 +46,7 @@ class MobileDrawer extends StatelessWidget {
                         Navigator.of(context).pop();
                         onNavigate(AppRouter.overview);
                       },
-                      child: const AgentationLogo(height: AppDimensions.d18),
+                      child: const AgentationLogo(height: AppDimensions.d24),
                     ),
                   ),
                   IconButton(
@@ -114,6 +114,19 @@ class MobileDrawer extends StatelessWidget {
                     },
                   ),
                   _DrawerTile(
+                    label: AppStrings.navSchema,
+                    routeKey: AppRouter.schema,
+                    isActive: activeRoute == AppRouter.schema,
+                    icon: AgentationIcons.component(
+                      size: AppDimensions.d18,
+                      color: activeRoute == AppRouter.schema ? AppColors.accentBlue : AppColors.textPrimary,
+                    ),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onNavigate(AppRouter.schema);
+                    },
+                  ),
+                  _DrawerTile(
                     label: AppStrings.navMcp,
                     routeKey: AppRouter.mcp,
                     isActive: activeRoute == AppRouter.mcp,
@@ -127,6 +140,19 @@ class MobileDrawer extends StatelessWidget {
                     },
                   ),
                   _DrawerTile(
+                    label: AppStrings.navApi,
+                    routeKey: AppRouter.api,
+                    isActive: activeRoute == AppRouter.api,
+                    icon: AgentationIcons.component(
+                      size: AppDimensions.d18,
+                      color: activeRoute == AppRouter.api ? AppColors.accentBlue : AppColors.textPrimary,
+                    ),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onNavigate(AppRouter.api);
+                    },
+                  ),
+                  _DrawerTile(
                     label: AppStrings.navWebhooks,
                     routeKey: AppRouter.webhooks,
                     isActive: activeRoute == AppRouter.webhooks,
@@ -137,19 +163,6 @@ class MobileDrawer extends StatelessWidget {
                     onTap: () {
                       Navigator.of(context).pop();
                       onNavigate(AppRouter.webhooks);
-                    },
-                  ),
-                  _DrawerTile(
-                    label: AppStrings.navPlatforms,
-                    routeKey: AppRouter.platforms,
-                    isActive: activeRoute == AppRouter.platforms,
-                    icon: AgentationIcons.wireframe(
-                      size: AppDimensions.d18,
-                      color: activeRoute == AppRouter.platforms ? AppColors.accentBlue : AppColors.textPrimary,
-                    ),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      onNavigate(AppRouter.platforms);
                     },
                   ),
                   _DrawerTile(

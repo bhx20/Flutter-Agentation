@@ -8,7 +8,6 @@ import 'package:example/src/pages/installation_page.dart';
 import 'package:example/src/pages/interactive_preview_page.dart';
 import 'package:example/src/pages/mcp_webhooks_page.dart';
 import 'package:example/src/pages/overview_page.dart';
-import 'package:example/src/pages/toolbar_platforms_page.dart';
 import 'package:example/src/pages/workflow_page.dart';
 
 void main() {
@@ -34,7 +33,6 @@ void main() {
       expect(find.text('Overview'), findsOneWidget);
       expect(find.text('Installation'), findsOneWidget);
       expect(find.text('MCP & Webhooks'), findsOneWidget);
-      expect(find.text('Toolbar & Platforms'), findsOneWidget);
       expect(find.text('GitHub'), findsOneWidget);
 
       await tester.tap(find.text('Overview'));
@@ -186,24 +184,6 @@ void main() {
       await tester.tap(find.text('Discord Webhook'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Flutter Agentation Feedback Event'), findsOneWidget);
-    });
-
-    testWidgets('ToolbarPlatformsSection renders wireframe palette and transport matrix', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: SingleChildScrollView(
-              child: ToolbarPlatformsSection(),
-            ),
-          ),
-        ),
-      );
-
-      expect(find.text('Floating Toolbar & Platform Transports'), findsOneWidget);
-      expect(find.text('Flutter Skeleton Wireframe Palette'), findsOneWidget);
-      expect(find.text('Desktop'), findsOneWidget);
-      expect(find.text('Android'), findsOneWidget);
-      expect(find.text('iOS'), findsOneWidget);
     });
 
     testWidgets('FooterSection renders license and version tags', (tester) async {

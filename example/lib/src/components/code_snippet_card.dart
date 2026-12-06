@@ -4,6 +4,7 @@ import 'package:example/src/theme/app_dimensions.dart';
 import '../theme/app_insets.dart';
 import '../theme/app_radii.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
+import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../utils/clipboard_helper.dart';
@@ -14,7 +15,7 @@ class CodeSnippetCard extends StatefulWidget {
     super.key,
     required this.code,
     this.title,
-    this.language = 'dart',
+    this.language = AppStrings.defaultCodeLanguage,
     this.showLineNumbers = false,
   });
 
@@ -40,7 +41,7 @@ class _CodeSnippetCardState extends State<CodeSnippetCard> {
     final success = await ClipboardHelper.copy(
       context,
       widget.code,
-      successMessage: 'Code copied to clipboard',
+      successMessage: AppStrings.msgCodeCopied,
     );
     if (success && mounted) {
       _copiedNotifier.value = true;
@@ -110,17 +111,22 @@ class _CodeSnippetCardState extends State<CodeSnippetCard> {
                               ),
                               AppDimensions.w4,
                               AppText(
-                                copied ? 'Copied' : 'Copy',
-                                style: (copied
-                                        ? AppTypography.codeSnippetCopy.copyWith(
-                                            color: AppColors.accentGreen,
-                                          )
-                                        : AppTypography.codeSnippetCopy)
-                                    .copyWith(
-                                  fontFamily: AppTypography.fontInter,
-                                  fontFamilyFallback:
-                                      AppTypography.fontInterFallback,
-                                ),
+                                copied
+                                    ? AppStrings.actionCopied
+                                    : AppStrings.actionCopy,
+                                style:
+                                    (copied
+                                            ? AppTypography.codeSnippetCopy
+                                                  .copyWith(
+                                                    color:
+                                                        AppColors.accentGreen,
+                                                  )
+                                            : AppTypography.codeSnippetCopy)
+                                        .copyWith(
+                                          fontFamily: AppTypography.fontInter,
+                                          fontFamilyFallback:
+                                              AppTypography.fontInterFallback,
+                                        ),
                               ),
                             ],
                           );

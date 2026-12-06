@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:example/src/theme/app_dimensions.dart';
 
 import '../constants/app_strings.dart';
-import '../theme/app_theme.dart';
-import '../theme/app_insets.dart';
-import '../theme/app_radii.dart';
-import 'package:flutter_agentation/flutter_agentation.dart';
 import '../services/pub_dev_service.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_dimensions.dart';
+import '../theme/app_insets.dart';
+import '../theme/app_radii.dart';
+import '../theme/app_theme.dart';
 import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
-import '../utils/clipboard_helper.dart';
 
+/// Release history page matching the clean editorial Agentation changelog design,
+/// sourced dynamically from [PubDevService].
 class ChangelogPage extends StatelessWidget {
   const ChangelogPage({super.key});
 
@@ -22,188 +22,268 @@ class ChangelogPage extends StatelessWidget {
     return ValueListenableBuilder<PubPackageData>(
       valueListenable: PubDevService.instance.packageNotifier,
       builder: (context, data, _) {
-        final releases = data.releases.isNotEmpty
-            ? data.releases
-            : PubPackageData.initial.releases;
+        final releases = data.releases;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Section Header
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.end,
-              spacing: AppDimensions.d16,
-              runSpacing: AppDimensions.d8,
-              children: [
-                Text(
-                  AppStrings.changelogTitle,
-                  style: isMobile ? AppTypography.h3 : AppTypography.h2,
-                ),
-                Wrap(
-                  spacing: AppDimensions.d8,
-                  runSpacing: AppDimensions.d8,
-                  children: [
-                    OutlinedButton.icon(
-                      style: AppTheme.compactOutlinedButton,
-                      onPressed: () {
-                        ClipboardHelper.copy(
-                          context,
-                          data.homepageUrl,
-                          successMessage: AppStrings.msgPubDevCopied,
-                        );
-                      },
-                      icon: AgentationIcons.send(
-                          size: AppDimensions.d12, color: AppColors.textSecondary),
-                      label: const Text(
-                        AppStrings.changelogPubPackageBtn,
-                        style: AppTypography.buttonSmall,
-                      ),
-                    ),
-                    OutlinedButton.icon(
-                      style: AppTheme.compactOutlinedButton,
-                      onPressed: () {
-                        ClipboardHelper.copy(
-                          context,
-                          '${data.repositoryUrl}${AppStrings.changelogPath}',
-                          successMessage: AppStrings.msgChangelogCopied,
-                        );
-                      },
-                      icon: AgentationIcons.component(
-                          size: AppDimensions.d13, color: AppColors.textSecondary),
-                      label: const Text(
-                        AppStrings.changelogMdBtn,
-                        style: AppTypography.buttonSmall,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+            // ── Header ──
+            Text(
+              AppStrings.changelogTitle,
+              style: isMobile ? AppTypography.h3 : AppTypography.h2,
             ),
-            AppDimensions.h28,
+            AppDimensions.h4,
+            const Text(
+              AppStrings.changelogSubtitle,
+              style: AppTypography.bodySmallTertiary,
+            ),
+            AppDimensions.h24,
             const Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
             AppDimensions.h24,
 
-            // Releases List dynamically sourced from pub.dev / CHANGELOG.md
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: releases.length,
-              separatorBuilder: (context, index) => const Padding(
-                padding: AppInsets.v24,
-                child: Divider(color: AppColors.borderSubtle, height: AppDimensions.d1),
+            // ── Releases List ──
+            if (releases.isEmpty && data.isLoading)
+              const _ChangelogStateCard(isLoading: true)
+            else if (releases.isEmpty)
+              const _ChangelogStateCard(isLoading: false)
+            else
+              ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: releases.length,
+                separatorBuilder: (context, index) => const Padding(
+                  padding: AppInsets.v28,
+                  child: Divider(
+                    color: AppColors.borderSubtle,
+                    height: AppDimensions.d1,
+                  ),
+                ),
+                itemBuilder: (context, index) {
+                  return _ReleaseBlock(release: releases[index]);
+                },
               ),
-              itemBuilder: (context, index) {
-                final release = releases[index];
-
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Release Header
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: AppDimensions.d10,
-                      runSpacing: AppDimensions.d6,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              release.version,
-                              style: AppTypography.codeHeader,
-                            ),
-                            AppDimensions.w10,
-                            Container(
-                              padding: AppInsets.h8v2,
-                              decoration: BoxDecoration(
-                                color: release.badge == AppStrings.changelogBadgeLatest
-                                    ? AppColors.accentBlueLight
-                                    : AppColors.cardBackgroundAlt,
-                                borderRadius: AppRadii.rounded4,
-                                border: Border.all(
-                                  color: release.badge == AppStrings.changelogBadgeLatest
-                                      ? AppColors.codeKeyword
-                                      : AppColors.borderSubtle,
-                                ),
-                              ),
-                              child: Text(
-                                release.badge,
-                                style: AppTypography.badgeTag.copyWith(
-                                    color: release.badge == AppStrings.changelogBadgeLatest
-                                        ? AppColors.accentBlueDark
-                                        : AppColors.textSecondary),
-                              ),
-                            ),
-                          ],
-                        ),
-                        Text(
-                          release.date,
-                          style: AppTypography.bodySmallMuted,
-                        ),
-                      ],
-                    ),
-                    AppDimensions.h8,
-                    Text(
-                      release.description,
-                      style: AppTypography.bodyMediumLoose.copyWith(height: 1.5),
-                    ),
-                    AppDimensions.h16,
-
-                    // Changes list
-                    ...release.changes.map((change) {
-                      return Padding(
-                        padding: AppInsets.b12,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              margin: AppInsets.t2,
-                              padding: AppInsets.h6v2,
-                              decoration: BoxDecoration(
-                                color: change.isAdded
-                                    ? AppColors.accentGreenLight
-                                    : AppColors.accentAmberLight,
-                                borderRadius: AppRadii.rounded3,
-                              ),
-                              child: Text(
-                                change.isAdded
-                                    ? AppStrings.changelogTagAdded
-                                    : AppStrings.changelogTagImproved,
-                                style: AppTypography.badgeMicro.copyWith(color: change.isAdded ? AppColors.accentGreenDark : AppColors.accentAmberDark),
-                              ),
-                            ),
-                            AppDimensions.w10,
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    change.title,
-                                    style: AppTypography.sectionItemTitle,
-                                  ),
-                                  if (change.description != change.title &&
-                                      change.description.isNotEmpty) ...[
-                                    AppDimensions.h2,
-                                    Text(
-                                      change.description,
-                                      style: AppTypography.bodySmallTertiary,
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                  ],
-                );
-              },
-            ),
           ],
         );
       },
+    );
+  }
+}
+
+class _ReleaseBlock extends StatelessWidget {
+  const _ReleaseBlock({required this.release});
+
+  final PackageRelease release;
+
+  @override
+  Widget build(BuildContext context) {
+    final addedChanges = release.changes.where((c) => c.isAdded).toList();
+    final improvedChanges = release.changes.where((c) => !c.isAdded).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Version + Publish Date Row
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppDimensions.d10,
+          runSpacing: AppDimensions.d4,
+          children: [
+            Text(
+              release.version,
+              style: AppTypography.cardTitle,
+            ),
+            if (release.date.isNotEmpty)
+              Text(
+                release.date,
+                style: AppTypography.bodySmallTertiary,
+              ),
+          ],
+        ),
+        if (addedChanges.isNotEmpty) ...[
+          AppDimensions.h16,
+          _ChangelogCategoryGroup(
+            label: AppStrings.changelogGroupAdded,
+            changes: addedChanges,
+          ),
+        ],
+        if (improvedChanges.isNotEmpty) ...[
+          AppDimensions.h16,
+          _ChangelogCategoryGroup(
+            label: AppStrings.changelogGroupImproved,
+            changes: improvedChanges,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ChangelogCategoryGroup extends StatelessWidget {
+  const _ChangelogCategoryGroup({
+    required this.label,
+    required this.changes,
+  });
+
+  final String label;
+  final List<PackageChange> changes;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: AppTypography.bodySmallTertiary.copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        AppDimensions.h10,
+        for (int i = 0; i < changes.length; i++) ...[
+          _ChangelogBullet(change: changes[i]),
+          if (i < changes.length - 1) AppDimensions.h8,
+        ],
+      ],
+    );
+  }
+}
+
+class _ChangelogBullet extends StatelessWidget {
+  const _ChangelogBullet({required this.change});
+
+  final PackageChange change;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasExtraDesc =
+        change.description != change.title && change.description.isNotEmpty;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          margin: AppInsets.t7r10,
+          width: AppDimensions.d4,
+          height: AppDimensions.d4,
+          decoration: const BoxDecoration(
+            color: AppColors.textMuted,
+            shape: BoxShape.circle,
+          ),
+        ),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              style: AppTypography.bodySmallSecondary.copyWith(height: 1.55),
+              children: [
+                if (hasExtraDesc) ...[
+                  TextSpan(
+                    text: '${change.title}: ',
+                    style: AppTypography.bodySmallSecondary.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                      height: 1.55,
+                    ),
+                  ),
+                  ..._buildInlineCodeSpans(change.description),
+                ] else
+                  ..._buildInlineCodeSpans(change.title),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  List<InlineSpan> _buildInlineCodeSpans(String text) {
+    final spans = <InlineSpan>[];
+    final regex = RegExp(r'`([^`]+)`');
+    int lastEnd = 0;
+
+    for (final match in regex.allMatches(text)) {
+      if (match.start > lastEnd) {
+        spans.add(TextSpan(text: text.substring(lastEnd, match.start)));
+      }
+      spans.add(
+        WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: Container(
+            padding: AppInsets.h4v1,
+            decoration: const BoxDecoration(
+              color: AppColors.surfaceMuted,
+              borderRadius: AppRadii.rounded4,
+            ),
+            child: Text(
+              match.group(1)!,
+              style: AppTypography.codeSmallCodeDark,
+            ),
+          ),
+        ),
+      );
+      lastEnd = match.end;
+    }
+
+    if (lastEnd < text.length) {
+      spans.add(TextSpan(text: text.substring(lastEnd)));
+    }
+    return spans;
+  }
+}
+
+class _ChangelogStateCard extends StatelessWidget {
+  const _ChangelogStateCard({required this.isLoading});
+
+  final bool isLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: AppInsets.h16v12,
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: AppRadii.rounded8,
+        border: Border.all(color: AppColors.borderSubtle),
+      ),
+      child: isLoading
+          ? Row(
+              children: const [
+                SizedBox(
+                  width: AppDimensions.d16,
+                  height: AppDimensions.d16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: AppDimensions.d2,
+                    color: AppColors.accentBlue,
+                  ),
+                ),
+                AppDimensions.w12,
+                Text(
+                  AppStrings.changelogLoading,
+                  style: AppTypography.bodySmallSecondary,
+                ),
+              ],
+            )
+          : Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppDimensions.d12,
+              runSpacing: AppDimensions.d8,
+              children: [
+                const Text(
+                  AppStrings.changelogEmpty,
+                  style: AppTypography.bodySmallSecondary,
+                ),
+                OutlinedButton(
+                  style: AppTheme.compactOutlinedButton,
+                  onPressed: PubDevService.instance.fetchPackageData,
+                  child: const Text(
+                    AppStrings.changelogRetryBtn,
+                    style: AppTypography.buttonSmall,
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }

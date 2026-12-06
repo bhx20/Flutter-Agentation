@@ -502,9 +502,13 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
                                   color: subtextColor,
                                 ),
                                 const SizedBox(width: 2.0),
-                                Text(
-                                  elementLabel,
-                                  style: AgentationTypography.italicLabel.copyWith(color: subtextColor),
+                                Expanded(
+                                  child: Text(
+                                    elementLabel,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AgentationTypography.italicLabel.copyWith(color: subtextColor),
+                                  ),
                                 ),
                               ] else ...[
                                 if (widget.showWidgetCode && hasCode) ...[
@@ -538,6 +542,7 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
                                   child: Row(
                                     children: [
                                       Flexible(
+                                        flex: 3,
                                         child: Text(
                                           elementLabel,
                                           maxLines: 1,
@@ -548,15 +553,20 @@ class _AnnotationPopupState extends State<AnnotationPopup> {
                                       if (!hasSelectedText &&
                                           widget.result.sourceLocation?.isAvailable == true) ...[
                                         const SizedBox(width: 6.0),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 1.5),
-                                          decoration: BoxDecoration(
-                                            color: isDark ? AgentationColors.darkCodeTagBg : AgentationColors.lightBorderSlate,
-                                            borderRadius: AgentationRadii.br4,
-                                          ),
-                                          child: Text(
-                                            '${widget.result.sourceLocation!.fileString}:${widget.result.sourceLocation!.lineString}',
-                                            style: AgentationTypography.codeLocation.copyWith(color: subtextColor),
+                                        Flexible(
+                                          flex: 2,
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 1.5),
+                                            decoration: BoxDecoration(
+                                              color: isDark ? AgentationColors.darkCodeTagBg : AgentationColors.lightBorderSlate,
+                                              borderRadius: AgentationRadii.br4,
+                                            ),
+                                            child: Text(
+                                              '${widget.result.sourceLocation!.fileString}:${widget.result.sourceLocation!.lineString}',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: AgentationTypography.codeLocation.copyWith(color: subtextColor),
+                                            ),
                                           ),
                                         ),
                                       ],

@@ -1521,6 +1521,13 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
               ),
             ),
 
+            // Agentation overlay UI isolated under Flutter's default font
+            Positioned.fill(
+              child: AgentationDefaultFontScope(
+                isDark: settings.isDarkMode,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
             // Gesture interception layer (only active when inspecting)
             Positioned.fill(
               child: IgnorePointer(
@@ -2152,6 +2159,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
                   ),
                 );
               },
+            ),
+                  ],
+                ),
+              ),
             ),
           ],
         );

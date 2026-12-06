@@ -5,6 +5,7 @@ import '../theme/app_insets.dart';
 import '../theme/app_radii.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 import '../components/app_text.dart';
+import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_typography.dart';
 import '../utils/clipboard_helper.dart';
@@ -38,7 +39,7 @@ class _CopyPillState extends State<CopyPill> {
     final success = await ClipboardHelper.copy(
       context,
       widget.command,
-      successMessage: 'Copied: ${widget.command}',
+      successMessage: AppStrings.copiedWithCommand(widget.command),
     );
     if (success && mounted) {
       _copiedNotifier.value = true;

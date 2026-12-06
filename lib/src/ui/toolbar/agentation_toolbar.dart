@@ -1074,9 +1074,11 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
           left: tooltipLeft,
           top: tooltipTop,
           child: IgnorePointer(
-            child: Material(
-              color: Colors.transparent,
-              child: FadeTransition(
+            child: AgentationDefaultFontScope(
+              isDark: isDark,
+              child: Material(
+                color: Colors.transparent,
+                child: FadeTransition(
                 opacity: CurvedAnimation(
                   parent: _tooltipFadeController!,
                   curve: Curves.easeOut,
@@ -1143,6 +1145,7 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
                   ),
                 ),
               ),
+            ),
             ),
           ),
         );

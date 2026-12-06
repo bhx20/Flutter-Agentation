@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 
+import '../constants/app_strings.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
+import '../theme/app_insets.dart';
+import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 import 'browser_window_frame.dart';
 
@@ -46,18 +49,18 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
     with SingleTickerProviderStateMixin {
   static const double _designWidth = 590.0;
   static const double _stageHeight = 278.0;
-  static const String _feedbackText = 'Make avatar 48px';
+  static const String _feedbackText = AppStrings.demoComputedStylesFeedback;
 
-  static const Rect _avatarHighlightRect = Rect.fromLTWH(34.0, 42.0, 52.0, 52.0);
+  static const Rect _avatarHighlightRect = Rect.fromLTWH(37.0, 39.0, 52.0, 52.0);
   static const Offset _idleCursor = Offset(306.0, 152.0);
-  static const Offset _avatarCenter = Offset(60.0, 68.0);
+  static const Offset _avatarCenter = Offset(63.0, 65.0);
   static const Offset _chevronPos = Offset(224.0, 82.0);
   static const Offset _inputPos = Offset(290.0, 122.0);
 
   static const List<_SpecLine> _specLines = [
     _SpecLine('widget', 'CircleAvatar'),
     _SpecLine('size', '44.0 × 44.0px'),
-    _SpecLine('position', 'x:38, y:46'),
+    _SpecLine('position', 'x:41, y:43'),
     _SpecLine('radius', '22.0px (50%)'),
     _SpecLine('source', 'settings_view.dart:42'),
   ];
@@ -165,9 +168,9 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
           children: [
             SelectionContainer.disabled(
               child: BrowserWindowFrame(
-                url: 'localhost:3000/settings',
-                margin: EdgeInsets.zero,
-                bodyPadding: EdgeInsets.zero,
+                url: AppStrings.demoComputedStylesUrl,
+                margin: AppInsets.none,
+                bodyPadding: AppInsets.none,
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     return FittedBox(
@@ -189,11 +192,11 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
                                 child: IgnorePointer(
                                   child: Container(
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFF3C82F7)
+                                      color: AppColors.demoSkyBlue
                                           .withValues(alpha: 0.06),
-                                      borderRadius: BorderRadius.circular(10.0),
+                                      borderRadius: AppRadii.rounded10,
                                       border: Border.all(
-                                        color: const Color(0xFF3C82F7),
+                                        color: AppColors.demoSkyBlue,
                                         width: 1.8,
                                       ),
                                     ),
@@ -211,23 +214,23 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
                                     width: 22.0,
                                     height: 22.0,
                                     decoration: const BoxDecoration(
-                                      color: Color(0xFF3C82F7),
+                                      color: AppColors.demoSkyBlue,
                                       shape: BoxShape.circle,
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Color(0x40000000),
+                                          color: AppColors.black25,
                                           blurRadius: 6.0,
                                           offset: Offset(0, 2),
                                         ),
                                       ],
                                     ),
                                     alignment: Alignment.center,
-                                    child: const Text(
+                                    child: Text(
                                       '1',
-                                      style: TextStyle(
-                                        fontSize: 11.0,
+                                      style: AppTypography.captionWhite.copyWith(
                                         fontWeight: FontWeight.w700,
-                                        color: Colors.white,
+                                        letterSpacing: 0,
+                                        color: AppColors.white,
                                       ),
                                     ),
                                   ),
@@ -276,14 +279,11 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
               ),
             ),
             AppDimensions.h12,
-            const Text(
-              'Click the chevron to expand widget bounds and source details inside the annotation popup.\nUseful for debugging layout sizing issues or inspecting widget geometry specs.',
-              style: TextStyle(
-                fontFamily: AppTypography.fontInter,
-                fontFamilyFallback: AppTypography.fontInterFallback,
+            Text(
+              AppStrings.demoComputedStylesCaption,
+              style: AppTypography.bodySmallTertiary.copyWith(
                 fontSize: 12.5,
                 height: 1.5,
-                color: AppColors.textTertiary,
               ),
             ),
           ],
@@ -294,21 +294,21 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
 
   Widget _buildSettingsSkeleton() {
     return Container(
-      color: const Color(0xFFFAFAFA),
-      padding: const EdgeInsets.fromLTRB(22.0, 22.0, 22.0, 22.0),
+      color: AppColors.surfaceLight,
+      padding: AppInsets.all22,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Top profile card skeleton
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 20.0),
+            padding: AppInsets.h18v20,
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14.0),
-              border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
+              color: AppColors.white,
+              borderRadius: AppRadii.rounded14,
+              border: Border.all(color: AppColors.black.withValues(alpha: 0.05)),
               boxShadow: const [
                 BoxShadow(
-                  color: Color(0x0A000000),
+                  color: AppColors.black04Alt,
                   blurRadius: 8.0,
                   offset: Offset(0, 2),
                 ),
@@ -324,11 +324,11 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFFE0E7FF), Color(0xFFC7D2FE)],
+                      colors: [AppColors.demoIndigoLight, AppColors.demoIndigoBorder],
                     ),
                   ),
                 ),
-                const SizedBox(width: 14.0),
+                AppDimensions.w14,
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -337,17 +337,17 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
                         width: 96.0,
                         height: 9.0,
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.11),
-                          borderRadius: BorderRadius.circular(5.0),
+                          color: AppColors.black.withValues(alpha: 0.11),
+                          borderRadius: AppRadii.rounded5,
                         ),
                       ),
-                      const SizedBox(height: 8.0),
+                      AppDimensions.h8,
                       Container(
                         width: 138.0,
                         height: 6.5,
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(4.0),
+                          color: AppColors.black.withValues(alpha: 0.06),
+                          borderRadius: AppRadii.rounded4,
                         ),
                       ),
                     ],
@@ -357,21 +357,21 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
                   width: 44.0,
                   height: 20.0,
                   decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(5.0),
+                    color: AppColors.black.withValues(alpha: 0.06),
+                    borderRadius: AppRadii.rounded5,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 14.0),
+          AppDimensions.h14,
           // 3 stat skeleton cards
           Row(
             children: [
               Expanded(child: _buildStatSkeletonCard(valueWidth: 42.0)),
-              const SizedBox(width: 12.0),
+              AppDimensions.w12,
               Expanded(child: _buildStatSkeletonCard(valueWidth: 28.0)),
-              const SizedBox(width: 12.0),
+              AppDimensions.w12,
               Expanded(child: _buildStatSkeletonCard(valueWidth: 42.0)),
             ],
           ),
@@ -382,14 +382,14 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
 
   Widget _buildStatSkeletonCard({required double valueWidth}) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+      padding: AppInsets.h16v16,
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12.0),
-        border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
+        color: AppColors.white,
+        borderRadius: AppRadii.rounded12,
+        border: Border.all(color: AppColors.black.withValues(alpha: 0.05)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x08000000),
+            color: AppColors.black04,
             blurRadius: 6.0,
             offset: Offset(0, 2),
           ),
@@ -402,17 +402,17 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
             width: valueWidth,
             height: 10.0,
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.11),
-              borderRadius: BorderRadius.circular(5.0),
+              color: AppColors.black.withValues(alpha: 0.11),
+              borderRadius: AppRadii.rounded5,
             ),
           ),
-          const SizedBox(height: 8.0),
+          AppDimensions.h8,
           Container(
             width: 52.0,
             height: 5.5,
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(3.0),
+              color: AppColors.black.withValues(alpha: 0.06),
+              borderRadius: AppRadii.rounded3,
             ),
           ),
         ],
@@ -424,14 +424,14 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
     final bool hasText = frame.typedText.isNotEmpty;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
+      padding: AppInsets.h12v10,
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1C),
-        borderRadius: BorderRadius.circular(14.0),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        color: AppColors.demoDarkMuted,
+        borderRadius: AppRadii.rounded14,
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.10)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x45000000),
+            color: AppColors.black27,
             blurRadius: 18.0,
             offset: Offset(0, 6),
           ),
@@ -450,17 +450,18 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
                 curve: Curves.easeOutCubic,
                 child: Icon(
                   Icons.chevron_right_rounded,
-                  size: 14.0,
-                  color: Colors.white.withValues(alpha: 0.55),
+                  size: AppDimensions.d14,
+                  color: AppColors.white.withValues(alpha: 0.55),
                 ),
               ),
-              const SizedBox(width: 4.0),
+              AppDimensions.w4,
               Text(
-                'CircleAvatar',
-                style: TextStyle(
-                  fontSize: 10.5,
+                AppStrings.demoComputedStylesWidget,
+                style: AppTypography.demoMiniMono.copyWith(
+                  fontFamily: AppTypography.fontSans,
+                  fontFamilyFallback: AppTypography.fontSansFallback,
                   fontWeight: FontWeight.w500,
-                  color: Colors.white.withValues(alpha: 0.60),
+                  color: AppColors.white.withValues(alpha: 0.60),
                 ),
               ),
             ],
@@ -473,43 +474,39 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
             child: frame.isExpanded
                 ? Container(
                     width: double.infinity,
-                    margin: const EdgeInsets.only(top: 7.0),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8.0,
-                      vertical: 6.0,
-                    ),
+                    margin: AppInsets.t7,
+                    padding: AppInsets.h8v6,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.05),
-                      borderRadius: BorderRadius.circular(6.0),
+                      color: AppColors.white.withValues(alpha: 0.05),
+                      borderRadius: AppRadii.rounded6,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: _specLines.map((line) {
                         return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 1.0),
+                          padding: AppInsets.v1,
                           child: RichText(
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             text: TextSpan(
-                              style: const TextStyle(
+                              style: AppTypography.diagramSubtitle.copyWith(
                                 fontFamily: AppTypography.fontInter,
                                 fontFamilyFallback:
                                     AppTypography.fontInterFallback,
-                                fontSize: 9.5,
                                 height: 1.4,
                               ),
                               children: [
                                 TextSpan(
                                   text: line.prop,
-                                  style: const TextStyle(
-                                    color: Color(0xFFC084FC),
+                                  style: AppTypography.diagramSubtitle.copyWith(
+                                    color: AppColors.demoLavender,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                                 TextSpan(
                                   text: ': ${line.value}',
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.65),
+                                  style: AppTypography.diagramSubtitle.copyWith(
+                                    color: AppColors.white.withValues(alpha: 0.65),
                                   ),
                                 ),
                               ],
@@ -519,65 +516,62 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
                       }).toList(),
                     ),
                   )
-                : const SizedBox.shrink(),
+                : AppDimensions.none,
           ),
 
-          const SizedBox(height: 8.0),
+          AppDimensions.h8,
           // Input field
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 9.0, vertical: 7.0),
+            padding: AppInsets.h9v7,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(7.0),
+              color: AppColors.white.withValues(alpha: 0.05),
+              borderRadius: AppRadii.rounded7,
               border: Border.all(
                 color: hasText
-                    ? const Color(0xFF3C82F7)
-                    : Colors.white.withValues(alpha: 0.14),
+                    ? AppColors.demoSkyBlue
+                    : AppColors.white.withValues(alpha: 0.14),
                 width: 1.2,
               ),
             ),
             child: Text(
-              hasText ? frame.typedText : 'What should change?',
-              style: TextStyle(
+              hasText ? frame.typedText : AppStrings.demoComputedStylesPlaceholder,
+              style: AppTypography.demoMiniSans.copyWith(
                 fontSize: 10.5,
                 color: hasText
-                    ? Colors.white
-                    : Colors.white.withValues(alpha: 0.38),
+                    ? AppColors.white
+                    : AppColors.white.withValues(alpha: 0.38),
               ),
             ),
           ),
 
-          const SizedBox(height: 8.0),
+          AppDimensions.h8,
           // Footer buttons
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                'Cancel',
-                style: TextStyle(
+                AppStrings.demoCancelLabel,
+                style: AppTypography.microTertiary.copyWith(
                   fontSize: 10.0,
-                  color: Colors.white.withValues(alpha: 0.50),
+                  color: AppColors.white.withValues(alpha: 0.50),
                 ),
               ),
-              const SizedBox(width: 10.0),
+              AppDimensions.w10,
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11.0,
-                  vertical: 4.0,
-                ),
+                padding: AppInsets.h11v4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF3C82F7).withValues(
+                  color: AppColors.demoSkyBlue.withValues(
                     alpha: hasText ? 1.0 : 0.40,
                   ),
-                  borderRadius: BorderRadius.circular(12.0),
+                  borderRadius: AppRadii.rounded12,
                 ),
-                child: const Text(
-                  'Add',
-                  style: TextStyle(
+                child: Text(
+                  AppStrings.demoAddLabel,
+                  style: AppTypography.microTertiary.copyWith(
                     fontSize: 10.0,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                 ),
               ),
@@ -592,14 +586,14 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
     return Container(
       width: 214.0,
       height: 36.0,
-      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      padding: AppInsets.h10,
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1C),
-        borderRadius: BorderRadius.circular(18.0),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
+        color: AppColors.demoDarkMuted,
+        borderRadius: AppRadii.roundedFull,
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.10)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x38000000),
+            color: AppColors.black22,
             blurRadius: 12.0,
             offset: Offset(0, 4),
           ),
@@ -608,17 +602,17 @@ class _ComputedStylesDemoState extends State<ComputedStylesDemo>
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          AgentationIcons.pause(size: 15.0, color: Colors.white),
-          AgentationIcons.eye(size: 15.0, color: Colors.white),
-          AgentationIcons.copy(size: 15.0, color: Colors.white),
-          AgentationIcons.trash(size: 15.0, color: Colors.white),
-          AgentationIcons.gear(size: 15.0, color: Colors.white),
+          AgentationIcons.pause(size: AppDimensions.d15, color: AppColors.white),
+          AgentationIcons.eye(size: AppDimensions.d15, color: AppColors.white),
+          AgentationIcons.copy(size: AppDimensions.d15, color: AppColors.white),
+          AgentationIcons.trash(size: AppDimensions.d15, color: AppColors.white),
+          AgentationIcons.gear(size: AppDimensions.d15, color: AppColors.white),
           Container(
-            width: 1.0,
-            height: 14.0,
-            color: Colors.white.withValues(alpha: 0.18),
+            width: AppDimensions.d1,
+            height: AppDimensions.d14,
+            color: AppColors.white.withValues(alpha: 0.18),
           ),
-          AgentationIcons.close(size: 15.0, color: Colors.white),
+          AgentationIcons.close(size: AppDimensions.d15, color: AppColors.white),
         ],
       ),
     );
@@ -634,7 +628,7 @@ class _CsdCursorPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (isCrosshair) {
       final p = Paint()
-        ..color = Colors.black
+        ..color = AppColors.black
         ..strokeWidth = 1.25;
       final cx = size.width / 2.0;
       final cy = size.height / 2.0;
@@ -653,11 +647,11 @@ class _CsdCursorPainter extends CustomPainter {
       ..lineTo(6.0, 10.2)
       ..lineTo(10.8, 9.8)
       ..close();
-    canvas.drawPath(path, Paint()..color = const Color(0xFF111111));
+    canvas.drawPath(path, Paint()..color = AppColors.demoDarkNearBlack);
     canvas.drawPath(
       path,
       Paint()
-        ..color = Colors.white
+        ..color = AppColors.white
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.1,
     );

@@ -5,24 +5,28 @@ import 'app_dimensions.dart';
 /// Single source of truth typography hierarchy for the Flutter Agentation design system.
 /// All typography attributes are strictly derived from [AppDimensions] and [AppColors].
 abstract final class AppTypography {
-  // Brand Fonts - JetBrains Mono globally, Inter for UI tabs/pills
-  static const String fontSans = 'JetBrains Mono';
-  static const String fontMono = 'JetBrains Mono';
+  // Brand Fonts matching agentation-main: Inter for primary UI/prose, SF Mono / monospace for code
+  static const String fontSans = 'Inter';
+  static const String fontMono = 'SF Mono';
   static const String fontInter = 'Inter';
 
   static const List<String> fontInterFallback = [
     'Inter',
     'system-ui',
     '-apple-system',
+    'BlinkMacSystemFont',
     'Segoe UI',
     'Roboto',
+    'Helvetica Neue',
+    'Arial',
     'sans-serif',
   ];
 
   static const List<String> fontMonoFallback = [
+    'SF Mono',
+    'SFMono-Regular',
     'JetBrains Mono',
     'ui-monospace',
-    'SFMono-Regular',
     'Menlo',
     'Monaco',
     'Consolas',
@@ -31,12 +35,12 @@ abstract final class AppTypography {
     'monospace',
   ];
 
-  static const List<String> fontSansFallback = fontMonoFallback;
+  static const List<String> fontSansFallback = fontInterFallback;
 
   // ── Canonical Core Typescale ──
   static const TextStyle display = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontDisplay,
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
@@ -44,8 +48,8 @@ abstract final class AppTypography {
     height: AppDimensions.lineHeightNormal40,
   );
   static const TextStyle displayMedium = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontDisplayMedium,
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
@@ -53,8 +57,8 @@ abstract final class AppTypography {
     height: AppDimensions.lineHeightNormal40,
   );
   static const TextStyle displayMobile = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontDisplayMobile,
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
@@ -63,8 +67,8 @@ abstract final class AppTypography {
   );
 
   static const TextStyle h1 = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontH1,
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
@@ -72,8 +76,8 @@ abstract final class AppTypography {
     height: AppDimensions.lineHeightTight25,
   );
   static const TextStyle h2 = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontH2,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
@@ -81,8 +85,8 @@ abstract final class AppTypography {
     height: AppDimensions.lineHeightNormal30,
   );
   static const TextStyle h3 = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontH3,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
@@ -91,39 +95,39 @@ abstract final class AppTypography {
   );
 
   static const TextStyle cardTitle = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontTitle,
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
     letterSpacing: AppDimensions.trackingTight2,
   );
   static const TextStyle cardTitleMedium = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontTitle,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
   );
   static const TextStyle cardTitleSmall = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
   );
 
   static const TextStyle lead = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
     height: AppDimensions.lineHeightLoose50,
   );
   static const TextStyle body = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
@@ -131,8 +135,8 @@ abstract final class AppTypography {
     height: AppDimensions.lineHeightNormal45,
   );
   static const TextStyle bodySmall = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
@@ -141,24 +145,24 @@ abstract final class AppTypography {
   );
 
   static const TextStyle button = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingTight06,
     color: AppColors.textPrimary,
   );
   static const TextStyle buttonSmall = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
   );
 
   static const TextStyle caption = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w500,
     color: AppColors.textTertiary,
@@ -166,16 +170,16 @@ abstract final class AppTypography {
     height: AppDimensions.lineHeightNormal30,
   );
   static const TextStyle overline = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide8,
     color: AppColors.textTertiary,
   );
   static const TextStyle badge = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     color: AppColors.slateText,
@@ -203,22 +207,22 @@ abstract final class AppTypography {
 
   // ── Semantic Aliases & Compact Variations ──
   static const TextStyle cardTitleSlate = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     color: AppColors.slateCard,
   );
   static const TextStyle sectionItemTitle = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w600,
     color: AppColors.textDark,
   );
   static const TextStyle sectionItemTitleBold = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     color: AppColors.textDark,
@@ -229,24 +233,24 @@ abstract final class AppTypography {
 
   static const TextStyle bodyMedium = body;
   static const TextStyle bodyMediumLoose = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
     height: AppDimensions.lineHeightLoose55,
   );
   static const TextStyle bodyMediumLooseAccent = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     color: AppColors.accentBlue,
     height: AppDimensions.lineHeightLoose55,
   );
   static const TextStyle bodyMuted = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     color: AppColors.textMuted,
@@ -260,32 +264,32 @@ abstract final class AppTypography {
   );
   static const TextStyle bodySmallSecondary = bodySmall;
   static const TextStyle bodySmallTertiary = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     color: AppColors.textTertiary,
     height: AppDimensions.lineHeightNormal45,
   );
   static const TextStyle bodySmallMuted = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     color: AppColors.textMuted,
   );
 
   static const TextStyle buttonWhite = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingTight06,
     color: AppColors.textWhite,
   );
   static const TextStyle buttonSlate = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingTight06,
@@ -294,16 +298,16 @@ abstract final class AppTypography {
   static const TextStyle buttonBold = button;
   static const TextStyle navLink = body;
   static const TextStyle navLinkActive = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontBody,
     fontWeight: FontWeight.w500,
     color: AppColors.accentBlue,
     letterSpacing: AppDimensions.trackingTight08,
   );
   static const TextStyle sidebarLink = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     color: AppColors.textTertiary,
@@ -311,30 +315,30 @@ abstract final class AppTypography {
   );
 
   static const TextStyle badgeBoldSlate = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     color: AppColors.slateCard,
   );
   static const TextStyle badgeMicro = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide5,
     color: AppColors.textSecondary,
   );
   static const TextStyle badgeSmall = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     color: AppColors.accentBlue,
   );
   static const TextStyle badgeSmallRed = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide5,
@@ -342,39 +346,39 @@ abstract final class AppTypography {
   );
   static const TextStyle badgeSmallSemiBold = badgeSmall;
   static const TextStyle badgeSmallSpaced = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide5,
     color: AppColors.accentBlue,
   );
   static const TextStyle badgeTag = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w500,
     color: AppColors.textSecondary,
   );
   static const TextStyle badgeTagBold = badgeTag;
   static const TextStyle badgeTagBoldBlue = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w500,
     color: AppColors.accentBlue,
   );
   static const TextStyle badgeTagMuted = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w500,
     color: AppColors.textMuted,
   );
 
   static const TextStyle captionBold = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
@@ -387,91 +391,91 @@ abstract final class AppTypography {
     color: AppColors.textCodeDark,
   );
   static const TextStyle captionDark = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w500,
     color: AppColors.textDark,
   );
   static const TextStyle captionMuted = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w400,
     color: AppColors.textMuted,
   );
   static const TextStyle captionSecondary = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
   );
   static const TextStyle captionSecondaryLoose = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
     height: AppDimensions.lineHeightNormal45,
   );
   static const TextStyle captionSlateBold = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w500,
     color: AppColors.slateText,
   );
   static const TextStyle captionTertiary = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w400,
     color: AppColors.textTertiary,
   );
   static const TextStyle captionTertiaryTight = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w400,
     color: AppColors.textTertiary,
     height: AppDimensions.lineHeightNormal35,
   );
   static const TextStyle captionWhite = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontCaption,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide22,
     color: AppColors.textWhite,
   );
   static const TextStyle microTertiary = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w400,
     color: AppColors.textTertiary,
   );
 
   static const TextStyle overlineDark = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide8,
     color: AppColors.textDark,
   );
   static const TextStyle overlineMini = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide8,
     color: AppColors.textTertiary,
   );
   static const TextStyle overlineMiniMuted = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingWide8,
@@ -479,23 +483,23 @@ abstract final class AppTypography {
   );
 
   static const TextStyle metricValue = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMetric,
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimary,
     letterSpacing: AppDimensions.trackingTight3,
   );
   static const TextStyle metricSub = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMicro,
     fontWeight: FontWeight.w500,
     color: AppColors.accentGreen,
   );
   static const TextStyle metricLabel = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     color: AppColors.textTertiary,
@@ -503,41 +507,69 @@ abstract final class AppTypography {
   );
 
   static const TextStyle footerTitle = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontMetric,
     fontWeight: FontWeight.w500,
     letterSpacing: AppDimensions.trackingTight3,
     color: AppColors.textHeadingDark,
   );
   static const TextStyle footerDesc = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     height: AppDimensions.lineHeightNormal33,
     color: AppColors.textSecondary,
   );
   static const TextStyle legalLink = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
     letterSpacing: AppDimensions.trackingWide22,
   );
 
+  static const TextStyle faqHeaderTitle = TextStyle(
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
+    fontSize: AppDimensions.fontDisplay,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textHeadingDark,
+    letterSpacing: AppDimensions.trackingTight3,
+    height: AppDimensions.lineHeightNormal40,
+  );
+  static const TextStyle faqHeaderSubtitle = TextStyle(
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
+    fontSize: AppDimensions.d14,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textTertiary,
+    height: AppDimensions.lineHeightNormal40,
+  );
+  static const TextStyle faqCategoryHeading = TextStyle(
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
+    fontSize: AppDimensions.fontBody,
+    fontWeight: FontWeight.w600,
+    color: AppColors.black80,
+    letterSpacing: AppDimensions.trackingTight1,
+    height: AppDimensions.lineHeightNormal40,
+  );
   static const TextStyle faqQuestion = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
-    fontSize: AppDimensions.fontH3,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
+    fontSize: AppDimensions.d14,
     fontWeight: FontWeight.w400,
     color: AppColors.textPrimary,
+    letterSpacing: AppDimensions.trackingTight08,
+    height: AppDimensions.lineHeightNormal40,
   );
   static const TextStyle faqAnswer = TextStyle(
-    fontFamily: fontMono,
-    fontFamilyFallback: fontMonoFallback,
-    fontSize: AppDimensions.fontBody,
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
+    fontSize: AppDimensions.d14,
     fontWeight: FontWeight.w400,
     color: AppColors.textSecondary,
     height: AppDimensions.lineHeightLoose55,
@@ -662,5 +694,150 @@ abstract final class AppTypography {
     fontSize: AppDimensions.fontSmall,
     fontWeight: FontWeight.w400,
     color: AppColors.codeComment,
+  );
+
+  // ── Shared UI & Component Styles ──
+  static const TextStyle interMerge = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+  );
+
+  static const TextStyle codeBlockContent = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+    fontSize: AppDimensions.fontSmall,
+    height: 1.65,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle sidebarGroupHeader = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+    fontSize: 11.0,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textMuted,
+  );
+
+  static const TextStyle sidebarFooterVersion = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+    fontSize: 10.5,
+    fontWeight: FontWeight.w500,
+    color: AppColors.black25,
+    decoration: TextDecoration.underline,
+    decorationStyle: TextDecorationStyle.dotted,
+    decorationColor: AppColors.black25,
+  );
+  static const TextStyle sidebarFooterDot = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+    fontSize: 10.5,
+    color: AppColors.black20,
+    decoration: TextDecoration.none,
+  );
+
+  static const TextStyle sidebarSubNav = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+    fontSize: 12.5,
+    letterSpacing: -0.1,
+    color: AppColors.textTertiary,
+    fontWeight: FontWeight.w400,
+  );
+
+  static const TextStyle segmentedTab = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+    fontSize: 12.0,
+    letterSpacing: -0.1,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textTertiary,
+  );
+
+  static const TextStyle tableMonoCell = TextStyle(
+    fontFamily: fontMono,
+    fontFamilyFallback: fontMonoFallback,
+    fontSize: 10.5,
+    height: 1.45,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle tableMonoCellMuted = TextStyle(
+    fontFamily: fontMono,
+    fontFamilyFallback: fontMonoFallback,
+    fontSize: 11.0,
+    height: 1.45,
+    color: AppColors.textTertiary,
+  );
+
+  static const TextStyle diagramTitle = TextStyle(
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
+    fontSize: 12.0,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle diagramTitleCompact = TextStyle(
+    fontFamily: fontSans,
+    fontFamilyFallback: fontSansFallback,
+    fontSize: 11.0,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle diagramSubtitle = TextStyle(
+    fontFamily: fontMono,
+    fontFamilyFallback: fontMonoFallback,
+    fontSize: 9.5,
+    color: AppColors.textTertiary,
+  );
+
+  static const TextStyle diagramSubtitleCompact = TextStyle(
+    fontFamily: fontMono,
+    fontFamilyFallback: fontMonoFallback,
+    fontSize: 9.0,
+    color: AppColors.textTertiary,
+  );
+
+  static const TextStyle diagramConnector = TextStyle(
+    fontFamily: fontMono,
+    fontFamilyFallback: fontMonoFallback,
+    fontSize: 9.0,
+    fontWeight: FontWeight.w400,
+    color: AppColors.textMuted,
+  );
+
+  static const TextStyle diagramMobileConnector = TextStyle(
+    fontFamily: fontMono,
+    fontFamilyFallback: fontMonoFallback,
+    fontSize: 9.5,
+    color: AppColors.textMuted,
+  );
+
+  static const TextStyle demoMiniMono = TextStyle(
+    fontFamily: fontMono,
+    fontFamilyFallback: fontMonoFallback,
+    fontSize: 10.5,
+    color: AppColors.textSecondary,
+  );
+
+  static const TextStyle demoMiniSans = TextStyle(
+    fontFamily: fontInter,
+    fontFamilyFallback: fontInterFallback,
+    fontSize: 11.0,
+    color: AppColors.textPrimary,
+  );
+
+  static const TextStyle mobileMenuItem = TextStyle(
+    fontFamily: fontSans,
+    fontSize: 14.0,
+    color: AppColors.demoGray600,
+  );
+
+  static const TextStyle mobileSubNavItem = TextStyle(
+    fontFamily: fontSans,
+    fontSize: 11.5,
+    color: AppColors.textSecondary,
   );
 }

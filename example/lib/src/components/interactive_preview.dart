@@ -85,8 +85,8 @@ class _HeroDemoState {
         showHighlight: false,
         showPopup: false,
         isAreaSelection: false,
-        popupHeader: 'EditableText',
-        popupSourceTag: 'selectable_text.dart',
+        popupHeader: AppStrings.demoPreviewPopupHeader1,
+        popupSourceTag: AppStrings.demoPreviewPopupSource1,
         popupText: '',
         popupOffset: Offset(70, 24),
         showPin1: false,
@@ -266,13 +266,13 @@ class _InteractivePreviewState extends State<InteractivePreview> {
     if (_disposed || !mounted) return;
 
     // Click: Hide highlight, open feedback popup (Widget mode: Blue theme)
-    const text1 = 'Change to primary style';
+    const text1 = AppStrings.demoPreviewTyped1;
     _stateNotifier.value = _stateNotifier.value.copyWith(
       showHighlight: false,
       showPopup: true,
       isAreaSelection: false,
-      popupHeader: 'EditableText',
-      popupSourceTag: 'selectable_text.dart',
+      popupHeader: AppStrings.demoPreviewPopupHeader1,
+      popupSourceTag: AppStrings.demoPreviewPopupSource1,
       popupText: '',
       popupOffset: const Offset(70, 24),
     );
@@ -318,12 +318,12 @@ class _InteractivePreviewState extends State<InteractivePreview> {
     if (_disposed || !mounted) return;
 
     // Open popup for Card 2 (Area mode: Green theme)
-    const text2 = 'Add hover states';
+    const text2 = AppStrings.demoPreviewTyped2;
     _stateNotifier.value = _stateNotifier.value.copyWith(
       showPopup: true,
       isAreaSelection: true,
-      popupHeader: 'AreaSelection',
-      popupSourceTag: 'card.dart:68',
+      popupHeader: AppStrings.demoPreviewPopupHeader2,
+      popupSourceTag: AppStrings.demoPreviewPopupSource2,
       popupText: '',
       popupOffset: const Offset(175, 28),
     );
@@ -362,8 +362,8 @@ class _InteractivePreviewState extends State<InteractivePreview> {
     // Hover copy button -> Careted Tooltip pops up above Copy button!
     _stateNotifier.value = _stateNotifier.value.copyWith(
       isCopyHovered: true,
-      tooltipMessage: 'Copy output',
-      tooltipShortcut: 'C',
+      tooltipMessage: AppStrings.demoPreviewTooltipCopy,
+      tooltipShortcut: AppStrings.demoPreviewTooltipShortcut,
       tooltipCenterX: 472,
       tooltipBottomY: 46,
     );
@@ -388,21 +388,8 @@ class _InteractivePreviewState extends State<InteractivePreview> {
     await _delay(350);
     if (_disposed || !mounted) return;
 
-    // Stream terminal markdown output line by line
-    const terminalLines = [
-      '## Page Feedback',
-      '',
-      '### 1. EditableText',
-      'Change to primary style',
-      'File: selectable_text.dart',
-      '',
-      '### 2. AreaSelection',
-      'Add hover states',
-      'File: card.dart:68',
-    ];
-
     String currentContent = '';
-    for (final line in terminalLines) {
+    for (final line in AppStrings.demoPreviewTerminalLines) {
       if (_disposed || !mounted) return;
       currentContent += (currentContent.isEmpty ? '' : '\n') + line;
       _stateNotifier.value = _stateNotifier.value.copyWith(
@@ -490,7 +477,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                             child: IgnorePointer(
                               child: Container(
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
+                                  borderRadius: AppRadii.rounded4,
                                   border: Border.all(
                                     color: AppColors.accentBlue,
                                     width: 1.5,
@@ -655,7 +642,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                   ),
                 ],
               ),
-              SizedBox(height: isMobile ? 8.0 : 14.0),
+              isMobile ? AppDimensions.h8 : AppDimensions.h14,
 
               // 3 Cards in a row (horizontal layout matching reference across devices)
               Row(
@@ -663,33 +650,31 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                   Expanded(
                     child: _buildMockCard(
                       showPin: state.showPin1,
-                      pinNumber: '1',
+                      pinNumber: AppStrings.demoPinOne,
                       isMobile: isMobile,
                     ),
                   ),
-                  SizedBox(width: isMobile ? 8.0 : 14.0),
+                  isMobile ? AppDimensions.w8 : AppDimensions.w14,
                   Expanded(
                     child: _buildMockCard(
                       showPin: state.showPin2,
-                      pinNumber: '2',
+                      pinNumber: AppStrings.demoPinTwo,
                       isGreenPin: true,
                       isMobile: isMobile,
                     ),
                   ),
-                  SizedBox(width: isMobile ? 8.0 : 14.0),
+                  isMobile ? AppDimensions.w8 : AppDimensions.w14,
                   Expanded(
                     child: _buildMockCard(isMobile: isMobile),
                   ),
                 ],
               ),
-              SizedBox(height: isMobile ? 8.0 : 14.0),
+              isMobile ? AppDimensions.h8 : AppDimensions.h14,
 
               // Large Table Skeleton Container
               Container(
                 width: double.infinity,
-                padding: isMobile
-                    ? const EdgeInsets.symmetric(horizontal: 10, vertical: 8)
-                    : const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                padding: isMobile ? AppInsets.h10v8 : AppInsets.h14v12,
                 decoration: BoxDecoration(
                   color: AppColors.textWhite,
                   borderRadius: AppRadii.rounded8,
@@ -707,7 +692,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                         _skeletonBar(isMobile ? 40 : 60, isMobile ? 6 : 8),
                       ],
                     ),
-                    SizedBox(height: isMobile ? 6 : 10),
+                    isMobile ? AppDimensions.h6 : AppDimensions.h10,
                     Wrap(
                       spacing: isMobile ? 8 : AppDimensions.d12,
                       runSpacing: 4,
@@ -744,7 +729,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
     bool isMobile = false,
   }) {
     final cardHeight = isMobile ? 70.0 : 100.0;
-    final padding = isMobile ? const EdgeInsets.all(8.0) : AppInsets.all14;
+    final padding = isMobile ? AppInsets.all8 : AppInsets.all14;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -813,8 +798,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
       child: Center(
         child: Text(
           number,
-          style: TextStyle(
-            fontFamily: AppTypography.fontInter,
+          style: AppTypography.demoMiniSans.copyWith(
             fontSize: isMobile ? 8.5 : 10.0,
             fontWeight: FontWeight.w700,
             color: AppColors.textWhite,
@@ -839,15 +823,15 @@ class _InteractivePreviewState extends State<InteractivePreview> {
       transform: isClicking ? Matrix4.diagonal3Values(0.92, 0.92, 1.0) : Matrix4.identity(),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: const Color(0xFF111215),
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.demoDarkVoid,
+        borderRadius: AppRadii.rounded14,
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.12),
+          color: AppColors.white.withValues(alpha: 0.12),
           width: 0.8,
         ),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x66000000),
+            color: AppColors.black40,
             blurRadius: 14,
             offset: Offset(0, 4),
             spreadRadius: -1,
@@ -860,35 +844,35 @@ class _InteractivePreviewState extends State<InteractivePreview> {
               maxWidth: 182.0,
               alignment: Alignment.center,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                padding: AppInsets.h10,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // 1. Pause ||
                     AgentationIcons.pause(
                       size: 12.0,
-                      color: Colors.white.withValues(alpha: 0.85),
+                      color: AppColors.white.withValues(alpha: 0.85),
                     ),
                     // 2. Component (4 rounded squares)
                     AgentationIcons.component(
                       size: 12.0,
-                      color: Colors.white.withValues(alpha: 0.85),
+                      color: AppColors.white.withValues(alpha: 0.85),
                     ),
                     // 3. Eye
                     AgentationIcons.eye(
                       size: 12.0,
-                      color: Colors.white.withValues(alpha: 0.45),
+                      color: AppColors.white.withValues(alpha: 0.45),
                     ),
                     // 4. Copy (with checkmark on click)
                     Container(
-                      padding: const EdgeInsets.all(1.5),
+                      padding: AppInsets.demoBadgeMini,
                       decoration: BoxDecoration(
                         color: state.isCopyClicked
                             ? AppColors.accentGreen.withValues(alpha: 0.25)
                             : (state.isCopyHovered
-                                ? Colors.white.withValues(alpha: 0.15)
-                                : Colors.transparent),
-                        borderRadius: BorderRadius.circular(3),
+                                ? AppColors.white.withValues(alpha: 0.15)
+                                : AppColors.transparent),
+                        borderRadius: AppRadii.rounded3,
                       ),
                       child: state.isCopyClicked
                           ? const Icon(
@@ -899,30 +883,30 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                           : AgentationIcons.copy(
                               size: 12.0,
                               color: state.isCopyHovered
-                                  ? Colors.white
-                                  : Colors.white.withValues(alpha: 0.45),
+                                  ? AppColors.white
+                                  : AppColors.white.withValues(alpha: 0.45),
                             ),
                     ),
                     // 5. Trash
                     AgentationIcons.trash(
                       size: 12.0,
-                      color: Colors.white.withValues(alpha: 0.45),
+                      color: AppColors.white.withValues(alpha: 0.45),
                     ),
                     // 6. Gear / Settings
                     AgentationIcons.gear(
                       size: 12.0,
-                      color: Colors.white.withValues(alpha: 0.85),
+                      color: AppColors.white.withValues(alpha: 0.85),
                     ),
                     // 7. Subtle vertical divider
                     Container(
                       width: 0.8,
                       height: 11,
-                      color: Colors.white.withValues(alpha: 0.18),
+                      color: AppColors.white.withValues(alpha: 0.18),
                     ),
                     // 8. Close X
                     AgentationIcons.close(
                       size: 12.0,
-                      color: Colors.white,
+                      color: AppColors.white,
                     ),
                   ],
                 ),
@@ -931,7 +915,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
           : Center(
               child: AgentationIcons.listSparkle(
                 size: 12.0,
-                color: Colors.white,
+                color: AppColors.white,
               ),
             ),
     );
@@ -953,17 +937,17 @@ class _InteractivePreviewState extends State<InteractivePreview> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: AppInsets.h8v4,
               decoration: BoxDecoration(
-                color: const Color(0xFF1C1E22),
-                borderRadius: BorderRadius.circular(6),
+                color: AppColors.demoDarkElevated,
+                borderRadius: AppRadii.rounded6,
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.12),
+                  color: AppColors.white.withValues(alpha: 0.12),
                   width: 0.8,
                 ),
                 boxShadow: const [
                   BoxShadow(
-                    color: Colors.black45,
+                    color: AppColors.black45,
                     blurRadius: 10,
                     offset: Offset(0, 3),
                   ),
@@ -974,28 +958,26 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                 children: [
                   Text(
                     message,
-                    style: const TextStyle(
-                      fontFamily: AppTypography.fontInter,
+                    style: AppTypography.demoMiniSans.copyWith(
                       fontSize: 10.0,
                       fontWeight: FontWeight.w500,
-                      color: Colors.white,
+                      color: AppColors.white,
                     ),
                   ),
                   if (shortcut != null) ...[
-                    const SizedBox(width: 5),
+                    AppDimensions.w5,
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                      padding: AppInsets.h4v1,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(3),
+                        color: AppColors.white.withValues(alpha: 0.14),
+                        borderRadius: AppRadii.rounded3,
                       ),
                       child: Text(
                         shortcut,
-                        style: const TextStyle(
-                          fontFamily: AppTypography.fontInter,
+                        style: AppTypography.demoMiniSans.copyWith(
                           fontSize: 9.0,
                           fontWeight: FontWeight.w600,
-                          color: Colors.white70,
+                          color: AppColors.textWhite70,
                         ),
                       ),
                     ),
@@ -1003,9 +985,9 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                 ],
               ),
             ),
-            CustomPaint(
-              size: const Size(8, 4),
-              painter: _CaretPainter(color: const Color(0xFF1C1E22)),
+            const CustomPaint(
+              size: Size(8, 4),
+              painter: _CaretPainter(color: AppColors.demoDarkElevated),
             ),
           ],
         ),
@@ -1019,25 +1001,25 @@ class _InteractivePreviewState extends State<InteractivePreview> {
   /// Dynamically themes Blue for widget selection and Green for area selection.
   Widget _buildFeedbackPopup(_HeroDemoState state, bool isMobile) {
     final isArea = state.isAreaSelection;
-    final accentColor = isArea ? const Color(0xFF10B981) : const Color(0xFF007AFF);
-    final buttonColor = isArea ? const Color(0xFF059669) : const Color(0xFF1565C0);
-    final buttonShadow = isArea ? const Color(0x3310B981) : const Color(0x33007AFF);
+    final accentColor = isArea ? AppColors.accentGreen : AppColors.demoAppleBlue;
+    final buttonColor = isArea ? AppColors.accentGreenDark : AppColors.demoDeepBlue;
+    final buttonShadow = isArea ? AppColors.demoGreen20 : AppColors.demoAppleBlue20;
     final headerIcon = isArea ? Icons.crop_free_rounded : Icons.code_rounded;
-    final headerIconColor = isArea ? const Color(0xFF10B981) : const Color(0xFF3B82F6);
+    final headerIconColor = isArea ? AppColors.accentGreen : AppColors.demoBrightBlue;
 
     return Container(
       width: isMobile ? 210 : 255,
-      padding: EdgeInsets.all(isMobile ? 10 : 12),
+      padding: isMobile ? AppInsets.all10 : AppInsets.all12,
       decoration: BoxDecoration(
-        color: const Color(0xFF16171B),
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.demoDarkSurface,
+        borderRadius: AppRadii.rounded14,
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.12),
+          color: AppColors.white.withValues(alpha: 0.12),
           width: 1.0,
         ),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x99000000),
+            color: AppColors.black60,
             blurRadius: 24,
             offset: Offset(0, 10),
             spreadRadius: 2,
@@ -1054,58 +1036,57 @@ class _InteractivePreviewState extends State<InteractivePreview> {
               Icon(
                 Icons.chevron_right_rounded,
                 size: isMobile ? 13.0 : 15.0,
-                color: const Color(0xFF787C88),
+                color: AppColors.demoGray400,
               ),
-              const SizedBox(width: 3.0),
+              AppDimensions.w3,
               Icon(
                 headerIcon,
                 size: isMobile ? 11.5 : 13.0,
                 color: headerIconColor,
               ),
-              const SizedBox(width: 5.0),
+              AppDimensions.w5,
               Flexible(
                 child: Text(
                   state.popupHeader,
-                  style: TextStyle(
-                    fontFamily: AppTypography.fontInter,
+                  style: AppTypography.demoMiniSans.copyWith(
                     fontSize: isMobile ? 10.5 : 12.0,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              const SizedBox(width: 5.0),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4.5, vertical: 1.5),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF23252B),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Text(
-                  state.popupSourceTag,
-                  style: TextStyle(
-                    fontFamily: AppTypography.fontInter,
-                    fontSize: isMobile ? 8.5 : 9.5,
-                    color: const Color(0xFF8E929E),
+              AppDimensions.w5,
+              Flexible(
+                child: Container(
+                  padding: AppInsets.demoSourceTag,
+                  decoration: const BoxDecoration(
+                    color: AppColors.demoDarkBorder,
+                    borderRadius: AppRadii.rounded4,
+                  ),
+                  child: Text(
+                    state.popupSourceTag,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.demoMiniSans.copyWith(
+                      fontSize: isMobile ? 8.5 : 9.5,
+                      color: AppColors.demoGray350,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: isMobile ? 8.0 : 10.0),
+          isMobile ? AppDimensions.h8 : AppDimensions.h10,
 
           // 2. Input Box with blue/green focus outline and typing cursor
           Container(
             width: double.infinity,
             height: isMobile ? 32.0 : 38.0,
-            padding: EdgeInsets.symmetric(
-              horizontal: isMobile ? 8.0 : 10.0,
-              vertical: isMobile ? 6.0 : 8.0,
-            ),
+            padding: isMobile ? AppInsets.h8v6 : AppInsets.h10v8,
             decoration: BoxDecoration(
-              color: const Color(0xFF121316),
-              borderRadius: BorderRadius.circular(8),
+              color: AppColors.demoDarkPanel,
+              borderRadius: AppRadii.rounded8,
               border: Border.all(
                 color: accentColor,
                 width: 1.5,
@@ -1120,14 +1101,13 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                     height: isMobile ? 12.0 : 14.0,
                     color: accentColor,
                   ),
-                  const SizedBox(width: 4.0),
+                  AppDimensions.w4,
                   Expanded(
                     child: Text(
-                      'What should change?',
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontInter,
+                      AppStrings.demoPreviewInputPlaceholder,
+                      style: AppTypography.demoMiniSans.copyWith(
                         fontSize: isMobile ? 10.0 : 11.5,
-                        color: const Color(0xFF6C707B),
+                        color: AppColors.demoGray450,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -1137,15 +1117,14 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                   Flexible(
                     child: Text(
                       state.popupText,
-                      style: TextStyle(
-                        fontFamily: AppTypography.fontInter,
+                      style: AppTypography.demoMiniSans.copyWith(
                         fontSize: isMobile ? 10.0 : 11.5,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const SizedBox(width: 2.0),
+                  AppDimensions.w2,
                   Container(
                     width: 1.8,
                     height: isMobile ? 12.0 : 14.0,
@@ -1155,30 +1134,26 @@ class _InteractivePreviewState extends State<InteractivePreview> {
               ],
             ),
           ),
-          SizedBox(height: isMobile ? 8.0 : 10.0),
+          isMobile ? AppDimensions.h8 : AppDimensions.h10,
 
           // 3. Actions Row: Cancel & Add button
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                'Cancel',
-                style: TextStyle(
-                  fontFamily: AppTypography.fontInter,
+                AppStrings.demoPopupCancel,
+                style: AppTypography.demoMiniSans.copyWith(
                   fontSize: isMobile ? 10.5 : 11.5,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFFCCCCCC),
+                  color: AppColors.demoGray200,
                 ),
               ),
-              SizedBox(width: isMobile ? 10.0 : 12.0),
+              isMobile ? AppDimensions.w10 : AppDimensions.w12,
               Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 11.0 : 14.0,
-                  vertical: isMobile ? 4.0 : 5.0,
-                ),
+                padding: isMobile ? AppInsets.h11v4 : AppInsets.h14v5,
                 decoration: BoxDecoration(
                   color: buttonColor,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: AppRadii.rounded14,
                   boxShadow: [
                     BoxShadow(
                       color: buttonShadow,
@@ -1188,12 +1163,11 @@ class _InteractivePreviewState extends State<InteractivePreview> {
                   ],
                 ),
                 child: Text(
-                  'Add',
-                  style: TextStyle(
-                    fontFamily: AppTypography.fontInter,
+                  AppStrings.demoPopupAdd,
+                  style: AppTypography.demoMiniSans.copyWith(
                     fontSize: isMobile ? 10.5 : 11.5,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                 ),
               ),
@@ -1207,7 +1181,7 @@ class _InteractivePreviewState extends State<InteractivePreview> {
   Widget _buildTerminalWindow(_HeroDemoState state) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: AppRadii.rounded10,
         border: Border.all(color: AppColors.borderMedium),
         boxShadow: const [
@@ -1223,25 +1197,24 @@ class _InteractivePreviewState extends State<InteractivePreview> {
         children: [
           // Titlebar
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: AppInsets.h12v8,
             decoration: const BoxDecoration(
               color: AppColors.surfaceLight,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
+              borderRadius: AppRadii.browserWindowTop,
               border: Border(bottom: BorderSide(color: AppColors.borderLight)),
             ),
             child: Row(
               children: [
                 _trafficDot(AppColors.accentRed),
-                const SizedBox(width: 5),
+                AppDimensions.w5,
                 _trafficDot(AppColors.accentAmber),
-                const SizedBox(width: 5),
+                AppDimensions.w5,
                 _trafficDot(AppColors.accentGreen),
-                const SizedBox(width: 10),
-                const Expanded(
+                AppDimensions.w10,
+                Expanded(
                   child: Text(
-                    'Feedback for your agent',
-                    style: TextStyle(
-                      fontFamily: AppTypography.fontInter,
+                    AppStrings.demoPreviewTerminalTitle,
+                    style: AppTypography.demoMiniSans.copyWith(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
@@ -1255,22 +1228,23 @@ class _InteractivePreviewState extends State<InteractivePreview> {
           // Streamed Terminal Body
           Expanded(
             child: Container(
-              padding: const EdgeInsets.all(12),
-              color: Colors.white,
+              padding: AppInsets.all12,
+              color: AppColors.white,
               child: SingleChildScrollView(
                 child: Text.rich(
                   TextSpan(
-                    style: const TextStyle(
-                      fontFamily: AppTypography.fontInter,
+                    style: AppTypography.demoMiniSans.copyWith(
                       fontSize: 10.5,
                       height: 1.5,
                       color: AppColors.textPrimary,
                     ),
                     children: [
                       TextSpan(text: state.terminalText),
-                      const TextSpan(
-                        text: ' █',
-                        style: TextStyle(color: AppColors.accentBlue),
+                      TextSpan(
+                        text: AppStrings.demoPreviewCursorBlock,
+                        style: AppTypography.demoMiniSans.copyWith(
+                          color: AppColors.accentBlue,
+                        ),
                       ),
                     ],
                   ),
@@ -1346,11 +1320,11 @@ class _PointerCursorPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final shadowPaint = Paint()
-      ..color = const Color(0x33000000)
+      ..color = AppColors.black20
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2);
-    final fillPaint = Paint()..color = Colors.black;
+    final fillPaint = Paint()..color = AppColors.black;
     final strokePaint = Paint()
-      ..color = Colors.white
+      ..color = AppColors.white
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2
       ..strokeJoin = StrokeJoin.miter;
@@ -1378,7 +1352,7 @@ class _CrosshairCursorPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xCC000000)
+      ..color = AppColors.black80
       ..strokeWidth = 1.2;
     final cx = size.width / 2;
     final cy = size.height / 2;

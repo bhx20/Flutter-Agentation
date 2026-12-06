@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 
+import '../components/agent_sync_demo.dart';
 import '../components/annotation_modes_demo.dart';
 import '../components/code_snippet_box.dart';
 import '../components/computed_styles_demo.dart';
+import '../components/flutter_detection_demo.dart';
+import '../components/inline_doc_link.dart';
+import '../components/settings_demo.dart';
 import '../components/smart_identification_demo.dart';
+import '../constants/app_strings.dart';
+import '../routes/app_router.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimensions.dart';
 import '../theme/app_insets.dart';
@@ -12,27 +18,22 @@ import '../theme/app_radii.dart';
 import '../theme/app_typography.dart';
 import '../utils/breakpoints.dart';
 
-/// Metadata for a navigable subsection within [FeaturesPage].
-class FeatureSection {
-  const FeatureSection({required this.id, required this.title});
-
-  final String id;
-  final String title;
-}
+/// Backwards-compatible alias for [DocSubSection].
+typedef FeatureSection = DocSubSection;
 
 /// Ordered subsections displayed both in [FeaturesPage] and the sidebar tree.
-const List<FeatureSection> kFeatureSections = [
-  FeatureSection(id: 'annotation-modes', title: 'Annotation Modes'),
-  FeatureSection(id: 'toolbar-controls', title: 'Toolbar Controls'),
-  FeatureSection(id: 'marker-types', title: 'Marker Types'),
-  FeatureSection(id: 'smart-identification', title: 'Smart Identification'),
-  FeatureSection(id: 'widget-bounds-context', title: 'Widget Bounds & Context'),
-  FeatureSection(id: 'flutter-detection', title: 'Flutter Detection'),
-  FeatureSection(id: 'components', title: 'Components'),
-  FeatureSection(id: 'keyboard-shortcuts', title: 'Keyboard Shortcuts'),
-  FeatureSection(id: 'agent-sync', title: 'Agent Sync'),
-  FeatureSection(id: 'settings', title: 'Settings'),
-  FeatureSection(id: 'fit-your-app', title: 'Fit Your App'),
+const List<DocSubSection> kFeatureSections = [
+  DocSubSection(id: 'annotation-modes', title: AppStrings.featSecAnnotationModes),
+  DocSubSection(id: 'toolbar-controls', title: AppStrings.featSecToolbarControls),
+  DocSubSection(id: 'marker-types', title: AppStrings.featSecMarkerTypes),
+  DocSubSection(id: 'smart-identification', title: AppStrings.featSecSmartIdentification),
+  DocSubSection(id: 'widget-bounds-context', title: AppStrings.featSecWidgetBoundsContext),
+  DocSubSection(id: 'flutter-detection', title: AppStrings.featSecFlutterDetection),
+  DocSubSection(id: 'components', title: AppStrings.featSecComponents),
+  DocSubSection(id: 'keyboard-shortcuts', title: AppStrings.featSecKeyboardShortcuts),
+  DocSubSection(id: 'agent-sync', title: AppStrings.featSecAgentSync),
+  DocSubSection(id: 'settings', title: AppStrings.featSecSettings),
+  DocSubSection(id: 'fit-your-app', title: AppStrings.featSecFitYourApp),
 ];
 
 /// Documentation page for every feature implemented in Flutter Agentation,
@@ -41,45 +42,11 @@ class FeaturesPage extends StatelessWidget {
   const FeaturesPage({
     super.key,
     this.sectionKeys = const {},
+    this.onNavigate,
   });
 
   final Map<String, GlobalKey> sectionKeys;
-
-  static const String _smartTargetSnippet = '''AgentationTarget(
-  id: 'checkout_submit_btn',
-  child: ElevatedButton(
-    key: const ValueKey('pay_now'),
-    onPressed: _submitOrder,
-    child: const Text('Pay Now'),
-  ),
-)''';
-
-  static const String _agentSyncSnippet = '''MaterialApp(
-  builder: FlutterAgentation.builder(
-    endpoint: 'http://localhost:4747',
-    sessionId: 'checkout-review',
-    onSessionCreated: (id) {
-      debugPrint('Synced session: \$id');
-    },
-  ),
-  home: const CheckoutScreen(),
-)''';
-
-  static const String _fitYourAppSnippet = '''MaterialApp(
-  builder: FlutterAgentation.builder(
-    appName: 'Checkout Preview',
-    initialToolbarAlignment: Alignment.bottomRight,
-    initialToolbarMinimized: true,
-    debugOnly: true,
-    highlightStyle: HighlightStyle(
-      strokeColor: Color(0xFF2563EB),
-      strokeWidth: 1.5,
-      borderRadius: 6.0,
-    ),
-    onOpenSource: (sourceFile) => openInIde(sourceFile),
-  ),
-  home: const HomeScreen(),
-)''';
+  final ValueChanged<String>? onNavigate;
 
   Key? _keyFor(String id) => sectionKeys[id];
 
@@ -95,14 +62,14 @@ class FeaturesPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Features',
+              AppStrings.featPageTitle,
               style: isMobile ? AppTypography.h3 : AppTypography.h2,
             ),
             AppDimensions.h14,
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: AppDimensions.d720),
               child: const Text(
-                'Everything Flutter Agentation can do — inspect live widget trees, capture text or regions, place wireframe components via ComponentPalette, and sync directly with AI coding agents.',
+                AppStrings.featPageSubtitle,
                 style: AppTypography.bodyMediumLoose,
               ),
             ),
@@ -114,13 +81,13 @@ class FeaturesPage extends StatelessWidget {
 
         // ── 1. Annotation Modes ──
         Text(
-          'Annotation modes',
+          AppStrings.featAnnotationModesTitle,
           key: _keyFor('annotation-modes'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
         const Text(
-          'Click the tabs below to see examples of each annotation mode:',
+          AppStrings.featAnnotationModesDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
@@ -129,71 +96,69 @@ class FeaturesPage extends StatelessWidget {
 
         // ── 2. Toolbar Controls ──
         Text(
-          'Toolbar controls',
+          AppStrings.featToolbarControlsTitle,
           key: _keyFor('toolbar-controls'),
           style: AppTypography.h2,
         ),
         AppDimensions.h12,
         _ToolbarControlItem(
           icon: AgentationIcons.pause(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Pause animations',
-          description: 'Freeze animations and tickers (P) via FreezeOverlay to annotate moving UI states',
+          title: AppStrings.featCtrlPauseTitle,
+          description: AppStrings.featCtrlPauseDesc,
         ),
         _ToolbarControlItem(
           icon: AgentationIcons.component(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Component',
-          description: 'Open ComponentPalette to place wireframe skeletons or drag sections in Design mode (L)',
+          title: AppStrings.featCtrlComponentTitle,
+          description: AppStrings.featCtrlComponentDesc,
         ),
         _ToolbarControlItem(
           icon: AgentationIcons.eye(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Hide / Show markers',
-          description: 'Toggle annotation marker pins on or off (H) while keeping inspection active',
+          title: AppStrings.featCtrlHideTitle,
+          description: AppStrings.featCtrlHideDesc,
         ),
         _ToolbarControlItem(
           icon: AgentationIcons.copy(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Copy feedback',
-          description: 'Copy structured [Flutter UI Feedback], Markdown, or JSON (C) to clipboard',
+          title: AppStrings.featCtrlCopyTitle,
+          description: AppStrings.featCtrlCopyDesc,
         ),
         _ToolbarControlItem(
           icon: AgentationIcons.send(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Send Annotations*',
-          description: 'Dispatch unsentAnnotations via MCP, onSubmit, and webhookUrl (S)',
+          title: AppStrings.featCtrlSendTitle,
+          description: AppStrings.featCtrlSendDesc,
         ),
         _ToolbarControlItem(
           icon: AgentationIcons.trash(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Clear all',
-          description: 'Remove all active annotations (X) from controller state and local storage',
+          title: AppStrings.featCtrlClearTitle,
+          description: AppStrings.featCtrlClearDesc,
         ),
         _ToolbarControlItem(
           icon: AgentationIcons.gear(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Settings',
-          description: 'Open SettingsPanel for Output Detail, Marker Color, Block Interactions, Theme, and MCP Server',
+          title: AppStrings.featCtrlSettingsTitle,
+          description: AppStrings.featCtrlSettingsDesc,
         ),
         _ToolbarControlItem(
           icon: AgentationIcons.close(size: AppDimensions.d16, color: AppColors.textPrimary),
-          title: 'Exit / Toggle',
-          description: 'Collapse toolbar to a 44px launcher pill with count badge (Esc) or reopen with Ctrl+Shift+F',
+          title: AppStrings.featCtrlExitTitle,
+          description: AppStrings.featCtrlExitDesc,
         ),
         AppDimensions.h12,
-        const _DocNote(
-          'Drag the toolbar pill anywhere on screen — releasing snaps to the left or right edge anchor. Hover a marker to preview via AnnotationHoverPreviewCard, or click to open AnnotationDetailCard and edit, delete, or reply.',
-        ),
+        const _DocNote(AppStrings.featToolbarNote),
         AppDimensions.h8,
         const Text(
-          '* Send Annotations is visible when mcpEnabled is true and autoSendMcp is false (AgentationController.canSend).',
+          AppStrings.featToolbarSendFootnote,
           style: AppTypography.captionMuted,
         ),
         AppDimensions.h48,
 
         // ── 3. Marker Types ──
         Text(
-          'Marker types',
+          AppStrings.featMarkerTypesTitle,
           key: _keyFor('marker-types'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
         const Text(
-          'Different annotation modes use different marker styles.',
+          AppStrings.featMarkerTypesDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
@@ -202,305 +167,222 @@ class FeaturesPage extends StatelessWidget {
 
         // ── 4. Smart Identification ──
         Text(
-          'Smart identification',
+          AppStrings.featSmartIdTitle,
           key: _keyFor('smart-identification'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
         const Text(
-          'WidgetIdentityResolver automatically names widgets in a way that helps AI agents grep your codebase, filtering internal Ink/GlobalKeys and prioritizing explicit targets:',
+          AppStrings.featSmartIdDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
         const SmartIdentificationDemo(),
         AppDimensions.h16,
-        ...const [
-          _FeatureBullet('1. AgentationTarget(id: ...): highest-priority explicit identifier wrapped around a widget or ancestor.'),
-          _FeatureBullet('2. Explicit Key / ValueKey: captures readable developer Keys while ignoring internal framework keys.'),
-          _FeatureBullet('3. Runtime widget class & path: uses the Dart class name (e.g. ElevatedButton) plus WidgetPathResolver ancestry.'),
-        ],
+        for (final bullet in AppStrings.featSmartIdBullets) _FeatureBullet(bullet),
         AppDimensions.h14,
         const CodeSnippetBox(
-          label: 'Explicit Target Identity',
-          code: _smartTargetSnippet,
+          label: AppStrings.featSmartTargetSnippetLabel,
+          code: AppStrings.featSmartTargetSnippet,
           maxHeight: null,
         ),
         AppDimensions.h48,
 
         // ── 5. Widget Bounds & Context ──
         Text(
-          'Widget bounds & context',
+          AppStrings.featBoundsTitle,
           key: _keyFor('widget-bounds-context'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
         const Text(
-          'Instead of browser DOM CSS styles, BoundsResolver and WidgetContext attach live Flutter geometry, scroll state, navigation route, and accessibility Semantics directly to every annotation:',
+          AppStrings.featBoundsDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h16,
         const ComputedStylesDemo(),
         AppDimensions.h20,
         const _FeatureSpecTable(
-          col1Header: 'MODEL / FIELD',
-          col2Header: 'RESOLVER',
-          col3Header: 'CAPTURED DATA',
+          col1Header: AppStrings.featBoundsCol1,
+          col2Header: AppStrings.featBoundsCol2,
+          col3Header: AppStrings.featBoundsCol3,
           col1Width: 158.0,
           col2Width: 146.0,
-          rows: [
-            _FeatureRow(
-              col1: 'WidgetBounds',
-              col2: 'BoundsResolver',
-              col3: 'Global logical x, y, width, height, rect edges, and center offset.',
-            ),
-            _FeatureRow(
-              col1: 'semanticsLabel',
-              col2: 'SemanticsResolver',
-              col3: 'Screen-reader label and hint surfaced in Accessibility fields.',
-            ),
-            _FeatureRow(
-              col1: 'route',
-              col2: 'RouteResolver',
-              col3: 'Active Navigator/Router route name when the pin is created.',
-            ),
-            _FeatureRow(
-              col1: 'isFixed / scrollOffset',
-              col2: 'WidgetContext',
-              col3: 'Scroll axis, viewportBounds, scrollOffset, and sticky header status.',
-            ),
-            _FeatureRow(
-              col1: 'selectedText / text',
-              col2: 'TextResolver',
-              col3: 'Selected or nearby widget text captured alongside the target.',
-            ),
-          ],
+          rows: AppStrings.featBoundsRows,
         ),
         AppDimensions.h48,
 
         // ── 6. Flutter Detection ──
         Text(
-          'Flutter component detection',
+          AppStrings.featFlutterDetectionTitle,
           key: _keyFor('flutter-detection'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
         const Text(
-          'ElementInspector resolves owning Elements from RenderObjects and filters framework boilerplate (such as internal Focus, Semantics, and ink helpers) to expose meaningful developer widgets and AST file:line source locations (--track-widget-creation). Widget tree verbosity adapts via outputToFlutterMode:',
+          AppStrings.featFlutterDetectionDesc,
+          style: AppTypography.bodySmallSecondary,
+        ),
+        AppDimensions.h16,
+        const FlutterDetectionDemo(),
+        AppDimensions.h16,
+        const Text(
+          AppStrings.featFlutterDetectionToggleDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h12,
-        ...const [
-          _FeatureBullet('Compact (off): Omits Flutter component ancestry so output stays minimal.'),
-          _FeatureBullet('Standard (filtered): Outputs clean user widget ancestry with internal wrappers hidden.'),
-          _FeatureBullet('Detailed (smart): Adds hierarchy paths, RenderBox bounds, Key, and Flutter Components.'),
-          _FeatureBullet('Forensic (all): Outputs Full Hierarchy Path, Viewport, Semantics, Severity, and Status.'),
-        ],
+        for (final bullet in AppStrings.featFlutterDetectionBullets)
+          _FeatureBullet(bullet),
         AppDimensions.h48,
 
         // ── 7. Components ──
         Text(
-          'Components',
+          AppStrings.featComponentsTitle,
           key: _keyFor('components'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
         const Text(
-          'Press L (or tap the Component icon in the toolbar) to open ComponentPalette with SkeletonTemplates you can place on the canvas or use with RearrangeController and SpatialGuidePainter:',
+          AppStrings.featComponentsDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h12,
-        ...const [
-          _FeatureBullet('Elements & Blocks palette: choose from SkeletonTemplates (Text Block, Button, Icon Button, Card, Input Field, Avatar, Chip, and layout blocks).'),
-          _FeatureBullet('Place components: tap or drop wireframe components onto any container, rendered live via PlacedComponentPreview.'),
-          _FeatureBullet('Rearrange widgets: drag existing widgets into a new position using RearrangeController.'),
-          _FeatureBullet('Spatial guides & Sync: SpatialGuidePainter shows insertion index, direction, and bounds, serialized as AnnotationKind.placement or AnnotationKind.rearrange.'),
-        ],
+        for (final bullet in AppStrings.featComponentsBullets)
+          _FeatureBullet(bullet),
         AppDimensions.h12,
-        const _DocNote(
-          'Component placements act as spatial hints for AI agents, attaching componentType, target container, insertion index, and logical bounds so the agent writes matching Flutter widgets.',
-        ),
+        const _DocNote(AppStrings.featComponentsNote),
         AppDimensions.h48,
 
         // ── 8. Keyboard Shortcuts ──
         Text(
-          'Keyboard shortcuts',
+          AppStrings.featShortcutsTitle,
           key: _keyFor('keyboard-shortcuts'),
           style: AppTypography.h2,
         ),
         AppDimensions.h16,
         const _FeatureSpecTable(
-          col1Header: 'KEY',
-          col2Header: 'INTENT',
-          col3Header: 'ACTION',
+          col1Header: AppStrings.featShortcutsCol1,
+          col2Header: AppStrings.featShortcutsCol2,
+          col3Header: AppStrings.featShortcutsCol3,
           col1Width: 148.0,
           col2Width: 168.0,
-          rows: [
-            _FeatureRow(
-              col1: 'Cmd/Ctrl+Shift+F',
-              col2: 'ToggleFeedbackMode',
-              col3: 'Expand or minimize the inspection toolbar.',
-            ),
-            _FeatureRow(
-              col1: 'Esc',
-              col2: 'CloseAnnotation',
-              col3: 'Close active popups, menus, or exit inspection mode.',
-            ),
-            _FeatureRow(
-              col1: 'L',
-              col2: 'ToggleComponentPalette',
-              col3: 'Open or close the ComponentPalette.',
-            ),
-            _FeatureRow(
-              col1: 'P',
-              col2: 'PauseAnimations',
-              col3: 'Pause or resume Flutter animations via FreezeOverlay.',
-            ),
-            _FeatureRow(
-              col1: 'H / Alt+V',
-              col2: 'ToggleComments',
-              col3: 'Hide or show annotation markers on screen.',
-            ),
-            _FeatureRow(
-              col1: 'C / S / X',
-              col2: 'Copy / Send / Clear',
-              col3: 'Copy feedback (C), send annotations (S), clear all pins (X).',
-            ),
-            _FeatureRow(
-              col1: 'Cmd/Ctrl+Z',
-              col2: 'Undo / Redo',
-              col3: 'Undo or redo (Cmd/Ctrl+Shift+Z or Ctrl+Y) annotations.',
-            ),
-            _FeatureRow(
-              col1: 'Del / Backspace',
-              col2: 'DeleteAnnotation',
-              col3: 'Delete the currently selected annotation pin.',
-            ),
-          ],
+          rows: AppStrings.featShortcutRows,
         ),
         AppDimensions.h12,
-        const _DocNote(
-          'Single-key shortcuts work while the toolbar is open and automatically suspend while typing inside a text field. Cmd/Ctrl+Shift+F and Esc also work when minimized.',
-        ),
+        const _DocNote(AppStrings.featShortcutsNote),
         AppDimensions.h48,
 
         // ── 9. Agent Sync ──
         Text(
-          'Agent sync',
+          AppStrings.featAgentSyncTitle,
           key: _keyFor('agent-sync'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
-        const Text(
-          'With MCP integration and AgentSyncClient, annotations become a two-way conversation. Agents can acknowledge, post thread replies, resolve with summaries, or dismiss with reasons:',
-          style: AppTypography.bodySmallSecondary,
+        Text.rich(
+          TextSpan(
+            style: AppTypography.bodySmallSecondary,
+            children: [
+              const TextSpan(text: AppStrings.featAgentSyncPrefix),
+              WidgetSpan(
+                alignment: PlaceholderAlignment.baseline,
+                baseline: TextBaseline.alphabetic,
+                child: InlineDocLink(
+                  label: AppStrings.featAgentSyncMcpLink,
+                  url: AppRouter.pathFor(AppRouter.mcp),
+                  onTap: onNavigate == null
+                      ? null
+                      : () => onNavigate!(AppRouter.mcp),
+                ),
+              ),
+              const TextSpan(text: AppStrings.featAgentSyncMid),
+              WidgetSpan(
+                alignment: PlaceholderAlignment.baseline,
+                baseline: TextBaseline.alphabetic,
+                child: InlineDocLink(
+                  label: AppStrings.featAgentSyncSchemaLink,
+                  url: AppRouter.pathFor(AppRouter.schema),
+                  onTap: onNavigate == null
+                      ? null
+                      : () => onNavigate!(AppRouter.schema),
+                ),
+              ),
+              const TextSpan(text: AppStrings.featAgentSyncSuffix),
+            ],
+          ),
         ),
         AppDimensions.h16,
-        const _AgentConversationPreview(),
-        AppDimensions.h14,
-        const CodeSnippetBox(
-          label: 'lib/main.dart',
-          code: _agentSyncSnippet,
-          maxHeight: null,
-        ),
+        const AgentSyncDemo(),
         AppDimensions.h12,
-        const _DocNote(
-          'Agents call agentation_acknowledge, agentation_reply, agentation_resolve, and agentation_dismiss over JSON-RPC 2.0 (see MCP Server for all 11 tools).',
-        ),
+        const _DocNote(AppStrings.featAgentSyncNote),
         AppDimensions.h48,
 
         // ── 10. Settings ──
         Text(
-          'Settings',
+          AppStrings.featSettingsTitle,
           key: _keyFor('settings'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
-        const Text(
-          'Tap the Settings icon in the toolbar to configure ToolbarSettings preferences:',
-          style: AppTypography.bodySmallSecondary,
+        Text.rich(
+          TextSpan(
+            style: AppTypography.bodySmallSecondary,
+            children: [
+              const TextSpan(text: AppStrings.featSettingsPrefix),
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Padding(
+                  padding: AppInsets.h2,
+                  child: AgentationIcons.gear(
+                    size: 16.0,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+              const TextSpan(text: AppStrings.featSettingsSuffix),
+            ],
+          ),
         ),
         AppDimensions.h16,
+        const SettingsDemo(),
+        AppDimensions.h20,
         const _FeatureSpecTable(
-          col1Header: 'SETTING',
-          col2Header: 'PROPERTY',
-          col3Header: 'EFFECT',
+          col1Header: AppStrings.featSettingsCol1,
+          col2Header: AppStrings.featSettingsCol2,
+          col3Header: AppStrings.featSettingsCol3,
           col1Width: 162.0,
           col2Width: 146.0,
-          rows: [
-            _FeatureRow(
-              col1: 'Output Detail',
-              col2: 'outputDetail',
-              col3: 'Cycles Compact, Standard, Detailed, and Forensic output levels.',
-            ),
-            _FeatureRow(
-              col1: 'Hide Until Restart',
-              col2: 'hideUntilRestart',
-              col3: 'Collapses and hides the floating overlay until next restart.',
-            ),
-            _FeatureRow(
-              col1: 'Marker Color',
-              col2: 'markerColorId',
-              col3: 'Sets marker accent across 7 MarkerColor swatches.',
-            ),
-            _FeatureRow(
-              col1: 'Clear on copy/send',
-              col2: 'autoClearAfterCopy',
-              col3: 'Clears stored annotations after Copy or Send completes.',
-            ),
-            _FeatureRow(
-              col1: 'Block interactions',
-              col2: 'blockInteractions',
-              col3: 'Controls whether overlay intercepts app gestures while inspecting.',
-            ),
-            _FeatureRow(
-              col1: 'MCP & Webhooks',
-              col2: 'McpWebhooksPanel',
-              col3: 'Toggle local MCP server, set webhookUrl, and send test.ping.',
-            ),
-          ],
+          rows: AppStrings.featSettingsRows,
         ),
         AppDimensions.h48,
 
         // ── 11. Fit Your App ──
         Text(
-          'Fit your app',
+          AppStrings.featFitTitle,
           key: _keyFor('fit-your-app'),
           style: AppTypography.h2,
         ),
         AppDimensions.h8,
         const Text(
-          'Pass appName, copyFormat, initialDetailLevel, HighlightStyle, and callbacks like onOpenSource directly on FlutterAgentation.builder():',
+          AppStrings.featFitDesc,
           style: AppTypography.bodySmallSecondary,
         ),
         AppDimensions.h14,
         const CodeSnippetBox(
-          label: 'lib/main.dart',
-          code: _fitYourAppSnippet,
+          label: AppStrings.installStep2File,
+          code: AppStrings.featFitYourAppSnippet,
           maxHeight: null,
         ),
         AppDimensions.h40,
 
-        // ── Limitations Callout (matching upstream DocAside) ──
-        Container(
-          width: double.infinity,
-          padding: AppInsets.all20,
-          decoration: BoxDecoration(
-            color: AppColors.surfaceLight,
-            borderRadius: AppRadii.rounded8,
-            border: Border.all(color: AppColors.borderSubtle),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              Text('Limitations & Platform Scope', style: AppTypography.sectionItemTitleBold),
-              AppDimensions.h10,
-              _FeatureBullet('MCP daemon requires IO runtime: Overlay & HTTP client work across Web, Mobile, and Desktop; the embedded HttpServer runs on dart:io platforms while Web connects over HTTP/SSE.'),
-              _FeatureBullet('Source paths require debug/profile mode: Dart file:line resolution depends on --track-widget-creation (unavailable in stripped release builds).'),
-              _FeatureBullet('Text & telemetry output: Exports structured feedback, Markdown, JSON, source paths, and RenderBox bounds rather than raster screenshots.'),
-              _FeatureBullet('Animation pause scope: FreezeOverlay pauses AnimationControllers and TickerMode descendants within the wrapped subtree.'),
-            ],
-          ),
+        // ── Limitations & Platform Scope ──
+        const Text(
+          AppStrings.featLimitationsTitle,
+          style: AppTypography.sectionItemTitleBold,
         ),
+        AppDimensions.h10,
+        for (final bullet in AppStrings.featLimitationsBullets)
+          _FeatureBullet(bullet),
       ],
     );
   }
@@ -520,12 +402,12 @@ class _ToolbarControlItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5.0),
+      padding: AppInsets.v5,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 1.0, right: 10.0),
+            padding: AppInsets.t1r10,
             child: icon,
           ),
           Expanded(
@@ -535,14 +417,16 @@ class _ToolbarControlItem extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: title,
-                    style: const TextStyle(
+                    style: AppTypography.bodySmall.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const TextSpan(
-                    text: '  ·  ',
-                    style: TextStyle(color: AppColors.textMuted),
+                  TextSpan(
+                    text: AppStrings.featCtrlBulletSep,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textMuted,
+                    ),
                   ),
                   TextSpan(text: description),
                 ],
@@ -562,20 +446,9 @@ class _DocNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 11.0),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceLight,
-        borderRadius: AppRadii.rounded6,
-        border: const Border(
-          left: BorderSide(color: AppColors.borderStrong, width: 2.5),
-        ),
-      ),
-      child: Text(
-        text,
-        style: AppTypography.bodySmallSecondary.copyWith(height: 1.45),
-      ),
+    return Text(
+      text,
+      style: AppTypography.bodySmallSecondary.copyWith(height: 1.5),
     );
   }
 }
@@ -593,27 +466,27 @@ class _MarkerTypesOverview extends StatelessWidget {
             width: 22.0,
             height: 22.0,
             decoration: const BoxDecoration(
-              color: Color(0xFF3C82F7),
+              color: AppColors.demoSkyBlue,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: Color(0x33000000),
+                  color: AppColors.black20,
                   blurRadius: 6.0,
                   offset: Offset(0, 2),
                 ),
               ],
             ),
             alignment: Alignment.center,
-            child: const Text(
-              '1',
-              style: TextStyle(
+            child: Text(
+              AppStrings.demoPinOne,
+              style: AppTypography.demoMiniSans.copyWith(
                 fontSize: 11.0,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: AppColors.white,
               ),
             ),
           ),
-          label: 'Single element or text selection',
+          label: AppStrings.featMarkerSingleLabel,
         ),
         SizedBox(
           width: double.infinity,
@@ -624,28 +497,28 @@ class _MarkerTypesOverview extends StatelessWidget {
           marker: Container(
             width: 22.0,
             height: 22.0,
-            decoration: BoxDecoration(
-              color: const Color(0xFF34C759),
-              borderRadius: BorderRadius.circular(5.0),
-              boxShadow: const [
+            decoration: const BoxDecoration(
+              color: AppColors.demoAppleGreen,
+              borderRadius: AppRadii.rounded5,
+              boxShadow: [
                 BoxShadow(
-                  color: Color(0x33000000),
+                  color: AppColors.black20,
                   blurRadius: 6.0,
                   offset: Offset(0, 2),
                 ),
               ],
             ),
             alignment: Alignment.center,
-            child: const Text(
-              '1',
-              style: TextStyle(
+            child: Text(
+              AppStrings.demoPinOne,
+              style: AppTypography.demoMiniSans.copyWith(
                 fontSize: 11.0,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: AppColors.white,
               ),
             ),
           ),
-          label: 'Multi-select or area (always green)',
+          label: AppStrings.featMarkerMultiLabel,
         ),
       ],
     );
@@ -653,11 +526,11 @@ class _MarkerTypesOverview extends StatelessWidget {
 
   Widget _buildRow({required Widget marker, required String label}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10.0),
+      padding: AppInsets.v10,
       child: Row(
         children: [
           SizedBox(width: 26.0, child: Center(child: marker)),
-          const SizedBox(width: 10.0),
+          AppDimensions.w10,
           Flexible(
             child: Text(
               label,
@@ -677,7 +550,7 @@ class _DashedDividerPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.black.withValues(alpha: 0.1)
+      ..color = AppColors.black.withValues(alpha: 0.1)
       ..strokeWidth = 1.0;
     const double dashWidth = 3.0;
     const double dashSpace = 3.0;
@@ -696,90 +569,6 @@ class _DashedDividerPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-class _AgentConversationPreview extends StatelessWidget {
-  const _AgentConversationPreview();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: AppInsets.all16,
-      decoration: BoxDecoration(
-        color: AppColors.cardBackground,
-        borderRadius: AppRadii.rounded8,
-        border: Border.all(color: AppColors.borderSubtle),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
-          _ChatBubble(
-            role: 'DEVELOPER',
-            text: 'Pin #1: Button padding feels too tight on mobile checkout.',
-            isAgent: false,
-          ),
-          AppDimensions.h10,
-          _ChatBubble(
-            role: 'AI AGENT (agentation_acknowledge + reply)',
-            text:
-                'Acknowledged. Updated EdgeInsets.symmetric(horizontal: 20) in checkout_button.dart:42. Marking resolved.',
-            isAgent: true,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ChatBubble extends StatelessWidget {
-  const _ChatBubble({
-    required this.role,
-    required this.text,
-    required this.isAgent,
-  });
-
-  final String role;
-  final String text;
-  final bool isAgent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          role,
-          style: TextStyle(
-            fontFamily: 'SF Mono',
-            fontSize: 9.5,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.4,
-            color: isAgent ? AppColors.accentBlueDark : AppColors.textTertiary,
-          ),
-        ),
-        const SizedBox(height: 4.0),
-        Container(
-          width: double.infinity,
-          padding: AppInsets.h12v8,
-          decoration: BoxDecoration(
-            color: isAgent ? AppColors.accentBlueSubtle : AppColors.surfaceLight,
-            borderRadius: AppRadii.rounded6,
-            border: Border.all(
-              color: isAgent ? AppColors.accentBlueBorder : AppColors.borderSubtle,
-            ),
-          ),
-          child: Text(
-            text,
-            style: AppTypography.bodySmallSecondary.copyWith(
-              height: 1.45,
-              color: AppColors.textPrimary,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 class _FeatureBullet extends StatelessWidget {
   const _FeatureBullet(this.text);
 
@@ -788,12 +577,12 @@ class _FeatureBullet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: AppInsets.docStep,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsets.only(top: 6.0, right: 10.0),
+            margin: AppInsets.t6r10,
             width: AppDimensions.d5,
             height: AppDimensions.d5,
             decoration: const BoxDecoration(
@@ -813,17 +602,7 @@ class _FeatureBullet extends StatelessWidget {
   }
 }
 
-class _FeatureRow {
-  const _FeatureRow({
-    required this.col1,
-    required this.col2,
-    required this.col3,
-  });
-
-  final String col1;
-  final String col2;
-  final String col3;
-}
+typedef _FeatureRow = ({String col1, String col2, String col3});
 
 class _FeatureSpecTable extends StatelessWidget {
   const _FeatureSpecTable({
@@ -862,22 +641,19 @@ class _FeatureSpecTable extends StatelessWidget {
                 if (!isNarrow) ...[
                   Container(
                     color: AppColors.surfaceLight,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 10.0,
-                    ),
+                    padding: AppInsets.h16v10,
                     child: Row(
                       children: [
                         SizedBox(
                           width: col1Width,
                           child: Text(col1Header, style: AppTypography.overlineMiniMuted),
                         ),
-                        const SizedBox(width: 12.0),
+                        AppDimensions.w12,
                         SizedBox(
                           width: col2Width,
                           child: Text(col2Header, style: AppTypography.overlineMiniMuted),
                         ),
-                        const SizedBox(width: 12.0),
+                        AppDimensions.w12,
                         Expanded(
                           child: Text(col3Header, style: AppTypography.overlineMiniMuted),
                         ),
@@ -889,6 +665,7 @@ class _FeatureSpecTable extends StatelessWidget {
                 ...List.generate(rows.length, (idx) {
                   final row = rows[idx];
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Padding(
                         padding: AppInsets.h16v12,
@@ -918,20 +695,15 @@ class _FeatureSpecTable extends StatelessWidget {
           width: col1Width,
           child: Text(row.col1, style: AppTypography.codeMediumDarkBold),
         ),
-        const SizedBox(width: 12.0),
+        AppDimensions.w12,
         SizedBox(
           width: col2Width,
           child: Text(
             row.col2,
-            style: const TextStyle(
-              fontFamily: 'SF Mono',
-              fontSize: 10.5,
-              height: 1.45,
-              color: AppColors.textPrimary,
-            ),
+            style: AppTypography.tableMonoCell.copyWith(height: 1.45),
           ),
         ),
-        const SizedBox(width: 12.0),
+        AppDimensions.w12,
         Expanded(
           child: Text(
             row.col3,
@@ -947,16 +719,9 @@ class _FeatureSpecTable extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(row.col1, style: AppTypography.codeMediumDarkBold),
-        const SizedBox(height: 4.0),
-        Text(
-          row.col2,
-          style: const TextStyle(
-            fontFamily: 'SF Mono',
-            fontSize: 10.5,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 6.0),
+        AppDimensions.h4,
+        Text(row.col2, style: AppTypography.tableMonoCell),
+        AppDimensions.h6,
         Text(
           row.col3,
           style: AppTypography.bodySmallSecondary.copyWith(height: 1.45),

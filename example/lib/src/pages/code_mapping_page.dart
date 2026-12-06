@@ -166,7 +166,7 @@ class CodeMappingPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          margin: const EdgeInsets.only(top: 7, right: 10),
+          margin: AppInsets.t7r10,
           width: AppDimensions.d6,
           height: AppDimensions.d6,
           decoration: const BoxDecoration(
@@ -348,25 +348,25 @@ class CodeMappingPage extends StatelessWidget {
                     child: Container(
                       width: 1,
                       color: AppColors.borderSubtle,
-                      margin: const EdgeInsets.symmetric(vertical: 4),
+                      margin: AppInsets.docStep,
                     ),
                   ),
               ],
             ),
           ),
-          const SizedBox(width: 16),
+          AppDimensions.w16,
           // Right: label + title + desc
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(bottom: isLast ? 0 : 24),
+              padding: isLast ? AppInsets.none : AppInsets.b24,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 4),
+                  AppDimensions.h4,
                   Text(label, style: AppTypography.overlineMini),
-                  const SizedBox(height: 6),
+                  AppDimensions.h6,
                   Text(title, style: AppTypography.cardTitleSmall),
-                  const SizedBox(height: 4),
+                  AppDimensions.h4,
                   Text(desc, style: AppTypography.bodySmallTertiary.copyWith(height: 1.4)),
                 ],
               ),

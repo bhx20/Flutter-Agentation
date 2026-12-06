@@ -3,10 +3,12 @@ import 'package:example/src/theme/app_dimensions.dart';
 
 import '../components/app_icons.dart';
 import '../components/app_text.dart';
+import '../components/inline_doc_link.dart';
 import '../components/native_link_wrapper.dart';
 import '../constants/app_strings.dart';
 import '../routes/app_router.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_insets.dart';
 import '../theme/app_typography.dart';
 
 /// "Annotation tips", "Open source", and navigation quick-links section.
@@ -34,22 +36,22 @@ class TipsAndLinksSection extends StatelessWidget {
                 label: AppStrings.tipsBullet1Label,
                 body: AppStrings.tipsBullet1Desc,
               ),
-              SizedBox(height: 8),
+              AppDimensions.h8,
               _BulletItem(
                 label: AppStrings.tipsBullet2Label,
                 body: AppStrings.tipsBullet2Desc,
               ),
-              SizedBox(height: 8),
+              AppDimensions.h8,
               _BulletItem(
                 label: AppStrings.tipsBullet3Label,
                 body: AppStrings.tipsBullet3Desc,
               ),
-              SizedBox(height: 8),
+              AppDimensions.h8,
               _BulletItem(
                 label: AppStrings.tipsBullet4Label,
                 body: AppStrings.tipsBullet4Desc,
               ),
-              SizedBox(height: 8),
+              AppDimensions.h8,
               _BulletItem(
                 label: AppStrings.tipsBullet5Label,
                 body: AppStrings.tipsBullet5Desc,
@@ -83,9 +85,11 @@ class TipsAndLinksSection extends StatelessWidget {
                     const WidgetSpan(
                       alignment: PlaceholderAlignment.baseline,
                       baseline: TextBaseline.alphabetic,
-                      child: _InlineLink(
-                        text: AppStrings.openSourceContribute,
-                        url: 'https://github.com/bhx20/Flutter-Agentation',
+                      child: InlineDocLink(
+                        label: AppStrings.openSourceContribute,
+                        url: AppStrings.githubRepoUrl,
+                        baseStyle: AppTypography.bodyMediumLoose,
+                        target: LinkTarget.blank,
                       ),
                     ),
                     const TextSpan(
@@ -112,9 +116,9 @@ class TipsAndLinksSection extends StatelessWidget {
             ),
             AppDimensions.h12,
             _NavLink(
-              label: AppStrings.quickLinkPlatforms,
-              url: AppRouter.pathFor(AppRouter.platforms),
-              onTap: () => onNavigate(AppRouter.platforms),
+              label: AppStrings.tipsExploreFeaturesLink,
+              url: AppRouter.pathFor(AppRouter.features),
+              onTap: () => onNavigate(AppRouter.features),
             ),
             AppDimensions.h12,
             _NavLink(
@@ -177,7 +181,7 @@ class _BulletItem extends StatelessWidget {
       children: [
         // bullet dot
         Container(
-          margin: const EdgeInsets.only(top: 7, right: 10),
+          margin: AppInsets.t7r10,
           width: 5,
           height: 5,
           decoration: const BoxDecoration(
@@ -192,14 +196,14 @@ class _BulletItem extends StatelessWidget {
               children: [
                 TextSpan(
                   text: '$label ',
-                  style: const TextStyle(
+                  style: AppTypography.bodyMedium.copyWith(
                     fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
                 ),
                 TextSpan(
                   text: body,
-                  style: const TextStyle(
+                  style: AppTypography.bodyMedium.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -208,47 +212,6 @@ class _BulletItem extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// An inline link with hover states that launches external URLs via [NativeLinkWrapper].
-class _InlineLink extends StatefulWidget {
-  final String text;
-  final String url;
-
-  const _InlineLink({required this.text, required this.url});
-
-  @override
-  State<_InlineLink> createState() => _InlineLinkState();
-}
-
-class _InlineLinkState extends State<_InlineLink> {
-  final ValueNotifier<bool> _hovered = ValueNotifier(false);
-
-  @override
-  void dispose() {
-    _hovered.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return NativeLinkWrapper(
-      url: widget.url,
-      hoverNotifier: _hovered,
-      child: ValueListenableBuilder<bool>(
-        valueListenable: _hovered,
-        builder: (context, hovered, _) {
-          return Text(
-            widget.text,
-            style: AppTypography.bodyMediumLoose.copyWith(
-              color: hovered ? AppColors.accentBlueDark : AppColors.accentBlue,
-              decoration: hovered ? TextDecoration.underline : TextDecoration.none,
-            ),
-          );
-        },
-      ),
     );
   }
 }
@@ -290,7 +253,7 @@ class _NavLinkState extends State<_NavLink> {
         valueListenable: _hovered,
         builder: (context, hovered, _) {
           return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2.0),
+            padding: AppInsets.v2,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
