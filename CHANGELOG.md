@@ -1,3 +1,8 @@
+## 1.0.2
+
+* **README & Showcase Polish**: Removed the hero logo from `README.md`, added the animated overview preview GIF (`overview_preview.gif`) with a single `Live Preview` link, and added icon-prefixed `Supported Platforms` badges (Android, iOS, Windows, Linux, macOS, Web).
+* **Version Synchronization**: Updated package and runtime version metadata to `1.0.2`.
+
 ## 1.0.1
 
 * **Runtime Version Synchronization**: Replaced hardcoded `0.0.1` version strings with a shared pure-Dart `packageVersion` source of truth across `PackageVersion`, `McpProtocol.serverVersion`, `bin/mcp.dart`, `bin/setupmcp.dart`, MCP `initialize` / `/status` payloads, and generated `.flutter_agentation/config.json`.

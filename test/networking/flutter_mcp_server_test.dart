@@ -41,7 +41,7 @@ void main() {
         final json = jsonDecode(body) as Map<String, dynamic>;
         expect(json['server'], equals('flutter-agentation'));
         expect(json['version'], equals(McpProtocol.serverVersion));
-        expect(json['version'], equals('1.0.1'));
+        expect(json['version'], equals('1.0.2'));
         expect(json['status'], equals('running'));
         expect(json['port'], equals(testPort));
         expect(json['tools'], contains('agentation_get_all_pending'));
@@ -80,7 +80,7 @@ void main() {
         initBody['result']['serverInfo']['name'],
         equals('flutter-agentation'),
       );
-      expect(initBody['result']['serverInfo']['version'], equals('1.0.1'));
+      expect(initBody['result']['serverInfo']['version'], equals('1.0.2'));
 
       // 2. tools/list
       final listReq = await client.postUrl(

@@ -1,10 +1,4 @@
 <p align="center">
-  <br />
-  <img src="https://raw.githubusercontent.com/bhx20/Flutter-Agentation/main/example/assets/logo.png" alt="Flutter Agentation" height="52" />
-</p>
-
-<p align="center">
-  <br />
   <strong>Visual UI feedback, widget tree inspection, and native MCP bridge for Flutter apps & AI coding agents.</strong>
 </p>
 
@@ -50,7 +44,7 @@ Or add it directly to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_agentation: ^1.0.1
+  flutter_agentation: ^1.0.2
 ```
 
 ### 2. Wrap Your App

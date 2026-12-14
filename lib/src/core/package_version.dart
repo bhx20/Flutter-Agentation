@@ -16,7 +16,7 @@ class PackageVersion {
     _version,
   );
 
-  /// Current package version (e.g. '1.0.1').
+  /// Current package version (e.g. '1.0.2').
   static String get current => _version;
 
   /// Update the current in-memory version.

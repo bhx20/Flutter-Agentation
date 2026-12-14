@@ -1,6 +1,6 @@
 name: flutter_agentation
 description: Production-grade visual UI inspection, feedback annotation, and MCP server engine for Flutter apps and AI coding agents.
-version: 1.0.1
+version: 1.0.2
 homepage: https://github.com/bhx20/Flutter-Agentation
 repository: https://github.com/bhx20/Flutter-Agentation
 issue_tracker: https://github.com/bhx20/Flutter-Agentation/issues

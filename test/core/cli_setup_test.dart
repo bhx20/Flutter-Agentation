@@ -42,7 +42,7 @@ void main() {
           );
           expect(configFile.existsSync(), isTrue);
           final configData = jsonDecode(configFile.readAsStringSync());
-          expect(configData['version'], equals('1.0.1'));
+          expect(configData['version'], equals('1.0.2'));
           expect(configData['port'], equals(4848));
           expect(
             configData['endpoints']['sse'],
