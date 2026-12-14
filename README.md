@@ -7,11 +7,6 @@
 </p>
 
 <p align="center">
-  <a href="https://pub.dev/packages/flutter_agentation"><img src="https://img.shields.io/pub/v/flutter_agentation.svg?color=2563EB&label=pub.dev" alt="pub.dev" /></a>
-  <a href="https://pub.dev/packages/flutter_agentation/license"><img src="https://img.shields.io/badge/license-MIT-0F172A" alt="MIT License" /></a>
-</p>
-
-<p align="center">
   <strong>Supported Platforms</strong>
 </p>
 
