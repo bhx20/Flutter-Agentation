@@ -1,7 +1,5 @@
 <p align="center">
-  <a href="https://flutter-agentation.web.app">
-    <img src="https://raw.githubusercontent.com/bhx20/Flutter-Agentation/main/example/assets/logo.png" alt="Flutter Agentation" height="52" />
-  </a>
+  <img src="https://raw.githubusercontent.com/bhx20/Flutter-Agentation/main/example/assets/logo.png" alt="Flutter Agentation" height="52" />
 </p>
 
 <p align="center">
@@ -10,13 +8,11 @@
 
 <p align="center">
   <a href="https://pub.dev/packages/flutter_agentation"><img src="https://img.shields.io/pub/v/flutter_agentation.svg?color=2563EB&label=pub.dev" alt="pub.dev" /></a>
-  <a href="https://flutter-agentation.web.app"><img src="https://img.shields.io/badge/demo-live%20showcase-10B981" alt="Live Showcase" /></a>
   <a href="https://pub.dev/packages/flutter_agentation/license"><img src="https://img.shields.io/badge/license-MIT-0F172A" alt="MIT License" /></a>
   <a href="https://pub.dev/packages/flutter_agentation"><img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web%20%7C%20Desktop-475569" alt="Supported Platforms" /></a>
 </p>
 
 <p align="center">
-  <a href="https://flutter-agentation.web.app">Live Showcase</a> ·
   <a href="https://pub.dev/packages/flutter_agentation">pub.dev</a> ·
   <a href="https://github.com/bhx20/Flutter-Agentation">GitHub</a> ·
   <a href="https://github.com/bhx20/Flutter-Agentation/issues">Issues</a>
@@ -25,6 +21,14 @@
 ---
 
 Pin visual annotations directly on any running Flutter screen and stream exact **widget hierarchy, `RenderBox` bounds, text/semantics, and Dart `file:line` coordinates** straight to AI coding agents via the **Model Context Protocol (MCP)**, webhooks, or Markdown clipboard export.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bhx20/Flutter-Agentation/main/example/assets/overview_preview.gif" alt="Flutter Agentation Overview Preview" width="760" />
+</p>
+
+<p align="center">
+  <a href="https://flutter-agentation.web.app"><strong>Live Preview</strong></a>
+</p>
 
 ## Quick Start
 
@@ -143,11 +147,7 @@ adb forward tcp:4747 tcp:4747
 
 ## Interactive Showcase (`example/`)
 
-Try the live web showcase with the floating toolbar enabled in release mode (`FlutterAgentation.builder(debugOnly: false)`):
-
-- **Live Web App**: [flutter-agentation.web.app](https://flutter-agentation.web.app)
-
-Run locally from source:
+Run the example showcase locally with the floating toolbar enabled in release mode (`FlutterAgentation.builder(debugOnly: false)`):
 
 ```bash
 cd example
