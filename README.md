@@ -167,6 +167,12 @@ flutter run
 
 ---
 
+## Maintainers
+
+- [Sanket Kalathiya](https://github.com/bhx20)
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE).

@@ -41,6 +41,12 @@ platforms:
   web:
   windows:
 
+screenshots:
+  - description: "Flutter Agentation logo"
+    path: example/assets/logo.png
+  - description: "Interactive UI inspection and agent feedback workflow"
+    path: example/assets/overview_preview.gif
+
 flutter:
   assets:
     - pubspec.yaml
