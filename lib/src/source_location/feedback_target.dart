@@ -10,21 +10,18 @@ class FeedbackTarget {
   /// The exact resolved source code file, line, and column location.
   final WidgetSourceLocation source;
 
-  const FeedbackTarget({
-    required this.widgetName,
-    required this.source,
-  });
+  const FeedbackTarget({required this.widgetName, required this.source});
 
   /// Factory creating an unavailable fallback target.
   const FeedbackTarget.unavailable()
-      : widgetName = 'Unknown',
-        source = const WidgetSourceLocation.unavailable();
+    : widgetName = 'Unknown',
+      source = const WidgetSourceLocation.unavailable();
 
   /// Serializes to a JSON map.
   Map<String, dynamic> toJson() => {
-        'widgetName': widgetName,
-        'source': source.toJson(),
-      };
+    'widgetName': widgetName,
+    'source': source.toJson(),
+  };
 
   /// Deserializes from a JSON map.
   factory FeedbackTarget.fromJson(Map<String, dynamic> json) {
@@ -32,7 +29,8 @@ class FeedbackTarget {
       widgetName: json['widgetName'] as String? ?? 'Unknown',
       source: json['source'] != null
           ? WidgetSourceLocation.fromJson(
-              Map<String, dynamic>.from(json['source'] as Map))
+              Map<String, dynamic>.from(json['source'] as Map),
+            )
           : const WidgetSourceLocation.unavailable(),
     );
   }
@@ -51,4 +49,3 @@ class FeedbackTarget {
   @override
   String toString() => 'FeedbackTarget($widgetName @ $source)';
 }
-

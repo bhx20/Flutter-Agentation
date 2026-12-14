@@ -101,7 +101,9 @@ class FlutterMcpServer {
 
     if (boundServer == null) {
       _errorMessage = lastError ?? 'Failed to bind port $port';
-      AgentationLogger.error('Failed to start Flutter MCP Server: $_errorMessage');
+      AgentationLogger.error(
+        'Failed to start Flutter MCP Server: $_errorMessage',
+      );
       _server = null;
       onStatusChanged?.call();
       return false;
@@ -109,7 +111,8 @@ class FlutterMcpServer {
 
     _server = boundServer;
     if (_eventStreamController.isClosed) {
-      _eventStreamController = StreamController<Map<String, dynamic>>.broadcast();
+      _eventStreamController =
+          StreamController<Map<String, dynamic>>.broadcast();
     }
     if (_webhookDispatcher.isClosed) {
       _webhookDispatcher = WebhookDispatcher();
@@ -164,16 +167,18 @@ class FlutterMcpServer {
     final notification = jsonEncode({
       'jsonrpc': '2.0',
       'method': 'notifications/resources/updated',
-      'params': {
-        'uri': 'agentation://annotations',
-      },
+      'params': {'uri': 'agentation://annotations'},
     });
 
     _broadcastEvent(event: 'message', data: notification);
   }
 
   /// Broadcasts a structured AFS event to all SSE streams matching official Agentation EventBus.
-  void broadcastAfsEvent(String type, Map<String, dynamic> payload, {String? sessionId}) {
+  void broadcastAfsEvent(
+    String type,
+    Map<String, dynamic> payload, {
+    String? sessionId,
+  }) {
     final event = <String, dynamic>{
       'type': type,
       'timestamp': DateTime.now().toIso8601String(),
@@ -235,20 +240,24 @@ class FlutterMcpServer {
       final method = request.method;
 
       // ── Health & Status ──
-      if (method == 'GET' && (path == '/' || path == '/status' || path == '/health')) {
+      if (method == 'GET' &&
+          (path == '/' || path == '/status' || path == '/health')) {
         await _handleStatus(request);
         return;
       }
 
       // ── SSE Streams ──
       if (method == 'GET' &&
-          (path == '/sse' || path == '/events' || (path.startsWith('/sessions/') && path.endsWith('/events')))) {
+          (path == '/sse' ||
+              path == '/events' ||
+              (path.startsWith('/sessions/') && path.endsWith('/events')))) {
         await _handleSse(request);
         return;
       }
 
       // ── MCP JSON-RPC endpoints ──
-      if (method == 'POST' && (path == '/messages' || path == '/mcp' || path == '/')) {
+      if (method == 'POST' &&
+          (path == '/messages' || path == '/mcp' || path == '/')) {
         await _handleJsonRpc(request);
         return;
       }
@@ -271,42 +280,54 @@ class FlutterMcpServer {
       }
 
       // ── Parameterized routes ──
-      final sessionAnnotationsMatch = RegExp(r'^/sessions/([^/]+)/annotations$').firstMatch(path);
+      final sessionAnnotationsMatch = RegExp(
+        r'^/sessions/([^/]+)/annotations$',
+      ).firstMatch(path);
       if (sessionAnnotationsMatch != null && method == 'POST') {
         final sessionId = sessionAnnotationsMatch.group(1)!;
         await _handleAddAnnotation(request, sessionId);
         return;
       }
 
-      final sessionPendingMatch = RegExp(r'^/sessions/([^/]+)/pending$').firstMatch(path);
+      final sessionPendingMatch = RegExp(
+        r'^/sessions/([^/]+)/pending$',
+      ).firstMatch(path);
       if (sessionPendingMatch != null && method == 'GET') {
         final sessionId = sessionPendingMatch.group(1)!;
         await _handleGetPending(request, sessionId);
         return;
       }
 
-      final sessionActionMatch = RegExp(r'^/sessions/([^/]+)/action$').firstMatch(path);
+      final sessionActionMatch = RegExp(
+        r'^/sessions/([^/]+)/action$',
+      ).firstMatch(path);
       if (sessionActionMatch != null && method == 'POST') {
         final sessionId = sessionActionMatch.group(1)!;
         await _handleRequestAction(request, sessionId);
         return;
       }
 
-      final sessionDetailMatch = RegExp(r'^/sessions/([^/]+)$').firstMatch(path);
+      final sessionDetailMatch = RegExp(
+        r'^/sessions/([^/]+)$',
+      ).firstMatch(path);
       if (sessionDetailMatch != null && method == 'GET') {
         final sessionId = sessionDetailMatch.group(1)!;
         await _handleGetSession(request, sessionId);
         return;
       }
 
-      final annotationThreadMatch = RegExp(r'^/annotations/([^/]+)/thread$').firstMatch(path);
+      final annotationThreadMatch = RegExp(
+        r'^/annotations/([^/]+)/thread$',
+      ).firstMatch(path);
       if (annotationThreadMatch != null && method == 'POST') {
         final annotationId = annotationThreadMatch.group(1)!;
         await _handleAddThread(request, annotationId);
         return;
       }
 
-      final annotationDetailMatch = RegExp(r'^/annotations/([^/]+)$').firstMatch(path);
+      final annotationDetailMatch = RegExp(
+        r'^/annotations/([^/]+)$',
+      ).firstMatch(path);
       if (annotationDetailMatch != null) {
         final annotationId = annotationDetailMatch.group(1)!;
         if (method == 'GET') {
@@ -336,8 +357,14 @@ class FlutterMcpServer {
 
   void _applyCorsHeaders(HttpResponse response) {
     response.headers.set('Access-Control-Allow-Origin', '*');
-    response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
-    response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, X-Api-Key');
+    response.headers.set(
+      'Access-Control-Allow-Methods',
+      'GET, POST, PATCH, DELETE, OPTIONS',
+    );
+    response.headers.set(
+      'Access-Control-Allow-Headers',
+      'Content-Type, Authorization, X-Requested-With, X-Api-Key',
+    );
     response.headers.set('Access-Control-Max-Age', '86400');
   }
 
@@ -368,7 +395,9 @@ class FlutterMcpServer {
       'version': McpProtocol.serverVersion,
       'status': 'running',
       'connectionStatus': mcpEnabled ? 'connected' : 'disabled',
-      'statusMessage': mcpEnabled ? 'Live & Connected' : 'MCP Connection is toggled OFF in the Flutter app',
+      'statusMessage': mcpEnabled
+          ? 'Live & Connected'
+          : 'MCP Connection is toggled OFF in the Flutter app',
       'mcpConnected': mcpEnabled,
       'appMcpEnabled': mcpEnabled,
       'port': _port,
@@ -395,7 +424,7 @@ class FlutterMcpServer {
         'url': '/',
         'status': 'active',
         'createdAt': DateTime.now().toIso8601String(),
-      }
+      },
     ]);
   }
 
@@ -431,11 +460,18 @@ class FlutterMcpServer {
     });
   }
 
-  Future<void> _handleAddAnnotation(HttpRequest request, String sessionId) async {
+  Future<void> _handleAddAnnotation(
+    HttpRequest request,
+    String sessionId,
+  ) async {
     try {
       final body = await _parseBody(request);
       if (body is! Map<String, dynamic>) {
-        _sendError(request.response, HttpStatus.badRequest, 'Invalid annotation payload');
+        _sendError(
+          request.response,
+          HttpStatus.badRequest,
+          'Invalid annotation payload',
+        );
         return;
       }
 
@@ -454,8 +490,13 @@ class FlutterMcpServer {
     }
   }
 
-  Future<void> _handleGetAnnotation(HttpRequest request, String annotationId) async {
-    final annotation = controller.annotations.where((a) => a.id == annotationId).firstOrNull;
+  Future<void> _handleGetAnnotation(
+    HttpRequest request,
+    String annotationId,
+  ) async {
+    final annotation = controller.annotations
+        .where((a) => a.id == annotationId)
+        .firstOrNull;
     if (annotation == null) {
       _sendError(request.response, HttpStatus.notFound, 'Annotation not found');
       return;
@@ -463,7 +504,10 @@ class FlutterMcpServer {
     _sendJson(request.response, HttpStatus.ok, annotation.toJson());
   }
 
-  Future<void> _handleUpdateAnnotation(HttpRequest request, String annotationId) async {
+  Future<void> _handleUpdateAnnotation(
+    HttpRequest request,
+    String annotationId,
+  ) async {
     try {
       final body = await _parseBody(request);
       if (body is! Map<String, dynamic>) {
@@ -491,7 +535,11 @@ class FlutterMcpServer {
       );
 
       if (updated == null) {
-        _sendError(request.response, HttpStatus.notFound, 'Annotation not found');
+        _sendError(
+          request.response,
+          HttpStatus.notFound,
+          'Annotation not found',
+        );
         return;
       }
 
@@ -501,16 +549,25 @@ class FlutterMcpServer {
     }
   }
 
-  Future<void> _handleDeleteAnnotation(HttpRequest request, String annotationId) async {
+  Future<void> _handleDeleteAnnotation(
+    HttpRequest request,
+    String annotationId,
+  ) async {
     final success = await controller.deleteAnnotation(annotationId);
     if (!success) {
       _sendError(request.response, HttpStatus.notFound, 'Annotation not found');
       return;
     }
-    _sendJson(request.response, HttpStatus.ok, {'deleted': true, 'annotationId': annotationId});
+    _sendJson(request.response, HttpStatus.ok, {
+      'deleted': true,
+      'annotationId': annotationId,
+    });
   }
 
-  Future<void> _handleAddThread(HttpRequest request, String annotationId) async {
+  Future<void> _handleAddThread(
+    HttpRequest request,
+    String annotationId,
+  ) async {
     try {
       final body = await _parseBody(request);
       if (body is! Map<String, dynamic>) {
@@ -521,7 +578,11 @@ class FlutterMcpServer {
       final role = (body['role'] as String?) ?? 'agent';
       final content = (body['content'] as String?) ?? '';
       if (content.isEmpty) {
-        _sendError(request.response, HttpStatus.badRequest, 'content is required');
+        _sendError(
+          request.response,
+          HttpStatus.badRequest,
+          'content is required',
+        );
         return;
       }
 
@@ -532,7 +593,11 @@ class FlutterMcpServer {
       );
 
       if (updated == null) {
-        _sendError(request.response, HttpStatus.notFound, 'Annotation not found');
+        _sendError(
+          request.response,
+          HttpStatus.notFound,
+          'Annotation not found',
+        );
         return;
       }
 
@@ -571,12 +636,17 @@ class FlutterMcpServer {
     });
   }
 
-  Future<void> _handleRequestAction(HttpRequest request, String sessionId) async {
+  Future<void> _handleRequestAction(
+    HttpRequest request,
+    String sessionId,
+  ) async {
     try {
       final body = await _parseBody(request);
       final output = (body is Map ? body['output'] as String? : null) ?? '';
 
-      final annotationsList = controller.annotations.map((a) => a.toJson()).toList();
+      final annotationsList = controller.annotations
+          .map((a) => a.toJson())
+          .toList();
       final actionPayload = <String, dynamic>{
         'sessionId': sessionId,
         'annotations': annotationsList,
@@ -585,7 +655,11 @@ class FlutterMcpServer {
       };
 
       // 1. Emit action.requested event via SSE
-      broadcastAfsEvent('action.requested', actionPayload, sessionId: sessionId);
+      broadcastAfsEvent(
+        'action.requested',
+        actionPayload,
+        sessionId: sessionId,
+      );
 
       // 2. Dispatch server-side webhooks if configured
       int webhooksDelivered = 0;
@@ -628,7 +702,8 @@ class FlutterMcpServer {
     response.headers.set('Cache-Control', 'no-cache, no-transform');
     response.headers.set('Connection', 'keep-alive');
 
-    final sessionId = 'sess_${DateTime.now().millisecondsSinceEpoch}_${math.Random().nextInt(10000)}';
+    final sessionId =
+        'sess_${DateTime.now().millisecondsSinceEpoch}_${math.Random().nextInt(10000)}';
 
     _sseClients.add(response);
     _sessionClients[sessionId] = response;
@@ -640,15 +715,17 @@ class FlutterMcpServer {
     response.writeln();
     await response.flush();
 
-    request.response.done.then((_) {
-      _sseClients.remove(response);
-      _sessionClients.remove(sessionId);
-      onStatusChanged?.call();
-    }).catchError((_) {
-      _sseClients.remove(response);
-      _sessionClients.remove(sessionId);
-      onStatusChanged?.call();
-    });
+    request.response.done
+        .then((_) {
+          _sseClients.remove(response);
+          _sessionClients.remove(sessionId);
+          onStatusChanged?.call();
+        })
+        .catchError((_) {
+          _sseClients.remove(response);
+          _sessionClients.remove(sessionId);
+          onStatusChanged?.call();
+        });
   }
 
   // ── JSON-RPC Handler ──
@@ -663,14 +740,18 @@ class FlutterMcpServer {
     try {
       final body = await utf8.decoder.bind(request).join();
       if (body.isEmpty) {
-        response.write(jsonEncode(McpProtocol.error(null, -32700, 'Empty request body')));
+        response.write(
+          jsonEncode(McpProtocol.error(null, -32700, 'Empty request body')),
+        );
         await response.close();
         return;
       }
 
       final dynamic decoded = jsonDecode(body);
       if (decoded is! Map<String, dynamic>) {
-        response.write(jsonEncode(McpProtocol.error(null, -32600, 'Invalid Request')));
+        response.write(
+          jsonEncode(McpProtocol.error(null, -32600, 'Invalid Request')),
+        );
         await response.close();
         return;
       }
@@ -680,7 +761,9 @@ class FlutterMcpServer {
       final params = (decoded['params'] as Map<String, dynamic>?) ?? {};
 
       if (method == null) {
-        response.write(jsonEncode(McpProtocol.error(id, -32600, 'Method is required')));
+        response.write(
+          jsonEncode(McpProtocol.error(id, -32600, 'Method is required')),
+        );
         await response.close();
         return;
       }
@@ -714,7 +797,9 @@ class FlutterMcpServer {
         response.write(encodedErr);
       } else {
         response.statusCode = HttpStatus.internalServerError;
-        response.write(jsonEncode(McpProtocol.error(null, -32603, 'Internal error: $e')));
+        response.write(
+          jsonEncode(McpProtocol.error(null, -32603, 'Internal error: $e')),
+        );
       }
       await response.close();
     }
@@ -740,7 +825,10 @@ class FlutterMcpServer {
     }
   }
 
-  Future<dynamic> _executeMethod(String method, Map<String, dynamic> params) async {
+  Future<dynamic> _executeMethod(
+    String method,
+    Map<String, dynamic> params,
+  ) async {
     switch (method) {
       case 'initialize':
         return McpProtocol.initializeResult();
@@ -792,8 +880,11 @@ class FlutterMcpServer {
         ],
       };
     }
-    if (uri == 'agentation://annotations/markdown' || uri == 'agentation://annotations.md') {
-      final md = await controller.exportAnnotations(format: ExportFormat.markdown);
+    if (uri == 'agentation://annotations/markdown' ||
+        uri == 'agentation://annotations.md') {
+      final md = await controller.exportAnnotations(
+        format: ExportFormat.markdown,
+      );
       return {
         'contents': [
           {
@@ -855,13 +946,15 @@ class FlutterMcpServer {
         final status = args['status'] ?? 'resolved';
         final message = args['message'] ?? '';
         return {
-          'description': 'Update status or reply to Flutter Agentation annotation thread',
+          'description':
+              'Update status or reply to Flutter Agentation annotation thread',
           'messages': [
             {
               'role': 'user',
               'content': {
                 'type': 'text',
-                'text': 'Update annotation $id status to "$status" with message: "$message" using flutter-agentation MCP tools.',
+                'text':
+                    'Update annotation $id status to "$status" with message: "$message" using flutter-agentation MCP tools.',
               },
             },
           ],
@@ -876,7 +969,8 @@ class FlutterMcpServer {
               'role': 'user',
               'content': {
                 'type': 'text',
-                'text': 'Start watching for annotations using agentation_watch_annotations and automatically apply code changes as visual pins are created in the app.',
+                'text':
+                    'Start watching for annotations using agentation_watch_annotations and automatically apply code changes as visual pins are created in the app.',
               },
             },
           ],
@@ -891,7 +985,8 @@ class FlutterMcpServer {
               'role': 'user',
               'content': {
                 'type': 'text',
-                'text': 'Inspect the running Flutter app state and widget hierarchy using agentation_get_app_info and agentation_get_all_pending.',
+                'text':
+                    'Inspect the running Flutter app state and widget hierarchy using agentation_get_app_info and agentation_get_all_pending.',
               },
             },
           ],
@@ -913,7 +1008,9 @@ class FlutterMcpServer {
       case 'get_annotations':
         final format = args['format'] as String? ?? 'json';
         if (format == 'markdown') {
-          final md = await controller.exportAnnotations(format: ExportFormat.markdown);
+          final md = await controller.exportAnnotations(
+            format: ExportFormat.markdown,
+          );
           return {
             'content': [
               {'type': 'text', 'text': md ?? 'No active annotations.'},
@@ -927,10 +1024,7 @@ class FlutterMcpServer {
           'content': [
             {
               'type': 'text',
-              'text': jsonEncode({
-                'count': list.length,
-                'annotations': list,
-              }),
+              'text': jsonEncode({'count': list.length, 'annotations': list}),
             },
           ],
         };
@@ -964,7 +1058,7 @@ class FlutterMcpServer {
                     'url': '/',
                     'status': 'active',
                     'createdAt': DateTime.now().toIso8601String(),
-                  }
+                  },
                 ],
               }),
             },
@@ -972,7 +1066,10 @@ class FlutterMcpServer {
         };
 
       case 'agentation_get_session':
-        final sessionId = (args['sessionId'] as String?) ?? controller.settings.sessionId ?? 'default';
+        final sessionId =
+            (args['sessionId'] as String?) ??
+            controller.settings.sessionId ??
+            'default';
         return {
           'content': [
             {
@@ -982,7 +1079,9 @@ class FlutterMcpServer {
                 'url': '/',
                 'status': 'active',
                 'createdAt': DateTime.now().toIso8601String(),
-                'annotations': controller.annotations.map((a) => a.toJson()).toList(),
+                'annotations': controller.annotations
+                    .map((a) => a.toJson())
+                    .toList(),
               }),
             },
           ],
@@ -991,7 +1090,9 @@ class FlutterMcpServer {
       // ── Acknowledge / Resolve / Dismiss ──
       case 'agentation_acknowledge':
         final annotationId = args['annotationId'] as String?;
-        if (annotationId == null) throw Exception('Missing annotationId parameter');
+        if (annotationId == null) {
+          throw Exception('Missing annotationId parameter');
+        }
         final updated = await controller.updateAnnotation(
           annotationId,
           status: AnnotationStatus.inProgress,
@@ -1012,7 +1113,9 @@ class FlutterMcpServer {
       case 'resolve_annotation':
         final annotationId = args['annotationId'] as String?;
         final summary = args['summary'] as String?;
-        if (annotationId == null) throw Exception('Missing annotationId parameter');
+        if (annotationId == null) {
+          throw Exception('Missing annotationId parameter');
+        }
         if (summary != null && summary.isNotEmpty) {
           await controller.addThreadMessage(
             annotationId,
@@ -1038,7 +1141,9 @@ class FlutterMcpServer {
       case 'agentation_dismiss':
         final annotationId = args['annotationId'] as String?;
         final reason = args['reason'] as String?;
-        if (annotationId == null) throw Exception('Missing annotationId parameter');
+        if (annotationId == null) {
+          throw Exception('Missing annotationId parameter');
+        }
         if (reason != null && reason.isNotEmpty) {
           await controller.addThreadMessage(
             annotationId,
@@ -1088,8 +1193,14 @@ class FlutterMcpServer {
       // ── Watch Annotations (Hands-Free Loop) ──
       case 'agentation_watch_annotations':
         final sessionId = args['sessionId'] as String?;
-        final batchWindowSec = math.min(60, math.max(1, (args['batchWindowSeconds'] as num?)?.toInt() ?? 10));
-        final timeoutSec = math.min(300, math.max(1, (args['timeoutSeconds'] as num?)?.toInt() ?? 120));
+        final batchWindowSec = math.min(
+          60,
+          math.max(1, (args['batchWindowSeconds'] as num?)?.toInt() ?? 10),
+        );
+        final timeoutSec = math.min(
+          300,
+          math.max(1, (args['timeoutSeconds'] as num?)?.toInt() ?? 120),
+        );
 
         // 1. Drain: return any currently pending annotations immediately before blocking
         final pending = controller.submittedAnnotations
@@ -1097,7 +1208,13 @@ class FlutterMcpServer {
             .toList();
 
         if (pending.isNotEmpty) {
-          final sessions = pending.map((a) => a.sessionId ?? controller.settings.sessionId ?? 'default').toSet().toList();
+          final sessions = pending
+              .map(
+                (a) =>
+                    a.sessionId ?? controller.settings.sessionId ?? 'default',
+              )
+              .toSet()
+              .toList();
           return {
             'content': [
               {
@@ -1162,10 +1279,7 @@ class FlutterMcpServer {
         final result = await completer.future;
         return {
           'content': [
-            {
-              'type': 'text',
-              'text': jsonEncode(result),
-            },
+            {'type': 'text', 'text': jsonEncode(result)},
           ],
         };
 
@@ -1221,7 +1335,11 @@ class FlutterMcpServer {
                 'activeMode': controller.mode.name,
                 'totalAnnotations': controller.annotations.length,
                 'pendingAnnotations': controller.annotations
-                    .where((a) => a.status != AnnotationStatus.resolved && a.status != AnnotationStatus.rejected)
+                    .where(
+                      (a) =>
+                          a.status != AnnotationStatus.resolved &&
+                          a.status != AnnotationStatus.rejected,
+                    )
                     .length,
                 'resolvedAnnotations': controller.annotations
                     .where((a) => a.status == AnnotationStatus.resolved)

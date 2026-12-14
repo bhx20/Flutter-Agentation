@@ -23,7 +23,9 @@ class FeedbackContextBuilder {
       buffer.writeln('Platform: $platform');
     }
     if (screenSize != null) {
-      buffer.writeln('Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}');
+      buffer.writeln(
+        'Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}',
+      );
     }
     _writeTargetDetails(buffer, target, comment);
     return buffer.toString().trimRight();
@@ -45,8 +47,12 @@ class FeedbackContextBuilder {
         buffer.writeln('Platform: $platform');
       }
       if (screenSize != null) {
-        buffer.writeln('Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}');
-        buffer.writeln('Viewport: ${screenSize.width.round()}×${screenSize.height.round()}');
+        buffer.writeln(
+          'Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}',
+        );
+        buffer.writeln(
+          'Viewport: ${screenSize.width.round()}×${screenSize.height.round()}',
+        );
       }
       buffer.writeln('Detail Level: forensic');
     } else {
@@ -54,7 +60,9 @@ class FeedbackContextBuilder {
         buffer.writeln('Platform: $platform');
       }
       if (screenSize != null) {
-        buffer.writeln('Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}');
+        buffer.writeln(
+          'Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}',
+        );
       }
     }
     _writeAnnotationDetails(buffer, annotation, detailLevel: detailLevel);
@@ -85,8 +93,12 @@ class FeedbackContextBuilder {
         buffer.writeln('Platform: $platform');
       }
       if (screenSize != null) {
-        buffer.writeln('Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}');
-        buffer.writeln('Viewport: ${screenSize.width.round()}×${screenSize.height.round()}');
+        buffer.writeln(
+          'Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}',
+        );
+        buffer.writeln(
+          'Viewport: ${screenSize.width.round()}×${screenSize.height.round()}',
+        );
       }
       buffer.writeln('Detail Level: forensic');
     } else {
@@ -94,7 +106,9 @@ class FeedbackContextBuilder {
         buffer.writeln('Platform: $platform');
       }
       if (screenSize != null) {
-        buffer.writeln('Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}');
+        buffer.writeln(
+          'Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}',
+        );
       }
     }
     buffer.writeln();
@@ -132,7 +146,9 @@ class FeedbackContextBuilder {
       buffer.writeln('Platform: $platform');
     }
     if (screenSize != null) {
-      buffer.writeln('Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}');
+      buffer.writeln(
+        'Screen Size: ${screenSize.width.round()}×${screenSize.height.round()}',
+      );
     }
     buffer.writeln();
 
@@ -147,7 +163,11 @@ class FeedbackContextBuilder {
     return buffer.toString().trimRight();
   }
 
-  void _writeTargetDetails(StringBuffer buffer, FeedbackTarget target, String comment) {
+  void _writeTargetDetails(
+    StringBuffer buffer,
+    FeedbackTarget target,
+    String comment,
+  ) {
     buffer.writeln('Widget: ${target.widgetName}');
     buffer.writeln('File: ${target.source.fileString}');
     buffer.writeln('Location: ${target.source.locationString}');
@@ -160,7 +180,8 @@ class FeedbackContextBuilder {
     Annotation annotation, {
     OutputDetailLevel detailLevel = OutputDetailLevel.standard,
   }) {
-    if (annotation.kind == AnnotationKind.placement || annotation.placement != null) {
+    if (annotation.kind == AnnotationKind.placement ||
+        annotation.placement != null) {
       _writePlacementDetails(buffer, annotation, detailLevel: detailLevel);
     } else {
       _writeWidgetFeedbackDetails(buffer, annotation, detailLevel: detailLevel);
@@ -179,7 +200,9 @@ class FeedbackContextBuilder {
     switch (detailLevel) {
       case OutputDetailLevel.compact:
         // Compact: Single concise overview per Section 27 / Agentation compact standard
-        final src = target.source.isAvailable ? ' (${target.source.locationString}:${target.source.lineString})' : '';
+        final src = target.source.isAvailable
+            ? ' (${target.source.locationString}:${target.source.lineString})'
+            : '';
         buffer.writeln('Widget: ${target.widgetName}$src');
         buffer.writeln('Comment: ${annotation.comment}');
         break;
@@ -203,12 +226,21 @@ class FeedbackContextBuilder {
         buffer.writeln('File: ${target.source.fileString}');
         buffer.writeln('Location: ${target.source.locationString}');
         buffer.writeln('Line: ${target.source.lineString}');
-        final bx = b.x.truncate() == b.x ? b.x.toInt().toString() : b.x.toStringAsFixed(1);
-        final by = b.y.truncate() == b.y ? b.y.toInt().toString() : b.y.toStringAsFixed(1);
-        final bw = b.width.truncate() == b.width ? b.width.toInt().toString() : b.width.toStringAsFixed(1);
-        final bh = b.height.truncate() == b.height ? b.height.toInt().toString() : b.height.toStringAsFixed(1);
+        final bx = b.x.truncate() == b.x
+            ? b.x.toInt().toString()
+            : b.x.toStringAsFixed(1);
+        final by = b.y.truncate() == b.y
+            ? b.y.toInt().toString()
+            : b.y.toStringAsFixed(1);
+        final bw = b.width.truncate() == b.width
+            ? b.width.toInt().toString()
+            : b.width.toStringAsFixed(1);
+        final bh = b.height.truncate() == b.height
+            ? b.height.toInt().toString()
+            : b.height.toStringAsFixed(1);
         buffer.writeln('Position: x:$bx, y:$by ($bw×${bh}px)');
-        if (annotation.targetWidget.keyString != null && annotation.targetWidget.keyString!.isNotEmpty) {
+        if (annotation.targetWidget.keyString != null &&
+            annotation.targetWidget.keyString!.isNotEmpty) {
           buffer.writeln('Key: ${annotation.targetWidget.keyString}');
         }
         final cssClasses = annotation.cssClasses;
@@ -219,11 +251,15 @@ class FeedbackContextBuilder {
         if (flutterComp != null && flutterComp.isNotEmpty) {
           buffer.writeln('Flutter Components: $flutterComp');
         }
-        if (annotation.selectedText != null && annotation.selectedText!.isNotEmpty) {
+        if (annotation.selectedText != null &&
+            annotation.selectedText!.isNotEmpty) {
           buffer.writeln('Selected Text: "${annotation.selectedText}"');
         }
         final nearby = annotation.nearbyText;
-        if (nearby != null && nearby.isNotEmpty && (annotation.selectedText == null || annotation.selectedText!.isEmpty)) {
+        if (nearby != null &&
+            nearby.isNotEmpty &&
+            (annotation.selectedText == null ||
+                annotation.selectedText!.isEmpty)) {
           final ctx = nearby.length > 100 ? nearby.substring(0, 100) : nearby;
           buffer.writeln('Context: $ctx');
         }
@@ -233,22 +269,35 @@ class FeedbackContextBuilder {
       case OutputDetailLevel.forensic:
         // Forensic: full inspection data, full DOM/Widget path, accessibility, computed styles, nearby elements
         buffer.writeln('Widget: ${target.widgetName}');
-        final fullPath = annotation.fullPath ?? meta['path'] as String? ?? meta['widgetPath'] as String?;
+        final fullPath =
+            annotation.fullPath ??
+            meta['path'] as String? ??
+            meta['widgetPath'] as String?;
         if (fullPath != null && fullPath.isNotEmpty) {
           buffer.writeln('Full Hierarchy Path: $fullPath');
         }
         buffer.writeln('File: ${target.source.fileString}');
         buffer.writeln('Location: ${target.source.locationString}');
         buffer.writeln('Line: ${target.source.lineString}');
-        final bx = b.x.truncate() == b.x ? b.x.toInt().toString() : b.x.toStringAsFixed(1);
-        final by = b.y.truncate() == b.y ? b.y.toInt().toString() : b.y.toStringAsFixed(1);
-        final bw = b.width.truncate() == b.width ? b.width.toInt().toString() : b.width.toStringAsFixed(1);
-        final bh = b.height.truncate() == b.height ? b.height.toInt().toString() : b.height.toStringAsFixed(1);
+        final bx = b.x.truncate() == b.x
+            ? b.x.toInt().toString()
+            : b.x.toStringAsFixed(1);
+        final by = b.y.truncate() == b.y
+            ? b.y.toInt().toString()
+            : b.y.toStringAsFixed(1);
+        final bw = b.width.truncate() == b.width
+            ? b.width.toInt().toString()
+            : b.width.toStringAsFixed(1);
+        final bh = b.height.truncate() == b.height
+            ? b.height.toInt().toString()
+            : b.height.toStringAsFixed(1);
         buffer.writeln('Position: x:$bx, y:$by ($bw×${bh}px)');
-        if (annotation.targetWidget.id.isNotEmpty && annotation.targetWidget.id != target.widgetName) {
+        if (annotation.targetWidget.id.isNotEmpty &&
+            annotation.targetWidget.id != target.widgetName) {
           buffer.writeln('Identifier: ${annotation.targetWidget.id}');
         }
-        if (annotation.targetWidget.keyString != null && annotation.targetWidget.keyString!.isNotEmpty) {
+        if (annotation.targetWidget.keyString != null &&
+            annotation.targetWidget.keyString!.isNotEmpty) {
           buffer.writeln('Key: ${annotation.targetWidget.keyString}');
         }
         final cssClasses = annotation.cssClasses;
@@ -285,22 +334,29 @@ class FeedbackContextBuilder {
   }) {
     final placement = annotation.placement;
     final meta = annotation.metadata;
-    final compType = placement?.componentType ??
+    final compType =
+        placement?.componentType ??
         (meta['componentType'] as String?) ??
         annotation.targetWidget.widgetType;
     final label = placement?.label ?? (meta['label'] as String?) ?? compType;
 
     final parent = placement?.parentWidget ?? (meta['parentWidget'] as String?);
-    final breadcrumb = placement?.parentBreadcrumb ??
+    final breadcrumb =
+        placement?.parentBreadcrumb ??
         (meta['parentBreadcrumb'] as String?) ??
         (meta['path'] as String?);
-    final treePlacement = placement?.treePlacement ?? (meta['treePlacement'] as String?);
+    final treePlacement =
+        placement?.treePlacement ?? (meta['treePlacement'] as String?);
     final direction = placement?.direction ?? (meta['direction'] as String?);
-    final relTarget = placement?.relativeTarget ?? (meta['relativeTarget'] as String?);
+    final relTarget =
+        placement?.relativeTarget ?? (meta['relativeTarget'] as String?);
     final childIndex = placement?.childIndex ?? (meta['childIndex'] as int?);
-    final totalChildren = placement?.totalChildren ?? (meta['totalChildren'] as int?);
-    final sibBefore = placement?.siblingBefore ?? (meta['siblingBefore'] as String?);
-    final sibAfter = placement?.siblingAfter ?? (meta['siblingAfter'] as String?);
+    final totalChildren =
+        placement?.totalChildren ?? (meta['totalChildren'] as int?);
+    final sibBefore =
+        placement?.siblingBefore ?? (meta['siblingBefore'] as String?);
+    final sibAfter =
+        placement?.siblingAfter ?? (meta['siblingAfter'] as String?);
     final source = placement?.source ?? (meta['source'] as String?);
     final variant = placement?.variant ?? (meta['variant'] as String?);
 
@@ -321,7 +377,9 @@ class FeedbackContextBuilder {
     if (variant != null && variant.isNotEmpty) {
       buffer.writeln('Variant / Style: $variant');
     }
-    buffer.writeln('Development Instruction: Understand the project theme, decorations, and design language in this codebase, and develop this component to match the existing project style.');
+    buffer.writeln(
+      'Development Instruction: Understand the project theme, decorations, and design language in this codebase, and develop this component to match the existing project style.',
+    );
     if (parent != null && parent.isNotEmpty) {
       buffer.writeln('Target Container: $parent');
     }
@@ -341,7 +399,9 @@ class FeedbackContextBuilder {
       }
       if (childIndex != null) {
         if (totalChildren != null) {
-          buffer.writeln('Insertion Index: child #$childIndex of $totalChildren');
+          buffer.writeln(
+            'Insertion Index: child #$childIndex of $totalChildren',
+          );
         } else {
           buffer.writeln('Insertion Index: child #$childIndex');
         }
@@ -354,11 +414,19 @@ class FeedbackContextBuilder {
       }
     }
 
-    final wStr = width.truncate() == width ? width.toInt().toString() : width.toStringAsFixed(1);
-    final hStr = height.truncate() == height ? height.toInt().toString() : height.toStringAsFixed(1);
+    final wStr = width.truncate() == width
+        ? width.toInt().toString()
+        : width.toStringAsFixed(1);
+    final hStr = height.truncate() == height
+        ? height.toInt().toString()
+        : height.toStringAsFixed(1);
     buffer.writeln('Dimensions: $wStr×${hStr}px');
-    final bx = b.x.truncate() == b.x ? b.x.toInt().toString() : b.x.toStringAsFixed(1);
-    final by = b.y.truncate() == b.y ? b.y.toInt().toString() : b.y.toStringAsFixed(1);
+    final bx = b.x.truncate() == b.x
+        ? b.x.toInt().toString()
+        : b.x.toStringAsFixed(1);
+    final by = b.y.truncate() == b.y
+        ? b.y.toInt().toString()
+        : b.y.toStringAsFixed(1);
     buffer.writeln('Drop Position: x:$bx, y:$by');
 
     if (detailLevel == OutputDetailLevel.forensic) {
@@ -384,4 +452,3 @@ class FeedbackContextBuilder {
     buffer.writeln('Comment: ${annotation.comment}');
   }
 }
-

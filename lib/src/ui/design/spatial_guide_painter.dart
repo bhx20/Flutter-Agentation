@@ -14,8 +14,8 @@ class SpatialGuidePainter extends CustomPainter {
     Color? guideColor,
     this.showFill = true,
     this.showBox = true,
-  })  : targetBounds = activeBounds ?? targetBounds ?? const WidgetBounds.zero(),
-        accentColor = guideColor ?? accentColor ?? AgentationColors.indigo;
+  }) : targetBounds = activeBounds ?? targetBounds ?? const WidgetBounds.zero(),
+       accentColor = guideColor ?? accentColor ?? AgentationColors.indigo;
 
   /// The active bounding box being placed or dragged.
   final WidgetBounds targetBounds;
@@ -57,12 +57,28 @@ class SpatialGuidePainter extends CustomPainter {
 
     // Draw alignment crosshair lines extending to viewport boundaries
     // Top & Bottom vertical guide lines
-    canvas.drawLine(Offset(rect.left, 0), Offset(rect.left, size.height), guidePaint);
-    canvas.drawLine(Offset(rect.right, 0), Offset(rect.right, size.height), guidePaint);
+    canvas.drawLine(
+      Offset(rect.left, 0),
+      Offset(rect.left, size.height),
+      guidePaint,
+    );
+    canvas.drawLine(
+      Offset(rect.right, 0),
+      Offset(rect.right, size.height),
+      guidePaint,
+    );
 
     // Left & Right horizontal guide lines
-    canvas.drawLine(Offset(0, rect.top), Offset(size.width, rect.top), guidePaint);
-    canvas.drawLine(Offset(0, rect.bottom), Offset(size.width, rect.bottom), guidePaint);
+    canvas.drawLine(
+      Offset(0, rect.top),
+      Offset(size.width, rect.top),
+      guidePaint,
+    );
+    canvas.drawLine(
+      Offset(0, rect.bottom),
+      Offset(size.width, rect.bottom),
+      guidePaint,
+    );
 
     // Draw bounding box fill and outline
     if (showFill) {
@@ -122,12 +138,21 @@ class SpatialGuidePainter extends CustomPainter {
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
 
-    canvas.drawRRect(RRect.fromRectAndRadius(badgeRect, AgentationRadii.r4), bgPaint);
-    canvas.drawRRect(RRect.fromRectAndRadius(badgeRect, AgentationRadii.r4), borderPaint);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(badgeRect, AgentationRadii.r4),
+      bgPaint,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(badgeRect, AgentationRadii.r4),
+      borderPaint,
+    );
 
     textPainter.paint(
       canvas,
-      Offset(center.dx - textPainter.width / 2, center.dy - textPainter.height / 2),
+      Offset(
+        center.dx - textPainter.width / 2,
+        center.dy - textPainter.height / 2,
+      ),
     );
   }
 
@@ -140,4 +165,3 @@ class SpatialGuidePainter extends CustomPainter {
         oldDelegate.showBox != showBox;
   }
 }
-

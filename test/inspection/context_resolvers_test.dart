@@ -8,16 +8,15 @@ void main() {
     final routeResolver = RouteResolver();
     final semanticsResolver = SemanticsResolver();
 
-    testWidgets('RouteResolver resolves active named route correctly', (tester) async {
+    testWidgets('RouteResolver resolves active named route correctly', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           initialRoute: '/profile',
           routes: {
-            '/profile': (context) => const Scaffold(
-                  body: Center(
-                    child: Text('Profile Screen'),
-                  ),
-                ),
+            '/profile': (context) =>
+                const Scaffold(body: Center(child: Text('Profile Screen'))),
           },
         ),
       );
@@ -29,31 +28,33 @@ void main() {
       expect(route, '/profile');
     });
 
-    testWidgets('SemanticsResolver extracts label and hint from Semantics widget', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: Semantics(
-                label: 'Close window',
-                hint: 'Double tap to close',
-                child: const Icon(Icons.close),
+    testWidgets(
+      'SemanticsResolver extracts label and hint from Semantics widget',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Center(
+                child: Semantics(
+                  label: 'Close window',
+                  hint: 'Double tap to close',
+                  child: const Icon(Icons.close),
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      final iconElement = tester.element(find.byType(Icon));
-      final ro = tester.renderObject(find.byType(Icon));
+        final iconElement = tester.element(find.byType(Icon));
+        final ro = tester.renderObject(find.byType(Icon));
 
-      final semantics = semanticsResolver.extractSemantics(ro, iconElement);
+        final semantics = semanticsResolver.extractSemantics(ro, iconElement);
 
-      expect(semantics, isNotNull);
-      expect(semantics!.label, 'Close window');
-      expect(semantics.hint, 'Double tap to close');
-    });
+        expect(semantics, isNotNull);
+        expect(semantics!.label, 'Close window');
+        expect(semantics.hint, 'Double tap to close');
+      },
+    );
   });
 }
-

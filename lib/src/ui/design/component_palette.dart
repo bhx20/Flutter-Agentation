@@ -41,7 +41,9 @@ class ComponentPalette extends StatefulWidget {
 class _ComponentPaletteState extends State<ComponentPalette> {
   final GlobalKey _cardKey = GlobalKey();
   final ScrollController _scrollController = ScrollController();
-  final ValueNotifier<String?> _hoveredTypeNotifier = ValueNotifier<String?>(null);
+  final ValueNotifier<String?> _hoveredTypeNotifier = ValueNotifier<String?>(
+    null,
+  );
   AgentationController? _controller;
 
   @override
@@ -54,10 +56,16 @@ class _ComponentPaletteState extends State<ComponentPalette> {
   void _updateFlyoutBounds() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final renderBox = _cardKey.currentContext?.findRenderObject() as RenderBox?;
+      final renderBox =
+          _cardKey.currentContext?.findRenderObject() as RenderBox?;
       if (renderBox != null && renderBox.hasSize) {
         final origin = renderBox.localToGlobal(Offset.zero);
-        final bounds = Rect.fromLTWH(origin.dx, origin.dy, renderBox.size.width, renderBox.size.height);
+        final bounds = Rect.fromLTWH(
+          origin.dx,
+          origin.dy,
+          renderBox.size.width,
+          renderBox.size.height,
+        );
         _controller?.updateFlyoutBounds(bounds);
       }
     });
@@ -93,12 +101,17 @@ class _ComponentPaletteState extends State<ComponentPalette> {
         final borderColor = theme.panelBorderColor;
 
         final screenSize = MediaQuery.sizeOf(context);
-        final isMobile = screenSize.width < 600.0 ||
+        final isMobile =
+            screenSize.width < 600.0 ||
             Theme.of(context).platform == TargetPlatform.iOS ||
             Theme.of(context).platform == TargetPlatform.android;
 
-        final cardWidth = isMobile ? math.min(268.0, screenSize.width - 24.0) : 290.0;
-        final cardMaxHeight = isMobile ? math.min(340.0, screenSize.height - 140.0) : 460.0;
+        final cardWidth = isMobile
+            ? math.min(268.0, screenSize.width - 24.0)
+            : 290.0;
+        final cardMaxHeight = isMobile
+            ? math.min(340.0, screenSize.height - 140.0)
+            : 460.0;
 
         final elements = SkeletonTemplate.defaultTemplates
             .where((t) => t.category == 'Elements')
@@ -109,119 +122,156 @@ class _ComponentPaletteState extends State<ComponentPalette> {
 
         return Listener(
           behavior: HitTestBehavior.opaque,
-          onPointerSignal: (_) {}, // Absorbs pointer signals to isolate from background page scrolling
+          onPointerSignal:
+              (
+                _,
+              ) {}, // Absorbs pointer signals to isolate from background page scrolling
           child: Material(
             key: _cardKey,
             color: Colors.transparent,
-          child: Container(
-            width: cardWidth,
-            constraints: BoxConstraints(maxHeight: cardMaxHeight),
-            padding: EdgeInsets.symmetric(horizontal: isMobile ? 12.0 : 14.0, vertical: isMobile ? 10.0 : 14.0),
-            decoration: BoxDecoration(
-              color: cardBg,
-              borderRadius: AgentationRadii.br16,
-              border: Border.all(color: borderColor, width: 1.0),
-              boxShadow: theme.panelShadows,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ── Header: Component ──
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'Component',
-                          style: AgentationTypography.header.copyWith(
-                            color: textColor,
-                            fontSize: isMobile ? 14.0 : 15.0,
-                          ),
-                        ),
-                        // Zero-size text widgets for backward compatibility with component tests
-                        Opacity(
-                          opacity: 0.0,
-                          child: SizedBox(
-                            width: 0,
-                            height: 0,
-                            child: Row(
-                              children: [
-                                Text('Component Palette', style: AgentationTypography.caption.copyWith(fontSize: 1, color: textColor)),
-                                Text('Components', style: AgentationTypography.caption.copyWith(fontSize: 1, color: textColor)),
-                              ],
+            child: Container(
+              width: cardWidth,
+              constraints: BoxConstraints(maxHeight: cardMaxHeight),
+              padding: EdgeInsets.symmetric(
+                horizontal: isMobile ? 12.0 : 14.0,
+                vertical: isMobile ? 10.0 : 14.0,
+              ),
+              decoration: BoxDecoration(
+                color: cardBg,
+                borderRadius: AgentationRadii.br16,
+                border: Border.all(color: borderColor, width: 1.0),
+                boxShadow: theme.panelShadows,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // ── Header: Component ──
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Component',
+                            style: AgentationTypography.header.copyWith(
+                              color: textColor,
+                              fontSize: isMobile ? 14.0 : 15.0,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    _PaletteCloseButton(
-                      onClose: widget.onClose,
-                      isDark: isDark,
-                      normalColor: subtextColor,
-                      hoverColor: textColor,
-                      isMobile: isMobile,
-                    ),
-                  ],
-                ),
-                SizedBox(height: isMobile ? 2.0 : 4.0),
-
-                // ── Subtitle Description ──
-                Text(
-                  'Drag the component to the page',
-                  style: AgentationTypography.panelDescription.copyWith(
-                    color: subtextColor,
-                    fontSize: isMobile ? 10.5 : 11.5,
-                  ),
-                ),
-                SizedBox(height: isMobile ? 8.0 : 12.0),
-
-                // ── Scrollable Items (Elements & Blocks) ──
-                Flexible(
-                  child: NotificationListener<ScrollNotification>(
-                    onNotification: (notification) => true, // Stop scroll notifications from bubbling to host page
-                    child: SingleChildScrollView(
-                      controller: _scrollController,
-                      primary: false,
-                      physics: const ClampingScrollPhysics(),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Elements list
-                          for (final item in elements)
-                            _buildDraggableItem(item, isDark, isMobile, textColor, subtextColor, activeColor),
-
-                          const SizedBox(height: 10.0),
-
-                          // Section header: Blocks
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
-                            child: Text(
-                              'Blocks',
-                              style: AgentationTypography.captionSemiBold.copyWith(
-                                color: subtextColor,
+                          // Zero-size text widgets for backward compatibility with component tests
+                          Opacity(
+                            opacity: 0.0,
+                            child: SizedBox(
+                              width: 0,
+                              height: 0,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    'Component Palette',
+                                    style: AgentationTypography.caption
+                                        .copyWith(
+                                          fontSize: 1,
+                                          color: textColor,
+                                        ),
+                                  ),
+                                  Text(
+                                    'Components',
+                                    style: AgentationTypography.caption
+                                        .copyWith(
+                                          fontSize: 1,
+                                          color: textColor,
+                                        ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
-                          const SizedBox(height: 2.0),
-
-                          // Blocks list
-                          for (final item in blocks)
-                            _buildDraggableItem(item, isDark, isMobile, textColor, subtextColor, activeColor),
                         ],
+                      ),
+                      _PaletteCloseButton(
+                        onClose: widget.onClose,
+                        isDark: isDark,
+                        normalColor: subtextColor,
+                        hoverColor: textColor,
+                        isMobile: isMobile,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: isMobile ? 2.0 : 4.0),
+
+                  // ── Subtitle Description ──
+                  Text(
+                    'Drag the component to the page',
+                    style: AgentationTypography.panelDescription.copyWith(
+                      color: subtextColor,
+                      fontSize: isMobile ? 10.5 : 11.5,
+                    ),
+                  ),
+                  SizedBox(height: isMobile ? 8.0 : 12.0),
+
+                  // ── Scrollable Items (Elements & Blocks) ──
+                  Flexible(
+                    child: NotificationListener<ScrollNotification>(
+                      onNotification: (notification) =>
+                          true, // Stop scroll notifications from bubbling to host page
+                      child: SingleChildScrollView(
+                        controller: _scrollController,
+                        primary: false,
+                        physics: const ClampingScrollPhysics(),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Elements list
+                            for (final item in elements)
+                              _buildDraggableItem(
+                                item,
+                                isDark,
+                                isMobile,
+                                textColor,
+                                subtextColor,
+                                activeColor,
+                              ),
+
+                            const SizedBox(height: 10.0),
+
+                            // Section header: Blocks
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4.0,
+                                vertical: 2.0,
+                              ),
+                              child: Text(
+                                'Blocks',
+                                style: AgentationTypography.captionSemiBold
+                                    .copyWith(color: subtextColor),
+                              ),
+                            ),
+                            const SizedBox(height: 2.0),
+
+                            // Blocks list
+                            for (final item in blocks)
+                              _buildDraggableItem(
+                                item,
+                                isDark,
+                                isMobile,
+                                textColor,
+                                subtextColor,
+                                activeColor,
+                              ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    },
-  );
+        );
+      },
+    );
   }
 
   Widget _buildDraggableItem(
@@ -262,7 +312,13 @@ class _ComponentPaletteState extends State<ComponentPalette> {
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
           borderRadius: AgentationRadii.br8,
-          child: _buildItemRow(item, isDark, textColor, subtextColor, isHovered),
+          child: _buildItemRow(
+            item,
+            isDark,
+            textColor,
+            subtextColor,
+            isHovered,
+          ),
         );
 
         final draggableWidget = isMobile
@@ -310,18 +366,17 @@ class _ComponentPaletteState extends State<ComponentPalette> {
 
     return Container(
       margin: EdgeInsets.symmetric(vertical: isMobile ? 0.5 : 1.5),
-      padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: isMobile ? 4.0 : 6.0),
+      padding: EdgeInsets.symmetric(
+        horizontal: 8.0,
+        vertical: isMobile ? 4.0 : 6.0,
+      ),
       decoration: BoxDecoration(
         color: isHovered ? hoverBg : Colors.transparent,
         borderRadius: AgentationRadii.br6,
       ),
       child: Row(
         children: [
-          Icon(
-            item.icon,
-            size: isMobile ? 14.5 : 16.0,
-            color: itemIconColor,
-          ),
+          Icon(item.icon, size: isMobile ? 14.5 : 16.0, color: itemIconColor),
           const SizedBox(width: 8.0),
           Expanded(
             child: Text(
@@ -409,4 +464,3 @@ class _PaletteCloseButtonState extends State<_PaletteCloseButton> {
     );
   }
 }
-

@@ -6,7 +6,9 @@ void main() {
   group('WidgetIdentityResolver', () {
     final resolver = WidgetIdentityResolver();
 
-    testWidgets('prioritizes explicit AgentationTarget over keys and types', (tester) async {
+    testWidgets('prioritizes explicit AgentationTarget over keys and types', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -34,7 +36,9 @@ void main() {
       expect(identity.widgetType, 'ElevatedButton');
     });
 
-    testWidgets('uses explicit ValueKey when AgentationTarget is absent', (tester) async {
+    testWidgets('uses explicit ValueKey when AgentationTarget is absent', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -59,27 +63,25 @@ void main() {
       expect(identity.isExplicitTarget, isFalse);
     });
 
-    testWidgets('falls back to widgetType and element hash when no keys are defined', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: Text('Plain Text'),
-            ),
+    testWidgets(
+      'falls back to widgetType and element hash when no keys are defined',
+      (tester) async {
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: Scaffold(body: Center(child: Text('Plain Text'))),
           ),
-        ),
-      );
+        );
 
-      final textFinder = find.text('Plain Text');
-      final element = tester.element(textFinder);
+        final textFinder = find.text('Plain Text');
+        final element = tester.element(textFinder);
 
-      final identity = resolver.resolveIdentity(element);
+        final identity = resolver.resolveIdentity(element);
 
-      expect(identity.widgetType, 'Text');
-      expect(identity.id, startsWith('Text_'));
-      expect(identity.keyString, isNull);
-      expect(identity.isExplicitTarget, isFalse);
-    });
+        expect(identity.widgetType, 'Text');
+        expect(identity.id, startsWith('Text_'));
+        expect(identity.keyString, isNull);
+        expect(identity.isExplicitTarget, isFalse);
+      },
+    );
   });
 }
-

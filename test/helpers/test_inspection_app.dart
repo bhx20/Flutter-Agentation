@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_agentation/flutter_agentation.dart';
 
 class InspectionDemoApp extends StatelessWidget {
-  const InspectionDemoApp({
-    super.key,
-    this.controller,
-  });
+  const InspectionDemoApp({super.key, this.controller});
 
   final AgentationController? controller;
 
@@ -66,7 +63,9 @@ class _InspectionDemoScreenState extends State<InspectionDemoScreen> {
             Container(
               padding: const EdgeInsets.all(16.0),
               color: Colors.blue.withValues(alpha: 0.1),
-              child: const Text('Visual Inspection, Toolbar & Annotation System'),
+              child: const Text(
+                'Visual Inspection, Toolbar & Annotation System',
+              ),
             ),
             Align(
               alignment: Alignment.centerLeft,
@@ -93,16 +92,11 @@ class _InspectionDemoScreenState extends State<InspectionDemoScreen> {
             const SizedBox(height: 16.0),
             const SizedBox(
               height: 80.0,
-              child: Center(
-                child: CupertinoActivityIndicator(radius: 14.0),
-              ),
+              child: Center(child: CupertinoActivityIndicator(radius: 14.0)),
             ),
             ...List.generate(
               50,
-              (i) => SizedBox(
-                height: 50.0,
-                child: Text('Content Item $i'),
-              ),
+              (i) => SizedBox(height: 50.0, child: Text('Content Item $i')),
             ),
           ],
         ),

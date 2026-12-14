@@ -1,10 +1,12 @@
+import '../../core/version.dart';
+
 /// Standard Model Context Protocol (MCP) JSON-RPC 2.0 constants and schema definitions.
 class McpProtocol {
   McpProtocol._();
 
   static const String protocolVersion = '2024-11-05';
   static const String serverName = 'flutter-agentation';
-  static const String serverVersion = '0.0.1';
+  static const String serverVersion = packageVersion;
 
   /// Standard MCP tool definitions matching both official Agentation MCP
   /// (`agentation_*`) and core generic tool aliases.
@@ -14,10 +16,7 @@ class McpProtocol {
       'name': 'agentation_get_all_pending',
       'description':
           'Get all pending annotations across all sessions. Includes feedback, design placements, and rearrange annotations.',
-      'inputSchema': {
-        'type': 'object',
-        'properties': {},
-      },
+      'inputSchema': {'type': 'object', 'properties': {}},
     },
     {
       'name': 'agentation_get_pending',
@@ -49,10 +48,7 @@ class McpProtocol {
     {
       'name': 'agentation_list_sessions',
       'description': 'List all annotation sessions in the running Flutter app.',
-      'inputSchema': {
-        'type': 'object',
-        'properties': {},
-      },
+      'inputSchema': {'type': 'object', 'properties': {}},
     },
     {
       'name': 'agentation_acknowledge',
@@ -118,10 +114,7 @@ class McpProtocol {
             'type': 'string',
             'description': 'The annotation ID to reply to.',
           },
-          'message': {
-            'type': 'string',
-            'description': 'The reply message.',
-          },
+          'message': {'type': 'string', 'description': 'The reply message.'},
         },
         'required': ['annotationId', 'message'],
       },
@@ -137,15 +130,18 @@ class McpProtocol {
         'properties': {
           'sessionId': {
             'type': 'string',
-            'description': 'Optional session ID to filter. If not provided, watches ALL sessions.',
+            'description':
+                'Optional session ID to filter. If not provided, watches ALL sessions.',
           },
           'batchWindowSeconds': {
             'type': 'number',
-            'description': 'Seconds to wait after first annotation before returning batch (default: 10, max: 60).',
+            'description':
+                'Seconds to wait after first annotation before returning batch (default: 10, max: 60).',
           },
           'timeoutSeconds': {
             'type': 'number',
-            'description': 'Max seconds to wait for first annotation (default: 120, max: 300).',
+            'description':
+                'Max seconds to wait for first annotation (default: 120, max: 300).',
           },
         },
         'required': [],
@@ -183,10 +179,7 @@ class McpProtocol {
       'name': 'agentation_get_app_info',
       'description':
           'Returns runtime environment information about the running Flutter app, including app name, platform, viewport size, theme, and annotation statistics.',
-      'inputSchema': {
-        'type': 'object',
-        'properties': {},
-      },
+      'inputSchema': {'type': 'object', 'properties': {}},
     },
 
     // ── Direct / Generic Tool Aliases ──
@@ -209,10 +202,7 @@ class McpProtocol {
       'name': 'get_latest_annotation',
       'description':
           'Returns the most recently created or updated UI annotation requiring agent action.',
-      'inputSchema': {
-        'type': 'object',
-        'properties': {},
-      },
+      'inputSchema': {'type': 'object', 'properties': {}},
     },
     {
       'name': 'resolve_annotation',
@@ -231,11 +221,9 @@ class McpProtocol {
     },
     {
       'name': 'clear_annotations',
-      'description': 'Clears all annotations from the running Flutter application.',
-      'inputSchema': {
-        'type': 'object',
-        'properties': {},
-      },
+      'description':
+          'Clears all annotations from the running Flutter application.',
+      'inputSchema': {'type': 'object', 'properties': {}},
     },
   ];
 
@@ -244,30 +232,29 @@ class McpProtocol {
     {
       'uri': 'agentation://annotations',
       'name': 'Active Flutter UI Annotations (JSON)',
-      'description': 'Current live list of UI feedback pins, comments, and placed skeletons formatted as JSON.',
+      'description':
+          'Current live list of UI feedback pins, comments, and placed skeletons formatted as JSON.',
       'mimeType': 'application/json',
     },
     {
       'uri': 'agentation://annotations/markdown',
       'name': 'Active Flutter UI Annotations (Markdown)',
-      'description': 'Current live list of UI feedback pins formatted as structured Markdown.',
+      'description':
+          'Current live list of UI feedback pins formatted as structured Markdown.',
       'mimeType': 'text/markdown',
     },
     {
       'uri': 'agentation://app-info',
       'name': 'Flutter Application Environment Info',
-      'description': 'Runtime info including platform, screen dimensions, theme, and inspection mode.',
+      'description':
+          'Runtime info including platform, screen dimensions, theme, and inspection mode.',
       'mimeType': 'application/json',
     },
   ];
 
   /// Generates the standard JSON-RPC 2.0 success response.
   static Map<String, dynamic> success(dynamic id, dynamic result) {
-    return {
-      'jsonrpc': '2.0',
-      'id': id,
-      'result': result,
-    };
+    return {'jsonrpc': '2.0', 'id': id, 'result': result};
   }
 
   /// Standard MCP prompt definitions for agent chat slash suggestions.
@@ -321,15 +308,16 @@ class McpProtocol {
   ];
 
   /// Generates the standard JSON-RPC 2.0 error response.
-  static Map<String, dynamic> error(dynamic id, int code, String message, [dynamic data]) {
+  static Map<String, dynamic> error(
+    dynamic id,
+    int code,
+    String message, [
+    dynamic data,
+  ]) {
     return {
       'jsonrpc': '2.0',
       'id': id,
-      'error': {
-        'code': code,
-        'message': message,
-        'data': ?data,
-      },
+      'error': {'code': code, 'message': message, 'data': ?data},
     };
   }
 
@@ -338,21 +326,11 @@ class McpProtocol {
     return {
       'protocolVersion': protocolVersion,
       'capabilities': {
-        'tools': {
-          'listChanged': true,
-        },
-        'resources': {
-          'subscribe': false,
-          'listChanged': true,
-        },
-        'prompts': {
-          'listChanged': true,
-        },
+        'tools': {'listChanged': true},
+        'resources': {'subscribe': false, 'listChanged': true},
+        'prompts': {'listChanged': true},
       },
-      'serverInfo': {
-        'name': serverName,
-        'version': serverVersion,
-      },
+      'serverInfo': {'name': serverName, 'version': serverVersion},
     };
   }
 }

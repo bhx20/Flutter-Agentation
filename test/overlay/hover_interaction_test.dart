@@ -7,8 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Pointer Hover & Touch Interaction', () {
-    testWidgets('mouse hover sets hovered candidate result when inspecting',
-        (tester) async {
+    testWidgets('mouse hover sets hovered candidate result when inspecting', (
+      tester,
+    ) async {
       final controller = AgentationController();
 
       await tester.pumpWidget(
@@ -43,7 +44,10 @@ void main() {
 
       // Should have hoveredResult
       expect(controller.hoveredResult, isNotNull);
-      expect(controller.hoveredResult!.identity.widgetType, equals('ElevatedButton'));
+      expect(
+        controller.hoveredResult!.identity.widgetType,
+        equals('ElevatedButton'),
+      );
 
       // Highlight widget should be rendered in hover mode
       final highlightFinder = find.byType(WidgetHighlight);
@@ -52,8 +56,9 @@ void main() {
       await gesture.removePointer();
     });
 
-    testWidgets('direct tap selects widget and locks highlight',
-        (tester) async {
+    testWidgets('direct tap selects widget and locks highlight', (
+      tester,
+    ) async {
       final controller = AgentationController();
 
       await tester.pumpWidget(
@@ -82,8 +87,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(controller.selectedResult, isNotNull);
-      expect(controller.selectedResult!.identity.widgetType, equals('ElevatedButton'));
+      expect(
+        controller.selectedResult!.identity.widgetType,
+        equals('ElevatedButton'),
+      );
     });
   });
 }
-

@@ -56,23 +56,25 @@ class FlutterInspectionEngine {
     SourceLocationResolver? sourceLocationResolver,
     WidgetTreePlacementResolver? treePlacementResolver,
     this.ignoredRenderObjects,
-  })  : hitTestEngine = hitTestEngine ?? HitTestEngine(),
-        elementInspector = elementInspector ?? ElementInspector(),
-        identityResolver = identityResolver ?? WidgetIdentityResolver(),
-        pathResolver = pathResolver ?? WidgetPathResolver(),
-        boundsResolver = boundsResolver ?? BoundsResolver(),
-        textResolver = textResolver ?? TextResolver(),
-        semanticsResolver = semanticsResolver ?? SemanticsResolver(),
-        routeResolver = routeResolver ?? RouteResolver(),
-        sourceLocationResolver = sourceLocationResolver ?? FlutterSourceLocationResolver(),
-        treePlacementResolver = treePlacementResolver ??
-            WidgetTreePlacementResolver(
-              hitTestEngine: hitTestEngine,
-              elementInspector: elementInspector,
-              textResolver: textResolver,
-              pathResolver: pathResolver,
-              sourceLocationResolver: sourceLocationResolver,
-            );
+  }) : hitTestEngine = hitTestEngine ?? HitTestEngine(),
+       elementInspector = elementInspector ?? ElementInspector(),
+       identityResolver = identityResolver ?? WidgetIdentityResolver(),
+       pathResolver = pathResolver ?? WidgetPathResolver(),
+       boundsResolver = boundsResolver ?? BoundsResolver(),
+       textResolver = textResolver ?? TextResolver(),
+       semanticsResolver = semanticsResolver ?? SemanticsResolver(),
+       routeResolver = routeResolver ?? RouteResolver(),
+       sourceLocationResolver =
+           sourceLocationResolver ?? FlutterSourceLocationResolver(),
+       treePlacementResolver =
+           treePlacementResolver ??
+           WidgetTreePlacementResolver(
+             hitTestEngine: hitTestEngine,
+             elementInspector: elementInspector,
+             textResolver: textResolver,
+             pathResolver: pathResolver,
+             sourceLocationResolver: sourceLocationResolver,
+           );
 
   /// Registry caching weak references to live RenderBoxes for inspected widgets.
   final Map<String, WeakReference<RenderBox>> _renderBoxRegistry = {};
@@ -170,7 +172,10 @@ class FlutterInspectionEngine {
       final seenElements = <Element>{};
 
       for (final box in candidates) {
-        final element = elementInspector.findElementForRenderObject(box, rootElement: rootElement);
+        final element = elementInspector.findElementForRenderObject(
+          box,
+          rootElement: rootElement,
+        );
         if (element != null && seenElements.add(element)) {
           final res = inspectElement(
             element,
@@ -186,7 +191,11 @@ class FlutterInspectionEngine {
 
       return results;
     } catch (e, st) {
-      AgentationLogger.error('Multi-layer inspection failed at $globalPosition', e, st);
+      AgentationLogger.error(
+        'Multi-layer inspection failed at $globalPosition',
+        e,
+        st,
+      );
       return const [];
     }
   }
@@ -221,13 +230,23 @@ class FlutterInspectionEngine {
       final seenElements = <Element>{};
 
       for (final box in candidates.take(5)) {
-        final element = elementInspector.findElementForRenderObject(box, rootElement: rootElement);
+        final element = elementInspector.findElementForRenderObject(
+          box,
+          rootElement: rootElement,
+        );
         if (element != null && seenElements.add(element)) {
-          final meaningful = elementInspector.findMeaningfulElement(element, rootElement: rootElement);
-          if (primary.isAvailable && meaningful.widget.runtimeType.toString() == primary.identity.widgetType) {
+          final meaningful = elementInspector.findMeaningfulElement(
+            element,
+            rootElement: rootElement,
+          );
+          if (primary.isAvailable &&
+              meaningful.widget.runtimeType.toString() ==
+                  primary.identity.widgetType) {
             hitCandidates.add(primary);
           } else {
-            hitCandidates.add(_inspectLightweight(meaningful, renderObject: box));
+            hitCandidates.add(
+              _inspectLightweight(meaningful, renderObject: box),
+            );
           }
         }
       }
@@ -235,17 +254,27 @@ class FlutterInspectionEngine {
       // Find the element for the primary target or top candidate
       Element? targetElement;
       if (targetBox != null) {
-        final el = elementInspector.findElementForRenderObject(targetBox, rootElement: rootElement);
+        final el = elementInspector.findElementForRenderObject(
+          targetBox,
+          rootElement: rootElement,
+        );
         if (el != null) {
-          targetElement = elementInspector.findMeaningfulElement(el, rootElement: rootElement);
+          targetElement = elementInspector.findMeaningfulElement(
+            el,
+            rootElement: rootElement,
+          );
         }
       } else if (rootElement != null || rootRenderObject != null) {
-        final fallbackElement = rootElement ??
+        final fallbackElement =
+            rootElement ??
             (rootRenderObject != null
                 ? elementInspector.findElementForRenderObject(rootRenderObject)
                 : null);
         if (fallbackElement != null) {
-          final meaningfulFallback = elementInspector.findMeaningfulElement(fallbackElement, rootElement: rootElement);
+          final meaningfulFallback = elementInspector.findMeaningfulElement(
+            fallbackElement,
+            rootElement: rootElement,
+          );
           final res = inspectElement(
             meaningfulFallback,
             renderObject: rootRenderObject,
@@ -256,7 +285,10 @@ class FlutterInspectionEngine {
             return HierarchicalInspectionResult(
               primaryTarget: res,
               ancestors: const [],
-              children: inspectChildrenOf(meaningfulFallback, resolveSourceLocation: false),
+              children: inspectChildrenOf(
+                meaningfulFallback,
+                resolveSourceLocation: false,
+              ),
               hitCandidates: [res],
               isAvailable: true,
             );
@@ -269,23 +301,37 @@ class FlutterInspectionEngine {
 
       if (targetElement != null) {
         // 1. Ancestors (use fast lightweight inspection)
-        final ancestorElements = elementInspector.findAncestorHierarchy(targetElement, maxDepth: 40);
+        final ancestorElements = elementInspector.findAncestorHierarchy(
+          targetElement,
+          maxDepth: 40,
+        );
         for (final ae in ancestorElements) {
           final res = _inspectLightweight(ae);
-          if (res.isAvailable && res.identity.widgetType != primary.identity.widgetType) {
+          if (res.isAvailable &&
+              res.identity.widgetType != primary.identity.widgetType) {
             ancestors.add(res);
           }
         }
 
         // 2. Children
-        final directChildren = inspectChildrenOf(targetElement, maxDepth: 50, maxChildren: 20, resolveSourceLocation: false);
+        final directChildren = inspectChildrenOf(
+          targetElement,
+          maxDepth: 50,
+          maxChildren: 20,
+          resolveSourceLocation: false,
+        );
         if (directChildren.isNotEmpty) {
           children.addAll(directChildren);
         } else if (ancestorElements.isNotEmpty) {
           // If the leaf widget itself has no children (e.g. Text or Icon), find the nearest
           // parent container's children so sibling widgets within a tile/card are readily selectable
           for (final ancestor in ancestorElements.reversed.take(3)) {
-            final containerChildren = inspectChildrenOf(ancestor, maxDepth: 50, maxChildren: 20, resolveSourceLocation: false);
+            final containerChildren = inspectChildrenOf(
+              ancestor,
+              maxDepth: 50,
+              maxChildren: 20,
+              resolveSourceLocation: false,
+            );
             if (containerChildren.isNotEmpty) {
               for (final child in containerChildren) {
                 if (child.identity.id != primary.identity.id) {
@@ -305,10 +351,10 @@ class FlutterInspectionEngine {
       final resolvedPrimary = primary.isAvailable
           ? primary
           : (hitCandidates.isNotEmpty
-              ? hitCandidates.first
-              : (ancestors.isNotEmpty
-                  ? ancestors.last
-                  : const WidgetInspectionResult.unavailable()));
+                ? hitCandidates.first
+                : (ancestors.isNotEmpty
+                      ? ancestors.last
+                      : const WidgetInspectionResult.unavailable()));
 
       return HierarchicalInspectionResult(
         primaryTarget: resolvedPrimary,
@@ -318,7 +364,11 @@ class FlutterInspectionEngine {
         isAvailable: resolvedPrimary.isAvailable,
       );
     } catch (e, st) {
-      AgentationLogger.error('Hierarchical inspection failed at $globalPosition', e, st);
+      AgentationLogger.error(
+        'Hierarchical inspection failed at $globalPosition',
+        e,
+        st,
+      );
       return const HierarchicalInspectionResult.unavailable();
     }
   }
@@ -352,11 +402,19 @@ class FlutterInspectionEngine {
 
   /// Fast, lightweight inspection for non-primary hierarchy candidates and ancestors,
   /// avoiding expensive tree walks, deep text scans, route resolutions, and source lookups.
-  WidgetInspectionResult _inspectLightweight(Element element, {RenderObject? renderObject}) {
+  WidgetInspectionResult _inspectLightweight(
+    Element element, {
+    RenderObject? renderObject,
+  }) {
     try {
       final ro = element.renderObject ?? renderObject;
-      final bounds = ro is RenderBox ? boundsResolver.resolveBounds(ro) : const WidgetBounds.zero();
-      final identity = identityResolver.resolveIdentity(element, renderObject: ro);
+      final bounds = ro is RenderBox
+          ? boundsResolver.resolveBounds(ro)
+          : const WidgetBounds.zero();
+      final identity = identityResolver.resolveIdentity(
+        element,
+        renderObject: ro,
+      );
       final text = textResolver.extractText(element);
 
       if (ro is RenderBox) {
@@ -433,14 +491,22 @@ class FlutterInspectionEngine {
     bool lightweight = false,
   }) {
     try {
-      final meaningfulElement = elementInspector.findMeaningfulElement(element, rootElement: rootElement);
+      final meaningfulElement = elementInspector.findMeaningfulElement(
+        element,
+        rootElement: rootElement,
+      );
       final ro = meaningfulElement.renderObject ?? renderObject;
 
       // Resolve bounds
-      final bounds = ro is RenderBox ? boundsResolver.resolveBounds(ro) : const WidgetBounds.zero();
+      final bounds = ro is RenderBox
+          ? boundsResolver.resolveBounds(ro)
+          : const WidgetBounds.zero();
 
       // Resolve identity
-      final identity = identityResolver.resolveIdentity(meaningfulElement, renderObject: ro);
+      final identity = identityResolver.resolveIdentity(
+        meaningfulElement,
+        renderObject: ro,
+      );
 
       if (ro is RenderBox) {
         registerRenderBox(identity.id, ro);
@@ -468,12 +534,16 @@ class FlutterInspectionEngine {
       final route = routeResolver.resolveRoute(meaningfulElement);
 
       // Resolve semantics
-      final semantics = semanticsResolver.extractSemantics(ro, meaningfulElement);
+      final semantics = semanticsResolver.extractSemantics(
+        ro,
+        meaningfulElement,
+      );
 
       // Resolve enclosing scrollable context
       ScrollableState? scrollable;
       try {
-        scrollable = Scrollable.maybeOf(meaningfulElement) ??
+        scrollable =
+            Scrollable.maybeOf(meaningfulElement) ??
             (meaningfulElement != element ? Scrollable.maybeOf(element) : null);
       } catch (_) {}
 
@@ -493,8 +563,10 @@ class FlutterInspectionEngine {
       // Resolve source location via Flutter Inspector runtime metadata
       final sourceLocation = resolveSourceLocation
           ? (sourceLocationResolver.resolve(meaningfulElement) ??
-              (meaningfulElement != element ? sourceLocationResolver.resolve(element) : null) ??
-              const WidgetSourceLocation.unavailable())
+                (meaningfulElement != element
+                    ? sourceLocationResolver.resolve(element)
+                    : null) ??
+                const WidgetSourceLocation.unavailable())
           : const WidgetSourceLocation.unavailable();
 
       // Resolve exact or canonical Flutter Dart widget code snippet
@@ -532,4 +604,3 @@ class FlutterInspectionEngine {
     }
   }
 }
-

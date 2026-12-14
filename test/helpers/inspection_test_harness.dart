@@ -15,7 +15,8 @@ class InspectionTestHarness {
         home: Scaffold(
           appBar: AppBar(title: const Text('Inspection Test')),
           body: Center(
-            child: customChild ??
+            child:
+                customChild ??
                 ElevatedButton(
                   key: targetKey ?? const ValueKey('test_button'),
                   onPressed: () {},
@@ -49,9 +50,7 @@ class InspectionTestHarness {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(
-          body: Center(child: current),
-        ),
+        home: Scaffold(body: Center(child: current)),
       ),
     );
     await tester.pumpAndSettle();
@@ -83,4 +82,3 @@ class InspectionTestHarness {
     await tester.pumpAndSettle();
   }
 }
-

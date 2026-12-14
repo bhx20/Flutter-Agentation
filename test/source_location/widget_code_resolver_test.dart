@@ -5,10 +5,7 @@ void main() {
   group('WidgetCodeResolver', () {
     test('resolves canonical code for Text widget', () {
       const result = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'text_1',
-          widgetType: 'Text',
-        ),
+        identity: WidgetIdentity(id: 'text_1', widgetType: 'Text'),
         bounds: WidgetBounds(x: 10, y: 10, width: 80, height: 20),
         context: WidgetContext.empty(),
         ancestors: ['Text'],
@@ -41,10 +38,7 @@ void main() {
 
     test('resolves canonical code for Container with dimensions', () {
       const result = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'container_1',
-          widgetType: 'Container',
-        ),
+        identity: WidgetIdentity(id: 'container_1', widgetType: 'Container'),
         bounds: WidgetBounds(x: 0, y: 0, width: 150, height: 75),
         context: WidgetContext.empty(),
         ancestors: ['Container'],
@@ -58,10 +52,7 @@ void main() {
 
     test('resolves canonical code for Card with child text', () {
       const result = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'card_1',
-          widgetType: 'Card',
-        ),
+        identity: WidgetIdentity(id: 'card_1', widgetType: 'Card'),
         bounds: WidgetBounds(x: 0, y: 0, width: 200, height: 100),
         context: WidgetContext.empty(),
         ancestors: ['Card'],
@@ -73,36 +64,36 @@ void main() {
       expect(code, contains("Text('Card Content')"));
     });
 
-    test('extracts exact source code from file when sourceLocation is available', () {
-      const location = WidgetSourceLocation(
-        fileName: 'test_button.dart',
-        filePath: 'test/fixtures/test_button.dart',
-        line: 4,
-      );
+    test(
+      'extracts exact source code from file when sourceLocation is available',
+      () {
+        const location = WidgetSourceLocation(
+          fileName: 'test_button.dart',
+          filePath: 'test/fixtures/test_button.dart',
+          line: 4,
+        );
 
-      const result = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'btn_section',
-          widgetType: 'ElevatedButton',
-        ),
-        bounds: WidgetBounds(x: 20, y: 50, width: 160, height: 48),
-        context: WidgetContext.empty(),
-        ancestors: ['ElevatedButton'],
-        sourceLocation: location,
-      );
+        const result = WidgetInspectionResult(
+          identity: WidgetIdentity(
+            id: 'btn_section',
+            widgetType: 'ElevatedButton',
+          ),
+          bounds: WidgetBounds(x: 20, y: 50, width: 160, height: 48),
+          context: WidgetContext.empty(),
+          ancestors: ['ElevatedButton'],
+          sourceLocation: location,
+        );
 
-      final code = WidgetCodeResolver.resolveWidgetCode(result: result);
-      expect(code, isNotEmpty);
-      expect(code, contains('ElevatedButton('));
-      expect(code, contains('Primary Action'));
-    });
+        final code = WidgetCodeResolver.resolveWidgetCode(result: result);
+        expect(code, isNotEmpty);
+        expect(code, contains('ElevatedButton('));
+        expect(code, contains('Primary Action'));
+      },
+    );
 
     test('prefers pre-computed widgetCode on WidgetInspectionResult', () {
       const result = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'custom_1',
-          widgetType: 'CustomWidget',
-        ),
+        identity: WidgetIdentity(id: 'custom_1', widgetType: 'CustomWidget'),
         bounds: WidgetBounds.zero(),
         context: WidgetContext.empty(),
         ancestors: ['CustomWidget'],
@@ -113,36 +104,41 @@ void main() {
       expect(code, equals('CustomWidget(\n  customProperty: 42,\n)'));
     });
 
-    test('extracts multi-line WidgetCard declaration with nested children from layout_section.dart', () {
-      const location = WidgetSourceLocation(
-        fileName: 'test_button.dart',
-        filePath: 'test/fixtures/test_button.dart',
-        line: 29,
-      );
+    test(
+      'extracts multi-line WidgetCard declaration with nested children from layout_section.dart',
+      () {
+        const location = WidgetSourceLocation(
+          fileName: 'test_button.dart',
+          filePath: 'test/fixtures/test_button.dart',
+          line: 26,
+        );
 
-      const result = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'widget_card_layout',
-          widgetType: 'WidgetCard',
-        ),
-        bounds: WidgetBounds(x: 16, y: 100, width: 340, height: 180),
-        context: WidgetContext.empty(),
-        ancestors: ['WidgetCard', 'Column', 'LayoutSection'],
-        sourceLocation: location,
-      );
+        const result = WidgetInspectionResult(
+          identity: WidgetIdentity(
+            id: 'widget_card_layout',
+            widgetType: 'WidgetCard',
+          ),
+          bounds: WidgetBounds(x: 16, y: 100, width: 340, height: 180),
+          context: WidgetContext.empty(),
+          ancestors: ['WidgetCard', 'Column', 'LayoutSection'],
+          sourceLocation: location,
+        );
 
-      final code = WidgetCodeResolver.resolveWidgetCode(result: result);
-      expect(code, startsWith('const WidgetCard('));
-      expect(code, contains("title: 'Row, Expanded, Flexible & Spacer'"));
-      expect(code, contains("subtitle: 'Horizontal linear layout distribution'"));
-      expect(code, contains('badgeColor: Color(0xFF3B82F6)'));
-      expect(code, contains('child: Row('));
-      expect(code, contains('Expanded('));
-      expect(code, contains('flex: 2'));
-      expect(code, contains('Flexible('));
-      expect(code, contains('Spacer(flex: 1)'));
-      expect(code, endsWith(')'));
-    });
+        final code = WidgetCodeResolver.resolveWidgetCode(result: result);
+        expect(code, startsWith('const WidgetCard('));
+        expect(code, contains("title: 'Row, Expanded, Flexible & Spacer'"));
+        expect(
+          code,
+          contains("subtitle: 'Horizontal linear layout distribution'"),
+        );
+        expect(code, contains('badgeColor: Color(0xFF3B82F6)'));
+        expect(code, contains('child: Row('));
+        expect(code, contains('Expanded('));
+        expect(code, contains('flex: 2'));
+        expect(code, contains('Flexible('));
+        expect(code, contains('Spacer(flex: 1)'));
+        expect(code, endsWith(')'));
+      },
+    );
   });
 }
-

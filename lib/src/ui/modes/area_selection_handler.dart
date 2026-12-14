@@ -64,4 +64,3 @@ class AreaSelectionHandler {
     _currentPoint = null;
   }
 }
-

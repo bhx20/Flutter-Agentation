@@ -21,8 +21,9 @@ class WidgetIdentity {
   final bool isExplicitTarget;
 
   /// Returns [displayName] when available, otherwise falls back to [widgetType].
-  String get smartLabel =>
-      (displayName != null && displayName!.isNotEmpty) ? displayName! : widgetType;
+  String get smartLabel => (displayName != null && displayName!.isNotEmpty)
+      ? displayName!
+      : widgetType;
 
   const WidgetIdentity({
     required this.id,
@@ -34,20 +35,20 @@ class WidgetIdentity {
 
   /// Constructs an empty/unknown identity fallback.
   const WidgetIdentity.empty()
-      : id = '',
-        keyString = null,
-        widgetType = 'Unknown',
-        displayName = null,
-        isExplicitTarget = false;
+    : id = '',
+      keyString = null,
+      widgetType = 'Unknown',
+      displayName = null,
+      isExplicitTarget = false;
 
   /// Converts this identity model into a serializable JSON map.
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'keyString': keyString,
-        'widgetType': widgetType,
-        if (displayName != null) 'displayName': displayName,
-        'isExplicitTarget': isExplicitTarget,
-      };
+    'id': id,
+    'keyString': keyString,
+    'widgetType': widgetType,
+    if (displayName != null) 'displayName': displayName,
+    'isExplicitTarget': isExplicitTarget,
+  };
 
   /// Factory creating [WidgetIdentity] from a JSON map.
   factory WidgetIdentity.fromJson(Map<String, dynamic> json) {

@@ -8,7 +8,9 @@ void main() {
   group('WidgetPathResolver', () {
     final resolver = WidgetPathResolver();
 
-    testWidgets('resolves clear breadcrumb ancestry for standard hierarchy', (tester) async {
+    testWidgets('resolves clear breadcrumb ancestry for standard hierarchy', (
+      tester,
+    ) async {
       await InspectionTestHarness.pumpStandardTree(
         tester,
         targetKey: const ValueKey('button_target'),
@@ -27,52 +29,57 @@ void main() {
       expect(pathString, endsWith('ElevatedButton'));
     });
 
-    testWidgets('resolves deep widget hierarchy without crashing or omitting leaf', (tester) async {
-      await InspectionTestHarness.pumpDeepHierarchy(tester, depth: 30);
+    testWidgets(
+      'resolves deep widget hierarchy without crashing or omitting leaf',
+      (tester) async {
+        await InspectionTestHarness.pumpDeepHierarchy(tester, depth: 30);
 
-      final leafFinder = find.byKey(const ValueKey('deep_leaf_container'));
-      final element = tester.element(leafFinder);
+        final leafFinder = find.byKey(const ValueKey('deep_leaf_container'));
+        final element = tester.element(leafFinder);
 
-      final ancestors = resolver.resolveAncestors(element);
-      expect(ancestors.isNotEmpty, isTrue);
-      expect(ancestors.last, 'Container');
-    });
+        final ancestors = resolver.resolveAncestors(element);
+        expect(ancestors.isNotEmpty, isTrue);
+        expect(ancestors.last, 'Container');
+      },
+    );
 
-    testWidgets('omits Agentation internal wrappers and halts at FreezeOverlay host boundary', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: FlutterAgentation(
-            child: Scaffold(
-              body: Column(
-                children: [
-                  ElevatedButton(
-                    key: const ValueKey('test_btn'),
-                    onPressed: () {},
-                    child: const Text('Click'),
-                  ),
-                ],
+    testWidgets(
+      'omits Agentation internal wrappers and halts at FreezeOverlay host boundary',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: FlutterAgentation(
+              child: Scaffold(
+                body: Column(
+                  children: [
+                    ElevatedButton(
+                      key: const ValueKey('test_btn'),
+                      onPressed: () {},
+                      child: const Text('Click'),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      final btnFinder = find.byKey(const ValueKey('test_btn'));
-      final element = tester.element(btnFinder);
+        final btnFinder = find.byKey(const ValueKey('test_btn'));
+        final element = tester.element(btnFinder);
 
-      final ancestors = resolver.resolveAncestors(element);
-      final pathString = resolver.resolvePathString(element);
+        final ancestors = resolver.resolveAncestors(element);
+        final pathString = resolver.resolvePathString(element);
 
-      // Must not contain any Agentation overlay or freeze wrapper widgets
-      expect(ancestors, isNot(contains('FlutterAgentation')));
-      expect(ancestors, isNot(contains('InspectionOverlay')));
-      expect(ancestors, isNot(contains('FreezeOverlay')));
-      expect(ancestors, isNot(contains('AgentationShortcuts')));
-      expect(ancestors, isNot(contains('SnapshotWidget')));
+        // Must not contain any Agentation overlay or freeze wrapper widgets
+        expect(ancestors, isNot(contains('FlutterAgentation')));
+        expect(ancestors, isNot(contains('InspectionOverlay')));
+        expect(ancestors, isNot(contains('FreezeOverlay')));
+        expect(ancestors, isNot(contains('AgentationShortcuts')));
+        expect(ancestors, isNot(contains('SnapshotWidget')));
 
-      // Must cleanly contain host application hierarchy
-      expect(pathString, contains('Scaffold > Column > ElevatedButton'));
-    });
+        // Must cleanly contain host application hierarchy
+        expect(pathString, contains('Scaffold > Column > ElevatedButton'));
+      },
+    );
   });
 }
-

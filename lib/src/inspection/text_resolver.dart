@@ -78,7 +78,10 @@ class TextResolver {
   /// Extracts the clean full plain text content of [paragraph], or null if empty.
   String? extractParagraphText(RenderParagraph paragraph) {
     if (!paragraph.attached) return null;
-    final cleaned = paragraph.text.toPlainText().replaceAll('\uFFFC', '').trim();
+    final cleaned = paragraph.text
+        .toPlainText()
+        .replaceAll('\uFFFC', '')
+        .trim();
     return cleaned.isEmpty ? null : cleaned;
   }
 

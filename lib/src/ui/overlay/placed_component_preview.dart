@@ -96,12 +96,16 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
                     decoration: BoxDecoration(
                       color: widget.isSelected
                           ? accent.withValues(alpha: 0.08)
-                          : (isEffectiveHover ? accent.withValues(alpha: 0.04) : Colors.transparent),
+                          : (isEffectiveHover
+                                ? accent.withValues(alpha: 0.04)
+                                : Colors.transparent),
                       borderRadius: AgentationRadii.br8,
                       border: Border.all(
                         color: widget.isSelected
                             ? accent
-                            : (isEffectiveHover ? accent.withValues(alpha: 0.7) : Colors.transparent),
+                            : (isEffectiveHover
+                                  ? accent.withValues(alpha: 0.7)
+                                  : Colors.transparent),
                         width: widget.isSelected ? 1.6 : 1.0,
                       ),
                       boxShadow: widget.isSelected
@@ -113,57 +117,68 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
                               ),
                             ]
                           : (isEffectiveHover
-                              ? [
-                                  BoxShadow(
-                                    color: accent.withValues(alpha: 0.15),
-                                    blurRadius: 5.0,
-                                  ),
-                                ]
-                              : null),
+                                ? [
+                                    BoxShadow(
+                                      color: accent.withValues(alpha: 0.15),
+                                      blurRadius: 5.0,
+                                    ),
+                                  ]
+                                : null),
                     ),
                     child: Stack(
                       fit: StackFit.expand,
                       clipBehavior: Clip.none,
                       children: [
-                    // Exact rendered component look based on user configuration
-                    _buildComponentVisual(placement, theme, accent),
+                        // Exact rendered component look based on user configuration
+                        _buildComponentVisual(placement, theme, accent),
 
-                    // Small component type label tag on top edge when hovered or selected
-                    if (isEffectiveHover || widget.isSelected)
-                      Positioned(
-                        right: 4.0,
-                        top: -9.0,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5.0, vertical: 1.0),
-                          decoration: BoxDecoration(
-                            color: accent,
-                            borderRadius: AgentationRadii.br4,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.2),
-                                blurRadius: 3.0,
+                        // Small component type label tag on top edge when hovered or selected
+                        if (isEffectiveHover || widget.isSelected)
+                          Positioned(
+                            right: 4.0,
+                            top: -9.0,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5.0,
+                                vertical: 1.0,
                               ),
-                            ],
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: AgentationRadii.br4,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.2),
+                                    blurRadius: 3.0,
+                                  ),
+                                ],
+                              ),
+                              child: Text(
+                                placement.label ?? placement.componentType,
+                                style: AgentationTypography.previewSmall
+                                    .copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                              ),
+                            ),
                           ),
-                          child: Text(
-                            placement.label ?? placement.componentType,
-                            style: AgentationTypography.previewSmall.copyWith(color: Colors.white, fontWeight: FontWeight.w500),
-                          ),
-                        ),
-                      ),
-                  ],
+                      ],
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-        );
-      },
-    ),
-  ),
-);
+            );
+          },
+        ),
+      ),
+    );
   }
 
-  Widget _buildComponentVisual(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildComponentVisual(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     switch (placement.componentType) {
       case 'Avatar':
       case 'UserAvatar':
@@ -247,7 +262,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     }
   }
 
-  Widget _buildAvatar(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildAvatar(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final props = placement.properties;
     final isCircular = props['circular'] != false;
     final hasOnlineDot = props['onlineDot'] == true;
@@ -259,7 +278,10 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
       if (sizeOpt.contains('32')) size = 32.0;
       if (sizeOpt.contains('64')) size = 64.0;
     } else if (placement.height > 0) {
-      size = math.min(placement.height, placement.width > 0 ? placement.width : placement.height);
+      size = math.min(
+        placement.height,
+        placement.width > 0 ? placement.width : placement.height,
+      );
     }
 
     Widget content;
@@ -269,7 +291,8 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
         width: size,
         height: size,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => _buildFallbackAvatarIcon(size, theme, accent),
+        errorBuilder: (_, _, _) =>
+            _buildFallbackAvatarIcon(size, theme, accent),
       );
     } else if (source.startsWith('assets/')) {
       content = Image.asset(
@@ -277,13 +300,19 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
         width: size,
         height: size,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => _buildFallbackAvatarIcon(size, theme, accent),
+        errorBuilder: (_, _, _) =>
+            _buildFallbackAvatarIcon(size, theme, accent),
       );
-    } else if (source.isNotEmpty && source.length <= 4 && !source.contains('/')) {
+    } else if (source.isNotEmpty &&
+        source.length <= 4 &&
+        !source.contains('/')) {
       content = Center(
         child: Text(
           source,
-          style: AgentationTypography.previewHeading.copyWith(color: accent, fontSize: size * 0.38),
+          style: AgentationTypography.previewHeading.copyWith(
+            color: accent,
+            fontSize: size * 0.38,
+          ),
         ),
       );
     } else {
@@ -303,9 +332,13 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
               decoration: BoxDecoration(
                 shape: isCircular ? BoxShape.circle : BoxShape.rectangle,
                 borderRadius: isCircular ? null : AgentationRadii.br10,
-                color: widget.isDark ? AgentationColors.darkPreviewContainerAlt : AgentationColors.lightBorderSlate,
+                color: widget.isDark
+                    ? AgentationColors.darkPreviewContainerAlt
+                    : AgentationColors.lightBorderSlate,
                 border: Border.all(
-                  color: widget.isSelected ? accent : (widget.isDark ? Colors.white24 : Colors.black12),
+                  color: widget.isSelected
+                      ? accent
+                      : (widget.isDark ? Colors.white24 : Colors.black12),
                   width: 1.5,
                 ),
                 boxShadow: [
@@ -330,7 +363,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
                     color: AgentationColors.onlineGreen,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: widget.isDark ? AgentationColors.darkPreviewCard : Colors.white,
+                      color: widget.isDark
+                          ? AgentationColors.darkPreviewCard
+                          : Colors.white,
                       width: 2.0,
                     ),
                   ),
@@ -342,7 +377,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildFallbackAvatarIcon(double size, AgentationThemeData theme, Color accent) {
+  Widget _buildFallbackAvatarIcon(
+    double size,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     return Center(
       child: Icon(
         Icons.person,
@@ -352,10 +391,15 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildButton(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildButton(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final props = placement.properties;
     final label = (placement.text ?? placement.label ?? 'Button').trim();
-    final variant = (placement.variant ?? props['Variant']?.toString() ?? '').toLowerCase();
+    final variant = (placement.variant ?? props['Variant']?.toString() ?? '')
+        .toLowerCase();
     final hasIcon = props['hasIcon'] == true || variant.contains('icon');
     final isLoading = props['isLoading'] == true;
     final isOutlined = variant.contains('outlined');
@@ -388,7 +432,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     Border? border;
 
     if (isOutlined) {
-      bg = widget.isDark ? accent.withValues(alpha: 0.1) : accent.withValues(alpha: 0.06);
+      bg = widget.isDark
+          ? accent.withValues(alpha: 0.1)
+          : accent.withValues(alpha: 0.06);
       fg = accent;
       border = Border.all(color: accent, width: 1.2);
     } else if (isTextBtn) {
@@ -437,7 +483,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             Flexible(
               child: Text(
                 label,
-                style: AgentationTypography.previewButton.copyWith(color: fg, fontSize: 12.5, fontWeight: FontWeight.w500),
+                style: AgentationTypography.previewButton.copyWith(
+                  color: fg,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w500,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -447,7 +497,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildImage(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildImage(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final props = placement.properties;
     final isRounded = props['rounded'] != false;
     final source = (placement.source ?? placement.text ?? '').trim();
@@ -458,37 +512,48 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
       content = Image.network(
         source,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => _buildFallbackImageBox(source, theme, accent),
+        errorBuilder: (_, _, _) =>
+            _buildFallbackImageBox(source, theme, accent),
       );
     } else if (source.startsWith('assets/')) {
       content = Image.asset(
         source,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => _buildFallbackImageBox(source, theme, accent),
+        errorBuilder: (_, _, _) =>
+            _buildFallbackImageBox(source, theme, accent),
       );
     } else {
       content = _buildFallbackImageBox(source, theme, accent);
     }
 
-    return ClipRRect(
-      borderRadius: borderRadius,
-      child: content,
-    );
+    return ClipRRect(borderRadius: borderRadius, child: content);
   }
 
-  Widget _buildFallbackImageBox(String source, AgentationThemeData theme, Color accent) {
+  Widget _buildFallbackImageBox(
+    String source,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     return Container(
-      color: widget.isDark ? AgentationColors.darkPreviewSurface : AgentationColors.lightBorderSlate,
+      color: widget.isDark
+          ? AgentationColors.darkPreviewSurface
+          : AgentationColors.lightBorderSlate,
       padding: const EdgeInsets.all(8.0),
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.image_outlined, size: 28.0, color: accent.withValues(alpha: 0.8)),
+            Icon(
+              Icons.image_outlined,
+              size: 28.0,
+              color: accent.withValues(alpha: 0.8),
+            ),
             const SizedBox(height: 4.0),
             Text(
               source.isNotEmpty ? source : 'Image Preview',
-              style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary),
+              style: AgentationTypography.previewCaption.copyWith(
+                color: theme.textSecondary,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -498,11 +563,19 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildInput(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildInput(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final props = placement.properties;
     final hint = (placement.text ?? 'Enter text...').trim();
-    final isSearch = props['leadingSearch'] == true || placement.componentType.toLowerCase().contains('search');
-    final isPassword = props['obscureEye'] == true || placement.componentType.toLowerCase().contains('password');
+    final isSearch =
+        props['leadingSearch'] == true ||
+        placement.componentType.toLowerCase().contains('search');
+    final isPassword =
+        props['obscureEye'] == true ||
+        placement.componentType.toLowerCase().contains('password');
     final isClearable = props['clearable'] == true;
 
     return Center(
@@ -525,12 +598,18 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             Expanded(
               child: Text(
                 hint,
-                style: AgentationTypography.panelInputHint.copyWith(color: theme.textMuted),
+                style: AgentationTypography.panelInputHint.copyWith(
+                  color: theme.textMuted,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
             if (isPassword)
-              Icon(Icons.visibility_off_outlined, size: 15.0, color: theme.textMuted)
+              Icon(
+                Icons.visibility_off_outlined,
+                size: 15.0,
+                color: theme.textMuted,
+              )
             else if (isClearable)
               Icon(Icons.clear, size: 14.0, color: theme.textMuted),
           ],
@@ -539,10 +618,16 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildText(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildText(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final props = placement.properties;
     final content = (placement.text ?? 'Text Block').trim();
-    final variant = (placement.variant ?? props['Typography Hierarchy']?.toString() ?? '').toLowerCase();
+    final variant =
+        (placement.variant ?? props['Typography Hierarchy']?.toString() ?? '')
+            .toLowerCase();
     final alignmentStr = (props['Alignment']?.toString() ?? '').toLowerCase();
 
     TextAlign align = TextAlign.left;
@@ -567,23 +652,36 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     return Container(
       alignment: align == TextAlign.center
           ? Alignment.center
-          : (align == TextAlign.right ? Alignment.centerRight : Alignment.centerLeft),
+          : (align == TextAlign.right
+                ? Alignment.centerRight
+                : Alignment.centerLeft),
       padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
       child: Text(
         content,
         textAlign: align,
-        style: AgentationTypography.body.copyWith(fontSize: fontSize, fontWeight: fontWeight, color: textColor),
+        style: AgentationTypography.body.copyWith(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: textColor,
+        ),
         overflow: TextOverflow.ellipsis,
       ),
     );
   }
 
-  Widget _buildSwitch(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildSwitch(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final props = placement.properties;
     final isChecked = props['checked'] != false;
-    final isCheckbox = placement.componentType.toLowerCase().contains('checkbox');
+    final isCheckbox = placement.componentType.toLowerCase().contains(
+      'checkbox',
+    );
     final isRadio = placement.componentType.toLowerCase().contains('radio');
-    final isListTile = placement.componentType.toLowerCase().contains('listtile') ||
+    final isListTile =
+        placement.componentType.toLowerCase().contains('listtile') ||
         placement.width >= 120.0;
 
     if (!isListTile && !isCheckbox && !isRadio) {
@@ -594,11 +692,15 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
           height: 28.0,
           padding: const EdgeInsets.all(2.5),
           decoration: BoxDecoration(
-            color: isChecked ? accent : (widget.isDark ? Colors.white24 : Colors.black26),
+            color: isChecked
+                ? accent
+                : (widget.isDark ? Colors.white24 : Colors.black26),
             borderRadius: AgentationRadii.br14,
             boxShadow: [
               BoxShadow(
-                color: (isChecked ? accent : Colors.black).withValues(alpha: 0.25),
+                color: (isChecked ? accent : Colors.black).withValues(
+                  alpha: 0.25,
+                ),
                 blurRadius: 4.0,
                 offset: const Offset(0, 1),
               ),
@@ -635,7 +737,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             color: isChecked ? accent : Colors.transparent,
             borderRadius: AgentationRadii.br4,
             border: Border.all(
-              color: isChecked ? accent : (widget.isDark ? Colors.white54 : Colors.black54),
+              color: isChecked
+                  ? accent
+                  : (widget.isDark ? Colors.white54 : Colors.black54),
               width: 2.0,
             ),
           ),
@@ -654,7 +758,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(
-              color: isChecked ? accent : (widget.isDark ? Colors.white54 : Colors.black54),
+              color: isChecked
+                  ? accent
+                  : (widget.isDark ? Colors.white54 : Colors.black54),
               width: 2.0,
             ),
           ),
@@ -693,7 +799,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             Expanded(
               child: Text(
                 label,
-                style: AgentationTypography.subtext.copyWith(color: theme.textPrimary),
+                style: AgentationTypography.subtext.copyWith(
+                  color: theme.textPrimary,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -716,11 +824,15 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
                 height: 22.0,
                 padding: const EdgeInsets.all(2.0),
                 decoration: BoxDecoration(
-                  color: isChecked ? accent : (widget.isDark ? Colors.white24 : Colors.black26),
+                  color: isChecked
+                      ? accent
+                      : (widget.isDark ? Colors.white24 : Colors.black26),
                   borderRadius: AgentationRadii.br11,
                 ),
                 child: Align(
-                  alignment: isChecked ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment: isChecked
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
                   child: Container(
                     width: 18.0,
                     height: 18.0,
@@ -737,7 +849,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildSlider(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildSlider(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final props = placement.properties;
     final val = (props['sliderValue'] as num?)?.toDouble() ?? 50.0;
     final label = (placement.text ?? 'Slider').trim();
@@ -763,13 +879,18 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
                 Expanded(
                   child: Text(
                     label,
-                    style: AgentationTypography.subtext.copyWith(color: theme.textPrimary, fontSize: 11.5),
+                    style: AgentationTypography.subtext.copyWith(
+                      color: theme.textPrimary,
+                      fontSize: 11.5,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 Text(
                   '${val.round()}%',
-                  style: AgentationTypography.captionSemiBold.copyWith(color: accent),
+                  style: AgentationTypography.captionSemiBold.copyWith(
+                    color: accent,
+                  ),
                 ),
               ],
             ),
@@ -778,7 +899,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
               borderRadius: AgentationRadii.br2,
               child: LinearProgressIndicator(
                 value: (val / 100.0).clamp(0.0, 1.0),
-                backgroundColor: widget.isDark ? Colors.white12 : Colors.black12,
+                backgroundColor: widget.isDark
+                    ? Colors.white12
+                    : Colors.black12,
                 valueColor: AlwaysStoppedAnimation(accent),
                 minHeight: 4.0,
               ),
@@ -789,7 +912,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildCard(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildCard(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final title = (placement.text ?? 'Card Container').trim();
 
     return Container(
@@ -808,12 +935,18 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
         children: [
           Row(
             children: [
-              Icon(Icons.dashboard_customize_outlined, size: 14.0, color: accent),
+              Icon(
+                Icons.dashboard_customize_outlined,
+                size: 14.0,
+                color: accent,
+              ),
               const SizedBox(width: 6.0),
               Expanded(
                 child: Text(
                   title,
-                  style: AgentationTypography.elementLabel.copyWith(color: theme.textPrimary),
+                  style: AgentationTypography.elementLabel.copyWith(
+                    color: theme.textPrimary,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -824,7 +957,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             height: 6.0,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: widget.isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.05),
+              color: widget.isDark
+                  ? Colors.white.withValues(alpha: 0.05)
+                  : Colors.black.withValues(alpha: 0.05),
               borderRadius: AgentationRadii.br3,
             ),
           ),
@@ -833,7 +968,9 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             height: 6.0,
             width: 80.0,
             decoration: BoxDecoration(
-              color: widget.isDark ? Colors.white.withValues(alpha: 0.03) : Colors.black.withValues(alpha: 0.03),
+              color: widget.isDark
+                  ? Colors.white.withValues(alpha: 0.03)
+                  : Colors.black.withValues(alpha: 0.03),
               borderRadius: AgentationRadii.br3,
             ),
           ),
@@ -842,7 +979,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildListTile(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildListTile(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final title = (placement.text ?? 'List Item Title').trim();
 
     return Center(
@@ -871,7 +1012,10 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             Expanded(
               child: Text(
                 title,
-                style: AgentationTypography.subtext.copyWith(color: theme.textPrimary, fontWeight: FontWeight.w500),
+                style: AgentationTypography.subtext.copyWith(
+                  color: theme.textPrimary,
+                  fontWeight: FontWeight.w500,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -882,7 +1026,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildChip(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildChip(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     final label = (placement.text ?? 'Badge').trim();
 
     return Center(
@@ -902,7 +1050,11 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildIconButton(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildIconButton(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     return Center(
       child: Container(
         width: 36.0,
@@ -917,17 +1069,23 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
     );
   }
 
-  Widget _buildDivider(PlacementData placement, AgentationThemeData theme, Color accent) {
+  Widget _buildDivider(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
     return Center(
-      child: Container(
-        height: 1.5,
-        color: accent.withValues(alpha: 0.4),
-      ),
+      child: Container(height: 1.5, color: accent.withValues(alpha: 0.4)),
     );
   }
 
-  Widget _buildGeneric(PlacementData placement, AgentationThemeData theme, Color accent) {
-    final label = (placement.text ?? placement.label ?? placement.componentType).trim();
+  Widget _buildGeneric(
+    PlacementData placement,
+    AgentationThemeData theme,
+    Color accent,
+  ) {
+    final label = (placement.text ?? placement.label ?? placement.componentType)
+        .trim();
 
     return Container(
       padding: const EdgeInsets.all(8.0),
@@ -948,7 +1106,10 @@ class _PlacedComponentPreviewState extends State<PlacedComponentPreview> {
             Flexible(
               child: Text(
                 label,
-                style: AgentationTypography.bodyMedium.copyWith(color: theme.textPrimary, fontSize: 11.5),
+                style: AgentationTypography.bodyMedium.copyWith(
+                  color: theme.textPrimary,
+                  fontSize: 11.5,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),

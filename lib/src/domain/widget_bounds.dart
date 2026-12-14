@@ -49,11 +49,7 @@ class WidgetBounds {
   });
 
   /// Constructs an empty/zero bounding box.
-  const WidgetBounds.zero()
-      : x = 0.0,
-        y = 0.0,
-        width = 0.0,
-        height = 0.0;
+  const WidgetBounds.zero() : x = 0.0, y = 0.0, width = 0.0, height = 0.0;
 
   /// Factory creating [WidgetBounds] from a Flutter [Rect].
   factory WidgetBounds.fromRect(Rect rect) {
@@ -67,15 +63,15 @@ class WidgetBounds {
 
   /// Converts this bounds model into a serializable JSON map.
   Map<String, dynamic> toJson() => {
-        'x': x,
-        'y': y,
-        'width': width,
-        'height': height,
-        'left': left,
-        'top': top,
-        'right': right,
-        'bottom': bottom,
-      };
+    'x': x,
+    'y': y,
+    'width': width,
+    'height': height,
+    'left': left,
+    'top': top,
+    'right': right,
+    'bottom': bottom,
+  };
 
   /// Factory creating [WidgetBounds] from a JSON map.
   factory WidgetBounds.fromJson(Map<String, dynamic> json) {

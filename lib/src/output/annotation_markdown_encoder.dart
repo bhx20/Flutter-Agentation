@@ -3,12 +3,7 @@ import '../domain/annotation.dart';
 import '../domain/toolbar_settings.dart';
 
 /// Flutter component hierarchy detail mode corresponding to ReactComponentMode in Agentation.
-enum FlutterComponentMode {
-  off,
-  filtered,
-  smart,
-  all;
-}
+enum FlutterComponentMode { off, filtered, smart, all }
 
 /// Parity mapping matching OUTPUT_TO_REACT_MODE from agentation-main.
 const Map<OutputDetailLevel, FlutterComponentMode> outputToFlutterMode = {
@@ -63,13 +58,20 @@ class AnnotationMarkdownEncoder {
     buffer.writeln(annotation.comment);
     buffer.writeln();
 
-    final isPlacement = annotation.kind == AnnotationKind.placement || annotation.placement != null;
+    final isPlacement =
+        annotation.kind == AnnotationKind.placement ||
+        annotation.placement != null;
     final placement = annotation.placement;
 
     buffer.writeln('Widget:');
-    buffer.writeln(isPlacement
-        ? (placement?.label ?? (annotation.metadata['label'] as String?) ?? (placement?.componentType ?? annotation.targetWidget.widgetType))
-        : annotation.targetWidget.widgetType);
+    buffer.writeln(
+      isPlacement
+          ? (placement?.label ??
+                (annotation.metadata['label'] as String?) ??
+                (placement?.componentType ??
+                    annotation.targetWidget.widgetType))
+          : annotation.targetWidget.widgetType,
+    );
     buffer.writeln();
 
     if (isPlacement) {
@@ -78,7 +80,9 @@ class AnnotationMarkdownEncoder {
       buffer.writeln();
 
       buffer.writeln('Component Type:');
-      buffer.writeln(placement?.componentType ?? annotation.targetWidget.widgetType);
+      buffer.writeln(
+        placement?.componentType ?? annotation.targetWidget.widgetType,
+      );
       buffer.writeln();
 
       if (placement?.parentWidget != null) {
@@ -107,9 +111,11 @@ class AnnotationMarkdownEncoder {
 
       if (placement?.childIndex != null) {
         buffer.writeln('Insertion Index:');
-        buffer.writeln(placement?.totalChildren != null
-            ? 'child #${placement!.childIndex} of ${placement.totalChildren}'
-            : 'child #${placement!.childIndex}');
+        buffer.writeln(
+          placement?.totalChildren != null
+              ? 'child #${placement!.childIndex} of ${placement.totalChildren}'
+              : 'child #${placement!.childIndex}',
+        );
         buffer.writeln();
       }
     }
@@ -120,7 +126,8 @@ class AnnotationMarkdownEncoder {
       buffer.writeln();
     }
 
-    final path = placement?.parentBreadcrumb ??
+    final path =
+        placement?.parentBreadcrumb ??
         annotation.metadata['parentBreadcrumb'] as String? ??
         annotation.metadata['path'] as String? ??
         annotation.metadata['widgetPath'] as String?;
@@ -143,10 +150,18 @@ class AnnotationMarkdownEncoder {
     }
 
     final b = annotation.bounds;
-    final bx = b.x.truncate() == b.x ? b.x.toInt().toString() : b.x.toStringAsFixed(1);
-    final by = b.y.truncate() == b.y ? b.y.toInt().toString() : b.y.toStringAsFixed(1);
-    final bw = b.width.truncate() == b.width ? b.width.toInt().toString() : b.width.toStringAsFixed(1);
-    final bh = b.height.truncate() == b.height ? b.height.toInt().toString() : b.height.toStringAsFixed(1);
+    final bx = b.x.truncate() == b.x
+        ? b.x.toInt().toString()
+        : b.x.toStringAsFixed(1);
+    final by = b.y.truncate() == b.y
+        ? b.y.toInt().toString()
+        : b.y.toStringAsFixed(1);
+    final bw = b.width.truncate() == b.width
+        ? b.width.toInt().toString()
+        : b.width.toStringAsFixed(1);
+    final bh = b.height.truncate() == b.height
+        ? b.height.toInt().toString()
+        : b.height.toStringAsFixed(1);
     buffer.writeln('Bounds:');
     buffer.writeln('x=$bx y=$by width=$bw height=$bh');
     buffer.writeln();
@@ -253,7 +268,9 @@ class AnnotationMarkdownEncoder {
       final ts = (timestamp ?? DateTime.now().toUtc()).toIso8601String();
       buffer.writeln('- Timestamp: $ts');
       final dpr = devicePixelRatio ?? 2.0;
-      final dprStr = dpr.truncate() == dpr ? dpr.toInt().toString() : dpr.toString();
+      final dprStr = dpr.truncate() == dpr
+          ? dpr.toInt().toString()
+          : dpr.toString();
       buffer.writeln('- Device Pixel Ratio: $dprStr');
       buffer.writeln();
       buffer.writeln('---');
@@ -278,34 +295,48 @@ class AnnotationMarkdownEncoder {
     for (int i = 0; i < annotations.length; i++) {
       final a = annotations[i];
       final num = i + 1;
-      final isPlacement = a.kind == AnnotationKind.placement || a.placement != null;
+      final isPlacement =
+          a.kind == AnnotationKind.placement || a.placement != null;
       final placement = a.placement;
 
       final type = isPlacement
-          ? (placement?.label ?? (a.metadata['label'] as String?) ?? (placement?.componentType ?? a.targetWidget.widgetType))
+          ? (placement?.label ??
+                (a.metadata['label'] as String?) ??
+                (placement?.componentType ?? a.targetWidget.widgetType))
           : (a.targetWidget.widgetType.isNotEmpty
-              ? a.targetWidget.widgetType
-              : 'Widget');
-      
+                ? a.targetWidget.widgetType
+                : 'Widget');
+
       String location;
       if (isPlacement || a.metadata.containsKey('treePlacement')) {
-        final breadcrumb = placement?.parentBreadcrumb ??
+        final breadcrumb =
+            placement?.parentBreadcrumb ??
             a.metadata['parentBreadcrumb'] as String? ??
             a.metadata['path'] as String?;
-        final treeDesc = placement?.treePlacement ??
-            a.metadata['treePlacement'] as String?;
+        final treeDesc =
+            placement?.treePlacement ?? a.metadata['treePlacement'] as String?;
         if (breadcrumb != null && breadcrumb.isNotEmpty) {
-          if (treeDesc != null && treeDesc.isNotEmpty && !breadcrumb.contains(treeDesc)) {
+          if (treeDesc != null &&
+              treeDesc.isNotEmpty &&
+              !breadcrumb.contains(treeDesc)) {
             location = '$breadcrumb ($treeDesc)';
           } else {
             location = breadcrumb;
           }
         } else {
-          location = treeDesc ?? placement?.parentWidget ?? a.metadata['path'] as String? ?? '';
+          location =
+              treeDesc ??
+              placement?.parentWidget ??
+              a.metadata['path'] as String? ??
+              '';
         }
       } else if (a.targetWidget.widgetType == 'AreaSelection') {
-        final rawPath = a.metadata['path'] as String? ?? a.metadata['widgetPath'] as String?;
-        if (rawPath != null && rawPath.isNotEmpty && rawPath != 'AreaSelection') {
+        final rawPath =
+            a.metadata['path'] as String? ??
+            a.metadata['widgetPath'] as String?;
+        if (rawPath != null &&
+            rawPath.isNotEmpty &&
+            rawPath != 'AreaSelection') {
           location = rawPath;
         } else {
           final b = a.bounds;
@@ -316,7 +347,9 @@ class AnnotationMarkdownEncoder {
           location = 'Area ($bw×${bh}px at x:$bx, y:$by)';
         }
       } else {
-        final rawPath = a.metadata['path'] as String? ?? a.metadata['widgetPath'] as String?;
+        final rawPath =
+            a.metadata['path'] as String? ??
+            a.metadata['widgetPath'] as String?;
         if (rawPath != null && rawPath.isNotEmpty) {
           location = rawPath;
         } else if (a.targetWidget.id.isNotEmpty && a.targetWidget.id != type) {
@@ -326,7 +359,8 @@ class AnnotationMarkdownEncoder {
         }
       }
 
-      final flutterComponent = a.metadata['flutterComponents'] as String? ??
+      final flutterComponent =
+          a.metadata['flutterComponents'] as String? ??
           a.metadata['reactComponents'] as String?;
 
       if (detailLevel == OutputDetailLevel.compact) {
@@ -337,14 +371,20 @@ class AnnotationMarkdownEncoder {
         String selected = '';
         if (a.selectedText != null && a.selectedText!.isNotEmpty) {
           final text = a.selectedText!;
-          final truncated = text.length > 30 ? '${text.substring(0, 30)}...' : text;
+          final truncated = text.length > 30
+              ? '${text.substring(0, 30)}...'
+              : text;
           selected = ' (re: "$truncated")';
         }
         if (isPlacement) {
           final targetInfo = placement?.relativeTarget != null
               ? ' (${placement?.direction ?? "inside"} ${placement!.relativeTarget})'
-              : (placement?.parentWidget != null ? ' (in ${placement!.parentWidget})' : '');
-          buffer.writeln('$num. **Place $type**$targetInfo$src: $comment$selected');
+              : (placement?.parentWidget != null
+                    ? ' (in ${placement!.parentWidget})'
+                    : '');
+          buffer.writeln(
+            '$num. **Place $type**$targetInfo$src: $comment$selected',
+          );
         } else {
           buffer.writeln('$num. **$type**$src: $comment$selected');
         }
@@ -352,16 +392,21 @@ class AnnotationMarkdownEncoder {
         if (isPlacement) {
           buffer.writeln('### $num. Place $type');
           buffer.writeln('**Action:** Place Component');
-          buffer.writeln('**Component Type:** ${placement?.componentType ?? a.targetWidget.widgetType}');
+          buffer.writeln(
+            '**Component Type:** ${placement?.componentType ?? a.targetWidget.widgetType}',
+          );
           final source = placement?.source ?? (a.metadata['source'] as String?);
-          final variant = placement?.variant ?? (a.metadata['variant'] as String?);
+          final variant =
+              placement?.variant ?? (a.metadata['variant'] as String?);
           if (source != null && source.isNotEmpty) {
             buffer.writeln('**Source / Path:** `$source`');
           }
           if (variant != null && variant.isNotEmpty) {
             buffer.writeln('**Variant / Style:** $variant');
           }
-          buffer.writeln('**Development Instruction:** Understand the project theme, decorations, and design language in this codebase, and develop this component to match the existing project style.');
+          buffer.writeln(
+            '**Development Instruction:** Understand the project theme, decorations, and design language in this codebase, and develop this component to match the existing project style.',
+          );
           if (placement?.parentWidget != null) {
             buffer.writeln('**Target Container:** ${placement!.parentWidget}');
           }
@@ -379,7 +424,9 @@ class AnnotationMarkdownEncoder {
           }
           if (placement?.childIndex != null) {
             final total = placement?.totalChildren;
-            buffer.writeln('**Insertion Index:** child #${placement!.childIndex}${total != null ? ' of $total' : ''}');
+            buffer.writeln(
+              '**Insertion Index:** child #${placement!.childIndex}${total != null ? ' of $total' : ''}',
+            );
           }
           if (placement?.siblingBefore != null) {
             buffer.writeln('**Sibling Before:** ${placement!.siblingBefore}');
@@ -389,30 +436,40 @@ class AnnotationMarkdownEncoder {
           }
         } else {
           buffer.writeln('### $num. $type');
-          final fullPath = a.metadata['fullPath'] as String? ??
+          final fullPath =
+              a.metadata['fullPath'] as String? ??
               a.metadata['fullDomPath'] as String? ??
               a.metadata['fullWidgetPath'] as String? ??
               (location.isNotEmpty ? location : null);
           if (a.isMultiSelect && fullPath != null) {
-            buffer.writeln('*Forensic data shown for first element of selection*');
+            buffer.writeln(
+              '*Forensic data shown for first element of selection*',
+            );
           }
           if (fullPath != null && fullPath.isNotEmpty) {
             buffer.writeln('**Full DOM Path:** $fullPath');
           }
         }
-        final cssClasses = a.metadata['cssClasses'] as String? ??
+        final cssClasses =
+            a.metadata['cssClasses'] as String? ??
             a.metadata['classes'] as String?;
         if (cssClasses != null && cssClasses.isNotEmpty) {
           buffer.writeln('**CSS Classes:** $cssClasses');
         }
         final b = a.bounds;
-        buffer.writeln('**Position:** x:${b.x.round()}, y:${b.y.round()} (${b.width.round()}×${b.height.round()}px)');
+        buffer.writeln(
+          '**Position:** x:${b.x.round()}, y:${b.y.round()} (${b.width.round()}×${b.height.round()}px)',
+        );
 
         final vpWidth = viewport?.width ?? 390.0;
         final posX = a.tapPosition?.dx ?? b.x;
         final posY = a.tapPosition?.dy ?? (a.isFixed ? b.y : b.y + a.scrollY);
-        final xPercent = vpWidth > 0 ? (posX / vpWidth * 100.0).clamp(0.0, 100.0) : 0.0;
-        buffer.writeln('**Annotation at:** ${xPercent.toStringAsFixed(1)}% from left, ${posY.round()}px from top');
+        final xPercent = vpWidth > 0
+            ? (posX / vpWidth * 100.0).clamp(0.0, 100.0)
+            : 0.0;
+        buffer.writeln(
+          '**Annotation at:** ${xPercent.toStringAsFixed(1)}% from left, ${posY.round()}px from top',
+        );
 
         if (a.selectedText != null && a.selectedText!.isNotEmpty) {
           buffer.writeln('**Selected text:** "${a.selectedText}"');
@@ -424,12 +481,14 @@ class AnnotationMarkdownEncoder {
           final ctx = nearby.length > 100 ? nearby.substring(0, 100) : nearby;
           buffer.writeln('**Context:** $ctx');
         }
-        final styles = a.metadata['computedStyles'] as String? ??
+        final styles =
+            a.metadata['computedStyles'] as String? ??
             a.metadata['properties'] as String?;
         if (styles != null && styles.isNotEmpty) {
           buffer.writeln('**Computed Styles:** $styles');
         }
-        final a11y = a.metadata['accessibility'] as String? ??
+        final a11y =
+            a.metadata['accessibility'] as String? ??
             a.metadata['semanticsLabel'] as String?;
         if (a11y != null && a11y.isNotEmpty) {
           buffer.writeln('**Accessibility:** $a11y');
@@ -442,7 +501,9 @@ class AnnotationMarkdownEncoder {
           buffer.writeln('**Source:** ${a.sourceFile}');
         }
         if (flutterComponent != null && flutterComponent.isNotEmpty) {
-          final label = a.metadata.containsKey('reactComponents') ? 'React' : 'Flutter';
+          final label = a.metadata.containsKey('reactComponents')
+              ? 'React'
+              : 'Flutter';
           buffer.writeln('**$label:** $flutterComponent');
         }
         buffer.writeln('**Feedback:** ${a.comment}');
@@ -451,16 +512,21 @@ class AnnotationMarkdownEncoder {
         buffer.writeln('### $num. $type');
         if (isPlacement) {
           buffer.writeln('**Action:** Place Component');
-          buffer.writeln('**Component Type:** ${placement?.componentType ?? a.targetWidget.widgetType}');
+          buffer.writeln(
+            '**Component Type:** ${placement?.componentType ?? a.targetWidget.widgetType}',
+          );
           final source = placement?.source ?? (a.metadata['source'] as String?);
-          final variant = placement?.variant ?? (a.metadata['variant'] as String?);
+          final variant =
+              placement?.variant ?? (a.metadata['variant'] as String?);
           if (source != null && source.isNotEmpty) {
             buffer.writeln('**Source / Path:** `$source`');
           }
           if (variant != null && variant.isNotEmpty) {
             buffer.writeln('**Variant / Style:** $variant');
           }
-          buffer.writeln('**Development Instruction:** Understand the project theme, decorations, and design language in this codebase, and develop this component to match the existing project style.');
+          buffer.writeln(
+            '**Development Instruction:** Understand the project theme, decorations, and design language in this codebase, and develop this component to match the existing project style.',
+          );
           if (placement?.parentWidget != null) {
             buffer.writeln('**Target Container:** ${placement!.parentWidget}');
           }
@@ -476,11 +542,15 @@ class AnnotationMarkdownEncoder {
               buffer.writeln('**Direction:** ${placement!.direction}');
             }
             if (placement?.relativeTarget != null) {
-              buffer.writeln('**Relative Target:** ${placement!.relativeTarget}');
+              buffer.writeln(
+                '**Relative Target:** ${placement!.relativeTarget}',
+              );
             }
             if (placement?.childIndex != null) {
               final total = placement?.totalChildren;
-              buffer.writeln('**Insertion Index:** child #${placement!.childIndex}${total != null ? ' of $total' : ''}');
+              buffer.writeln(
+                '**Insertion Index:** child #${placement!.childIndex}${total != null ? ' of $total' : ''}',
+              );
             }
             if (placement?.siblingBefore != null) {
               buffer.writeln('**Sibling Before:** ${placement!.siblingBefore}');
@@ -498,17 +568,22 @@ class AnnotationMarkdownEncoder {
           buffer.writeln('**Source:** ${a.sourceFile}');
         }
         if (flutterComponent != null && flutterComponent.isNotEmpty) {
-          final label = a.metadata.containsKey('reactComponents') ? 'React' : 'Flutter';
+          final label = a.metadata.containsKey('reactComponents')
+              ? 'React'
+              : 'Flutter';
           buffer.writeln('**$label:** $flutterComponent');
         }
         if (detailLevel == OutputDetailLevel.detailed) {
-          final cssClasses = a.metadata['cssClasses'] as String? ??
+          final cssClasses =
+              a.metadata['cssClasses'] as String? ??
               a.metadata['classes'] as String?;
           if (cssClasses != null && cssClasses.isNotEmpty) {
             buffer.writeln('**Classes:** $cssClasses');
           }
           final b = a.bounds;
-          buffer.writeln('**Position:** ${b.x.round()}px, ${b.y.round()}px (${b.width.round()}×${b.height.round()}px)');
+          buffer.writeln(
+            '**Position:** ${b.x.round()}px, ${b.y.round()}px (${b.width.round()}×${b.height.round()}px)',
+          );
         }
         if (a.selectedText != null && a.selectedText!.isNotEmpty) {
           buffer.writeln('**Selected text:** "${a.selectedText}"');
@@ -530,5 +605,3 @@ class AnnotationMarkdownEncoder {
     return buffer.toString().trim();
   }
 }
-
-

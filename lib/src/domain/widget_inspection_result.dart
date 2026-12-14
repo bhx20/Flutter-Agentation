@@ -44,7 +44,8 @@ class WidgetInspectionResult {
   final bool isAvailable;
 
   /// Formatted hierarchical ancestry path string (e.g. "LoginPage > LoginForm > ElevatedButton").
-  String get pathString => ancestors.isEmpty ? identity.widgetType : ancestors.join(' > ');
+  String get pathString =>
+      ancestors.isEmpty ? identity.widgetType : ancestors.join(' > ');
 
   /// The global screen position where the user tapped/clicked to inspect this element, if available.
   final Offset? tapPosition;
@@ -65,17 +66,17 @@ class WidgetInspectionResult {
 
   /// Defensive fallback constructor for when hit testing fails or encounters an unhandled node.
   const WidgetInspectionResult.unavailable()
-      : identity = const WidgetIdentity.empty(),
-        bounds = const WidgetBounds.zero(),
-        context = const WidgetContext.empty(),
-        route = null,
-        text = null,
-        ancestors = const [],
-        sourceLocation = const WidgetSourceLocation.unavailable(),
-        widgetCode = null,
-        metadata = const {},
-        isAvailable = false,
-        tapPosition = null;
+    : identity = const WidgetIdentity.empty(),
+      bounds = const WidgetBounds.zero(),
+      context = const WidgetContext.empty(),
+      route = null,
+      text = null,
+      ancestors = const [],
+      sourceLocation = const WidgetSourceLocation.unavailable(),
+      widgetCode = null,
+      metadata = const {},
+      isAvailable = false,
+      tapPosition = null;
 
   /// Creates a copy of this result with the given fields replaced.
   WidgetInspectionResult copyWith({
@@ -109,25 +110,27 @@ class WidgetInspectionResult {
   /// Converts this inspection target into a [FeedbackTarget] model for prompt output formatting.
   FeedbackTarget toFeedbackTarget() {
     return FeedbackTarget(
-      widgetName: identity.widgetType.isNotEmpty ? identity.widgetType : 'Unknown',
+      widgetName: identity.widgetType.isNotEmpty
+          ? identity.widgetType
+          : 'Unknown',
       source: sourceLocation ?? const WidgetSourceLocation.unavailable(),
     );
   }
 
   /// Converts this inspection result into a serializable JSON map.
   Map<String, dynamic> toJson() => {
-        'identity': identity.toJson(),
-        'bounds': bounds.toJson(),
-        'context': context.toJson(),
-        'route': route,
-        'text': text,
-        'ancestors': ancestors,
-        'pathString': pathString,
-        if (sourceLocation != null) 'sourceLocation': sourceLocation!.toJson(),
-        if (widgetCode != null) 'widgetCode': widgetCode,
-        'metadata': metadata,
-        'isAvailable': isAvailable,
-      };
+    'identity': identity.toJson(),
+    'bounds': bounds.toJson(),
+    'context': context.toJson(),
+    'route': route,
+    'text': text,
+    'ancestors': ancestors,
+    'pathString': pathString,
+    if (sourceLocation != null) 'sourceLocation': sourceLocation!.toJson(),
+    if (widgetCode != null) 'widgetCode': widgetCode,
+    'metadata': metadata,
+    'isAvailable': isAvailable,
+  };
 
   /// Factory creating [WidgetInspectionResult] from a JSON map.
   factory WidgetInspectionResult.fromJson(Map<String, dynamic> json) {
@@ -139,17 +142,21 @@ class WidgetInspectionResult {
         Map<String, dynamic>.from(json['bounds'] as Map),
       ),
       context: json['context'] != null
-          ? WidgetContext.fromJson(Map<String, dynamic>.from(json['context'] as Map))
+          ? WidgetContext.fromJson(
+              Map<String, dynamic>.from(json['context'] as Map),
+            )
           : const WidgetContext.empty(),
       route: json['route'] as String?,
       text: json['text'] as String?,
-      ancestors: (json['ancestors'] as List<dynamic>?)
+      ancestors:
+          (json['ancestors'] as List<dynamic>?)
               ?.map((e) => e.toString())
               .toList() ??
           const [],
       sourceLocation: json['sourceLocation'] != null
           ? WidgetSourceLocation.fromJson(
-              Map<String, dynamic>.from(json['sourceLocation'] as Map))
+              Map<String, dynamic>.from(json['sourceLocation'] as Map),
+            )
           : null,
       widgetCode: json['widgetCode'] as String?,
       metadata: json['metadata'] != null
@@ -177,16 +184,16 @@ class WidgetInspectionResult {
 
   @override
   int get hashCode => Object.hash(
-        identity,
-        bounds,
-        context,
-        route,
-        text,
-        Object.hashAll(ancestors),
-        sourceLocation,
-        widgetCode,
-        isAvailable,
-      );
+    identity,
+    bounds,
+    context,
+    route,
+    text,
+    Object.hashAll(ancestors),
+    sourceLocation,
+    widgetCode,
+    isAvailable,
+  );
 
   @override
   String toString() =>

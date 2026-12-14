@@ -322,9 +322,7 @@ void main() {
           MaterialApp(
             home: FlutterAgentation(
               controller: controller,
-              child: const Scaffold(
-                body: Text('Test Host'),
-              ),
+              child: const Scaffold(body: Text('Test Host')),
             ),
           ),
         );
@@ -352,9 +350,7 @@ void main() {
           MaterialApp(
             home: FlutterAgentation(
               controller: restartedController,
-              child: const Scaffold(
-                body: Text('Restarted Host'),
-              ),
+              child: const Scaffold(body: Text('Restarted Host')),
             ),
           ),
         );

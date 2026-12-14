@@ -38,15 +38,15 @@ class WidgetHierarchyNode {
 
   /// Serializes this hierarchy node to a JSON map.
   Map<String, dynamic> toJson() => {
-        'identity': identity.toJson(),
-        'bounds': bounds.toJson(),
-        if (text != null) 'text': text,
-        'depth': depth,
-        'pathString': pathString,
-        if (children.isNotEmpty)
-          'children': children.map((c) => c.toJson()).toList(),
-        'isSelected': isSelected,
-      };
+    'identity': identity.toJson(),
+    'bounds': bounds.toJson(),
+    if (text != null) 'text': text,
+    'depth': depth,
+    'pathString': pathString,
+    if (children.isNotEmpty)
+      'children': children.map((c) => c.toJson()).toList(),
+    'isSelected': isSelected,
+  };
 
   /// Deserializes a hierarchy node from a JSON map.
   factory WidgetHierarchyNode.fromJson(Map<String, dynamic> json) {
@@ -60,9 +60,13 @@ class WidgetHierarchyNode {
       text: json['text'] as String?,
       depth: json['depth'] as int? ?? 0,
       pathString: json['pathString'] as String? ?? '',
-      children: (json['children'] as List<dynamic>?)
-              ?.map((item) => WidgetHierarchyNode.fromJson(
-                  Map<String, dynamic>.from(item as Map)))
+      children:
+          (json['children'] as List<dynamic>?)
+              ?.map(
+                (item) => WidgetHierarchyNode.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const [],
       isSelected: json['isSelected'] as bool? ?? false,
@@ -84,14 +88,14 @@ class WidgetHierarchyNode {
 
   @override
   int get hashCode => Object.hash(
-        identity,
-        bounds,
-        text,
-        depth,
-        pathString,
-        Object.hashAll(children),
-        isSelected,
-      );
+    identity,
+    bounds,
+    text,
+    depth,
+    pathString,
+    Object.hashAll(children),
+    isSelected,
+  );
 
   @override
   String toString() =>

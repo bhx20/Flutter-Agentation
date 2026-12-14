@@ -6,11 +6,7 @@ class SemanticsInfo {
   final String? hint;
   final String? value;
 
-  const SemanticsInfo({
-    this.label,
-    this.hint,
-    this.value,
-  });
+  const SemanticsInfo({this.label, this.hint, this.value});
 
   bool get isEmpty =>
       (label == null || label!.isEmpty) &&
@@ -22,7 +18,10 @@ class SemanticsInfo {
 /// from inspected widgets and RenderObjects.
 class SemanticsResolver {
   /// Extracts accessibility labels, hints, and values from [renderObject] and [element].
-  SemanticsInfo? extractSemantics(RenderObject? renderObject, Element? element) {
+  SemanticsInfo? extractSemantics(
+    RenderObject? renderObject,
+    Element? element,
+  ) {
     String? label;
     String? hint;
     String? value;
@@ -68,4 +67,3 @@ class SemanticsResolver {
     return info.isEmpty ? null : info;
   }
 }
-

@@ -59,10 +59,7 @@ void main() {
       controller.addListener(() => notifyCount++);
 
       const dummyResult = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'btn_1',
-          widgetType: 'ElevatedButton',
-        ),
+        identity: WidgetIdentity(id: 'btn_1', widgetType: 'ElevatedButton'),
         bounds: WidgetBounds(x: 10, y: 20, width: 100, height: 40),
         context: WidgetContext(depth: 3),
         ancestors: ['MaterialApp', 'Scaffold', 'ElevatedButton'],
@@ -118,4 +115,3 @@ void main() {
     });
   });
 }
-

@@ -12,7 +12,8 @@ class AgentationFormatAdapter {
 
   /// Converts a single Flutter [Annotation] to an Agentation-compatible map.
   Map<String, dynamic> adapt(Annotation annotation) {
-    final path = annotation.metadata['path'] as String? ??
+    final path =
+        annotation.metadata['path'] as String? ??
         annotation.metadata['parentBreadcrumb'] as String? ??
         annotation.metadata['widgetPath'] as String? ??
         annotation.placement?.treePlacement ??
@@ -43,7 +44,8 @@ class AgentationFormatAdapter {
         'width': annotation.bounds.width,
         'height': annotation.bounds.height,
       },
-      if (annotation.placement != null) 'placement': annotation.placement!.toJson(),
+      if (annotation.placement != null)
+        'placement': annotation.placement!.toJson(),
       if (annotation.sourceFile != null) 'sourceFile': annotation.sourceFile,
       if (annotation.sourceLocation != null)
         'sourceLocation': annotation.sourceLocation!.toJson(),
@@ -65,7 +67,9 @@ class AgentationFormatAdapter {
       'source': 'flutter_agentation',
       'timestamp': DateTime.now().toIso8601String(),
       'platform': ?platform,
-      'screenSize': ?(viewport != null ? '${viewport.width.round()}×${viewport.height.round()}' : null),
+      'screenSize': ?(viewport != null
+          ? '${viewport.width.round()}×${viewport.height.round()}'
+          : null),
       'count': annotations.length,
       'annotations': annotations.map(adapt).toList(),
       'session': ?sessionMetadata,
@@ -73,4 +77,3 @@ class AgentationFormatAdapter {
     return payload;
   }
 }
-

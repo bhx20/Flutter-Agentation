@@ -4,4 +4,3 @@
 library;
 
 export 'hierarchical_inspection_result.dart';
-

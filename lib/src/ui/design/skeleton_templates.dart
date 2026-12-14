@@ -67,7 +67,8 @@ class SkeletonTemplate {
       componentType: 'Button',
       label: 'Button',
       category: 'Elements',
-      description: 'Primary or secondary action button (ElevatedButton/FilledButton)',
+      description:
+          'Primary or secondary action button (ElevatedButton/FilledButton)',
       icon: Icons.smart_button_outlined,
       defaultWidth: 120.0,
       defaultHeight: 44.0,
@@ -137,7 +138,8 @@ class SkeletonTemplate {
       componentType: 'Chip',
       label: 'Chip',
       category: 'Elements',
-      description: 'Compact interactive filter or status chip (Chip/FilterChip)',
+      description:
+          'Compact interactive filter or status chip (Chip/FilterChip)',
       icon: Icons.label_outline,
       defaultWidth: 90.0,
       defaultHeight: 32.0,
@@ -187,7 +189,8 @@ class SkeletonTemplate {
       componentType: 'Spinner',
       label: 'Spinner',
       category: 'Elements',
-      description: 'Circular progress activity indicator (CircularProgressIndicator)',
+      description:
+          'Circular progress activity indicator (CircularProgressIndicator)',
       icon: Icons.incomplete_circle_outlined,
       defaultWidth: 32.0,
       defaultHeight: 32.0,
@@ -207,7 +210,8 @@ class SkeletonTemplate {
       componentType: 'FAB',
       label: 'Floating Action Button',
       category: 'Elements',
-      description: 'Prominent elevated circular action button (FloatingActionButton)',
+      description:
+          'Prominent elevated circular action button (FloatingActionButton)',
       icon: Icons.add_circle_outline,
       defaultWidth: 56.0,
       defaultHeight: 56.0,
@@ -217,11 +221,13 @@ class SkeletonTemplate {
       componentType: 'ListTile',
       label: 'List Tile',
       category: 'Elements',
-      description: 'Structured single row item with leading and trailing slots (ListTile)',
+      description:
+          'Structured single row item with leading and trailing slots (ListTile)',
       icon: Icons.list_alt_outlined,
       defaultWidth: 320.0,
       defaultHeight: 64.0,
-      defaultPrompt: 'Add standard ListTile with leading icon, title, subtitle, and trailing action',
+      defaultPrompt:
+          'Add standard ListTile with leading icon, title, subtitle, and trailing action',
     ),
     SkeletonTemplate(
       componentType: 'Divider',
@@ -237,7 +243,8 @@ class SkeletonTemplate {
       componentType: 'Dropdown',
       label: 'Dropdown Menu',
       category: 'Elements',
-      description: 'Popup menu for selecting from a list (DropdownButtonFormField)',
+      description:
+          'Popup menu for selecting from a list (DropdownButtonFormField)',
       icon: Icons.arrow_drop_down_circle_outlined,
       defaultWidth: 200.0,
       defaultHeight: 48.0,
@@ -287,7 +294,8 @@ class SkeletonTemplate {
       componentType: 'SearchBar',
       label: 'Search Bar',
       category: 'Elements',
-      description: 'Interactive search bar with leading search icon (SearchBar)',
+      description:
+          'Interactive search bar with leading search icon (SearchBar)',
       icon: Icons.search_outlined,
       defaultWidth: 280.0,
       defaultHeight: 48.0,
@@ -377,7 +385,8 @@ class SkeletonTemplate {
       componentType: 'Banner',
       label: 'Alert Banner',
       category: 'Elements',
-      description: 'Dismissible informational warning or notice banner (MaterialBanner)',
+      description:
+          'Dismissible informational warning or notice banner (MaterialBanner)',
       icon: Icons.announcement_outlined,
       defaultWidth: 340.0,
       defaultHeight: 64.0,
@@ -407,7 +416,8 @@ class SkeletonTemplate {
       componentType: 'Stepper',
       label: 'Stepper / Wizard',
       category: 'Elements',
-      description: 'Multi-step onboarding or workflow progress indicator (Stepper)',
+      description:
+          'Multi-step onboarding or workflow progress indicator (Stepper)',
       icon: Icons.linear_scale_outlined,
       defaultWidth: 320.0,
       defaultHeight: 80.0,
@@ -417,7 +427,8 @@ class SkeletonTemplate {
       componentType: 'ExpansionTile',
       label: 'Accordion / Expansion',
       category: 'Elements',
-      description: 'Collapsible accordion item with expand/collapse arrow (ExpansionTile)',
+      description:
+          'Collapsible accordion item with expand/collapse arrow (ExpansionTile)',
       icon: Icons.expand_more_outlined,
       defaultWidth: 320.0,
       defaultHeight: 60.0,
@@ -427,7 +438,8 @@ class SkeletonTemplate {
       componentType: 'DataTable',
       label: 'Data Table',
       category: 'Elements',
-      description: 'Tabular data grid with sortable columns and rows (DataTable)',
+      description:
+          'Tabular data grid with sortable columns and rows (DataTable)',
       icon: Icons.table_chart_outlined,
       defaultWidth: 360.0,
       defaultHeight: 180.0,
@@ -527,7 +539,8 @@ class SkeletonTemplate {
       componentType: 'Breadcrumbs',
       label: 'Breadcrumbs',
       category: 'Elements',
-      description: 'Hierarchical navigation breadcrumbs trail with chevron separators',
+      description:
+          'Hierarchical navigation breadcrumbs trail with chevron separators',
       icon: Icons.chevron_right_outlined,
       defaultWidth: 260.0,
       defaultHeight: 28.0,
@@ -537,7 +550,8 @@ class SkeletonTemplate {
       componentType: 'AlertDialog',
       label: 'Modal Dialog',
       category: 'Elements',
-      description: 'Popup modal alert dialog with title, body, and action buttons',
+      description:
+          'Popup modal alert dialog with title, body, and action buttons',
       icon: Icons.chat_bubble_outline,
       defaultWidth: 280.0,
       defaultHeight: 160.0,
@@ -579,7 +593,8 @@ class SkeletonTemplate {
       componentType: 'Product Card',
       label: 'Product Card',
       category: 'Blocks',
-      description: 'E-commerce item card with image, title, price, and cart button',
+      description:
+          'E-commerce item card with image, title, price, and cart button',
       icon: Icons.inventory_2_outlined,
       defaultWidth: 240.0,
       defaultHeight: 300.0,
@@ -599,21 +614,25 @@ class SkeletonTemplate {
       componentType: 'Form',
       label: 'Form / Login',
       category: 'Blocks',
-      description: 'Authentication login or registration form with inputs and submit CTA',
+      description:
+          'Authentication login or registration form with inputs and submit CTA',
       icon: Icons.dynamic_form_outlined,
       defaultWidth: 300.0,
       defaultHeight: 260.0,
-      defaultPrompt: 'Add authentication login or registration form with inputs and submit CTA',
+      defaultPrompt:
+          'Add authentication login or registration form with inputs and submit CTA',
     ),
     SkeletonTemplate(
       componentType: 'Hero',
       label: 'Hero Section',
       category: 'Blocks',
-      description: 'Landing page hero section with bold headline, tagline, and action buttons',
+      description:
+          'Landing page hero section with bold headline, tagline, and action buttons',
       icon: Icons.view_carousel_outlined,
       defaultWidth: 360.0,
       defaultHeight: 200.0,
-      defaultPrompt: 'Add landing page hero section with bold headline, tagline, and action buttons',
+      defaultPrompt:
+          'Add landing page hero section with bold headline, tagline, and action buttons',
     ),
     SkeletonTemplate(
       componentType: 'Grid',
@@ -629,7 +648,8 @@ class SkeletonTemplate {
       componentType: 'NavigationBar',
       label: 'Navigation Bar',
       category: 'Blocks',
-      description: 'App bottom navigation bar with icons and destination tabs (NavigationBar)',
+      description:
+          'App bottom navigation bar with icons and destination tabs (NavigationBar)',
       icon: Icons.dock_outlined,
       defaultWidth: 360.0,
       defaultHeight: 64.0,
@@ -639,17 +659,20 @@ class SkeletonTemplate {
       componentType: 'NavigationRail',
       label: 'Navigation Rail',
       category: 'Blocks',
-      description: 'Vertical sidebar navigation rail with icon tabs (NavigationRail)',
+      description:
+          'Vertical sidebar navigation rail with icon tabs (NavigationRail)',
       icon: Icons.view_sidebar_outlined,
       defaultWidth: 72.0,
       defaultHeight: 360.0,
-      defaultPrompt: 'Add vertical sidebar NavigationRail with destination destinations',
+      defaultPrompt:
+          'Add vertical sidebar NavigationRail with destination destinations',
     ),
     SkeletonTemplate(
       componentType: 'Drawer',
       label: 'Navigation Drawer',
       category: 'Blocks',
-      description: 'Slide-out side navigation drawer with account header and menu list',
+      description:
+          'Slide-out side navigation drawer with account header and menu list',
       icon: Icons.menu_open_outlined,
       defaultWidth: 280.0,
       defaultHeight: 400.0,
@@ -659,7 +682,8 @@ class SkeletonTemplate {
       componentType: 'TabBar',
       label: 'Tab Bar',
       category: 'Blocks',
-      description: 'Horizontal category tab bar with animated indicator (TabBar)',
+      description:
+          'Horizontal category tab bar with animated indicator (TabBar)',
       icon: Icons.tab_outlined,
       defaultWidth: 320.0,
       defaultHeight: 48.0,
@@ -679,7 +703,8 @@ class SkeletonTemplate {
       componentType: 'AppBar',
       label: 'App Bar',
       category: 'Blocks',
-      description: 'Top application header bar with title, back button, and actions (AppBar)',
+      description:
+          'Top application header bar with title, back button, and actions (AppBar)',
       icon: Icons.web_outlined,
       defaultWidth: 360.0,
       defaultHeight: 56.0,
@@ -699,7 +724,8 @@ class SkeletonTemplate {
       componentType: 'ContactForm',
       label: 'Contact Form',
       category: 'Blocks',
-      description: 'Get in touch form with name, email, message, and send button',
+      description:
+          'Get in touch form with name, email, message, and send button',
       icon: Icons.mail_outline,
       defaultWidth: 320.0,
       defaultHeight: 280.0,
@@ -713,7 +739,8 @@ class SkeletonTemplate {
       icon: Icons.shopping_cart_outlined,
       defaultWidth: 320.0,
       defaultHeight: 240.0,
-      defaultPrompt: 'Add checkout cart summary with item list and checkout CTA',
+      defaultPrompt:
+          'Add checkout cart summary with item list and checkout CTA',
     ),
     SkeletonTemplate(
       componentType: 'FAQ',
@@ -739,7 +766,8 @@ class SkeletonTemplate {
       componentType: 'Newsletter',
       label: 'Newsletter Signup',
       category: 'Blocks',
-      description: 'Email newsletter subscription banner with input and submit button',
+      description:
+          'Email newsletter subscription banner with input and submit button',
       icon: Icons.markunread_mailbox_outlined,
       defaultWidth: 340.0,
       defaultHeight: 120.0,
@@ -749,7 +777,8 @@ class SkeletonTemplate {
       componentType: 'Footer',
       label: 'Footer Section',
       category: 'Blocks',
-      description: 'Page footer with site navigation links, copyright, and social icons',
+      description:
+          'Page footer with site navigation links, copyright, and social icons',
       icon: Icons.border_bottom_outlined,
       defaultWidth: 360.0,
       defaultHeight: 160.0,
@@ -759,7 +788,8 @@ class SkeletonTemplate {
       componentType: 'Timeline',
       label: 'Timeline Feed',
       category: 'Blocks',
-      description: 'Vertical event timeline or activity status feed with node dots',
+      description:
+          'Vertical event timeline or activity status feed with node dots',
       icon: Icons.timeline_outlined,
       defaultWidth: 300.0,
       defaultHeight: 220.0,
@@ -769,11 +799,13 @@ class SkeletonTemplate {
       componentType: 'EmptyState',
       label: 'Empty State',
       category: 'Blocks',
-      description: 'Empty mailbox illustration or icon with heading and create CTA',
+      description:
+          'Empty mailbox illustration or icon with heading and create CTA',
       icon: Icons.inbox_outlined,
       defaultWidth: 280.0,
       defaultHeight: 180.0,
-      defaultPrompt: 'Add empty state placeholder with icon, description, and action button',
+      defaultPrompt:
+          'Add empty state placeholder with icon, description, and action button',
     ),
     SkeletonTemplate(
       componentType: 'ErrorState',
@@ -783,8 +815,8 @@ class SkeletonTemplate {
       icon: Icons.error_outline,
       defaultWidth: 280.0,
       defaultHeight: 180.0,
-      defaultPrompt: 'Add error state screen with illustration and retry button',
+      defaultPrompt:
+          'Add error state screen with illustration and retry button',
     ),
   ];
 }
-

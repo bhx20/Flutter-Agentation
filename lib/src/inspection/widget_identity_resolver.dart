@@ -11,11 +11,7 @@ class AgentationTarget extends StatelessWidget {
   /// The child widget.
   final Widget child;
 
-  const AgentationTarget({
-    super.key,
-    required this.id,
-    required this.child,
-  });
+  const AgentationTarget({super.key, required this.id, required this.child});
 
   @override
   Widget build(BuildContext context) => child;
@@ -31,7 +27,10 @@ class WidgetIdentityResolver {
   /// 2. Explicit `Key` or `ValueKey`
   /// 3. Smart content/semantics/asset/hint display identification
   /// 4. Widget runtime class name fallback
-  WidgetIdentity resolveIdentity(Element element, {RenderObject? renderObject}) {
+  WidgetIdentity resolveIdentity(
+    Element element, {
+    RenderObject? renderObject,
+  }) {
     final widget = element.widget;
     final typeName = widget.runtimeType.toString();
 
@@ -123,7 +122,8 @@ class WidgetIdentityResolver {
     if (widget is ButtonStyleButton ||
         widget is MaterialButton ||
         typeName.contains('Button')) {
-      final label = _extractShallowText(element, maxDepth: 6) ??
+      final label =
+          _extractShallowText(element, maxDepth: 6) ??
           _extractSemanticsLabel(element, renderObject);
       if (label != null) {
         return '$typeName "${_clip(label, 28)}"';
@@ -178,7 +178,10 @@ class WidgetIdentityResolver {
         return 'Text "${_clip(t, 32)}"';
       }
     } else if (widget is RichText) {
-      final t = widget.text.toPlainText().replaceAll(RegExp(r'\s+'), ' ').trim();
+      final t = widget.text
+          .toPlainText()
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
       if (t.isNotEmpty) {
         return 'Text "${_clip(t, 32)}"';
       }
@@ -280,4 +283,3 @@ class WidgetIdentityResolver {
         str.startsWith('[_');
   }
 }
-

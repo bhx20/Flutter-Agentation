@@ -43,7 +43,8 @@ export 'src/inspection/hit_test_engine.dart';
 export 'src/inspection/route_resolver.dart';
 export 'src/inspection/semantics_resolver.dart';
 export 'src/inspection/text_resolver.dart';
-export 'src/inspection/widget_identity_resolver.dart' show AgentationTarget, WidgetIdentityResolver;
+export 'src/inspection/widget_identity_resolver.dart'
+    show AgentationTarget, WidgetIdentityResolver;
 export 'src/inspection/widget_path_resolver.dart';
 
 // ── Source Location: AST, Source Mapping & Code Extraction ──
@@ -63,7 +64,8 @@ export 'src/ui/design/spatial_guide_painter.dart';
 export 'src/ui/modes/area_selection_handler.dart';
 export 'src/ui/modes/draw_canvas_painter.dart';
 export 'src/ui/modes/multi_select_handler.dart';
-export 'src/ui/overlay/annotation_marker.dart' show AnnotationDetailCard, AnnotationHoverPreviewCard, AnnotationMarker;
+export 'src/ui/overlay/annotation_marker.dart'
+    show AnnotationDetailCard, AnnotationHoverPreviewCard, AnnotationMarker;
 export 'src/ui/overlay/annotation_popup.dart';
 export 'src/ui/overlay/freeze_overlay.dart';
 export 'src/ui/overlay/highlight_style.dart';

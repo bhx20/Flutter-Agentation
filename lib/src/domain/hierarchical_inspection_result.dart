@@ -30,11 +30,11 @@ class HierarchicalInspectionResult {
 
   /// Defensive fallback constructor when inspection is unavailable.
   const HierarchicalInspectionResult.unavailable()
-      : primaryTarget = const WidgetInspectionResult.unavailable(),
-        ancestors = const [],
-        children = const [],
-        hitCandidates = const [],
-        isAvailable = false;
+    : primaryTarget = const WidgetInspectionResult.unavailable(),
+      ancestors = const [],
+      children = const [],
+      hitCandidates = const [],
+      isAvailable = false;
 
   /// Returns a full list of all selectable widgets (ancestors + primary + children + hit candidates) deduplicated.
   List<WidgetInspectionResult> get allSelectableWidgets {
@@ -43,7 +43,8 @@ class HierarchicalInspectionResult {
 
     void addIfNew(WidgetInspectionResult item) {
       if (!item.isAvailable) return;
-      final key = '${item.identity.widgetType}_${item.identity.id}_${item.bounds.x}_${item.bounds.y}';
+      final key =
+          '${item.identity.widgetType}_${item.identity.id}_${item.bounds.x}_${item.bounds.y}';
       if (seen.add(key)) {
         list.add(item);
       }
@@ -65,15 +66,15 @@ class HierarchicalInspectionResult {
 
   /// Serializes this result to a JSON map.
   Map<String, dynamic> toJson() => {
-        'primaryTarget': primaryTarget.toJson(),
-        if (ancestors.isNotEmpty)
-          'ancestors': ancestors.map((a) => a.toJson()).toList(),
-        if (children.isNotEmpty)
-          'children': children.map((c) => c.toJson()).toList(),
-        if (hitCandidates.isNotEmpty)
-          'hitCandidates': hitCandidates.map((h) => h.toJson()).toList(),
-        'isAvailable': isAvailable,
-      };
+    'primaryTarget': primaryTarget.toJson(),
+    if (ancestors.isNotEmpty)
+      'ancestors': ancestors.map((a) => a.toJson()).toList(),
+    if (children.isNotEmpty)
+      'children': children.map((c) => c.toJson()).toList(),
+    if (hitCandidates.isNotEmpty)
+      'hitCandidates': hitCandidates.map((h) => h.toJson()).toList(),
+    'isAvailable': isAvailable,
+  };
 
   /// Deserializes a hierarchical inspection result from a JSON map.
   factory HierarchicalInspectionResult.fromJson(Map<String, dynamic> json) {
@@ -81,19 +82,31 @@ class HierarchicalInspectionResult {
       primaryTarget: WidgetInspectionResult.fromJson(
         Map<String, dynamic>.from(json['primaryTarget'] as Map),
       ),
-      ancestors: (json['ancestors'] as List<dynamic>?)
-              ?.map((item) => WidgetInspectionResult.fromJson(
-                  Map<String, dynamic>.from(item as Map)))
+      ancestors:
+          (json['ancestors'] as List<dynamic>?)
+              ?.map(
+                (item) => WidgetInspectionResult.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const [],
-      children: (json['children'] as List<dynamic>?)
-              ?.map((item) => WidgetInspectionResult.fromJson(
-                  Map<String, dynamic>.from(item as Map)))
+      children:
+          (json['children'] as List<dynamic>?)
+              ?.map(
+                (item) => WidgetInspectionResult.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const [],
-      hitCandidates: (json['hitCandidates'] as List<dynamic>?)
-              ?.map((item) => WidgetInspectionResult.fromJson(
-                  Map<String, dynamic>.from(item as Map)))
+      hitCandidates:
+          (json['hitCandidates'] as List<dynamic>?)
+              ?.map(
+                (item) => WidgetInspectionResult.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const [],
       isAvailable: json['isAvailable'] as bool? ?? true,
@@ -113,12 +126,12 @@ class HierarchicalInspectionResult {
 
   @override
   int get hashCode => Object.hash(
-        primaryTarget,
-        Object.hashAll(ancestors),
-        Object.hashAll(children),
-        Object.hashAll(hitCandidates),
-        isAvailable,
-      );
+    primaryTarget,
+    Object.hashAll(ancestors),
+    Object.hashAll(children),
+    Object.hashAll(hitCandidates),
+    isAvailable,
+  );
 
   @override
   String toString() =>

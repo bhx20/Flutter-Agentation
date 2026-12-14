@@ -238,18 +238,18 @@ class ToolbarSettings {
 
   @override
   int get hashCode => Object.hash(
-        outputDetail,
-        copyFormat,
-        isDarkMode,
-        markerColorId,
-        autoClearAfterCopy,
-        blockInteractions,
-        mcpEndpoint,
-        sessionId,
-        webhookUrl,
-        mcpEnabled,
-        mcpPort,
-        autoSendWebhook,
-        autoSendMcp,
-      );
+    outputDetail,
+    copyFormat,
+    isDarkMode,
+    markerColorId,
+    autoClearAfterCopy,
+    blockInteractions,
+    mcpEndpoint,
+    sessionId,
+    webhookUrl,
+    mcpEnabled,
+    mcpPort,
+    autoSendWebhook,
+    autoSendMcp,
+  );
 }

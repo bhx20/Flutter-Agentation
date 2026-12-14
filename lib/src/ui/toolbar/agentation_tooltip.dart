@@ -109,12 +109,16 @@ class _AgentationTooltipState extends State<AgentationTooltip> {
             offset: widget.offset,
             child: Align(
               alignment: widget.followerAnchor,
-              child: widget.showCaret ? _buildCaretTooltip() : _buildBubbleTooltip(),
+              child: widget.showCaret
+                  ? _buildCaretTooltip()
+                  : _buildBubbleTooltip(),
             ),
           );
         },
         child: MouseRegion(
-          cursor: widget.tapToToggle ? SystemMouseCursors.click : SystemMouseCursors.basic,
+          cursor: widget.tapToToggle
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.basic,
           onEnter: (_) => _showTooltip(),
           onExit: (_) => _hideTooltip(),
           child: GestureDetector(
@@ -160,10 +164,7 @@ class _AgentationTooltipState extends State<AgentationTooltip> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10.0,
-            vertical: 6.0,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
           decoration: BoxDecoration(
             color: AgentationColors.darkTooltipBg,
             borderRadius: AgentationRadii.br8,

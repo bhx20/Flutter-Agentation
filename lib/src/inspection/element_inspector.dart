@@ -88,7 +88,8 @@ class ElementInspector {
       final widget = current.widget;
       final typeName = widget.runtimeType.toString();
 
-      final isPublic = !typeName.startsWith('_') &&
+      final isPublic =
+          !typeName.startsWith('_') &&
           !_isFrameworkBoilerplate(typeName) &&
           !_isStrictFrameworkPlumbing(typeName);
 
@@ -106,7 +107,9 @@ class ElementInspector {
         if (publicCandidate == null) {
           publicCandidate = current;
           isLeafPrimitive = _isFrameworkLeafPrimitive(typeName);
-        } else if (_isFrameworkLayoutWrapper(publicCandidate.widget.runtimeType.toString()) &&
+        } else if (_isFrameworkLayoutWrapper(
+              publicCandidate.widget.runtimeType.toString(),
+            ) &&
             !_isFrameworkWidget(typeName)) {
           // Promote from generic framework container (e.g. Card, Container, ColoredBox, Material)
           // to developer-authored custom widget (e.g. WidgetCard, ProductCard).
@@ -116,7 +119,8 @@ class ElementInspector {
           // If we started on a primitive leaf (like Text or Icon),
           // and we encounter an enclosing custom developer widget (like AppHeadingText)
           // before reaching a compound layout container, promote to the custom widget!
-          if (!_isFrameworkWidget(typeName) && !_isCompoundContainer(typeName)) {
+          if (!_isFrameworkWidget(typeName) &&
+              !_isCompoundContainer(typeName)) {
             publicCandidate = current;
             isLeafPrimitive = false;
           } else if (_isCompoundContainer(typeName)) {
@@ -283,7 +287,9 @@ class ElementInspector {
       if (steps > maxDepth) return false;
 
       final typeName = ancestor.widget.runtimeType.toString();
-      if (!typeName.startsWith('_') && !_isStrictFrameworkPlumbing(typeName) && !_isFrameworkBoilerplate(typeName)) {
+      if (!typeName.startsWith('_') &&
+          !_isStrictFrameworkPlumbing(typeName) &&
+          !_isFrameworkBoilerplate(typeName)) {
         ancestors.add(ancestor);
       }
       return true;
@@ -308,9 +314,12 @@ class ElementInspector {
         if (results.length >= maxCount || !seen.add(child)) return;
 
         final typeName = child.widget.runtimeType.toString();
-        final hasDevKey = child.widget.key != null && !_isInternalKey(child.widget.key!);
+        final hasDevKey =
+            child.widget.key != null && !_isInternalKey(child.widget.key!);
         final isPublic = !typeName.startsWith('_');
-        final isBoilerplate = _isFrameworkBoilerplate(typeName) || _isStrictFrameworkPlumbing(typeName);
+        final isBoilerplate =
+            _isFrameworkBoilerplate(typeName) ||
+            _isStrictFrameworkPlumbing(typeName);
 
         if (hasDevKey || (isPublic && !isBoilerplate)) {
           results.add(child);
@@ -476,4 +485,3 @@ class ElementInspector {
     return ignored.contains(typeName);
   }
 }
-

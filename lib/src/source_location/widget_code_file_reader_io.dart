@@ -30,9 +30,11 @@ String? readSourceCodeFromFile(String? rawPath, int? line, String? widgetType) {
     final candidates = <String>[
       cleanPath,
       normalized,
-      if (cleanPath.startsWith('/') && RegExp(r'^/[a-zA-Z]:').hasMatch(cleanPath))
+      if (cleanPath.startsWith('/') &&
+          RegExp(r'^/[a-zA-Z]:').hasMatch(cleanPath))
         cleanPath.substring(1),
-      if (normalized.startsWith('/') && RegExp(r'^/[a-zA-Z]:').hasMatch(normalized))
+      if (normalized.startsWith('/') &&
+          RegExp(r'^/[a-zA-Z]:').hasMatch(normalized))
         normalized.substring(1),
       // Relative to current directory
       '${Directory.current.path}/$normalized',
@@ -73,4 +75,3 @@ String? readSourceCodeFromFile(String? rawPath, int? line, String? widgetType) {
     return null;
   }
 }
-

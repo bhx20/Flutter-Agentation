@@ -1,10 +1,17 @@
 /// Utility responsible for extracting a clean, idiomatic Flutter Dart widget
 /// snippet from source code text given a target line number and widget type.
-String? extractSnippetFromSource(String sourceText, int line, String? widgetType) {
+String? extractSnippetFromSource(
+  String sourceText,
+  int line,
+  String? widgetType,
+) {
   if (sourceText.isEmpty || line <= 0) return null;
 
   // Normalize line endings
-  final lines = sourceText.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');
+  final lines = sourceText
+      .replaceAll('\r\n', '\n')
+      .replaceAll('\r', '\n')
+      .split('\n');
   if (lines.isEmpty || line > lines.length) return null;
 
   final targetLineIdx = line - 1;
@@ -12,19 +19,25 @@ String? extractSnippetFromSource(String sourceText, int line, String? widgetType
 
   // Check if widgetType (or its raw non-generic name) is in this line or nearby (-2 to +2 lines)
   final typeName = widgetType ?? '';
-  final rawTypeName = typeName.contains('<') ? typeName.substring(0, typeName.indexOf('<')).trim() : typeName;
+  final rawTypeName = typeName.contains('<')
+      ? typeName.substring(0, typeName.indexOf('<')).trim()
+      : typeName;
   int codeStartIdx = targetLineIdx;
 
   bool lineMatches(String lineContent) {
     if (typeName.isNotEmpty && lineContent.contains(typeName)) return true;
-    if (rawTypeName.isNotEmpty && lineContent.contains(rawTypeName)) return true;
+    if (rawTypeName.isNotEmpty && lineContent.contains(rawTypeName)) {
+      return true;
+    }
     return false;
   }
 
   if (rawTypeName.isNotEmpty && !lineMatches(startLine)) {
     for (int offset = -2; offset <= 2; offset++) {
       final checkIdx = targetLineIdx + offset;
-      if (checkIdx >= 0 && checkIdx < lines.length && lineMatches(lines[checkIdx])) {
+      if (checkIdx >= 0 &&
+          checkIdx < lines.length &&
+          lineMatches(lines[checkIdx])) {
         codeStartIdx = checkIdx;
         break;
       }
@@ -37,7 +50,11 @@ String? extractSnippetFromSource(String sourceText, int line, String? widgetType
 
   // Read up to 100 lines from codeStartIdx or until balanced parentheses
   const maxScanLines = 100;
-  for (int i = codeStartIdx; i < lines.length && i < codeStartIdx + maxScanLines; i++) {
+  for (
+    int i = codeStartIdx;
+    i < lines.length && i < codeStartIdx + maxScanLines;
+    i++
+  ) {
     final currentLine = lines[i];
     snippetLines.add(currentLine);
 
@@ -60,7 +77,9 @@ String? extractSnippetFromSource(String sourceText, int line, String? widgetType
 
   // Trim property prefix if any (e.g. "child: const WidgetCard(", "return Card(")
   final firstRaw = snippetLines.first.trimLeft();
-  final propRegex = RegExp(r'^(?:[a-zA-Z0-9_]+:\s*|return\s+|=?>?\s*)((?:const\s+)?[A-Z].*)');
+  final propRegex = RegExp(
+    r'^(?:[a-zA-Z0-9_]+:\s*|return\s+|=?>?\s*)((?:const\s+)?[A-Z].*)',
+  );
   final match = propRegex.firstMatch(firstRaw);
   if (match != null) {
     snippetLines[0] = match.group(1)!;
@@ -78,7 +97,9 @@ String? extractSnippetFromSource(String sourceText, int line, String? widgetType
         snippetLines[i] = '';
       } else {
         final indent = rawLine.indexOf(RegExp(r'\S'));
-        final relIndent = indent != -1 ? (indent >= baseIndent ? indent - baseIndent : 0) : 0;
+        final relIndent = indent != -1
+            ? (indent >= baseIndent ? indent - baseIndent : 0)
+            : 0;
         snippetLines[i] = (' ' * relIndent) + rawLine.trimLeft();
       }
     }
@@ -102,7 +123,9 @@ String? extractSnippetFromSource(String sourceText, int line, String? widgetType
           snippetLines[i] = '';
         } else {
           final currentIndent = l.indexOf(RegExp(r'\S'));
-          final extraIndent = (currentIndent >= minIndent) ? currentIndent - minIndent : 0;
+          final extraIndent = (currentIndent >= minIndent)
+              ? currentIndent - minIndent
+              : 0;
           snippetLines[i] = '  ${' ' * extraIndent}${l.trimLeft()}';
         }
       }
@@ -118,4 +141,3 @@ String? extractSnippetFromSource(String sourceText, int line, String? widgetType
   final result = snippetLines.join('\n').trim();
   return result.isNotEmpty ? result : null;
 }
-

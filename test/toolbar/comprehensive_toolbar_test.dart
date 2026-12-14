@@ -21,7 +21,10 @@ void main() {
       id: 'ann_test_01',
       comment: 'Button needs bigger padding',
       timestamp: DateTime.parse('2026-09-25T12:00:00Z'),
-      targetWidget: const WidgetIdentity(id: 'btn_id', widgetType: 'ElevatedButton'),
+      targetWidget: const WidgetIdentity(
+        id: 'btn_id',
+        widgetType: 'ElevatedButton',
+      ),
       bounds: const WidgetBounds(x: 20, y: 150, width: 120, height: 48),
       route: '/checkout',
       sourceFile: 'lib/screens/checkout.dart:54',
@@ -50,7 +53,12 @@ void main() {
       );
 
       expect(output, contains('## Page Feedback: /checkout'));
-      expect(output, contains('1. **ElevatedButton** (lib/screens/checkout.dart:54): Button needs bigger padding'));
+      expect(
+        output,
+        contains(
+          '1. **ElevatedButton** (lib/screens/checkout.dart:54): Button needs bigger padding',
+        ),
+      );
     });
 
     test('AnnotationMarkdownEncoder encodes detailed and forensic levels', () {
@@ -61,7 +69,10 @@ void main() {
         detailLevel: OutputDetailLevel.detailed,
         pathname: '/checkout',
       );
-      expect(detailed, contains('**Location:** MaterialApp > Scaffold > ElevatedButton'));
+      expect(
+        detailed,
+        contains('**Location:** MaterialApp > Scaffold > ElevatedButton'),
+      );
       expect(detailed, contains('**Position:** 20px, 150px (120×48px)'));
       expect(detailed, contains('**Feedback:** Button needs bigger padding'));
 
@@ -75,8 +86,12 @@ void main() {
       expect(forensic, contains('**Source:** lib/screens/checkout.dart:54'));
     });
 
-    testWidgets('OutputDetailButton renders active level and advances on tap', (tester) async {
-      final active = ValueNotifier<OutputDetailLevel>(OutputDetailLevel.standard);
+    testWidgets('OutputDetailButton renders active level and advances on tap', (
+      tester,
+    ) async {
+      final active = ValueNotifier<OutputDetailLevel>(
+        OutputDetailLevel.standard,
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -114,7 +129,9 @@ void main() {
       expect(find.text('Compact'), findsOneWidget);
     });
 
-    testWidgets('SettingsPanel cycles detail level and updates controller', (tester) async {
+    testWidgets('SettingsPanel cycles detail level and updates controller', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -141,11 +158,16 @@ void main() {
       await tester.tap(find.text('Standard'));
       await tester.pumpAndSettle();
 
-      expect(controller.settings.outputDetail, equals(OutputDetailLevel.detailed));
+      expect(
+        controller.settings.outputDetail,
+        equals(OutputDetailLevel.detailed),
+      );
       expect(find.text('Detailed'), findsOneWidget);
     });
 
-    testWidgets('Controller undo and redo tracks annotations accurately', (tester) async {
+    testWidgets('Controller undo and redo tracks annotations accurately', (
+      tester,
+    ) async {
       await storage.save(dummyAnnotation);
       final initialAnnotations = await storage.getAll();
       expect(initialAnnotations.length, equals(1));
@@ -169,4 +191,3 @@ void main() {
     });
   });
 }
-

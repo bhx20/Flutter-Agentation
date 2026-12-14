@@ -184,15 +184,21 @@ class _AnnotationMarkerState extends State<AnnotationMarker>
     final double left;
     final double top;
     if (widget.annotation.tapPosition != null) {
-      final relX = widget.annotation.tapPosition!.dx - widget.annotation.bounds.x;
-      final relY = widget.annotation.tapPosition!.dy - widget.annotation.bounds.y;
+      final relX =
+          widget.annotation.tapPosition!.dx - widget.annotation.bounds.x;
+      final relY =
+          widget.annotation.tapPosition!.dy - widget.annotation.bounds.y;
       final posX = bounds.x + relX - 12.0;
       final posY = bounds.y + relY - 12.0;
       left = widget.boundsOverride != null ? posX : math.max(0.0, posX);
       top = widget.boundsOverride != null ? posY : math.max(0.0, posY);
     } else {
-      left = widget.boundsOverride != null ? (bounds.x - 10.0) : math.max(4.0, bounds.x - 10.0);
-      top = widget.boundsOverride != null ? (bounds.y - 10.0) : math.max(4.0, bounds.y - 10.0);
+      left = widget.boundsOverride != null
+          ? (bounds.x - 10.0)
+          : math.max(4.0, bounds.x - 10.0);
+      top = widget.boundsOverride != null
+          ? (bounds.y - 10.0)
+          : math.max(4.0, bounds.y - 10.0);
     }
 
     final baseColor = widget.accentColor ?? AgentationColors.accent;
@@ -211,10 +217,7 @@ class _AnnotationMarkerState extends State<AnnotationMarker>
               key: const ValueKey('annotation_marker_scale_transform'),
               scale: scale,
               alignment: Alignment.center,
-              child: Opacity(
-                opacity: opacity,
-                child: child,
-              ),
+              child: Opacity(opacity: opacity, child: child),
             );
           },
           child: MouseRegion(
@@ -228,7 +231,9 @@ class _AnnotationMarkerState extends State<AnnotationMarker>
               _localHoverNotifier.value = false;
               widget.onHoverChanged?.call(false);
             },
-            cursor: widget.isExiting ? SystemMouseCursors.basic : SystemMouseCursors.click,
+            cursor: widget.isExiting
+                ? SystemMouseCursors.basic
+                : SystemMouseCursors.click,
             child: Material(
               color: Colors.transparent,
               child: InkWell(
@@ -240,8 +245,10 @@ class _AnnotationMarkerState extends State<AnnotationMarker>
                 child: ValueListenableBuilder<bool>(
                   valueListenable: _localHoverNotifier,
                   builder: (context, localHover, _) {
-                    final effectiveHover = !widget.isExiting && (widget.isHovered || localHover);
-                    final isSquareGroup = widget.annotation.isMultiSelect ||
+                    final effectiveHover =
+                        !widget.isExiting && (widget.isHovered || localHover);
+                    final isSquareGroup =
+                        widget.annotation.isMultiSelect ||
                         widget.annotation.targetWidget.widgetType ==
                             'AreaSelection';
                     return AnimatedContainer(
@@ -372,7 +379,8 @@ class AnnotationHoverPreviewCard extends StatelessWidget {
 
     // Measure actual content dimensions to accurately size and center the preview card directly under anchorCenterX
     final selectedSnippet = annotation.selectedText?.trim();
-    final previewExcerpt = (selectedSnippet != null && selectedSnippet.isNotEmpty)
+    final previewExcerpt =
+        (selectedSnippet != null && selectedSnippet.isNotEmpty)
         ? ' "${selectedSnippet.length > 24 ? '${selectedSnippet.substring(0, 24)}...' : selectedSnippet}"'
         : '';
     final smartBase = annotation.targetWidget.displayName?.isNotEmpty == true
@@ -382,10 +390,7 @@ class AnnotationHoverPreviewCard extends StatelessWidget {
 
     final textScaler = MediaQuery.textScalerOf(context);
     final labelPainter = TextPainter(
-      text: TextSpan(
-        text: displayLabel,
-        style: labelStyle,
-      ),
+      text: TextSpan(text: displayLabel, style: labelStyle),
       textDirection: TextDirection.ltr,
       textScaler: textScaler,
       maxLines: 1,
@@ -393,10 +398,7 @@ class AnnotationHoverPreviewCard extends StatelessWidget {
     )..layout(maxWidth: cardMaxWidth - 28.0);
 
     final commentPainter = TextPainter(
-      text: TextSpan(
-        text: annotation.comment,
-        style: commentStyle,
-      ),
+      text: TextSpan(text: annotation.comment, style: commentStyle),
       textDirection: TextDirection.ltr,
       textScaler: textScaler,
     )..layout(maxWidth: cardMaxWidth - 28.0);
@@ -431,7 +433,10 @@ class AnnotationHoverPreviewCard extends StatelessWidget {
             borderRadius: AgentationRadii.br12,
             child: Container(
               width: cardWidth,
-              padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14.0,
+                vertical: 10.0,
+              ),
               decoration: BoxDecoration(
                 color: cardBg,
                 borderRadius: AgentationRadii.br12,
@@ -452,10 +457,7 @@ class AnnotationHoverPreviewCard extends StatelessWidget {
                     style: labelStyle,
                   ),
                   const SizedBox(height: 3.0),
-                  Text(
-                    annotation.comment,
-                    style: commentStyle,
-                  ),
+                  Text(annotation.comment, style: commentStyle),
                 ],
               ),
             ),
@@ -497,7 +499,9 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
   late final TextEditingController _replyController;
   late final FocusNode _commentFocusNode;
   final ValueNotifier<bool> _isSavingNotifier = ValueNotifier<bool>(false);
-  final ValueNotifier<Offset> _dragOffsetNotifier = ValueNotifier<Offset>(Offset.zero);
+  final ValueNotifier<Offset> _dragOffsetNotifier = ValueNotifier<Offset>(
+    Offset.zero,
+  );
 
   @override
   void initState() {
@@ -558,8 +562,10 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
     final double anchorX;
     final double anchorY;
     if (widget.annotation.tapPosition != null) {
-      final relX = widget.annotation.tapPosition!.dx - widget.annotation.bounds.x;
-      final relY = widget.annotation.tapPosition!.dy - widget.annotation.bounds.y;
+      final relX =
+          widget.annotation.tapPosition!.dx - widget.annotation.bounds.x;
+      final relY =
+          widget.annotation.tapPosition!.dy - widget.annotation.bounds.y;
       anchorX = bounds.x + relX;
       anchorY = bounds.y + relY;
     } else {
@@ -570,19 +576,28 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
     final isMobile = screenSize.width < 600.0;
     final baseLeft = isMobile
         ? ((screenSize.width - cardWidth) / 2.0).roundToDouble()
-        : (anchorX - (cardWidth / 2)).clamp(8.0, math.max(8.0, screenSize.width - cardWidth - 8.0)).toDouble();
+        : (anchorX - (cardWidth / 2))
+              .clamp(8.0, math.max(8.0, screenSize.width - cardWidth - 8.0))
+              .toDouble();
     final preferredTop = anchorY - 140.0;
     final baseTop = isMobile
         ? math.max(16.0, (screenSize.height - 70.0 - 180.0) / 2.0)
         : (preferredTop >= 16.0
-            ? preferredTop
-            : math.min(screenSize.height - 180.0, bounds.y + bounds.height + 8.0));
+              ? preferredTop
+              : math.min(
+                  screenSize.height - 180.0,
+                  bounds.y + bounds.height + 8.0,
+                ));
 
     return ValueListenableBuilder<Offset>(
       valueListenable: _dragOffsetNotifier,
       builder: (context, dragOffset, cardChild) {
-        final left = (baseLeft + dragOffset.dx).clamp(8.0, math.max(8.0, screenSize.width - cardWidth - 8.0)).toDouble();
-        final top = (baseTop + dragOffset.dy).clamp(16.0, math.max(16.0, screenSize.height - 100.0)).toDouble();
+        final left = (baseLeft + dragOffset.dx)
+            .clamp(8.0, math.max(8.0, screenSize.width - cardWidth - 8.0))
+            .toDouble();
+        final top = (baseTop + dragOffset.dy)
+            .clamp(16.0, math.max(16.0, screenSize.height - 100.0))
+            .toDouble();
 
         return Positioned(
           left: left,
@@ -616,7 +631,10 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
           elevation: 16.0,
           borderRadius: AgentationRadii.br16,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 12.0,
+            ),
             decoration: BoxDecoration(
               color: cardBg,
               borderRadius: AgentationRadii.br16,
@@ -633,12 +651,17 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                 // Header: draggable titlebar with widget type only
                 Builder(
                   builder: (context) {
-                    final widgetType = widget.annotation.targetWidget.widgetType;
+                    final widgetType =
+                        widget.annotation.targetWidget.widgetType;
                     final smartHeader =
-                        widget.annotation.targetWidget.displayName?.isNotEmpty ==
-                                true
-                            ? widget.annotation.targetWidget.displayName!
-                            : formatWidgetLabel(widgetType);
+                        widget
+                                .annotation
+                                .targetWidget
+                                .displayName
+                                ?.isNotEmpty ==
+                            true
+                        ? widget.annotation.targetWidget.displayName!
+                        : formatWidgetLabel(widgetType);
                     return GestureDetector(
                       behavior: HitTestBehavior.translucent,
                       onPanUpdate: (details) {
@@ -713,10 +736,7 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                     decoration: BoxDecoration(
                       color: theme.inputBackground,
                       borderRadius: AgentationRadii.br8,
-                      border: Border.all(
-                        color: active,
-                        width: 1.5,
-                      ),
+                      border: Border.all(color: active, width: 1.5),
                     ),
                     child: Focus(
                       onKeyEvent: (node, event) {
@@ -726,7 +746,8 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                             return KeyEventResult.handled;
                           }
                           if (event.logicalKey == LogicalKeyboardKey.enter ||
-                              event.logicalKey == LogicalKeyboardKey.numpadEnter) {
+                              event.logicalKey ==
+                                  LogicalKeyboardKey.numpadEnter) {
                             if (HardwareKeyboard.instance.isShiftPressed) {
                               // Shift + Enter inserts a newline
                               return KeyEventResult.ignored;
@@ -741,7 +762,9 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                         return KeyEventResult.ignored;
                       },
                       child: ScrollConfiguration(
-                        behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                        behavior: ScrollConfiguration.of(
+                          context,
+                        ).copyWith(scrollbars: false),
                         child: TextField(
                           controller: _commentController,
                           focusNode: _commentFocusNode,
@@ -753,7 +776,10 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                             fontWeight: FontWeight.w400,
                           ),
                           decoration: const InputDecoration(
-                            contentPadding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 10.0,
+                              vertical: 8.0,
+                            ),
                             border: InputBorder.none,
                             isDense: true,
                           ),
@@ -776,41 +802,41 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                 // Conversational Thread Messages (if thread active)
                 if (widget.annotation.thread.isNotEmpty) ...[
                   // Quoted selected text (when annotation was created on highlighted text)
-                if (widget.annotation.selectedText != null &&
-                    widget.annotation.selectedText!.trim().isNotEmpty) ...[
-                  const SizedBox(height: 8.0),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8.0,
-                      vertical: 6.5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? Colors.white.withValues(alpha: 0.05)
-                          : Colors.black.withValues(alpha: 0.04),
-                      borderRadius: AgentationRadii.br4,
-                    ),
-                    child: Text(
-                      () {
-                        final q = widget.annotation.selectedText!.trim();
-                        return '\u201C${q.length > 80 ? '${q.substring(0, 80)}...' : q}\u201D';
-                      }(),
-                      style: TextStyle(
-                        fontFamily: AgentationTypography.fontFamily,
-                        fontSize: 12.0,
-                        fontStyle: FontStyle.italic,
-                        height: 1.45,
+                  if (widget.annotation.selectedText != null &&
+                      widget.annotation.selectedText!.trim().isNotEmpty) ...[
+                    const SizedBox(height: 8.0),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8.0,
+                        vertical: 6.5,
+                      ),
+                      decoration: BoxDecoration(
                         color: isDark
-                            ? Colors.white.withValues(alpha: 0.6)
-                            : Colors.black.withValues(alpha: 0.55),
-                        decoration: TextDecoration.none,
+                            ? Colors.white.withValues(alpha: 0.05)
+                            : Colors.black.withValues(alpha: 0.04),
+                        borderRadius: AgentationRadii.br4,
+                      ),
+                      child: Text(
+                        () {
+                          final q = widget.annotation.selectedText!.trim();
+                          return '\u201C${q.length > 80 ? '${q.substring(0, 80)}...' : q}\u201D';
+                        }(),
+                        style: TextStyle(
+                          fontFamily: AgentationTypography.fontFamily,
+                          fontSize: 12.0,
+                          fontStyle: FontStyle.italic,
+                          height: 1.45,
+                          color: isDark
+                              ? Colors.white.withValues(alpha: 0.6)
+                              : Colors.black.withValues(alpha: 0.55),
+                          decoration: TextDecoration.none,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8.0),
-                ] else
-                  const SizedBox(height: 10.0),
+                    const SizedBox(height: 8.0),
+                  ] else
+                    const SizedBox(height: 10.0),
                   Container(
                     constraints: const BoxConstraints(maxHeight: 120.0),
                     child: ListView.separated(
@@ -822,12 +848,19 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                         final isAgent = msg.role == 'agent';
 
                         return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 6.0),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8.0,
+                            vertical: 6.0,
+                          ),
                           decoration: BoxDecoration(
-                            color: isAgent ? active.withValues(alpha: 0.15) : theme.inputBackground,
+                            color: isAgent
+                                ? active.withValues(alpha: 0.15)
+                                : theme.inputBackground,
                             borderRadius: AgentationRadii.br8,
                             border: Border.all(
-                              color: isAgent ? active.withValues(alpha: 0.4) : Colors.transparent,
+                              color: isAgent
+                                  ? active.withValues(alpha: 0.4)
+                                  : Colors.transparent,
                               width: 1.0,
                             ),
                           ),
@@ -835,7 +868,8 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     isAgent ? 'AI Agent' : 'You',
@@ -847,14 +881,20 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                                   ),
                                   Text(
                                     '${msg.timestamp.hour.toString().padLeft(2, '0')}:${msg.timestamp.minute.toString().padLeft(2, '0')}',
-                                    style: TextStyle(color: subtextColor, fontSize: 9.0),
+                                    style: TextStyle(
+                                      color: subtextColor,
+                                      fontSize: 9.0,
+                                    ),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 2.0),
                               Text(
                                 msg.content,
-                                style: TextStyle(color: textColor, fontSize: 12.0),
+                                style: TextStyle(
+                                  color: textColor,
+                                  fontSize: 12.0,
+                                ),
                               ),
                             ],
                           ),
@@ -871,22 +911,34 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                           child: Focus(
                             onKeyEvent: (node, event) {
                               if (event is KeyDownEvent &&
-                                  event.logicalKey == LogicalKeyboardKey.escape) {
+                                  event.logicalKey ==
+                                      LogicalKeyboardKey.escape) {
                                 widget.onClose();
                                 return KeyEventResult.handled;
                               }
                               return KeyEventResult.ignored;
                             },
                             child: ScrollConfiguration(
-                              behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                              behavior: ScrollConfiguration.of(
+                                context,
+                              ).copyWith(scrollbars: false),
                               child: TextField(
                                 controller: _replyController,
-                                style: TextStyle(color: textColor, fontSize: 12.0),
+                                style: TextStyle(
+                                  color: textColor,
+                                  fontSize: 12.0,
+                                ),
                                 onSubmitted: (_) => _sendReply(),
                                 decoration: InputDecoration(
                                   hintText: 'Reply to thread...',
-                                  hintStyle: TextStyle(color: subtextColor, fontSize: 11.0),
-                                  contentPadding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
+                                  hintStyle: TextStyle(
+                                    color: subtextColor,
+                                    fontSize: 11.0,
+                                  ),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 10.0,
+                                    vertical: 6.0,
+                                  ),
                                   filled: true,
                                   fillColor: theme.inputBackground,
                                   border: OutlineInputBorder(
@@ -901,11 +953,18 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                       ),
                       const SizedBox(width: 4.0),
                       IconButton(
-                        icon: Icon(Icons.send_rounded, size: 16.0, color: active),
+                        icon: Icon(
+                          Icons.send_rounded,
+                          size: 16.0,
+                          color: active,
+                        ),
                         tooltip: 'Send reply',
                         onPressed: _sendReply,
                         padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(minWidth: 32.0, minHeight: 32.0),
+                        constraints: const BoxConstraints(
+                          minWidth: 32.0,
+                          minHeight: 32.0,
+                        ),
                       ),
                     ],
                   ),
@@ -931,7 +990,10 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                           onTap: widget.onClose,
                           borderRadius: AgentationRadii.br4,
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8.0,
+                              vertical: 4.0,
+                            ),
                             child: Text(
                               'Cancel',
                               style: TextStyle(
@@ -951,7 +1013,9 @@ class _AnnotationDetailCardState extends State<AnnotationDetailCard> {
                             borderRadius: AgentationRadii.br20,
                             child: Container(
                               height: 32.0,
-                              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0,
+                              ),
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 color: active,
@@ -1040,4 +1104,3 @@ class _CardDeleteIconButtonState extends State<_CardDeleteIconButton> {
     );
   }
 }
-

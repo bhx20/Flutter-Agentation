@@ -61,8 +61,18 @@ void main() {
       const rearrange = RearrangeData(
         selector: 'ElevatedButton#submit_btn',
         label: 'Submit Button',
-        originalRect: WidgetBounds(x: 20.0, y: 100.0, width: 120.0, height: 40.0),
-        currentRect: WidgetBounds(x: 20.0, y: 160.0, width: 120.0, height: 40.0),
+        originalRect: WidgetBounds(
+          x: 20.0,
+          y: 100.0,
+          width: 120.0,
+          height: 40.0,
+        ),
+        currentRect: WidgetBounds(
+          x: 20.0,
+          y: 160.0,
+          width: 120.0,
+          height: 40.0,
+        ),
       );
 
       final json = rearrange.toJson();
@@ -97,13 +107,26 @@ void main() {
       expect(deserialized.id, equals('msg_001'));
       expect(deserialized.role, equals('human'));
       expect(deserialized.content, equals('Please adjust typography'));
-      expect(deserialized.timestamp.millisecondsSinceEpoch, equals(now.millisecondsSinceEpoch));
+      expect(
+        deserialized.timestamp.millisecondsSinceEpoch,
+        equals(now.millisecondsSinceEpoch),
+      );
     });
 
     test('MarkerColor palette contains all curated colors', () {
       expect(MarkerColor.values.length, greaterThanOrEqualTo(6));
-      expect(MarkerColor.values.map((c) => c.id).toList(),
-          containsAll(['purple', 'blue', 'cyan', 'emerald', 'amber', 'orange', 'rose']));
+      expect(
+        MarkerColor.values.map((c) => c.id).toList(),
+        containsAll([
+          'purple',
+          'blue',
+          'cyan',
+          'emerald',
+          'amber',
+          'orange',
+          'rose',
+        ]),
+      );
 
       final purple = MarkerColor.findById('purple');
       expect(purple.label, equals('Purple'));
@@ -191,4 +214,3 @@ void main() {
     });
   });
 }
-

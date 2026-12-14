@@ -20,11 +20,7 @@ import 'mcp_webhooks_panel.dart';
 
 /// Settings panel matching the official Agentation design system without MCP.
 class SettingsPanel extends StatefulWidget {
-  const SettingsPanel({
-    super.key,
-    required this.onClose,
-    this.controller,
-  });
+  const SettingsPanel({super.key, required this.onClose, this.controller});
 
   final VoidCallback onClose;
   final AgentationController? controller;
@@ -37,9 +33,14 @@ class _SettingsPanelState extends State<SettingsPanel> {
   final GlobalKey _panelKey = GlobalKey();
   final GlobalKey _mainViewKey = GlobalKey();
   AgentationController? _controller;
-  final ValueNotifier<bool> _showMcpWebhooksNotifier = ValueNotifier<bool>(false);
-  final ValueNotifier<bool> _isNavigatingForwardNotifier = ValueNotifier<bool>(true);
-  final ValueNotifier<double?> _mainPanelHeightNotifier = ValueNotifier<double?>(null);
+  final ValueNotifier<bool> _showMcpWebhooksNotifier = ValueNotifier<bool>(
+    false,
+  );
+  final ValueNotifier<bool> _isNavigatingForwardNotifier = ValueNotifier<bool>(
+    true,
+  );
+  final ValueNotifier<double?> _mainPanelHeightNotifier =
+      ValueNotifier<double?>(null);
 
   AgentationController get _ctrl =>
       widget.controller ?? AgentationScope.of(context);
@@ -60,13 +61,20 @@ class _SettingsPanelState extends State<SettingsPanel> {
   void _updateFlyoutBounds() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final renderBox = _panelKey.currentContext?.findRenderObject() as RenderBox?;
+      final renderBox =
+          _panelKey.currentContext?.findRenderObject() as RenderBox?;
       if (renderBox != null && renderBox.hasSize) {
         final origin = renderBox.localToGlobal(Offset.zero);
-        final bounds = Rect.fromLTWH(origin.dx, origin.dy, renderBox.size.width, renderBox.size.height);
+        final bounds = Rect.fromLTWH(
+          origin.dx,
+          origin.dy,
+          renderBox.size.width,
+          renderBox.size.height,
+        );
         _controller?.updateFlyoutBounds(bounds);
       }
-      final mainBox = _mainViewKey.currentContext?.findRenderObject() as RenderBox?;
+      final mainBox =
+          _mainViewKey.currentContext?.findRenderObject() as RenderBox?;
       if (mainBox != null && mainBox.hasSize && mainBox.size.height > 100) {
         if (_mainPanelHeightNotifier.value != mainBox.size.height) {
           _mainPanelHeightNotifier.value = mainBox.size.height;
@@ -130,30 +138,47 @@ class _SettingsPanelState extends State<SettingsPanel> {
                     duration: const Duration(milliseconds: 260),
                     switchInCurve: Curves.easeOutCubic,
                     switchOutCurve: Curves.easeInCubic,
-                    layoutBuilder: (Widget? currentChild, List<Widget> previousChildren) {
-                      return Stack(
-                        alignment: Alignment.topCenter,
-                        children: <Widget>[
-                          ...previousChildren,
-                          ?currentChild,
-                        ],
-                      );
-                    },
-                    transitionBuilder: (Widget child, Animation<double> animation) {
-                      final isIncoming = (child.key == const ValueKey('settings_mcp_webhooks_view')) == showMcpWebhooks;
-                      final begin = isIncoming
-                          ? (isNavigatingForward ? const Offset(1.0, 0.0) : const Offset(-1.0, 0.0))
-                          : (isNavigatingForward ? const Offset(-1.0, 0.0) : const Offset(1.0, 0.0));
-                      return SlideTransition(
-                        position: Tween<Offset>(begin: begin, end: Offset.zero).animate(
-                          CurvedAnimation(
-                            parent: animation,
-                            curve: isIncoming ? Curves.easeOutCubic : Curves.easeInCubic,
-                          ),
-                        ),
-                        child: child,
-                      );
-                    },
+                    layoutBuilder:
+                        (Widget? currentChild, List<Widget> previousChildren) {
+                          return Stack(
+                            alignment: Alignment.topCenter,
+                            children: <Widget>[
+                              ...previousChildren,
+                              ?currentChild,
+                            ],
+                          );
+                        },
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          final isIncoming =
+                              (child.key ==
+                                  const ValueKey(
+                                    'settings_mcp_webhooks_view',
+                                  )) ==
+                              showMcpWebhooks;
+                          final begin = isIncoming
+                              ? (isNavigatingForward
+                                    ? const Offset(1.0, 0.0)
+                                    : const Offset(-1.0, 0.0))
+                              : (isNavigatingForward
+                                    ? const Offset(-1.0, 0.0)
+                                    : const Offset(1.0, 0.0));
+                          return SlideTransition(
+                            position:
+                                Tween<Offset>(
+                                  begin: begin,
+                                  end: Offset.zero,
+                                ).animate(
+                                  CurvedAnimation(
+                                    parent: animation,
+                                    curve: isIncoming
+                                        ? Curves.easeOutCubic
+                                        : Curves.easeInCubic,
+                                  ),
+                                ),
+                            child: child,
+                          );
+                        },
                     child: showMcpWebhooks
                         ? KeyedSubtree(
                             key: const ValueKey('settings_mcp_webhooks_view'),
@@ -178,409 +203,527 @@ class _SettingsPanelState extends State<SettingsPanel> {
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                    // ── Header: Agentation v0.0.1 + Moon/Sun Theme Toggle ──
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.baseline,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Text(
-                                  'Flutter Agentation',
-                                  style: AgentationTypography.title.copyWith(
-                                    color: textColor,
-                                  ),
-                                ),
-                                const SizedBox(width: 5.0),
-                                ValueListenableBuilder<String>(
-                                  valueListenable: PackageVersion.versionNotifier,
-                                  builder: (context, version, _) => Text(
-                                    'v$version',
-                                    style: AgentationTypography.subtext.copyWith(
-                                      color: subtextColor,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        _ThemeToggleButton(
-                          key: const ValueKey('theme_toggle_button'),
-                          isDark: isDark,
-                          onToggle: controller.toggleTheme,
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 10.0),
-                    Divider(height: 1.0, thickness: 1.0, color: dividerColor),
-                    const SizedBox(height: 12.0),
-
-                    // ── Row 1: Output Detail ──
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  'Output Detail',
-                                  style: AgentationTypography.body.copyWith(
-                                    color: textColor,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              const SizedBox(width: 4.0),
-                              const _HelpTooltip(
-                                content: 'Controls how much detail is included in the copied output',
-                              ),
-                            ],
-                          ),
-                        ),
-                        InkWell(
-                          onTap: controller.cycleDetailLevel,
-                          borderRadius: AgentationRadii.br4,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 2.0),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 200),
-                                  switchInCurve: Curves.easeOut,
-                                  switchOutCurve: Curves.easeOut,
-                                  layoutBuilder: (currentChild, previousChildren) {
-                                    return Stack(
-                                      alignment: Alignment.centerLeft,
-                                      children: <Widget>[
-                                        ...previousChildren,
-                                        ?currentChild,
-                                      ],
-                                    );
-                                  },
-                                  transitionBuilder: (child, animation) {
-                                    final isIncoming = (child.key as ValueKey<OutputDetailLevel>?)?.value ==
-                                        settings.outputDetail;
-                                    if (!isIncoming) {
-                                      // Existing text cuts out immediately as next text slides in,
-                                      // matching React mounting a new span with animation: cycleTextIn 0.2s
-                                      return const SizedBox.shrink();
-                                    }
-                                    final slideAnimation = Tween<Offset>(
-                                      begin: const Offset(0.0, -0.4),
-                                      end: Offset.zero,
-                                    ).animate(animation);
-                                    return FadeTransition(
-                                      opacity: animation,
-                                      child: SlideTransition(
-                                        position: slideAnimation,
-                                        child: child,
-                                      ),
-                                    );
-                                  },
-                                  child: Text(
-                                    _getDetailLabel(settings.outputDetail),
-                                    key: ValueKey(settings.outputDetail),
-                                    style: AgentationTypography.body.copyWith(
-                                      color: textColor,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 6.0),
-                                _DetailLevelIndicator(
-                                  currentLevel: settings.outputDetail,
-                                  activeColor: textColor,
-                                  inactiveColor: isDark
-                                      ? Colors.white.withValues(alpha: 0.25)
-                                      : textColor.withValues(alpha: 0.25),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 10.0),
-
-                    // ── Row 2: Hide Until Restart ──
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  'Hide Until Restart',
-                                  style: AgentationTypography.body.copyWith(
-                                    color: textColor,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              const SizedBox(width: 4.0),
-                              const _HelpTooltip(
-                                content: 'Hides the toolbar until restart',
-                              ),
-                            ],
-                          ),
-                        ),
-                        _AgentationSwitch(
-                          key: const ValueKey('toggle_hide_until_restart'),
-                          value: settings.hideUntilRestart,
-                          isDark: isDark,
-                          onChanged: (val) {
-                            widget.onClose();
-                            controller.setHideUntilRestart(val);
-                          },
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 12.0),
-                    Divider(height: 1.0, thickness: 1.0, color: dividerColor),
-                    const SizedBox(height: 10.0),
-
-                    // ── Marker Color ──
-                    Text(
-                      'Marker Color',
-                      style: AgentationTypography.sectionHeader.copyWith(
-                        color: subtextColor,
-                        fontSize: 12.0,
-                      ),
-                    ),
-                    const SizedBox(height: 8.0),
-
-                    // ── 7 Swatches with Concentric Ring Selection ──
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: MarkerColor.values.map((swatch) {
-                        final selectedColorId = MarkerColor.findById(settings.markerColorId).id;
-                        final isSelected = selectedColorId == swatch.id;
-                        return Tooltip(
-                          message: swatch.label,
-                          triggerMode: TooltipTriggerMode.manual,
-                          child: GestureDetector(
-                            key: ValueKey('swatch_${swatch.id}'),
-                            onTap: () => controller.setMarkerColorId(swatch.id),
-                            behavior: HitTestBehavior.opaque,
-                            child: SizedBox(
-                              width: 24.0,
-                              height: 24.0,
-                              child: Center(
-                                child: isSelected
-                                    ? Container(
-                                        width: 24.0,
-                                        height: 24.0,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          border: Border.all(color: swatch.color, width: 2.0),
+                                  // ── Header: Flutter Agentation version + Moon/Sun Theme Toggle ──
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Expanded(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.baseline,
+                                            textBaseline:
+                                                TextBaseline.alphabetic,
+                                            children: [
+                                              Text(
+                                                'Flutter Agentation',
+                                                style: AgentationTypography
+                                                    .title
+                                                    .copyWith(color: textColor),
+                                              ),
+                                              const SizedBox(width: 5.0),
+                                              ValueListenableBuilder<String>(
+                                                valueListenable: PackageVersion
+                                                    .versionNotifier,
+                                                builder:
+                                                    (
+                                                      context,
+                                                      version,
+                                                      _,
+                                                    ) => Text(
+                                                      'v$version',
+                                                      style: AgentationTypography
+                                                          .subtext
+                                                          .copyWith(
+                                                            color: subtextColor,
+                                                          ),
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
-                                        child: Center(
-                                          child: Container(
-                                            width: 14.0,
-                                            height: 14.0,
-                                            decoration: BoxDecoration(
-                                              color: swatch.color,
-                                              shape: BoxShape.circle,
+                                      ),
+                                      _ThemeToggleButton(
+                                        key: const ValueKey(
+                                          'theme_toggle_button',
+                                        ),
+                                        isDark: isDark,
+                                        onToggle: controller.toggleTheme,
+                                      ),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 10.0),
+                                  Divider(
+                                    height: 1.0,
+                                    thickness: 1.0,
+                                    color: dividerColor,
+                                  ),
+                                  const SizedBox(height: 12.0),
+
+                                  // ── Row 1: Output Detail ──
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Flexible(
+                                              child: Text(
+                                                'Output Detail',
+                                                style: AgentationTypography.body
+                                                    .copyWith(color: textColor),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 4.0),
+                                            const _HelpTooltip(
+                                              content:
+                                                  'Controls how much detail is included in the copied output',
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: controller.cycleDetailLevel,
+                                        borderRadius: AgentationRadii.br4,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 2.0,
+                                            vertical: 2.0,
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              AnimatedSwitcher(
+                                                duration: const Duration(
+                                                  milliseconds: 200,
+                                                ),
+                                                switchInCurve: Curves.easeOut,
+                                                switchOutCurve: Curves.easeOut,
+                                                layoutBuilder:
+                                                    (
+                                                      currentChild,
+                                                      previousChildren,
+                                                    ) {
+                                                      return Stack(
+                                                        alignment: Alignment
+                                                            .centerLeft,
+                                                        children: <Widget>[
+                                                          ...previousChildren,
+                                                          ?currentChild,
+                                                        ],
+                                                      );
+                                                    },
+                                                transitionBuilder: (child, animation) {
+                                                  final isIncoming =
+                                                      (child.key
+                                                              as ValueKey<
+                                                                OutputDetailLevel
+                                                              >?)
+                                                          ?.value ==
+                                                      settings.outputDetail;
+                                                  if (!isIncoming) {
+                                                    // Existing text cuts out immediately as next text slides in,
+                                                    // matching React mounting a new span with animation: cycleTextIn 0.2s
+                                                    return const SizedBox.shrink();
+                                                  }
+                                                  final slideAnimation =
+                                                      Tween<Offset>(
+                                                        begin: const Offset(
+                                                          0.0,
+                                                          -0.4,
+                                                        ),
+                                                        end: Offset.zero,
+                                                      ).animate(animation);
+                                                  return FadeTransition(
+                                                    opacity: animation,
+                                                    child: SlideTransition(
+                                                      position: slideAnimation,
+                                                      child: child,
+                                                    ),
+                                                  );
+                                                },
+                                                child: Text(
+                                                  _getDetailLabel(
+                                                    settings.outputDetail,
+                                                  ),
+                                                  key: ValueKey(
+                                                    settings.outputDetail,
+                                                  ),
+                                                  style: AgentationTypography
+                                                      .body
+                                                      .copyWith(
+                                                        color: textColor,
+                                                      ),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 6.0),
+                                              _DetailLevelIndicator(
+                                                currentLevel:
+                                                    settings.outputDetail,
+                                                activeColor: textColor,
+                                                inactiveColor: isDark
+                                                    ? Colors.white.withValues(
+                                                        alpha: 0.25,
+                                                      )
+                                                    : textColor.withValues(
+                                                        alpha: 0.25,
+                                                      ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 10.0),
+
+                                  // ── Row 2: Hide Until Restart ──
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Expanded(
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Flexible(
+                                              child: Text(
+                                                'Hide Until Restart',
+                                                style: AgentationTypography.body
+                                                    .copyWith(color: textColor),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 4.0),
+                                            const _HelpTooltip(
+                                              content:
+                                                  'Hides the toolbar until restart',
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      _AgentationSwitch(
+                                        key: const ValueKey(
+                                          'toggle_hide_until_restart',
+                                        ),
+                                        value: settings.hideUntilRestart,
+                                        isDark: isDark,
+                                        onChanged: (val) {
+                                          widget.onClose();
+                                          controller.setHideUntilRestart(val);
+                                        },
+                                      ),
+                                    ],
+                                  ),
+
+                                  const SizedBox(height: 12.0),
+                                  Divider(
+                                    height: 1.0,
+                                    thickness: 1.0,
+                                    color: dividerColor,
+                                  ),
+                                  const SizedBox(height: 10.0),
+
+                                  // ── Marker Color ──
+                                  Text(
+                                    'Marker Color',
+                                    style: AgentationTypography.sectionHeader
+                                        .copyWith(
+                                          color: subtextColor,
+                                          fontSize: 12.0,
+                                        ),
+                                  ),
+                                  const SizedBox(height: 8.0),
+
+                                  // ── 7 Swatches with Concentric Ring Selection ──
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: MarkerColor.values.map((swatch) {
+                                      final selectedColorId =
+                                          MarkerColor.findById(
+                                            settings.markerColorId,
+                                          ).id;
+                                      final isSelected =
+                                          selectedColorId == swatch.id;
+                                      return Tooltip(
+                                        message: swatch.label,
+                                        triggerMode: TooltipTriggerMode.manual,
+                                        child: GestureDetector(
+                                          key: ValueKey('swatch_${swatch.id}'),
+                                          onTap: () => controller
+                                              .setMarkerColorId(swatch.id),
+                                          behavior: HitTestBehavior.opaque,
+                                          child: SizedBox(
+                                            width: 24.0,
+                                            height: 24.0,
+                                            child: Center(
+                                              child: isSelected
+                                                  ? Container(
+                                                      width: 24.0,
+                                                      height: 24.0,
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        border: Border.all(
+                                                          color: swatch.color,
+                                                          width: 2.0,
+                                                        ),
+                                                      ),
+                                                      child: Center(
+                                                        child: Container(
+                                                          width: 14.0,
+                                                          height: 14.0,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                                color: swatch
+                                                                    .color,
+                                                                shape: BoxShape
+                                                                    .circle,
+                                                              ),
+                                                        ),
+                                                      ),
+                                                    )
+                                                  : Container(
+                                                      width: 20.0,
+                                                      height: 20.0,
+                                                      decoration: BoxDecoration(
+                                                        color: swatch.color,
+                                                        shape: BoxShape.circle,
+                                                      ),
+                                                    ),
                                             ),
                                           ),
                                         ),
-                                      )
-                                    : Container(
-                                        width: 20.0,
-                                        height: 20.0,
-                                        decoration: BoxDecoration(
-                                          color: swatch.color,
-                                          shape: BoxShape.circle,
+                                      );
+                                    }).toList(),
+                                  ),
+
+                                  const SizedBox(height: 12.0),
+                                  Divider(
+                                    height: 1.0,
+                                    thickness: 1.0,
+                                    color: dividerColor,
+                                  ),
+                                  const SizedBox(height: 10.0),
+
+                                  // ── Checkbox 1: Clear on copy/send ──
+                                  InkWell(
+                                    key: const ValueKey('toggle_auto_clear'),
+                                    onTap: () {
+                                      controller.updateSettings(
+                                        settings.copyWith(
+                                          autoClearAfterCopy:
+                                              !settings.autoClearAfterCopy,
                                         ),
+                                      );
+                                    },
+                                    borderRadius: AgentationRadii.br4,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 4.0,
                                       ),
-                              ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-
-                    const SizedBox(height: 12.0),
-                    Divider(height: 1.0, thickness: 1.0, color: dividerColor),
-                    const SizedBox(height: 10.0),
-
-                    // ── Checkbox 1: Clear on copy/send ──
-                    InkWell(
-                      key: const ValueKey('toggle_auto_clear'),
-                      onTap: () {
-                        controller.updateSettings(
-                          settings.copyWith(
-                            autoClearAfterCopy: !settings.autoClearAfterCopy,
-                          ),
-                        );
-                      },
-                      borderRadius: AgentationRadii.br4,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4.0),
-                        child: Row(
-                          children: [
-                            _buildCustomCheckbox(
-                              checked: settings.autoClearAfterCopy,
-                              theme: theme,
-                            ),
-                            const SizedBox(width: 8.0),
-                            Expanded(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      'Clear on copy/send',
-                                      style: AgentationTypography.body.copyWith(
-                                        color: textColor,
+                                      child: Row(
+                                        children: [
+                                          _buildCustomCheckbox(
+                                            checked:
+                                                settings.autoClearAfterCopy,
+                                            theme: theme,
+                                          ),
+                                          const SizedBox(width: 8.0),
+                                          Expanded(
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Flexible(
+                                                  child: Text(
+                                                    'Clear on copy/send',
+                                                    style: AgentationTypography
+                                                        .body
+                                                        .copyWith(
+                                                          color: textColor,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 4.0),
+                                                const _HelpTooltip(
+                                                  content:
+                                                      'Automatically clear annotations after copying',
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
-                                  const SizedBox(width: 4.0),
-                                  const _HelpTooltip(
-                                    content: 'Automatically clear annotations after copying',
+
+                                  const SizedBox(height: 4.0),
+
+                                  // ── Checkbox 2: Block page interactions ──
+                                  InkWell(
+                                    key: const ValueKey(
+                                      'toggle_block_interactions',
+                                    ),
+                                    onTap: () {
+                                      controller.updateSettings(
+                                        settings.copyWith(
+                                          blockInteractions:
+                                              !settings.blockInteractions,
+                                        ),
+                                      );
+                                    },
+                                    borderRadius: AgentationRadii.br4,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 4.0,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          _buildCustomCheckbox(
+                                            checked: settings.blockInteractions,
+                                            theme: theme,
+                                          ),
+                                          const SizedBox(width: 8.0),
+                                          Expanded(
+                                            child: Text(
+                                              'Block page interactions',
+                                              style: AgentationTypography.body
+                                                  .copyWith(color: textColor),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+
+                                  const SizedBox(height: 10.0),
+                                  Divider(
+                                    height: 1.0,
+                                    thickness: 1.0,
+                                    color: dividerColor,
+                                  ),
+                                  const SizedBox(height: 8.0),
+
+                                  // ── Nav Link: Manage MCP & Webhooks (matching official Agentation) ──
+                                  InkWell(
+                                    key: const ValueKey(
+                                      'settings_nav_mcp_webhooks',
+                                    ),
+                                    onTap: () {
+                                      _isNavigatingForwardNotifier.value = true;
+                                      _showMcpWebhooksNotifier.value = true;
+                                    },
+                                    borderRadius: AgentationRadii.br6,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 4.0,
+                                        horizontal: 2.0,
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              'Manage MCP & Webhooks',
+                                              style: AgentationTypography.body
+                                                  .copyWith(color: textColor),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              if (controller
+                                                      .mcpServer
+                                                      .isRunning ||
+                                                  controller
+                                                          .syncClient
+                                                          ?.endpoint
+                                                          .isNotEmpty ==
+                                                      true)
+                                                Container(
+                                                  width: 6.0,
+                                                  height: 6.0,
+                                                  margin: const EdgeInsets.only(
+                                                    right: 6.0,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color:
+                                                        theme.statusConnected,
+                                                  ),
+                                                )
+                                              else if (controller
+                                                  .settings
+                                                  .mcpEnabled)
+                                                Container(
+                                                  width: 6.0,
+                                                  height: 6.0,
+                                                  margin: const EdgeInsets.only(
+                                                    right: 6.0,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color:
+                                                        theme.statusConnecting,
+                                                  ),
+                                                ),
+                                              _PanelHoverIconButton(
+                                                key: const ValueKey(
+                                                  'settings_forward_mcp_webhooks',
+                                                ),
+                                                icon: Icons.chevron_right,
+                                                size: 22.0,
+                                                iconSize: 16.0,
+                                                isDark: isDark,
+                                                onTap: () {
+                                                  _isNavigatingForwardNotifier
+                                                          .value =
+                                                      true;
+                                                  _showMcpWebhooksNotifier
+                                                          .value =
+                                                      true;
+                                                },
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 4.0),
-
-                    // ── Checkbox 2: Block page interactions ──
-                    InkWell(
-                      key: const ValueKey('toggle_block_interactions'),
-                      onTap: () {
-                        controller.updateSettings(
-                          settings.copyWith(
-                            blockInteractions: !settings.blockInteractions,
                           ),
-                        );
-                      },
-                      borderRadius: AgentationRadii.br4,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4.0),
-                        child: Row(
-                          children: [
-                            _buildCustomCheckbox(
-                              checked: settings.blockInteractions,
-                              theme: theme,
-                            ),
-                            const SizedBox(width: 8.0),
-                            Expanded(
-                              child: Text(
-                                'Block page interactions',
-                                style: AgentationTypography.body.copyWith(
-                                  color: textColor,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 10.0),
-                    Divider(height: 1.0, thickness: 1.0, color: dividerColor),
-                    const SizedBox(height: 8.0),
-
-                    // ── Nav Link: Manage MCP & Webhooks (matching official Agentation) ──
-                    InkWell(
-                      key: const ValueKey('settings_nav_mcp_webhooks'),
-                      onTap: () {
-                        _isNavigatingForwardNotifier.value = true;
-                        _showMcpWebhooksNotifier.value = true;
-                      },
-                      borderRadius: AgentationRadii.br6,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 2.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                'Manage MCP & Webhooks',
-                                style: AgentationTypography.body.copyWith(
-                                  color: textColor,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (controller.mcpServer.isRunning || controller.syncClient?.endpoint.isNotEmpty == true)
-                                  Container(
-                                    width: 6.0,
-                                    height: 6.0,
-                                    margin: const EdgeInsets.only(right: 6.0),
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: theme.statusConnected,
-                                    ),
-                                  )
-                                else if (controller.settings.mcpEnabled)
-                                  Container(
-                                    width: 6.0,
-                                    height: 6.0,
-                                    margin: const EdgeInsets.only(right: 6.0),
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: theme.statusConnecting,
-                                    ),
-                                  ),
-                                _PanelHoverIconButton(
-                                  key: const ValueKey('settings_forward_mcp_webhooks'),
-                                  icon: Icons.chevron_right,
-                                  size: 22.0,
-                                  iconSize: 16.0,
-                                  isDark: isDark,
-                                  onTap: () {
-                                    _isNavigatingForwardNotifier.value = true;
-                                    _showMcpWebhooksNotifier.value = true;
-                                  },
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-                    ),
                   ),
                 ),
               ),
             ),
+          ),
         );
       },
     );
   }
 
-  Widget _buildCustomCheckbox({required bool checked, required AgentationThemeData theme}) {
+  Widget _buildCustomCheckbox({
+    required bool checked,
+    required AgentationThemeData theme,
+  }) {
     return Container(
       width: 16.0,
       height: 16.0,
@@ -590,7 +733,9 @@ class _SettingsPanelState extends State<SettingsPanel> {
         border: Border.all(
           color: checked
               ? theme.textPrimary
-              : (theme.isDark ? AgentationColors.darkCheckboxBorder : AgentationColors.lightBorderGray),
+              : (theme.isDark
+                    ? AgentationColors.darkCheckboxBorder
+                    : AgentationColors.lightBorderGray),
           width: 1.5,
         ),
       ),
@@ -650,7 +795,9 @@ class _AgentationSwitch extends StatelessWidget {
 
     final trackColor = value
         ? AgentationColors.platformBlue
-        : (isDark ? AgentationColors.darkBorderMuted : AgentationColors.lightBorderSubtle);
+        : (isDark
+              ? AgentationColors.darkBorderMuted
+              : AgentationColors.lightBorderSubtle);
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -717,7 +864,9 @@ class _DetailLevelIndicator extends StatelessWidget {
         final isActive = levels[index] == currentLevel;
         final dotSize = isActive ? 3.0 : 2.0;
         return Padding(
-          padding: EdgeInsets.only(bottom: index < levels.length - 1 ? 2.5 : 0.0),
+          padding: EdgeInsets.only(
+            bottom: index < levels.length - 1 ? 2.5 : 0.0,
+          ),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeOut,
@@ -791,60 +940,67 @@ class _ThemeToggleButtonState extends State<_ThemeToggleButton> {
             onTap: widget.onToggle,
             behavior: HitTestBehavior.opaque,
             child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          curve: Curves.ease,
-          width: 22.0,
-          height: 22.0,
-          decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius: AgentationRadii.br6,
-          ),
-          child: Center(
-            child: SizedBox(
-              width: 20.0,
-              height: 20.0,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 350),
-                switchInCurve: const Cubic(0.34, 1.56, 0.64, 1.0),
-                switchOutCurve: Curves.easeOut,
-                transitionBuilder: (child, animation) {
-                  final isIncoming = (child.key as ValueKey<bool>?)?.value == widget.isDark;
-                  if (!isIncoming) {
-                    return const SizedBox.shrink();
-                  }
-                  final scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(animation);
-                  final rotateAnimation = Tween<double>(begin: -30.0 * 3.141592653589793 / 180.0, end: 0.0)
-                      .animate(animation);
-                  return FadeTransition(
-                    opacity: animation,
-                    child: ScaleTransition(
-                      scale: scaleAnimation,
-                      child: AnimatedBuilder(
-                        animation: rotateAnimation,
-                        builder: (context, c) => Transform.rotate(
-                          angle: rotateAnimation.value,
-                          child: c,
+              duration: const Duration(milliseconds: 150),
+              curve: Curves.ease,
+              width: 22.0,
+              height: 22.0,
+              decoration: BoxDecoration(
+                color: backgroundColor,
+                borderRadius: AgentationRadii.br6,
+              ),
+              child: Center(
+                child: SizedBox(
+                  width: 20.0,
+                  height: 20.0,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 350),
+                    switchInCurve: const Cubic(0.34, 1.56, 0.64, 1.0),
+                    switchOutCurve: Curves.easeOut,
+                    transitionBuilder: (child, animation) {
+                      final isIncoming =
+                          (child.key as ValueKey<bool>?)?.value ==
+                          widget.isDark;
+                      if (!isIncoming) {
+                        return const SizedBox.shrink();
+                      }
+                      final scaleAnimation = Tween<double>(
+                        begin: 0.8,
+                        end: 1.0,
+                      ).animate(animation);
+                      final rotateAnimation = Tween<double>(
+                        begin: -30.0 * 3.141592653589793 / 180.0,
+                        end: 0.0,
+                      ).animate(animation);
+                      return FadeTransition(
+                        opacity: animation,
+                        child: ScaleTransition(
+                          scale: scaleAnimation,
+                          child: AnimatedBuilder(
+                            animation: rotateAnimation,
+                            builder: (context, c) => Transform.rotate(
+                              angle: rotateAnimation.value,
+                              child: c,
+                            ),
+                            child: child,
+                          ),
                         ),
-                        child: child,
-                      ),
+                      );
+                    },
+                    child: Center(
+                      key: ValueKey(widget.isDark),
+                      child: widget.isDark
+                          ? AgentationIcons.sun(size: 16.0, color: iconColor)
+                          : AgentationIcons.moon(size: 16.0, color: iconColor),
                     ),
-                  );
-                },
-                child: Center(
-                  key: ValueKey(widget.isDark),
-                  child: widget.isDark
-                      ? AgentationIcons.sun(size: 16.0, color: iconColor)
-                      : AgentationIcons.moon(size: 16.0, color: iconColor),
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
-      );
-    },
-  ),
-);
-}
+          );
+        },
+      ),
+    );
+  }
 }
 
 class _PanelHoverIconButton extends StatefulWidget {
@@ -921,5 +1077,3 @@ class _PanelHoverIconButtonState extends State<_PanelHoverIconButton> {
     );
   }
 }
-
-

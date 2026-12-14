@@ -17,7 +17,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
     required this.isDark,
     this.elevation = 6.0,
     this.showBorder = true,
-  }) : assert(template != null || placement != null, 'Either template or placement must be provided');
+  }) : assert(
+         template != null || placement != null,
+         'Either template or placement must be provided',
+       );
 
   final SkeletonTemplate? template;
   final PlacementData? placement;
@@ -26,8 +29,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
   final double elevation;
   final bool showBorder;
 
-  String get componentType => placement?.componentType ?? template?.componentType ?? '';
-  String get label => (placement?.text ?? placement?.label ?? template?.label ?? componentType).trim();
+  String get componentType =>
+      placement?.componentType ?? template?.componentType ?? '';
+  String get label =>
+      (placement?.text ?? placement?.label ?? template?.label ?? componentType)
+          .trim();
   double get width => placement?.width ?? template?.defaultWidth ?? 120.0;
   double get height => placement?.height ?? template?.defaultHeight ?? 44.0;
   Map<String, dynamic> get properties => placement?.properties ?? const {};
@@ -58,7 +64,8 @@ class RealisticSkeletonPreview extends StatelessWidget {
       return _buildCheckbox(theme);
     } else if (type == 'radio') {
       return _buildRadio(theme);
-    } else if (type == 'button' || type.contains('button') && type != 'iconbutton') {
+    } else if (type == 'button' ||
+        type.contains('button') && type != 'iconbutton') {
       return _buildButton(theme);
     } else if (type == 'iconbutton' || type == 'fab' || type == 'icon') {
       return _buildIconButton(theme);
@@ -66,7 +73,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
       return _buildAvatar(theme);
     } else if (type == 'image' || type == 'imagepreview') {
       return _buildImage(theme);
-    } else if (type == 'input' || type == 'textfield' || type == 'searchbar' || type == 'passwordfield') {
+    } else if (type == 'input' ||
+        type == 'textfield' ||
+        type == 'searchbar' ||
+        type == 'passwordfield') {
       return _buildInput(theme);
     } else if (type == 'card' || type == 'container') {
       return _buildCard(theme);
@@ -82,27 +92,37 @@ class RealisticSkeletonPreview extends StatelessWidget {
       return _buildSpinner(theme);
     } else if (type == 'progress' || type == 'progressbar') {
       return _buildProgress(theme);
-    } else if (type == 'errorstate' || label.toLowerCase().contains('404') || label.toLowerCase().contains('error')) {
+    } else if (type == 'errorstate' ||
+        label.toLowerCase().contains('404') ||
+        label.toLowerCase().contains('error')) {
       return _buildErrorState(theme);
     } else if (type == 'emptystate' || label.toLowerCase().contains('empty')) {
       return _buildEmptyState(theme);
     } else if (type == 'pricing' || label.toLowerCase().contains('pricing')) {
       return _buildPricing(theme);
-    } else if (type == 'product card' || type == 'productcard' || label.toLowerCase().contains('product')) {
+    } else if (type == 'product card' ||
+        type == 'productcard' ||
+        label.toLowerCase().contains('product')) {
       return _buildProductCard(theme);
-    } else if (type == 'testimonial' || label.toLowerCase().contains('testimonial')) {
+    } else if (type == 'testimonial' ||
+        label.toLowerCase().contains('testimonial')) {
       return _buildTestimonial(theme);
-    } else if (type == 'form' || label.toLowerCase().contains('login') || label.toLowerCase().contains('form')) {
+    } else if (type == 'form' ||
+        label.toLowerCase().contains('login') ||
+        label.toLowerCase().contains('form')) {
       return _buildForm(theme);
     } else if (type == 'profile' || label.toLowerCase().contains('profile')) {
       return _buildProfile(theme);
-    } else if (type == 'fileuploader' || label.toLowerCase().contains('upload')) {
+    } else if (type == 'fileuploader' ||
+        label.toLowerCase().contains('upload')) {
       return _buildFileUploader(theme);
     } else if (type == 'breadcrumbs') {
       return _buildBreadcrumbs(theme);
     } else if (type == 'pagination') {
       return _buildPagination(theme);
-    } else if (type == 'alertdialog' || type == 'modaldialog' || label.toLowerCase().contains('dialog')) {
+    } else if (type == 'alertdialog' ||
+        type == 'modaldialog' ||
+        label.toLowerCase().contains('dialog')) {
       return _buildDialog(theme);
     } else if (type == 'timelinefeed' || type == 'timeline') {
       return _buildTimeline(theme);
@@ -125,11 +145,15 @@ class RealisticSkeletonPreview extends StatelessWidget {
           height: 28.0,
           padding: const EdgeInsets.all(2.5),
           decoration: BoxDecoration(
-            color: isChecked ? accentColor : (isDark ? Colors.white24 : Colors.black26),
+            color: isChecked
+                ? accentColor
+                : (isDark ? Colors.white24 : Colors.black26),
             borderRadius: AgentationRadii.br14,
             boxShadow: [
               BoxShadow(
-                color: (isChecked ? accentColor : Colors.black).withValues(alpha: 0.25),
+                color: (isChecked ? accentColor : Colors.black).withValues(
+                  alpha: 0.25,
+                ),
                 blurRadius: 4.0,
                 offset: const Offset(0, 1),
               ),
@@ -170,7 +194,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontSize: 12.0, fontWeight: FontWeight.w500),
+              style: AgentationTypography.previewBody.copyWith(
+                color: theme.textPrimary,
+                fontSize: 12.0,
+                fontWeight: FontWeight.w500,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -180,11 +208,15 @@ class RealisticSkeletonPreview extends StatelessWidget {
             height: 22.0,
             padding: const EdgeInsets.all(2.0),
             decoration: BoxDecoration(
-              color: isChecked ? accentColor : (isDark ? Colors.white24 : Colors.black26),
+              color: isChecked
+                  ? accentColor
+                  : (isDark ? Colors.white24 : Colors.black26),
               borderRadius: AgentationRadii.br11,
             ),
             child: Align(
-              alignment: isChecked ? Alignment.centerRight : Alignment.centerLeft,
+              alignment: isChecked
+                  ? Alignment.centerRight
+                  : Alignment.centerLeft,
               child: Container(
                 width: 18.0,
                 height: 18.0,
@@ -212,7 +244,9 @@ class RealisticSkeletonPreview extends StatelessWidget {
         color: isChecked ? accentColor : Colors.transparent,
         borderRadius: AgentationRadii.br4,
         border: Border.all(
-          color: isChecked ? accentColor : (isDark ? Colors.white54 : Colors.black54),
+          color: isChecked
+              ? accentColor
+              : (isDark ? Colors.white54 : Colors.black54),
           width: 2.0,
         ),
       ),
@@ -239,7 +273,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontSize: 12.0, fontWeight: FontWeight.w500),
+              style: AgentationTypography.previewBody.copyWith(
+                color: theme.textPrimary,
+                fontSize: 12.0,
+                fontWeight: FontWeight.w500,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -259,7 +297,9 @@ class RealisticSkeletonPreview extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: isChecked ? accentColor : (isDark ? Colors.white54 : Colors.black54),
+          color: isChecked
+              ? accentColor
+              : (isDark ? Colors.white54 : Colors.black54),
           width: 2.0,
         ),
       ),
@@ -293,7 +333,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontSize: 12.0, fontWeight: FontWeight.w500),
+              style: AgentationTypography.previewBody.copyWith(
+                color: theme.textPrimary,
+                fontSize: 12.0,
+                fontWeight: FontWeight.w500,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -318,7 +362,9 @@ class RealisticSkeletonPreview extends StatelessWidget {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: AgentationRadii.br8,
-          border: isOutlined ? Border.all(color: accentColor, width: 1.5) : null,
+          border: isOutlined
+              ? Border.all(color: accentColor, width: 1.5)
+              : null,
           boxShadow: (!isOutlined && !isTextBtn)
               ? [
                   BoxShadow(
@@ -340,7 +386,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
             Flexible(
               child: Text(
                 label.isNotEmpty ? label : 'Button',
-                style: AgentationTypography.previewButton.copyWith(color: fg, fontSize: 12.5, fontWeight: FontWeight.w600),
+                style: AgentationTypography.previewButton.copyWith(
+                  color: fg,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -359,7 +409,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
         decoration: BoxDecoration(
           color: accentColor.withValues(alpha: 0.15),
           shape: BoxShape.circle,
-          border: Border.all(color: accentColor.withValues(alpha: 0.5), width: 1.0),
+          border: Border.all(
+            color: accentColor.withValues(alpha: 0.5),
+            width: 1.0,
+          ),
           boxShadow: [
             BoxShadow(
               color: accentColor.withValues(alpha: 0.15),
@@ -379,7 +432,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
     final childContent = (initials.isNotEmpty && initials.length <= 4)
         ? Text(
             initials,
-            style: AgentationTypography.previewHeading.copyWith(color: Colors.white, fontSize: 14.0),
+            style: AgentationTypography.previewHeading.copyWith(
+              color: Colors.white,
+              fontSize: 14.0,
+            ),
           )
         : const Icon(Icons.person, size: 24.0, color: Colors.white);
 
@@ -405,9 +461,7 @@ class RealisticSkeletonPreview extends StatelessWidget {
                 ),
               ],
             ),
-            child: Center(
-              child: childContent,
-            ),
+            child: Center(child: childContent),
           ),
           Positioned(
             right: 0,
@@ -418,7 +472,12 @@ class RealisticSkeletonPreview extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AgentationColors.onlineGreen,
                 shape: BoxShape.circle,
-                border: Border.all(color: isDark ? AgentationColors.darkPreviewAvatarRing : Colors.white, width: 2.0),
+                border: Border.all(
+                  color: isDark
+                      ? AgentationColors.darkPreviewAvatarRing
+                      : Colors.white,
+                  width: 2.0,
+                ),
               ),
             ),
           ),
@@ -447,9 +506,14 @@ class RealisticSkeletonPreview extends StatelessWidget {
   Widget _buildFallbackImage(AgentationThemeData theme) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? AgentationColors.darkPreviewContainer : AgentationColors.lightBorderSlate,
+        color: isDark
+            ? AgentationColors.darkPreviewContainer
+            : AgentationColors.lightBorderSlate,
         borderRadius: AgentationRadii.br10,
-        border: Border.all(color: accentColor.withValues(alpha: 0.3), width: 1.0),
+        border: Border.all(
+          color: accentColor.withValues(alpha: 0.3),
+          width: 1.0,
+        ),
       ),
       child: Center(
         child: Column(
@@ -459,7 +523,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
             const SizedBox(height: 4.0),
             Text(
               'Image Preview',
-              style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary, fontSize: 10.5, fontWeight: FontWeight.w500),
+              style: AgentationTypography.previewCaption.copyWith(
+                color: theme.textSecondary,
+                fontSize: 10.5,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ],
         ),
@@ -475,7 +543,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
         decoration: BoxDecoration(
           color: theme.cardBackground,
           borderRadius: AgentationRadii.br8,
-          border: Border.all(color: accentColor.withValues(alpha: 0.6), width: 1.2),
+          border: Border.all(
+            color: accentColor.withValues(alpha: 0.6),
+            width: 1.2,
+          ),
           boxShadow: [
             BoxShadow(
               color: accentColor.withValues(alpha: 0.1),
@@ -490,8 +561,13 @@ class RealisticSkeletonPreview extends StatelessWidget {
             const SizedBox(width: 8.0),
             Expanded(
               child: Text(
-                label.isNotEmpty && label != 'Input' ? label : 'Search or enter text...',
-                style: AgentationTypography.previewBody.copyWith(color: theme.textSecondary, fontSize: 12.0),
+                label.isNotEmpty && label != 'Input'
+                    ? label
+                    : 'Search or enter text...',
+                style: AgentationTypography.previewBody.copyWith(
+                  color: theme.textSecondary,
+                  fontSize: 12.0,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -516,12 +592,20 @@ class RealisticSkeletonPreview extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.dashboard_customize_outlined, size: 14.0, color: accentColor),
+              Icon(
+                Icons.dashboard_customize_outlined,
+                size: 14.0,
+                color: accentColor,
+              ),
               const SizedBox(width: 6.0),
               Expanded(
                 child: Text(
                   label.isNotEmpty ? label : 'Card Header',
-                  style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary, fontSize: 12.0, fontWeight: FontWeight.w600),
+                  style: AgentationTypography.previewHeading.copyWith(
+                    color: theme.textPrimary,
+                    fontSize: 12.0,
+                    fontWeight: FontWeight.w600,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -558,11 +642,18 @@ class RealisticSkeletonPreview extends StatelessWidget {
         decoration: BoxDecoration(
           color: accentColor.withValues(alpha: 0.15),
           borderRadius: AgentationRadii.br14,
-          border: Border.all(color: accentColor.withValues(alpha: 0.6), width: 1.0),
+          border: Border.all(
+            color: accentColor.withValues(alpha: 0.6),
+            width: 1.0,
+          ),
         ),
         child: Text(
           label.isNotEmpty ? label : 'Filter Chip',
-          style: AgentationTypography.chip.copyWith(color: accentColor, fontSize: 11.5, fontWeight: FontWeight.w600),
+          style: AgentationTypography.chip.copyWith(
+            color: accentColor,
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+          ),
           overflow: TextOverflow.ellipsis,
         ),
       ),
@@ -588,11 +679,18 @@ class RealisticSkeletonPreview extends StatelessWidget {
               children: [
                 Text(
                   label.isNotEmpty ? label : 'Slider',
-                  style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontWeight: FontWeight.w500),
+                  style: AgentationTypography.previewBody.copyWith(
+                    color: theme.textPrimary,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
                 Text(
                   '50%',
-                  style: AgentationTypography.previewCaption.copyWith(color: accentColor, fontSize: 10.5, fontWeight: FontWeight.bold),
+                  style: AgentationTypography.previewCaption.copyWith(
+                    color: accentColor,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -617,7 +715,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
     return Center(
       child: Text(
         label.isNotEmpty ? label : 'Heading Title',
-        style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary, fontSize: 14.0, fontWeight: FontWeight.w600),
+        style: AgentationTypography.previewHeading.copyWith(
+          color: theme.textPrimary,
+          fontSize: 14.0,
+          fontWeight: FontWeight.w600,
+        ),
         overflow: TextOverflow.ellipsis,
       ),
     );
@@ -648,7 +750,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
             Expanded(
               child: Text(
                 label.isNotEmpty ? label : 'List Item Title',
-                style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontSize: 11.5, fontWeight: FontWeight.w500),
+                style: AgentationTypography.previewBody.copyWith(
+                  color: theme.textPrimary,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w500,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -715,12 +821,19 @@ class RealisticSkeletonPreview extends StatelessWidget {
               color: errorRed.withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.error_outline_rounded, size: 22.0, color: errorRed),
+            child: Icon(
+              Icons.error_outline_rounded,
+              size: 22.0,
+              color: errorRed,
+            ),
           ),
           const SizedBox(height: 8.0),
           Text(
             label.isNotEmpty ? label : 'Something went wrong',
-            style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary, fontSize: 12.5),
+            style: AgentationTypography.previewHeading.copyWith(
+              color: theme.textPrimary,
+              fontSize: 12.5,
+            ),
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -728,21 +841,29 @@ class RealisticSkeletonPreview extends StatelessWidget {
           const SizedBox(height: 3.0),
           Text(
             'Unable to load content or page not found',
-            style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary),
+            style: AgentationTypography.previewCaption.copyWith(
+              color: theme.textSecondary,
+            ),
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 10.0),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 14.0,
+              vertical: 5.0,
+            ),
             decoration: BoxDecoration(
               color: errorRed,
               borderRadius: AgentationRadii.br6,
             ),
             child: Text(
               'Retry',
-              style: AgentationTypography.previewButton.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+              style: AgentationTypography.previewButton.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -775,23 +896,34 @@ class RealisticSkeletonPreview extends StatelessWidget {
           const SizedBox(height: 8.0),
           Text(
             'No items yet',
-            style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary, fontSize: 12.5),
+            style: AgentationTypography.previewHeading.copyWith(
+              color: theme.textPrimary,
+              fontSize: 12.5,
+            ),
           ),
           const SizedBox(height: 3.0),
           Text(
             'Get started by adding your first record',
-            style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary),
+            style: AgentationTypography.previewCaption.copyWith(
+              color: theme.textSecondary,
+            ),
           ),
           const SizedBox(height: 10.0),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 14.0,
+              vertical: 5.0,
+            ),
             decoration: BoxDecoration(
               color: accentColor,
               borderRadius: AgentationRadii.br6,
             ),
             child: Text(
               'Create Item',
-              style: AgentationTypography.previewButton.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+              style: AgentationTypography.previewButton.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -806,7 +938,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.cardBackground,
         borderRadius: AgentationRadii.br14,
-        border: Border.all(color: accentColor.withValues(alpha: 0.5), width: 1.2),
+        border: Border.all(
+          color: accentColor.withValues(alpha: 0.5),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
             color: accentColor.withValues(alpha: 0.15),
@@ -826,7 +961,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
             ),
             child: Text(
               'PRO PLAN',
-              style: AgentationTypography.previewSmall.copyWith(color: accentColor, fontWeight: FontWeight.bold),
+              style: AgentationTypography.previewSmall.copyWith(
+                color: accentColor,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
           const SizedBox(height: 8.0),
@@ -836,11 +974,16 @@ class RealisticSkeletonPreview extends StatelessWidget {
             children: [
               Text(
                 r'$29',
-                style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary, fontSize: 24.0),
+                style: AgentationTypography.previewHeading.copyWith(
+                  color: theme.textPrimary,
+                  fontSize: 24.0,
+                ),
               ),
               Text(
                 ' / month',
-                style: AgentationTypography.previewBody.copyWith(color: theme.textSecondary),
+                style: AgentationTypography.previewBody.copyWith(
+                  color: theme.textSecondary,
+                ),
               ),
             ],
           ),
@@ -859,7 +1002,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
             child: Center(
               child: Text(
                 'Get Started',
-                style: AgentationTypography.previewButton.copyWith(color: Colors.white, fontSize: 12.0),
+                style: AgentationTypography.previewButton.copyWith(
+                  color: Colors.white,
+                  fontSize: 12.0,
+                ),
               ),
             ),
           ),
@@ -878,7 +1024,10 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary, fontSize: 10.5),
+              style: AgentationTypography.previewCaption.copyWith(
+                color: theme.textSecondary,
+                fontSize: 10.5,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -902,11 +1051,17 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: isDark ? AgentationColors.darkPreviewContainer : AgentationColors.lightBorderSlate,
+                color: isDark
+                    ? AgentationColors.darkPreviewContainer
+                    : AgentationColors.lightBorderSlate,
                 borderRadius: AgentationRadii.brTop12,
               ),
               child: Center(
-                child: Icon(Icons.shopping_bag_outlined, size: 36.0, color: accentColor),
+                child: Icon(
+                  Icons.shopping_bag_outlined,
+                  size: 36.0,
+                  color: accentColor,
+                ),
               ),
             ),
           ),
@@ -917,7 +1072,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
               children: [
                 Text(
                   'Premium Wireless Headphones',
-                  style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontSize: 11.5, fontWeight: FontWeight.bold),
+                  style: AgentationTypography.previewBody.copyWith(
+                    color: theme.textPrimary,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.bold,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -927,7 +1086,9 @@ class RealisticSkeletonPreview extends StatelessWidget {
                   children: [
                     Text(
                       r'$79.99',
-                      style: AgentationTypography.previewPrice.copyWith(color: accentColor),
+                      style: AgentationTypography.previewPrice.copyWith(
+                        color: accentColor,
+                      ),
                     ),
                     Container(
                       padding: const EdgeInsets.all(4.0),
@@ -935,7 +1096,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
                         color: accentColor,
                         borderRadius: AgentationRadii.br6,
                       ),
-                      child: const Icon(Icons.add_shopping_cart, size: 14.0, color: Colors.white),
+                      child: const Icon(
+                        Icons.add_shopping_cart,
+                        size: 14.0,
+                        color: Colors.white,
+                      ),
                     ),
                   ],
                 ),
@@ -963,14 +1128,21 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Row(
             children: List.generate(
               5,
-              (_) => const Icon(Icons.star, size: 14.0, color: AgentationColors.starAmber),
+              (_) => const Icon(
+                Icons.star,
+                size: 14.0,
+                color: AgentationColors.starAmber,
+              ),
             ),
           ),
           const SizedBox(height: 8.0),
           Expanded(
             child: Text(
               '"This platform transformed our frontend engineering workflow. Truly extraordinary quality!"',
-              style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontStyle: FontStyle.italic),
+              style: AgentationTypography.previewBody.copyWith(
+                color: theme.textPrimary,
+                fontStyle: FontStyle.italic,
+              ),
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
@@ -980,18 +1152,26 @@ class RealisticSkeletonPreview extends StatelessWidget {
               Container(
                 width: 22.0,
                 height: 22.0,
-                decoration: BoxDecoration(color: accentColor, shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                  color: accentColor,
+                  shape: BoxShape.circle,
+                ),
                 child: Center(
                   child: Text(
                     'S',
-                    style: AgentationTypography.previewCaption.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                    style: AgentationTypography.previewCaption.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 6.0),
               Text(
                 'Sarah Jenkins - Lead Designer',
-                style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary),
+                style: AgentationTypography.previewCaption.copyWith(
+                  color: theme.textSecondary,
+                ),
               ),
             ],
           ),
@@ -1015,10 +1195,16 @@ class RealisticSkeletonPreview extends StatelessWidget {
         children: [
           Text(
             'Sign In',
-            style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary),
+            style: AgentationTypography.previewHeading.copyWith(
+              color: theme.textPrimary,
+            ),
           ),
           const SizedBox(height: 8.0),
-          _buildMiniInputField(theme, 'email@example.com', Icons.email_outlined),
+          _buildMiniInputField(
+            theme,
+            'email@example.com',
+            Icons.email_outlined,
+          ),
           const SizedBox(height: 6.0),
           _buildMiniInputField(theme, '••••••••', Icons.lock_outline),
           const SizedBox(height: 8.0),
@@ -1032,7 +1218,9 @@ class RealisticSkeletonPreview extends StatelessWidget {
             child: Center(
               child: Text(
                 'Sign In',
-                style: AgentationTypography.previewButton.copyWith(color: Colors.white),
+                style: AgentationTypography.previewButton.copyWith(
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
@@ -1041,11 +1229,17 @@ class RealisticSkeletonPreview extends StatelessWidget {
     );
   }
 
-  Widget _buildMiniInputField(AgentationThemeData theme, String hint, IconData icon) {
+  Widget _buildMiniInputField(
+    AgentationThemeData theme,
+    String hint,
+    IconData icon,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
       decoration: BoxDecoration(
-        color: isDark ? AgentationColors.darkPreviewSurface : AgentationColors.lightPreviewSlate,
+        color: isDark
+            ? AgentationColors.darkPreviewSurface
+            : AgentationColors.lightPreviewSlate,
         borderRadius: AgentationRadii.br6,
         border: Border.all(color: theme.borderTranslucentColor, width: 1.0),
       ),
@@ -1056,7 +1250,9 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Expanded(
             child: Text(
               hint,
-              style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary),
+              style: AgentationTypography.previewCaption.copyWith(
+                color: theme.textSecondary,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -1081,17 +1277,25 @@ class RealisticSkeletonPreview extends StatelessWidget {
           Container(
             width: 42.0,
             height: 42.0,
-            decoration: BoxDecoration(color: accentColor, shape: BoxShape.circle),
+            decoration: BoxDecoration(
+              color: accentColor,
+              shape: BoxShape.circle,
+            ),
             child: const Icon(Icons.person, size: 24.0, color: Colors.white),
           ),
           const SizedBox(height: 6.0),
           Text(
             'Alex Robertson',
-            style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary, fontSize: 12.0),
+            style: AgentationTypography.previewHeading.copyWith(
+              color: theme.textPrimary,
+              fontSize: 12.0,
+            ),
           ),
           Text(
             'Frontend Architect',
-            style: AgentationTypography.previewSmall.copyWith(color: theme.textSecondary),
+            style: AgentationTypography.previewSmall.copyWith(
+              color: theme.textSecondary,
+            ),
           ),
         ],
       ),
@@ -1103,9 +1307,14 @@ class RealisticSkeletonPreview extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10.0),
       decoration: BoxDecoration(
-        color: isDark ? AgentationColors.darkPreviewUploader : AgentationColors.lightPreviewUploader,
+        color: isDark
+            ? AgentationColors.darkPreviewUploader
+            : AgentationColors.lightPreviewUploader,
         borderRadius: AgentationRadii.br10,
-        border: Border.all(color: accentColor.withValues(alpha: 0.6), width: 1.2),
+        border: Border.all(
+          color: accentColor.withValues(alpha: 0.6),
+          width: 1.2,
+        ),
       ),
       child: Center(
         child: Column(
@@ -1115,7 +1324,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
             const SizedBox(height: 4.0),
             Text(
               'Drag files or browse',
-              style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontSize: 11.0, fontWeight: FontWeight.w600),
+              style: AgentationTypography.previewBody.copyWith(
+                color: theme.textPrimary,
+                fontSize: 11.0,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),
@@ -1129,11 +1342,27 @@ class RealisticSkeletonPreview extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Home', style: AgentationTypography.previewBody.copyWith(color: theme.textSecondary)),
+          Text(
+            'Home',
+            style: AgentationTypography.previewBody.copyWith(
+              color: theme.textSecondary,
+            ),
+          ),
           Icon(Icons.chevron_right, size: 14.0, color: theme.textSecondary),
-          Text('Projects', style: AgentationTypography.previewBody.copyWith(color: theme.textSecondary)),
+          Text(
+            'Projects',
+            style: AgentationTypography.previewBody.copyWith(
+              color: theme.textSecondary,
+            ),
+          ),
           Icon(Icons.chevron_right, size: 14.0, color: theme.textSecondary),
-          Text('Details', style: AgentationTypography.previewBody.copyWith(color: accentColor, fontWeight: FontWeight.bold)),
+          Text(
+            'Details',
+            style: AgentationTypography.previewBody.copyWith(
+              color: accentColor,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ],
       ),
     );
@@ -1174,7 +1403,11 @@ class RealisticSkeletonPreview extends StatelessWidget {
       child: Center(
         child: Text(
           text,
-          style: AgentationTypography.previewCaption.copyWith(color: active ? Colors.white : theme.textPrimary, fontSize: 10.5, fontWeight: active ? FontWeight.bold : FontWeight.normal),
+          style: AgentationTypography.previewCaption.copyWith(
+            color: active ? Colors.white : theme.textPrimary,
+            fontSize: 10.5,
+            fontWeight: active ? FontWeight.bold : FontWeight.normal,
+          ),
         ),
       ),
     );
@@ -1193,19 +1426,48 @@ class RealisticSkeletonPreview extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Confirm Action', style: AgentationTypography.previewHeading.copyWith(color: theme.textPrimary, fontSize: 12.0)),
+          Text(
+            'Confirm Action',
+            style: AgentationTypography.previewHeading.copyWith(
+              color: theme.textPrimary,
+              fontSize: 12.0,
+            ),
+          ),
           const SizedBox(height: 4.0),
-          Text('Are you sure you want to proceed?', style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary)),
+          Text(
+            'Are you sure you want to proceed?',
+            style: AgentationTypography.previewCaption.copyWith(
+              color: theme.textSecondary,
+            ),
+          ),
           const Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text('Cancel', style: AgentationTypography.previewCaption.copyWith(color: theme.textSecondary, fontSize: 10.5)),
+              Text(
+                'Cancel',
+                style: AgentationTypography.previewCaption.copyWith(
+                  color: theme.textSecondary,
+                  fontSize: 10.5,
+                ),
+              ),
               const SizedBox(width: 12.0),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
-                decoration: BoxDecoration(color: accentColor, borderRadius: AgentationRadii.br4),
-                child: Text('Confirm', style: AgentationTypography.previewButton.copyWith(color: Colors.white, fontSize: 10.5)),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10.0,
+                  vertical: 4.0,
+                ),
+                decoration: BoxDecoration(
+                  color: accentColor,
+                  borderRadius: AgentationRadii.br4,
+                ),
+                child: Text(
+                  'Confirm',
+                  style: AgentationTypography.previewButton.copyWith(
+                    color: Colors.white,
+                    fontSize: 10.5,
+                  ),
+                ),
               ),
             ],
           ),
@@ -1233,15 +1495,37 @@ class RealisticSkeletonPreview extends StatelessWidget {
     );
   }
 
-  Widget _buildTimelineNode(AgentationThemeData theme, String title, String time, bool done) {
+  Widget _buildTimelineNode(
+    AgentationThemeData theme,
+    String title,
+    String time,
+    bool done,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3.0),
       child: Row(
         children: [
-          Icon(done ? Icons.check_circle : Icons.circle_outlined, size: 14.0, color: done ? accentColor : theme.textSecondary),
+          Icon(
+            done ? Icons.check_circle : Icons.circle_outlined,
+            size: 14.0,
+            color: done ? accentColor : theme.textSecondary,
+          ),
           const SizedBox(width: 6.0),
-          Expanded(child: Text(title, style: AgentationTypography.previewCaption.copyWith(color: theme.textPrimary, fontSize: 10.5))),
-          Text(time, style: AgentationTypography.previewSmall.copyWith(color: theme.textSecondary)),
+          Expanded(
+            child: Text(
+              title,
+              style: AgentationTypography.previewCaption.copyWith(
+                color: theme.textPrimary,
+                fontSize: 10.5,
+              ),
+            ),
+          ),
+          Text(
+            time,
+            style: AgentationTypography.previewSmall.copyWith(
+              color: theme.textSecondary,
+            ),
+          ),
         ],
       ),
     );
@@ -1261,19 +1545,30 @@ class RealisticSkeletonPreview extends StatelessWidget {
       decoration: BoxDecoration(
         color: theme.cardBackground,
         borderRadius: AgentationRadii.br8,
-        border: Border.all(color: accentColor.withValues(alpha: 0.5), width: 1.0),
+        border: Border.all(
+          color: accentColor.withValues(alpha: 0.5),
+          width: 1.0,
+        ),
         boxShadow: theme.cardShadows,
       ),
       child: Center(
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(template?.icon ?? Icons.widgets_outlined, size: 16.0, color: accentColor),
+            Icon(
+              template?.icon ?? Icons.widgets_outlined,
+              size: 16.0,
+              color: accentColor,
+            ),
             const SizedBox(width: 6.0),
             Flexible(
               child: Text(
                 label,
-                style: AgentationTypography.previewBody.copyWith(color: theme.textPrimary, fontSize: 11.5, fontWeight: FontWeight.w600),
+                style: AgentationTypography.previewBody.copyWith(
+                  color: theme.textPrimary,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),

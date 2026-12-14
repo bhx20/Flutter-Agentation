@@ -117,7 +117,8 @@ class ComponentQuestionConfig {
     this.secondaryInputLabel,
     this.secondaryInputPlaceholder,
     this.defaultSecondaryValue,
-    this.notesPlaceholder = 'Optional instructions or requirements for AI coding agent...',
+    this.notesPlaceholder =
+        'Optional instructions or requirements for AI coding agent...',
   });
 
   /// The component or block type (e.g. 'Image', 'Button', 'Input', 'Text', 'Avatar').
@@ -170,11 +171,19 @@ class ComponentQuestionConfig {
 
     final details = <String>[];
     if (primaryText.trim().isNotEmpty) {
-      if (componentType == 'Image' || componentType == 'Avatar' || componentType == 'VideoPlayer' || componentType == 'AudioPlayer') {
+      if (componentType == 'Image' ||
+          componentType == 'Avatar' ||
+          componentType == 'VideoPlayer' ||
+          componentType == 'AudioPlayer') {
         details.add('Source: "$primaryText"');
-      } else if (componentType == 'Button' || componentType == 'OutlinedButton' || componentType == 'TextButton' || componentType == 'FAB') {
+      } else if (componentType == 'Button' ||
+          componentType == 'OutlinedButton' ||
+          componentType == 'TextButton' ||
+          componentType == 'FAB') {
         details.add('Label: "$primaryText"');
-      } else if (componentType == 'Input' || componentType == 'SearchBar' || componentType == 'PasswordField') {
+      } else if (componentType == 'Input' ||
+          componentType == 'SearchBar' ||
+          componentType == 'PasswordField') {
         details.add('Placeholder: "$primaryText"');
       } else if (componentType == 'Text') {
         details.add('Text: "$primaryText"');
@@ -194,7 +203,9 @@ class ComponentQuestionConfig {
     });
 
     behaviorStates.forEach((key, val) {
-      final matchingToggle = behaviorToggles.where((t) => t.key == key).firstOrNull;
+      final matchingToggle = behaviorToggles
+          .where((t) => t.key == key)
+          .firstOrNull;
       final label = matchingToggle?.label ?? key;
       details.add('$label: $val');
     });
@@ -211,7 +222,9 @@ class ComponentQuestionConfig {
       buffer.write('. ${additionalNotes.trim()}');
     }
 
-    buffer.write('. Understand the project theme and decoration style from the codebase, and develop this component based on existing project patterns.');
+    buffer.write(
+      '. Understand the project theme and decoration style from the codebase, and develop this component based on existing project patterns.',
+    );
 
     return buffer.toString();
   }
@@ -262,7 +275,8 @@ class ComponentQuestionConfig {
                 ),
                 ComponentOptionChoice(
                   label: 'Unsplash Sample',
-                  presetText: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800',
+                  presetText:
+                      'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800',
                   icon: Icons.camera_alt_outlined,
                   tooltip: 'High-res sample photo from Unsplash',
                 ),
@@ -277,10 +291,26 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Fit Mode:',
               choices: [
-                ComponentOptionChoice(label: 'Cover', value: 'BoxFit.cover', tooltip: 'Scale and crop to fill'),
-                ComponentOptionChoice(label: 'Contain', value: 'BoxFit.contain', tooltip: 'Scale to fit inside without cropping'),
-                ComponentOptionChoice(label: 'Fill', value: 'BoxFit.fill', tooltip: 'Stretch to fill box'),
-                ComponentOptionChoice(label: 'Fit Width', value: 'BoxFit.fitWidth', tooltip: 'Match width and adjust height'),
+                ComponentOptionChoice(
+                  label: 'Cover',
+                  value: 'BoxFit.cover',
+                  tooltip: 'Scale and crop to fill',
+                ),
+                ComponentOptionChoice(
+                  label: 'Contain',
+                  value: 'BoxFit.contain',
+                  tooltip: 'Scale to fit inside without cropping',
+                ),
+                ComponentOptionChoice(
+                  label: 'Fill',
+                  value: 'BoxFit.fill',
+                  tooltip: 'Stretch to fill box',
+                ),
+                ComponentOptionChoice(
+                  label: 'Fit Width',
+                  value: 'BoxFit.fitWidth',
+                  tooltip: 'Match width and adjust height',
+                ),
               ],
             ),
           ],
@@ -301,8 +331,14 @@ class ComponentQuestionConfig {
               ? 'What is the Floating Action Button tooltip & action intent?'
               : 'What is the button label, variant & tap action intent?',
           primaryInputLabel: isFab ? 'FAB Action / Tooltip' : 'Button Label',
-          primaryInputPlaceholder: isFab ? 'e.g. Create New Post' : 'e.g. Get Started, Submit',
-          defaultPrimaryValue: isFab ? 'Add New' : (isOutlined ? 'Secondary Action' : (isTextBtn ? 'Learn More' : 'Get Started')),
+          primaryInputPlaceholder: isFab
+              ? 'e.g. Create New Post'
+              : 'e.g. Get Started, Submit',
+          defaultPrimaryValue: isFab
+              ? 'Add New'
+              : (isOutlined
+                    ? 'Secondary Action'
+                    : (isTextBtn ? 'Learn More' : 'Get Started')),
           behaviorToggles: [
             const ComponentBehaviorToggle(
               key: 'enabled',
@@ -332,18 +368,36 @@ class ComponentQuestionConfig {
                 title: 'Variant:',
                 defaultSelectedIndex: isOutlined ? 1 : (isTextBtn ? 2 : 0),
                 choices: const [
-                  ComponentOptionChoice(label: 'Filled / Primary', value: 'FilledButton'),
-                  ComponentOptionChoice(label: 'Outlined', value: 'OutlinedButton'),
-                  ComponentOptionChoice(label: 'Text Link', value: 'TextButton'),
-                  ComponentOptionChoice(label: 'Elevated', value: 'ElevatedButton'),
-                  ComponentOptionChoice(label: 'Icon + Text', value: 'FilledButton.icon'),
+                  ComponentOptionChoice(
+                    label: 'Filled / Primary',
+                    value: 'FilledButton',
+                  ),
+                  ComponentOptionChoice(
+                    label: 'Outlined',
+                    value: 'OutlinedButton',
+                  ),
+                  ComponentOptionChoice(
+                    label: 'Text Link',
+                    value: 'TextButton',
+                  ),
+                  ComponentOptionChoice(
+                    label: 'Elevated',
+                    value: 'ElevatedButton',
+                  ),
+                  ComponentOptionChoice(
+                    label: 'Icon + Text',
+                    value: 'FilledButton.icon',
+                  ),
                 ],
               ),
             ComponentOptionGroup(
               title: 'Tap Action Intent:',
               choices: const [
                 ComponentOptionChoice(label: 'Submit Form', value: 'Submit'),
-                ComponentOptionChoice(label: 'Navigate Next', value: 'Navigate'),
+                ComponentOptionChoice(
+                  label: 'Navigate Next',
+                  value: 'Navigate',
+                ),
                 ComponentOptionChoice(label: 'Open Dialog', value: 'Modal'),
                 ComponentOptionChoice(label: 'Cancel / Back', value: 'Cancel'),
               ],
@@ -380,12 +434,36 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Icon Preset:',
               choices: [
-                ComponentOptionChoice(label: 'Search', presetText: 'Icons.search', icon: Icons.search),
-                ComponentOptionChoice(label: 'Settings', presetText: 'Icons.settings', icon: Icons.settings),
-                ComponentOptionChoice(label: 'Close', presetText: 'Icons.close', icon: Icons.close),
-                ComponentOptionChoice(label: 'Favorite', presetText: 'Icons.favorite_border', icon: Icons.favorite_border),
-                ComponentOptionChoice(label: 'Share', presetText: 'Icons.share', icon: Icons.share),
-                ComponentOptionChoice(label: 'More', presetText: 'Icons.more_vert', icon: Icons.more_vert),
+                ComponentOptionChoice(
+                  label: 'Search',
+                  presetText: 'Icons.search',
+                  icon: Icons.search,
+                ),
+                ComponentOptionChoice(
+                  label: 'Settings',
+                  presetText: 'Icons.settings',
+                  icon: Icons.settings,
+                ),
+                ComponentOptionChoice(
+                  label: 'Close',
+                  presetText: 'Icons.close',
+                  icon: Icons.close,
+                ),
+                ComponentOptionChoice(
+                  label: 'Favorite',
+                  presetText: 'Icons.favorite_border',
+                  icon: Icons.favorite_border,
+                ),
+                ComponentOptionChoice(
+                  label: 'Share',
+                  presetText: 'Icons.share',
+                  icon: Icons.share,
+                ),
+                ComponentOptionChoice(
+                  label: 'More',
+                  presetText: 'Icons.more_vert',
+                  icon: Icons.more_vert,
+                ),
               ],
             ),
             ComponentOptionGroup(
@@ -413,11 +491,19 @@ class ComponentQuestionConfig {
           question: isOtp
               ? 'How many digits for the verification code input?'
               : 'What is the placeholder hint text & input type?',
-          primaryInputLabel: isOtp ? 'PIN Digits & Format' : 'Placeholder Hint Text',
-          primaryInputPlaceholder: isOtp ? 'e.g. 6 digits, numeric only' : 'e.g. Enter work email address...',
+          primaryInputLabel: isOtp
+              ? 'PIN Digits & Format'
+              : 'Placeholder Hint Text',
+          primaryInputPlaceholder: isOtp
+              ? 'e.g. 6 digits, numeric only'
+              : 'e.g. Enter work email address...',
           defaultPrimaryValue: isOtp
               ? '6 Digits (SMS / Email Verification)'
-              : (isSearch ? 'Search products, tags or categories...' : (isPassword ? 'Enter secure password' : 'Enter text here...')),
+              : (isSearch
+                    ? 'Search products, tags or categories...'
+                    : (isPassword
+                          ? 'Enter secure password'
+                          : 'Enter text here...')),
           behaviorToggles: [
             const ComponentBehaviorToggle(
               key: 'clearable',
@@ -454,19 +540,37 @@ class ComponentQuestionConfig {
                 title: 'Keyboard / Input Type:',
                 defaultSelectedIndex: isSearch ? 3 : (isPassword ? 2 : 0),
                 choices: const [
-                  ComponentOptionChoice(label: 'Plain Text', value: 'TextInputType.text'),
-                  ComponentOptionChoice(label: 'Email', value: 'TextInputType.emailAddress'),
-                  ComponentOptionChoice(label: 'Password', value: 'Obscured Password'),
+                  ComponentOptionChoice(
+                    label: 'Plain Text',
+                    value: 'TextInputType.text',
+                  ),
+                  ComponentOptionChoice(
+                    label: 'Email',
+                    value: 'TextInputType.emailAddress',
+                  ),
+                  ComponentOptionChoice(
+                    label: 'Password',
+                    value: 'Obscured Password',
+                  ),
                   ComponentOptionChoice(label: 'Search', value: 'Search Query'),
-                  ComponentOptionChoice(label: 'Number / Phone', value: 'TextInputType.phone'),
+                  ComponentOptionChoice(
+                    label: 'Number / Phone',
+                    value: 'TextInputType.phone',
+                  ),
                 ],
               ),
             ComponentOptionGroup(
               title: 'Decoration:',
               choices: const [
-                ComponentOptionChoice(label: 'Standard Outline', value: 'Outlined'),
+                ComponentOptionChoice(
+                  label: 'Standard Outline',
+                  value: 'Outlined',
+                ),
                 ComponentOptionChoice(label: 'Filled Tone', value: 'Filled'),
-                ComponentOptionChoice(label: 'Multiline / Area', value: 'Multiline (3 lines)'),
+                ComponentOptionChoice(
+                  label: 'Multiline / Area',
+                  value: 'Multiline (3 lines)',
+                ),
               ],
             ),
           ],
@@ -479,7 +583,8 @@ class ComponentQuestionConfig {
           behaviorCategory: ComponentBehaviorCategory.text,
           question: 'What is the text content & typography hierarchy?',
           primaryInputLabel: 'Text Content',
-          primaryInputPlaceholder: 'e.g. Welcome back, Account Settings, or body copy...',
+          primaryInputPlaceholder:
+              'e.g. Welcome back, Account Settings, or body copy...',
           defaultPrimaryValue: 'Section Heading Title',
           behaviorToggles: [
             ComponentBehaviorToggle(
@@ -501,18 +606,47 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Typography Hierarchy:',
               choices: [
-                ComponentOptionChoice(label: 'H1 Headline (32px)', value: 'Theme.textTheme.headlineMedium', presetText: 'Main Headline'),
-                ComponentOptionChoice(label: 'H2 Title (24px)', value: 'Theme.textTheme.titleLarge', presetText: 'Section Title'),
-                ComponentOptionChoice(label: 'Body Text (14px)', value: 'Theme.textTheme.bodyMedium', presetText: 'Descriptive body text paragraph detailing the features.'),
-                ComponentOptionChoice(label: 'Caption / Muted (12px)', value: 'Theme.textTheme.bodySmall', presetText: 'Last updated 5 minutes ago'),
+                ComponentOptionChoice(
+                  label: 'H1 Headline (32px)',
+                  value: 'Theme.textTheme.headlineMedium',
+                  presetText: 'Main Headline',
+                ),
+                ComponentOptionChoice(
+                  label: 'H2 Title (24px)',
+                  value: 'Theme.textTheme.titleLarge',
+                  presetText: 'Section Title',
+                ),
+                ComponentOptionChoice(
+                  label: 'Body Text (14px)',
+                  value: 'Theme.textTheme.bodyMedium',
+                  presetText:
+                      'Descriptive body text paragraph detailing the features.',
+                ),
+                ComponentOptionChoice(
+                  label: 'Caption / Muted (12px)',
+                  value: 'Theme.textTheme.bodySmall',
+                  presetText: 'Last updated 5 minutes ago',
+                ),
               ],
             ),
             ComponentOptionGroup(
               title: 'Alignment:',
               choices: [
-                ComponentOptionChoice(label: 'Left', value: 'TextAlign.start', icon: Icons.format_align_left),
-                ComponentOptionChoice(label: 'Center', value: 'TextAlign.center', icon: Icons.format_align_center),
-                ComponentOptionChoice(label: 'Right', value: 'TextAlign.end', icon: Icons.format_align_right),
+                ComponentOptionChoice(
+                  label: 'Left',
+                  value: 'TextAlign.start',
+                  icon: Icons.format_align_left,
+                ),
+                ComponentOptionChoice(
+                  label: 'Center',
+                  value: 'TextAlign.center',
+                  icon: Icons.format_align_center,
+                ),
+                ComponentOptionChoice(
+                  label: 'Right',
+                  value: 'TextAlign.end',
+                  icon: Icons.format_align_right,
+                ),
               ],
             ),
           ],
@@ -575,9 +709,18 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Size:',
               choices: [
-                ComponentOptionChoice(label: 'Medium (48px)', value: 'Radius 24'),
-                ComponentOptionChoice(label: 'Small (32px)', value: 'Radius 16'),
-                ComponentOptionChoice(label: 'Large (64px)', value: 'Radius 32'),
+                ComponentOptionChoice(
+                  label: 'Medium (48px)',
+                  value: 'Radius 24',
+                ),
+                ComponentOptionChoice(
+                  label: 'Small (32px)',
+                  value: 'Radius 16',
+                ),
+                ComponentOptionChoice(
+                  label: 'Large (64px)',
+                  value: 'Radius 32',
+                ),
               ],
             ),
           ],
@@ -605,17 +748,35 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Card Style:',
               choices: [
-                ComponentOptionChoice(label: 'Elevated (Shadow)', value: 'Card(elevation: 2)'),
-                ComponentOptionChoice(label: 'Outlined (Border)', value: 'Card(border: true)'),
-                ComponentOptionChoice(label: 'Filled (Flat)', value: 'Card(elevation: 0, filled: true)'),
+                ComponentOptionChoice(
+                  label: 'Elevated (Shadow)',
+                  value: 'Card(elevation: 2)',
+                ),
+                ComponentOptionChoice(
+                  label: 'Outlined (Border)',
+                  value: 'Card(border: true)',
+                ),
+                ComponentOptionChoice(
+                  label: 'Filled (Flat)',
+                  value: 'Card(elevation: 0, filled: true)',
+                ),
               ],
             ),
             ComponentOptionGroup(
               title: 'Internal Padding:',
               choices: [
-                ComponentOptionChoice(label: 'Standard (16px)', value: 'EdgeInsets.all(16)'),
-                ComponentOptionChoice(label: 'Compact (8px)', value: 'EdgeInsets.all(8)'),
-                ComponentOptionChoice(label: 'Spacious (24px)', value: 'EdgeInsets.all(24)'),
+                ComponentOptionChoice(
+                  label: 'Standard (16px)',
+                  value: 'EdgeInsets.all(16)',
+                ),
+                ComponentOptionChoice(
+                  label: 'Compact (8px)',
+                  value: 'EdgeInsets.all(8)',
+                ),
+                ComponentOptionChoice(
+                  label: 'Spacious (24px)',
+                  value: 'EdgeInsets.all(24)',
+                ),
               ],
             ),
           ],
@@ -628,9 +789,13 @@ class ComponentQuestionConfig {
         return ComponentQuestionConfig(
           componentType: template.componentType,
           behaviorCategory: ComponentBehaviorCategory.indicator,
-          question: isBadge ? 'What is the badge text & color tone?' : 'What is the chip label & behavior?',
+          question: isBadge
+              ? 'What is the badge text & color tone?'
+              : 'What is the chip label & behavior?',
           primaryInputLabel: isBadge ? 'Badge Label / Count' : 'Chip Label',
-          primaryInputPlaceholder: isBadge ? 'e.g. NEW, 3, PRO' : 'e.g. Active, Flutter, Category',
+          primaryInputPlaceholder: isBadge
+              ? 'e.g. NEW, 3, PRO'
+              : 'e.g. Active, Flutter, Category',
           defaultPrimaryValue: isBadge ? 'NEW' : 'Active Filter',
           behaviorToggles: [
             ComponentBehaviorToggle(
@@ -645,16 +810,40 @@ class ComponentQuestionConfig {
               title: isBadge ? 'Color Tone:' : 'Behavior:',
               choices: isBadge
                   ? const [
-                      ComponentOptionChoice(label: 'Red / Alert', value: 'Colors.redAccent'),
-                      ComponentOptionChoice(label: 'Blue / Info', value: 'Colors.blueAccent'),
-                      ComponentOptionChoice(label: 'Green / Success', value: 'Colors.green'),
-                      ComponentOptionChoice(label: 'Amber / Warning', value: 'Colors.amber'),
+                      ComponentOptionChoice(
+                        label: 'Red / Alert',
+                        value: 'Colors.redAccent',
+                      ),
+                      ComponentOptionChoice(
+                        label: 'Blue / Info',
+                        value: 'Colors.blueAccent',
+                      ),
+                      ComponentOptionChoice(
+                        label: 'Green / Success',
+                        value: 'Colors.green',
+                      ),
+                      ComponentOptionChoice(
+                        label: 'Amber / Warning',
+                        value: 'Colors.amber',
+                      ),
                     ]
                   : const [
-                      ComponentOptionChoice(label: 'Filter Chip', value: 'FilterChip(selected: true)'),
-                      ComponentOptionChoice(label: 'Action Chip', value: 'ActionChip'),
-                      ComponentOptionChoice(label: 'Deletable Tag', value: 'Chip(onDeleted: ...)'),
-                      ComponentOptionChoice(label: 'Status Pill', value: 'Container Pill Badge'),
+                      ComponentOptionChoice(
+                        label: 'Filter Chip',
+                        value: 'FilterChip(selected: true)',
+                      ),
+                      ComponentOptionChoice(
+                        label: 'Action Chip',
+                        value: 'ActionChip',
+                      ),
+                      ComponentOptionChoice(
+                        label: 'Deletable Tag',
+                        value: 'Chip(onDeleted: ...)',
+                      ),
+                      ComponentOptionChoice(
+                        label: 'Status Pill',
+                        value: 'Container Pill Badge',
+                      ),
                     ],
             ),
           ],
@@ -674,10 +863,13 @@ class ComponentQuestionConfig {
           behaviorCategory: ComponentBehaviorCategory.toggle,
           question: 'What is the toggle label, initial state & behavior?',
           primaryInputLabel: 'Setting / Option Label',
-          primaryInputPlaceholder: 'e.g. Enable Push Notifications, I agree to Terms',
+          primaryInputPlaceholder:
+              'e.g. Enable Push Notifications, I agree to Terms',
           defaultPrimaryValue: isSwitch
               ? 'Enable Notifications'
-              : (isCheckbox ? 'I agree to the Terms of Service' : 'Option Choice A'),
+              : (isCheckbox
+                    ? 'I agree to the Terms of Service'
+                    : 'Option Choice A'),
           behaviorToggles: [
             ComponentBehaviorToggle(
               key: 'checked',
@@ -698,10 +890,22 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'On State Change Action:',
               choices: [
-                ComponentOptionChoice(label: 'Instant Save', value: 'Save to preferences immediately'),
-                ComponentOptionChoice(label: 'Form Submission', value: 'Submit with parent form'),
-                ComponentOptionChoice(label: 'Theme Switch', value: 'Toggle dark / light theme'),
-                ComponentOptionChoice(label: 'Permission Trigger', value: 'Request system permission'),
+                ComponentOptionChoice(
+                  label: 'Instant Save',
+                  value: 'Save to preferences immediately',
+                ),
+                ComponentOptionChoice(
+                  label: 'Form Submission',
+                  value: 'Submit with parent form',
+                ),
+                ComponentOptionChoice(
+                  label: 'Theme Switch',
+                  value: 'Toggle dark / light theme',
+                ),
+                ComponentOptionChoice(
+                  label: 'Permission Trigger',
+                  value: 'Request system permission',
+                ),
               ],
             ),
           ],
@@ -736,10 +940,22 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Range Preset:',
               choices: [
-                ComponentOptionChoice(label: 'Percentage (0 - 100%)', value: '0.0 - 100.0'),
-                ComponentOptionChoice(label: 'Rating (1 - 5)', value: '1.0 - 5.0'),
-                ComponentOptionChoice(label: r'Price ($0 - $1,000)', value: '0 - 1000'),
-                ComponentOptionChoice(label: 'Normalized (0.0 - 1.0)', value: '0.0 - 1.0'),
+                ComponentOptionChoice(
+                  label: 'Percentage (0 - 100%)',
+                  value: '0.0 - 100.0',
+                ),
+                ComponentOptionChoice(
+                  label: 'Rating (1 - 5)',
+                  value: '1.0 - 5.0',
+                ),
+                ComponentOptionChoice(
+                  label: r'Price ($0 - $1,000)',
+                  value: '0 - 1000',
+                ),
+                ComponentOptionChoice(
+                  label: 'Normalized (0.0 - 1.0)',
+                  value: '0.0 - 1.0',
+                ),
               ],
             ),
           ],
@@ -757,7 +973,9 @@ class ComponentQuestionConfig {
               : 'What are the dropdown menu options?',
           primaryInputLabel: 'Comma-Separated Options',
           primaryInputPlaceholder: 'e.g. Day, Week, Month, Year',
-          defaultPrimaryValue: isSegmented ? 'Daily, Weekly, Monthly, Annual' : 'All Items, Popular, Recent, Highest Rated',
+          defaultPrimaryValue: isSegmented
+              ? 'Daily, Weekly, Monthly, Annual'
+              : 'All Items, Popular, Recent, Highest Rated',
           behaviorToggles: [
             const ComponentBehaviorToggle(
               key: 'fullWidth',
@@ -770,8 +988,14 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Display Mode:',
               choices: [
-                ComponentOptionChoice(label: isSegmented ? 'Pill Bar' : 'Standard Dropdown', value: 'Standard'),
-                ComponentOptionChoice(label: 'With Icons', value: 'With leading icons'),
+                ComponentOptionChoice(
+                  label: isSegmented ? 'Pill Bar' : 'Standard Dropdown',
+                  value: 'Standard',
+                ),
+                ComponentOptionChoice(
+                  label: 'With Icons',
+                  value: 'With leading icons',
+                ),
               ],
             ),
           ],
@@ -809,17 +1033,35 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Leading Slot:',
               choices: [
-                ComponentOptionChoice(label: 'Icon', value: 'Leading Icon', icon: Icons.star_border),
-                ComponentOptionChoice(label: 'Avatar', value: 'CircleAvatar', icon: Icons.account_circle_outlined),
-                ComponentOptionChoice(label: 'Checkbox', value: 'Checkbox', icon: Icons.check_box_outlined),
+                ComponentOptionChoice(
+                  label: 'Icon',
+                  value: 'Leading Icon',
+                  icon: Icons.star_border,
+                ),
+                ComponentOptionChoice(
+                  label: 'Avatar',
+                  value: 'CircleAvatar',
+                  icon: Icons.account_circle_outlined,
+                ),
+                ComponentOptionChoice(
+                  label: 'Checkbox',
+                  value: 'Checkbox',
+                  icon: Icons.check_box_outlined,
+                ),
                 ComponentOptionChoice(label: 'None', value: 'None'),
               ],
             ),
             ComponentOptionGroup(
               title: 'Trailing Slot:',
               choices: [
-                ComponentOptionChoice(label: 'Chevron Arrow (›)', value: 'Icons.chevron_right'),
-                ComponentOptionChoice(label: 'Switch Toggle', value: 'Switch()'),
+                ComponentOptionChoice(
+                  label: 'Chevron Arrow (›)',
+                  value: 'Icons.chevron_right',
+                ),
+                ComponentOptionChoice(
+                  label: 'Switch Toggle',
+                  value: 'Switch()',
+                ),
                 ComponentOptionChoice(label: 'Checkbox', value: 'Checkbox()'),
                 ComponentOptionChoice(label: 'Text Badge', value: 'Badge(PRO)'),
               ],
@@ -837,7 +1079,9 @@ class ComponentQuestionConfig {
           question: 'What is the indicator style and status message?',
           primaryInputLabel: 'Status Label / Hint',
           primaryInputPlaceholder: 'e.g. Loading data, Uploading 75%...',
-          defaultPrimaryValue: isProgress ? 'Uploading files (65%)...' : 'Loading data...',
+          defaultPrimaryValue: isProgress
+              ? 'Uploading files (65%)...'
+              : 'Loading data...',
           behaviorToggles: [
             ComponentBehaviorToggle(
               key: 'showPercentage',
@@ -850,9 +1094,18 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Indicator Mode:',
               choices: [
-                ComponentOptionChoice(label: isProgress ? 'Linear Bar' : 'Circular Ring', value: 'Standard'),
-                ComponentOptionChoice(label: 'Indeterminate Loop', value: 'Indeterminate'),
-                ComponentOptionChoice(label: 'Determinate Progress', value: 'Value: 0.65'),
+                ComponentOptionChoice(
+                  label: isProgress ? 'Linear Bar' : 'Circular Ring',
+                  value: 'Standard',
+                ),
+                ComponentOptionChoice(
+                  label: 'Indeterminate Loop',
+                  value: 'Indeterminate',
+                ),
+                ComponentOptionChoice(
+                  label: 'Determinate Progress',
+                  value: 'Value: 0.65',
+                ),
               ],
             ),
           ],
@@ -870,14 +1123,15 @@ class ComponentQuestionConfig {
           behaviorCategory: ComponentBehaviorCategory.block,
           question: 'What is the block title & headline structure?',
           primaryInputLabel: '${template.label} Title / Headline',
-          primaryInputPlaceholder: 'e.g. Pro Plan, Customer Review, Get Started Today',
+          primaryInputPlaceholder:
+              'e.g. Pro Plan, Customer Review, Get Started Today',
           defaultPrimaryValue: template.componentType == 'Pricing'
               ? 'Pro Plan (\$29/month)'
               : (template.componentType == 'CTA'
-                  ? 'Ready to supercharge your workflow?'
-                  : (template.componentType == 'Product Card'
-                      ? 'Wireless Noise-Cancelling Headphones'
-                      : 'Featured Section')),
+                    ? 'Ready to supercharge your workflow?'
+                    : (template.componentType == 'Product Card'
+                          ? 'Wireless Noise-Cancelling Headphones'
+                          : 'Featured Section')),
           behaviorToggles: const [
             ComponentBehaviorToggle(
               key: 'hasCta',
@@ -890,9 +1144,18 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Layout Style:',
               choices: [
-                ComponentOptionChoice(label: 'Modern Card', value: 'Card Container with padding'),
-                ComponentOptionChoice(label: 'Full-Width Section', value: 'Container(width: double.infinity)'),
-                ComponentOptionChoice(label: 'Compact Block', value: 'Dense padding'),
+                ComponentOptionChoice(
+                  label: 'Modern Card',
+                  value: 'Card Container with padding',
+                ),
+                ComponentOptionChoice(
+                  label: 'Full-Width Section',
+                  value: 'Container(width: double.infinity)',
+                ),
+                ComponentOptionChoice(
+                  label: 'Compact Block',
+                  value: 'Dense padding',
+                ),
               ],
             ),
           ],
@@ -903,9 +1166,11 @@ class ComponentQuestionConfig {
         return ComponentQuestionConfig(
           componentType: template.componentType,
           behaviorCategory: ComponentBehaviorCategory.generic,
-          question: 'What details or properties should this ${template.label} have?',
+          question:
+              'What details or properties should this ${template.label} have?',
           primaryInputLabel: '${template.label} Details / Value',
-          primaryInputPlaceholder: 'Enter custom label, identifier, or properties...',
+          primaryInputPlaceholder:
+              'Enter custom label, identifier, or properties...',
           defaultPrimaryValue: template.label,
           notesPlaceholder: template.defaultPrompt.isNotEmpty
               ? template.defaultPrompt
@@ -914,9 +1179,18 @@ class ComponentQuestionConfig {
             ComponentOptionGroup(
               title: 'Preset Options:',
               choices: [
-                ComponentOptionChoice(label: 'Standard', value: 'Default style'),
-                ComponentOptionChoice(label: 'Compact', value: 'Compact sizing'),
-                ComponentOptionChoice(label: 'Prominent', value: 'Highlighted styling'),
+                ComponentOptionChoice(
+                  label: 'Standard',
+                  value: 'Default style',
+                ),
+                ComponentOptionChoice(
+                  label: 'Compact',
+                  value: 'Compact sizing',
+                ),
+                ComponentOptionChoice(
+                  label: 'Prominent',
+                  value: 'Highlighted styling',
+                ),
               ],
             ),
           ],
@@ -924,4 +1198,3 @@ class ComponentQuestionConfig {
     }
   }
 }
-

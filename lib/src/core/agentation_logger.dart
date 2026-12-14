@@ -1,13 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// Available log levels for Agentation diagnostic logging.
-enum AgentationLogLevel {
-  disabled,
-  error,
-  warning,
-  debug,
-  verbose,
-}
+enum AgentationLogLevel { disabled, error, warning, debug, verbose }
 
 /// Internal diagnostic logger for FlutterAgentation.
 ///
@@ -54,4 +48,3 @@ class AgentationLogger {
     }
   }
 }
-

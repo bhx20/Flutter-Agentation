@@ -38,10 +38,8 @@ class WebhookDeliveryResult {
 /// Robust webhook dispatcher with exponential backoff, jitter, and Retry-After support.
 /// Mirrors `agentation-main/mcp/src/server/webhooks.ts`.
 class WebhookDispatcher {
-  WebhookDispatcher({
-    this.config = const WebhookConfig(),
-    http.Client? client,
-  }) : _client = client ?? http.Client();
+  WebhookDispatcher({this.config = const WebhookConfig(), http.Client? client})
+    : _client = client ?? http.Client();
 
   final WebhookConfig config;
   final http.Client _client;
@@ -73,27 +71,45 @@ class WebhookDispatcher {
     String? eventType,
   }) async {
     if (_closed) {
-      return const WebhookDeliveryResult(ok: false, attempts: 0, cancelled: true);
+      return const WebhookDeliveryResult(
+        ok: false,
+        attempts: 0,
+        cancelled: true,
+      );
     }
 
     final Uri target;
     try {
       target = Uri.parse(url);
       if (target.scheme != 'http' && target.scheme != 'https') {
-        return const WebhookDeliveryResult(ok: false, attempts: 0, error: 'Invalid URL scheme');
+        return const WebhookDeliveryResult(
+          ok: false,
+          attempts: 0,
+          error: 'Invalid URL scheme',
+        );
       }
     } catch (e) {
-      return WebhookDeliveryResult(ok: false, attempts: 0, error: 'Malformed URL: $e');
+      return WebhookDeliveryResult(
+        ok: false,
+        attempts: 0,
+        error: 'Malformed URL: $e',
+      );
     }
 
-    final deliveryId = 'del_${DateTime.now().millisecondsSinceEpoch}_${_random.nextInt(100000)}';
+    final deliveryId =
+        'del_${DateTime.now().millisecondsSinceEpoch}_${_random.nextInt(100000)}';
     int attempts = 0;
     int? lastStatus;
     String? lastError;
 
     for (int attempt = 0; attempt <= config.maxRetries; attempt++) {
       if (_closed) {
-        return WebhookDeliveryResult(ok: false, attempts: attempts, status: lastStatus, cancelled: true);
+        return WebhookDeliveryResult(
+          ok: false,
+          attempts: attempts,
+          status: lastStatus,
+          cancelled: true,
+        );
       }
       attempts++;
       lastStatus = null;
@@ -111,11 +127,7 @@ class WebhookDispatcher {
         }
 
         final response = await _client
-            .post(
-              target,
-              headers: headers,
-              body: payload,
-            )
+            .post(target, headers: headers, body: payload)
             .timeout(Duration(milliseconds: config.timeoutMs));
 
         lastStatus = response.statusCode;
@@ -124,7 +136,11 @@ class WebhookDispatcher {
           AgentationLogger.debug(
             '[Webhook] Delivered $eventType to $url in $attempts attempt(s) (HTTP ${response.statusCode})',
           );
-          return WebhookDeliveryResult(ok: true, attempts: attempts, status: response.statusCode);
+          return WebhookDeliveryResult(
+            ok: true,
+            attempts: attempts,
+            status: response.statusCode,
+          );
         }
 
         // Only retry on rate limit (429) or transient server errors (500-599)
@@ -141,7 +157,12 @@ class WebhookDispatcher {
       } catch (e) {
         lastError = e.toString();
         if (_closed) {
-          return WebhookDeliveryResult(ok: false, attempts: attempts, status: lastStatus, cancelled: true);
+          return WebhookDeliveryResult(
+            ok: false,
+            attempts: attempts,
+            status: lastStatus,
+            cancelled: true,
+          );
         }
       }
 
@@ -150,7 +171,8 @@ class WebhookDispatcher {
 
       // Exponential backoff with 25% jitter
       final jitter = 1.0 + (_random.nextDouble() * 0.25);
-      final computedBackoff = (config.baseDelayMs * math.pow(2, attempt) * jitter).toInt();
+      final computedBackoff =
+          (config.baseDelayMs * math.pow(2, attempt) * jitter).toInt();
       final backoff = math.min(config.maxDelayMs, computedBackoff);
       final waitDurationMs = math.max(backoff, retryAfterMs);
 
@@ -168,7 +190,11 @@ class WebhookDispatcher {
       ok: false,
       attempts: attempts,
       status: lastStatus,
-      error: lastError ?? (lastStatus != null ? 'HTTP $lastStatus' : 'Unknown delivery failure'),
+      error:
+          lastError ??
+          (lastStatus != null
+              ? 'HTTP $lastStatus'
+              : 'Unknown delivery failure'),
     );
   }
 

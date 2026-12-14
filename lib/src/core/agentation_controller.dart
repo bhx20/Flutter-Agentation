@@ -41,10 +41,12 @@ import 'agentation_state.dart';
 /// Programmatic controller for the FlutterAgentation inspection overlay, toolbar, and annotations.
 class AgentationController extends ChangeNotifier {
   /// Looks up the nearest [AgentationController] ancestor in the widget tree.
-  static AgentationController of(BuildContext context) => AgentationScope.of(context);
+  static AgentationController of(BuildContext context) =>
+      AgentationScope.of(context);
 
   /// Looks up the nearest [AgentationController] ancestor, or returns null if not found.
-  static AgentationController? maybeOf(BuildContext context) => AgentationScope.maybeOf(context);
+  static AgentationController? maybeOf(BuildContext context) =>
+      AgentationScope.maybeOf(context);
 
   /// Toggles between inspecting and inactive modes.
   void toggle() => toggleInspect();
@@ -100,7 +102,9 @@ class AgentationController extends ChangeNotifier {
     } else {
       final savedColor = loadStoredMarkerColor();
       if (savedColor != null && savedColor.isNotEmpty) {
-        effectiveSettings = effectiveSettings.copyWith(markerColorId: savedColor);
+        effectiveSettings = effectiveSettings.copyWith(
+          markerColorId: savedColor,
+        );
       }
     }
     effectiveSettings = effectiveSettings.copyWith(hideUntilRestart: false);
@@ -461,7 +465,9 @@ class AgentationController extends ChangeNotifier {
         }
         return a;
       }).toList();
-      for (final a in _annotations) { _storage.save(a); }
+      for (final a in _annotations) {
+        _storage.save(a);
+      }
       _mcpServer.broadcastUpdate();
     }
 
@@ -752,7 +758,8 @@ class AgentationController extends ChangeNotifier {
     WidgetInspectionResult result,
     HierarchicalInspectionResult hierarchy,
   ) {
-    if (_state.selectedResult == result && _state.activeHierarchy == hierarchy) {
+    if (_state.selectedResult == result &&
+        _state.activeHierarchy == hierarchy) {
       return;
     }
     _state = _state.copyWith(
@@ -866,10 +873,9 @@ class AgentationController extends ChangeNotifier {
 
     final String? selectedTextParam =
         result?.metadata['selectedText'] as String?;
-    final List<WidgetIdentity> selectedWidgetsList =
-        _multiSelection.isNotEmpty
-            ? _multiSelection.map((m) => m.identity).toList()
-            : const [];
+    final List<WidgetIdentity> selectedWidgetsList = _multiSelection.isNotEmpty
+        ? _multiSelection.map((m) => m.identity).toList()
+        : const [];
 
     final annotation = Annotation(
       id: 'ann_${DateTime.now().millisecondsSinceEpoch}',
@@ -1315,18 +1321,22 @@ class AgentationController extends ChangeNotifier {
   /// When `autoSendMcp` is true, all pending annotations are immediately included.
   /// When `autoSendMcp` is false, only annotations explicitly submitted via the Send button are included.
   List<Annotation> get submittedAnnotations => _annotations
-      .where((a) =>
-          a.status != AnnotationStatus.resolved &&
-          a.status != AnnotationStatus.rejected &&
-          (_state.settings.autoSendMcp || a.isSubmitted))
+      .where(
+        (a) =>
+            a.status != AnnotationStatus.resolved &&
+            a.status != AnnotationStatus.rejected &&
+            (_state.settings.autoSendMcp || a.isSubmitted),
+      )
       .toList();
 
   /// Annotations that have not yet been submitted to MCP / AI coding agents.
   List<Annotation> get unsentAnnotations => _annotations
-      .where((a) =>
-          a.status != AnnotationStatus.resolved &&
-          a.status != AnnotationStatus.rejected &&
-          !a.isSubmitted)
+      .where(
+        (a) =>
+            a.status != AnnotationStatus.resolved &&
+            a.status != AnnotationStatus.rejected &&
+            !a.isSubmitted,
+      )
       .toList();
 
   bool get _hasWebhookTarget {

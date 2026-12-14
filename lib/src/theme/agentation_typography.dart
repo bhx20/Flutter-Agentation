@@ -423,9 +423,8 @@ class AgentationDefaultFontScope extends StatelessWidget {
     return Theme(
       data: defaultTheme,
       child: DefaultTextStyle(
-        style: (defaultTheme.textTheme.bodyMedium ?? const TextStyle()).copyWith(
-          decoration: TextDecoration.none,
-        ),
+        style: (defaultTheme.textTheme.bodyMedium ?? const TextStyle())
+            .copyWith(decoration: TextDecoration.none),
         child: child,
       ),
     );

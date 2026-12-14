@@ -235,24 +235,20 @@ class AgentationThemeData {
   Color get statusDisconnected => AgentationColors.statusDisconnected;
 
   /// Panel input background.
-  Color get panelInputBackground => isDark
-      ? Colors.white.withValues(alpha: 0.04)
-      : AgentationColors.gray50;
+  Color get panelInputBackground =>
+      isDark ? Colors.white.withValues(alpha: 0.04) : AgentationColors.gray50;
 
   /// Panel input border.
-  Color get panelInputBorder => isDark
-      ? Colors.white.withValues(alpha: 0.12)
-      : AgentationColors.gray200;
+  Color get panelInputBorder =>
+      isDark ? Colors.white.withValues(alpha: 0.12) : AgentationColors.gray200;
 
   /// Panel input placeholder / hint color.
-  Color get panelInputHint => isDark
-      ? Colors.white.withValues(alpha: 0.3)
-      : AgentationColors.gray400;
+  Color get panelInputHint =>
+      isDark ? Colors.white.withValues(alpha: 0.3) : AgentationColors.gray400;
 
   /// Auto-send active toggle text color.
-  Color get autoSendActiveColor => isDark
-      ? AgentationColors.blue300
-      : AgentationColors.blue400;
+  Color get autoSendActiveColor =>
+      isDark ? AgentationColors.blue300 : AgentationColors.blue400;
 
   /// Sub-panel divider color.
   Color get panelDividerColor => isDark
@@ -260,14 +256,12 @@ class AgentationThemeData {
       : AgentationColors.lightDividerLight;
 
   /// Link text color.
-  Color get linkColor => isDark
-      ? AgentationColors.blue300
-      : AgentationColors.blue600;
+  Color get linkColor =>
+      isDark ? AgentationColors.blue300 : AgentationColors.blue600;
 
   /// Tooltip bubble background.
-  Color get tooltipBubbleBg => isDark
-      ? AgentationColors.zinc900
-      : AgentationColors.zinc100;
+  Color get tooltipBubbleBg =>
+      isDark ? AgentationColors.zinc900 : AgentationColors.zinc100;
 
   /// Convenience resolver: returns dark or light theme based on [isDark].
   factory AgentationThemeData.resolve({required bool isDark}) {
@@ -300,23 +294,23 @@ class AgentationSyntaxColors {
 
   /// Dark syntax highlighting tokens.
   const AgentationSyntaxColors.dark()
-      : defaultColor = AgentationColors.syntaxDarkDefault,
-        keywordColor = AgentationColors.syntaxDarkKeyword,
-        typeColor = AgentationColors.syntaxDarkType,
-        stringColor = AgentationColors.syntaxDarkString,
-        propertyColor = AgentationColors.syntaxDarkProperty,
-        numberColor = AgentationColors.syntaxDarkNumber,
-        commentColor = AgentationColors.syntaxDarkComment,
-        punctuationColor = AgentationColors.syntaxDarkPunctuation;
+    : defaultColor = AgentationColors.syntaxDarkDefault,
+      keywordColor = AgentationColors.syntaxDarkKeyword,
+      typeColor = AgentationColors.syntaxDarkType,
+      stringColor = AgentationColors.syntaxDarkString,
+      propertyColor = AgentationColors.syntaxDarkProperty,
+      numberColor = AgentationColors.syntaxDarkNumber,
+      commentColor = AgentationColors.syntaxDarkComment,
+      punctuationColor = AgentationColors.syntaxDarkPunctuation;
 
   /// Light syntax highlighting tokens.
   const AgentationSyntaxColors.light()
-      : defaultColor = AgentationColors.syntaxLightDefault,
-        keywordColor = AgentationColors.syntaxLightKeyword,
-        typeColor = AgentationColors.syntaxLightType,
-        stringColor = AgentationColors.syntaxLightString,
-        propertyColor = AgentationColors.syntaxLightProperty,
-        numberColor = AgentationColors.syntaxLightNumber,
-        commentColor = AgentationColors.syntaxLightComment,
-        punctuationColor = AgentationColors.syntaxLightPunctuation;
+    : defaultColor = AgentationColors.syntaxLightDefault,
+      keywordColor = AgentationColors.syntaxLightKeyword,
+      typeColor = AgentationColors.syntaxLightType,
+      stringColor = AgentationColors.syntaxLightString,
+      propertyColor = AgentationColors.syntaxLightProperty,
+      numberColor = AgentationColors.syntaxLightNumber,
+      commentColor = AgentationColors.syntaxLightComment,
+      punctuationColor = AgentationColors.syntaxLightPunctuation;
 }

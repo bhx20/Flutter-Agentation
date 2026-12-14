@@ -83,11 +83,12 @@ class WidgetTreePlacementResolver {
     TextResolver? textResolver,
     WidgetPathResolver? pathResolver,
     SourceLocationResolver? sourceLocationResolver,
-  })  : hitTestEngine = hitTestEngine ?? HitTestEngine(),
-        elementInspector = elementInspector ?? ElementInspector(),
-        textResolver = textResolver ?? TextResolver(),
-        pathResolver = pathResolver ?? WidgetPathResolver(),
-        sourceLocationResolver = sourceLocationResolver ?? FlutterSourceLocationResolver();
+  }) : hitTestEngine = hitTestEngine ?? HitTestEngine(),
+       elementInspector = elementInspector ?? ElementInspector(),
+       textResolver = textResolver ?? TextResolver(),
+       pathResolver = pathResolver ?? WidgetPathResolver(),
+       sourceLocationResolver =
+           sourceLocationResolver ?? FlutterSourceLocationResolver();
 
   final HitTestEngine hitTestEngine;
   final ElementInspector elementInspector;
@@ -113,15 +114,25 @@ class WidgetTreePlacementResolver {
 
       Element? targetElement;
       for (final box in hitBoxes) {
-        final el = elementInspector.findElementForRenderObject(box, rootElement: rootElement);
+        final el = elementInspector.findElementForRenderObject(
+          box,
+          rootElement: rootElement,
+        );
         if (el != null && el.mounted) {
-          final meaningful = elementInspector.findMeaningfulElement(el, rootElement: rootElement);
+          final meaningful = elementInspector.findMeaningfulElement(
+            el,
+            rootElement: rootElement,
+          );
           // Skip if this candidate is the widget being dragged
-          if (draggedElement != null && (meaningful == draggedElement || el == draggedElement)) {
+          if (draggedElement != null &&
+              (meaningful == draggedElement || el == draggedElement)) {
             continue;
           }
-          if (draggedIdentity != null && meaningful.widget.runtimeType.toString() == draggedIdentity.widgetType) {
-            final keyMatches = draggedIdentity.keyString != null &&
+          if (draggedIdentity != null &&
+              meaningful.widget.runtimeType.toString() ==
+                  draggedIdentity.widgetType) {
+            final keyMatches =
+                draggedIdentity.keyString != null &&
                 meaningful.widget.key?.toString() == draggedIdentity.keyString;
             if (keyMatches) continue;
           }
@@ -142,7 +153,8 @@ class WidgetTreePlacementResolver {
 
       WidgetSourceLocation? sourceLoc;
       try {
-        sourceLoc = sourceLocationResolver.resolve(targetElement) ??
+        sourceLoc =
+            sourceLocationResolver.resolve(targetElement) ??
             sourceLocationResolver.resolve(containerElement);
       } catch (_) {}
 
@@ -245,7 +257,9 @@ class WidgetTreePlacementResolver {
     final text = textResolver.extractText(element);
     if (text != null && text.trim().isNotEmpty) {
       final cleanText = text.trim().replaceAll(RegExp(r'\s+'), ' ');
-      final truncated = cleanText.length > 25 ? '${cleanText.substring(0, 22)}...' : cleanText;
+      final truncated = cleanText.length > 25
+          ? '${cleanText.substring(0, 22)}...'
+          : cleanText;
       return "$typeName ('$truncated')";
     }
 
@@ -327,26 +341,35 @@ class WidgetTreePlacementResolver {
     final seen = <Element>{};
 
     container.visitChildren((child) {
-      final meaningful = elementInspector.findMeaningfulElement(child, rootElement: rootElement);
+      final meaningful = elementInspector.findMeaningfulElement(
+        child,
+        rootElement: rootElement,
+      );
       if (!meaningful.mounted || !seen.add(meaningful)) return;
 
       // Skip dragged element from sibling inspection
-      if (draggedElement != null && (meaningful == draggedElement || child == draggedElement)) {
+      if (draggedElement != null &&
+          (meaningful == draggedElement || child == draggedElement)) {
         return;
       }
-      if (draggedIdentity != null && meaningful.widget.runtimeType.toString() == draggedIdentity.widgetType) {
-        if (draggedIdentity.keyString != null && meaningful.widget.key?.toString() == draggedIdentity.keyString) {
+      if (draggedIdentity != null &&
+          meaningful.widget.runtimeType.toString() ==
+              draggedIdentity.widgetType) {
+        if (draggedIdentity.keyString != null &&
+            meaningful.widget.key?.toString() == draggedIdentity.keyString) {
           return;
         }
       }
 
       final rect = _getBounds(meaningful) ?? _getBounds(child);
       if (rect != null) {
-        siblings.add(_SiblingInfo(
-          element: meaningful,
-          label: formatWidgetLabel(meaningful),
-          bounds: rect,
-        ));
+        siblings.add(
+          _SiblingInfo(
+            element: meaningful,
+            label: formatWidgetLabel(meaningful),
+            bounds: rect,
+          ),
+        );
       }
     });
 
@@ -366,7 +389,8 @@ class WidgetTreePlacementResolver {
       siblings.sort((a, b) => a.bounds.top.compareTo(b.bounds.top));
 
       // Before first sibling
-      if (dropPosition.dy < siblings.first.bounds.top + siblings.first.bounds.height * 0.4) {
+      if (dropPosition.dy <
+          siblings.first.bounds.top + siblings.first.bounds.height * 0.4) {
         return WidgetTreePlacement(
           parentWidget: containerName,
           parentBreadcrumb: breadcrumb,
@@ -381,7 +405,8 @@ class WidgetTreePlacementResolver {
       }
 
       // After last sibling
-      if (dropPosition.dy > siblings.last.bounds.bottom - siblings.last.bounds.height * 0.4) {
+      if (dropPosition.dy >
+          siblings.last.bounds.bottom - siblings.last.bounds.height * 0.4) {
         return WidgetTreePlacement(
           parentWidget: containerName,
           parentBreadcrumb: breadcrumb,
@@ -399,7 +424,8 @@ class WidgetTreePlacementResolver {
       for (int i = 0; i < siblings.length - 1; i++) {
         final current = siblings[i];
         final next = siblings[i + 1];
-        if (dropPosition.dy >= current.bounds.top && dropPosition.dy < next.bounds.bottom) {
+        if (dropPosition.dy >= current.bounds.top &&
+            dropPosition.dy < next.bounds.bottom) {
           final mid = (current.bounds.center.dy + next.bounds.center.dy) / 2.0;
           if (dropPosition.dy <= mid) {
             return WidgetTreePlacement(
@@ -441,7 +467,9 @@ class WidgetTreePlacementResolver {
           closest = s;
         }
       }
-      final dir = dropPosition.dy >= closest.bounds.center.dy ? 'after' : 'before';
+      final dir = dropPosition.dy >= closest.bounds.center.dy
+          ? 'after'
+          : 'before';
       return WidgetTreePlacement(
         parentWidget: containerName,
         parentBreadcrumb: breadcrumb,
@@ -454,7 +482,8 @@ class WidgetTreePlacementResolver {
       // Horizontal (Row)
       siblings.sort((a, b) => a.bounds.left.compareTo(b.bounds.left));
 
-      if (dropPosition.dx < siblings.first.bounds.left + siblings.first.bounds.width * 0.4) {
+      if (dropPosition.dx <
+          siblings.first.bounds.left + siblings.first.bounds.width * 0.4) {
         return WidgetTreePlacement(
           parentWidget: containerName,
           parentBreadcrumb: breadcrumb,
@@ -468,7 +497,8 @@ class WidgetTreePlacementResolver {
         );
       }
 
-      if (dropPosition.dx > siblings.last.bounds.right - siblings.last.bounds.width * 0.4) {
+      if (dropPosition.dx >
+          siblings.last.bounds.right - siblings.last.bounds.width * 0.4) {
         return WidgetTreePlacement(
           parentWidget: containerName,
           parentBreadcrumb: breadcrumb,
@@ -485,7 +515,8 @@ class WidgetTreePlacementResolver {
       for (int i = 0; i < siblings.length - 1; i++) {
         final current = siblings[i];
         final next = siblings[i + 1];
-        if (dropPosition.dx >= current.bounds.left && dropPosition.dx < next.bounds.right) {
+        if (dropPosition.dx >= current.bounds.left &&
+            dropPosition.dx < next.bounds.right) {
           final mid = (current.bounds.center.dx + next.bounds.center.dx) / 2.0;
           if (dropPosition.dx <= mid) {
             return WidgetTreePlacement(
@@ -526,7 +557,9 @@ class WidgetTreePlacementResolver {
           closest = s;
         }
       }
-      final dir = dropPosition.dx >= closest.bounds.center.dx ? 'after' : 'before';
+      final dir = dropPosition.dx >= closest.bounds.center.dx
+          ? 'after'
+          : 'before';
       return WidgetTreePlacement(
         parentWidget: containerName,
         parentBreadcrumb: breadcrumb,

@@ -48,9 +48,7 @@ void main() {
         severity: AnnotationSeverity.high,
         status: AnnotationStatus.inProgress,
         selectedText: 'Welcome',
-        selectedWidgets: const [
-          WidgetIdentity(id: 'w1', widgetType: 'Row'),
-        ],
+        selectedWidgets: const [WidgetIdentity(id: 'w1', widgetType: 'Row')],
         metadata: const {'reviewer': 'team_lead'},
       );
 
@@ -88,4 +86,3 @@ void main() {
     });
   });
 }
-

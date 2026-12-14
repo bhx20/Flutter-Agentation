@@ -12,7 +12,8 @@ void main() {
     testWidgets(
       'Release mode has absolute zero overhead: no controllers, no servers, no gesture traps',
       (tester) async {
-        FlutterAgentation.debugModeOverride = false; // Simulate release build (kDebugMode = false)
+        FlutterAgentation.debugModeOverride =
+            false; // Simulate release build (kDebugMode = false)
 
         int tapCount = 0;
 
@@ -144,7 +145,11 @@ void main() {
 
         // Perform 50 rapid flings/scroll operations
         for (int i = 0; i < 50; i++) {
-          await tester.fling(find.byType(ListView), const Offset(0, -300), 2000.0);
+          await tester.fling(
+            find.byType(ListView),
+            const Offset(0, -300),
+            2000.0,
+          );
           await tester.pump(const Duration(milliseconds: 16));
         }
 
@@ -189,7 +194,9 @@ void main() {
         expect(initialBuildCount, greaterThan(0));
 
         // Hover over toolbar buttons
-        final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+        final gesture = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+        );
         await gesture.addPointer(location: Offset.zero);
         await tester.pump();
 

@@ -95,7 +95,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
   final GlobalKey _toggleIconKey = GlobalKey();
   final ValueNotifier<_ToolbarPositionState> _positionNotifier =
       ValueNotifier<_ToolbarPositionState>(const _ToolbarPositionState());
-  final ValueNotifier<String> _sendStateNotifier = ValueNotifier<String>('idle');
+  final ValueNotifier<String> _sendStateNotifier = ValueNotifier<String>(
+    'idle',
+  );
   Timer? _sendTimer;
   bool _initialized = false;
 
@@ -126,7 +128,13 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
       widget.controller ?? AgentationScope.of(context);
 
   Future<void> _onCopy(AgentationController controller) async {
-    final count = controller.annotations.where((a) => a.status != AnnotationStatus.resolved && a.status != AnnotationStatus.rejected).length;
+    final count = controller.annotations
+        .where(
+          (a) =>
+              a.status != AnnotationStatus.resolved &&
+              a.status != AnnotationStatus.rejected,
+        )
+        .length;
     if (count == 0) {
       return;
     }
@@ -136,7 +144,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
 
   Future<void> _onSend(AgentationController controller) async {
     final count = controller.unsentAnnotations.length;
-    if (count == 0 || !controller.canSend || _sendStateNotifier.value == 'sending') {
+    if (count == 0 ||
+        !controller.canSend ||
+        _sendStateNotifier.value == 'sending') {
       return;
     }
 
@@ -170,7 +180,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
       final oy = _controller.toolbarOffset.dy;
       final bottomInset = screenSize.height - oy - toolbarHeight;
       final centerX = ox + effectiveWidth / 2.0;
-      final anchor = centerX >= screenSize.width / 2.0 ? ToolbarAnchor.right : ToolbarAnchor.left;
+      final anchor = centerX >= screenSize.width / 2.0
+          ? ToolbarAnchor.right
+          : ToolbarAnchor.left;
       _positionNotifier.value = _ToolbarPositionState(
         anchor: anchor,
         leftInset: ox,
@@ -182,8 +194,8 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
     final double computedBottom = widget.initialAlignment.y > 0.1
         ? defaultBottom
         : (widget.initialAlignment.y < -0.1
-            ? screenSize.height - safePadding.top - toolbarHeight - 20.0
-            : (screenSize.height - toolbarHeight) / 2.0);
+              ? screenSize.height - safePadding.top - toolbarHeight - 20.0
+              : (screenSize.height - toolbarHeight) / 2.0);
 
     final isMobile = screenSize.width < 600.0;
 
@@ -219,7 +231,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
   }
 
   void _onPanStart(DragStartDetails details) {
-    _positionNotifier.value = _positionNotifier.value.copyWith(isDragging: true);
+    _positionNotifier.value = _positionNotifier.value.copyWith(
+      isDragging: true,
+    );
   }
 
   void _onPanUpdate(
@@ -232,11 +246,19 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
     final pos = _positionNotifier.value;
     final currentBottom = pos.bottomInset ?? (safePadding.bottom + 20.0);
     final minBottom = safePadding.bottom + 8.0;
-    final maxBottom = math.max(minBottom, screenSize.height - safePadding.top - 8.0 - toolbarHeight);
-    final newBottom = (currentBottom - details.delta.dy).clamp(minBottom, maxBottom).toDouble();
+    final maxBottom = math.max(
+      minBottom,
+      screenSize.height - safePadding.top - 8.0 - toolbarHeight,
+    );
+    final newBottom = (currentBottom - details.delta.dy)
+        .clamp(minBottom, maxBottom)
+        .toDouble();
 
     final minLeft = safePadding.left + 8.0;
-    final maxLeft = math.max(minLeft, screenSize.width - safePadding.right - 8.0 - currentPillWidth);
+    final maxLeft = math.max(
+      minLeft,
+      screenSize.width - safePadding.right - 8.0 - currentPillWidth,
+    );
 
     final double currentLeft;
     if (pos.leftInset != null) {
@@ -247,11 +269,18 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
       currentLeft = (screenSize.width - currentPillWidth) / 2.0;
     }
 
-    final newLeft = (currentLeft + details.delta.dx).clamp(minLeft, maxLeft).toDouble();
-    final newRight = (screenSize.width - newLeft - currentPillWidth).clamp(
-      safePadding.right + 8.0,
-      math.max(safePadding.right + 8.0, screenSize.width - minLeft - currentPillWidth),
-    ).toDouble();
+    final newLeft = (currentLeft + details.delta.dx)
+        .clamp(minLeft, maxLeft)
+        .toDouble();
+    final newRight = (screenSize.width - newLeft - currentPillWidth)
+        .clamp(
+          safePadding.right + 8.0,
+          math.max(
+            safePadding.right + 8.0,
+            screenSize.width - minLeft - currentPillWidth,
+          ),
+        )
+        .toDouble();
 
     // Keep consistent anchor during drag to maintain smooth 1:1 motion
     _positionNotifier.value = pos.copyWith(
@@ -266,7 +295,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
     final pos = _positionNotifier.value;
     final screenSize = MediaQuery.sizeOf(context);
     final ctrl = _controller;
-    final pillWidth = ctrl.isToolbarMinimized ? 44.0 : (ctrl.canSend ? 336.0 : 296.0);
+    final pillWidth = ctrl.isToolbarMinimized
+        ? 44.0
+        : (ctrl.canSend ? 336.0 : 296.0);
     final double currentLeft;
     if (pos.leftInset != null) {
       currentLeft = pos.leftInset!;
@@ -276,7 +307,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
       currentLeft = (screenSize.width - pillWidth) / 2.0;
     }
     final centerX = currentLeft + pillWidth / 2.0;
-    final newAnchor = centerX >= screenSize.width / 2.0 ? ToolbarAnchor.right : ToolbarAnchor.left;
+    final newAnchor = centerX >= screenSize.width / 2.0
+        ? ToolbarAnchor.right
+        : ToolbarAnchor.left;
     final anchorChanged = newAnchor != pos.anchor;
 
     _positionNotifier.value = pos.copyWith(
@@ -302,7 +335,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
   }
 
   void _onPanCancel() {
-    _positionNotifier.value = _positionNotifier.value.copyWith(isDragging: false);
+    _positionNotifier.value = _positionNotifier.value.copyWith(
+      isDragging: false,
+    );
   }
 
   @override
@@ -336,7 +371,9 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
 
         final isMinimized = controller.isToolbarMinimized;
         final isDark = controller.settings.isDarkMode;
-        final markerColor = MarkerColor.findById(controller.settings.markerColorId).color;
+        final markerColor = MarkerColor.findById(
+          controller.settings.markerColorId,
+        ).color;
 
         final theme = AgentationThemeData.resolve(isDark: isDark);
 
@@ -348,14 +385,20 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
         final isMobile = screenSize.width < 600.0;
         final double panelWidth = isSettingsOpen
             ? (isMobile ? math.min(253.0, screenSize.width - 24.0) : 253.0)
-            : (isLayoutModeOpen ? (isMobile ? math.min(268.0, screenSize.width - 24.0) : 290.0) : 0.0);
+            : (isLayoutModeOpen
+                  ? (isMobile
+                        ? math.min(268.0, screenSize.width - 24.0)
+                        : 290.0)
+                  : 0.0);
 
-        final effectiveWidth = math.max(
-          toolbarWidth,
-          panelWidth,
+        final effectiveWidth = math.max(toolbarWidth, panelWidth);
+
+        _initInsetsIfNeeded(
+          screenSize,
+          safePadding,
+          effectiveWidth,
+          toolbarHeight,
         );
-
-        _initInsetsIfNeeded(screenSize, safePadding, effectiveWidth, toolbarHeight);
 
         final pos = _positionNotifier.value;
         final isDragging = pos.isDragging;
@@ -365,16 +408,27 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
         final maxY = screenSize.height - safePadding.bottom - 8.0;
 
         final minRightInset = safePadding.right + 8.0;
-        final maxRightInset = math.max(minRightInset, screenSize.width - minX - effectiveWidth);
-        final clampedRightInset = (pos.rightInset ?? minRightInset).clamp(minRightInset, maxRightInset);
+        final maxRightInset = math.max(
+          minRightInset,
+          screenSize.width - minX - effectiveWidth,
+        );
+        final clampedRightInset = (pos.rightInset ?? minRightInset).clamp(
+          minRightInset,
+          maxRightInset,
+        );
 
         final minLeftInset = safePadding.left + 8.0;
         final maxLeftInset = math.max(minLeftInset, maxX - effectiveWidth);
-        final clampedLeftInset = (pos.leftInset ?? ((screenSize.width - effectiveWidth) / 2.0)).clamp(minLeftInset, maxLeftInset);
+        final clampedLeftInset =
+            (pos.leftInset ?? ((screenSize.width - effectiveWidth) / 2.0))
+                .clamp(minLeftInset, maxLeftInset);
 
         final minBottomInset = safePadding.bottom + 8.0;
         final maxBottomInset = math.max(minBottomInset, maxY - toolbarHeight);
-        final clampedBottomInset = (pos.bottomInset ?? minBottomInset).clamp(minBottomInset, maxBottomInset);
+        final clampedBottomInset = (pos.bottomInset ?? minBottomInset).clamp(
+          minBottomInset,
+          maxBottomInset,
+        );
 
         final double? posLeft;
         final double? posRight;
@@ -397,10 +451,14 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
         final computedX = (posRight != null)
             ? (screenSize.width - posRight - effectiveWidth)
             : (posLeft ?? (screenSize.width - effectiveWidth) / 2.0);
-        final computedY = screenSize.height - clampedBottomInset - toolbarHeight;
+        final computedY =
+            screenSize.height - clampedBottomInset - toolbarHeight;
         final bool isNearTop = computedY < (safePadding.top + 70.0);
         final double spaceAbove = computedY - safePadding.top;
-        final double spaceBelow = screenSize.height - (computedY + toolbarHeight) - safePadding.bottom;
+        final double spaceBelow =
+            screenSize.height -
+            (computedY + toolbarHeight) -
+            safePadding.bottom;
         final bool openBelow = spaceAbove < 380.0 && spaceBelow > spaceAbove;
 
         final currentBounds = Rect.fromLTWH(
@@ -443,8 +501,13 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
                 controller.closeLayoutMode();
               },
               onSelectTemplate: (template) {
-                final dropPos = Offset(screenSize.width / 2, screenSize.height / 2);
-                final treePlacement = controller.engine.resolveTreePlacement(dropPos);
+                final dropPos = Offset(
+                  screenSize.width / 2,
+                  screenSize.height / 2,
+                );
+                final treePlacement = controller.engine.resolveTreePlacement(
+                  dropPos,
+                );
                 controller.promptPlacement(
                   template: template,
                   position: dropPos,
@@ -459,13 +522,21 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
         final pillContainer = GestureDetector(
           behavior: HitTestBehavior.opaque,
           onPanStart: _onPanStart,
-          onPanUpdate: (details) => _onPanUpdate(details, screenSize, safePadding, toolbarWidth, toolbarHeight),
+          onPanUpdate: (details) => _onPanUpdate(
+            details,
+            screenSize,
+            safePadding,
+            toolbarWidth,
+            toolbarHeight,
+          ),
           onPanEnd: _onPanEnd,
           onPanCancel: _onPanCancel,
           child: Material(
             color: Colors.transparent,
             child: AnimatedContainer(
-              duration: isDragging ? Duration.zero : const Duration(milliseconds: 360),
+              duration: isDragging
+                  ? Duration.zero
+                  : const Duration(milliseconds: 360),
               curve: const Cubic(0.19, 1.0, 0.22, 1.0),
               width: toolbarWidth,
               height: toolbarHeight,
@@ -475,20 +546,26 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
               decoration: BoxDecoration(
                 color: theme.toolbarBackground,
                 borderRadius: AgentationRadii.br22,
-                border: Border.all(
-                  color: theme.borderColor,
-                  width: 1.0,
-                ),
+                border: Border.all(color: theme.borderColor, width: 1.0),
                 boxShadow: theme.toolbarShadows,
               ),
-              child: _buildToolbarPill(controller, markerColor, theme, isMinimized, expandedWidth, isNearTop),
+              child: _buildToolbarPill(
+                controller,
+                markerColor,
+                theme,
+                isMinimized,
+                expandedWidth,
+                isNearTop,
+              ),
             ),
           ),
         );
 
         return AnimatedPositioned(
           key: ValueKey(openBelow ? 'toolbar_pos_top' : 'toolbar_pos_bottom'),
-          duration: (isDragging || pos.justChangedAnchor) ? Duration.zero : const Duration(milliseconds: 250),
+          duration: (isDragging || pos.justChangedAnchor)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
           curve: Curves.easeOutCubic,
           left: posLeft,
           right: posRight,
@@ -518,7 +595,13 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
   ) {
     final iconColor = theme.iconColor;
     final dividerColor = theme.dividerColor;
-    final activeAnnotations = controller.annotations.where((a) => a.status != AnnotationStatus.resolved && a.status != AnnotationStatus.rejected).toList();
+    final activeAnnotations = controller.annotations
+        .where(
+          (a) =>
+              a.status != AnnotationStatus.resolved &&
+              a.status != AnnotationStatus.rejected,
+        )
+        .toList();
     final count = activeAnnotations.length;
 
     final isPaused = controller.isFrozen;
@@ -555,250 +638,354 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
                     bottom: 0,
                     width: expandedWidth - 44.0,
                     child: AnimatedScale(
-                scale: isMinimized ? 0.4 : 1.0,
-                duration: isMinimized
-                    ? const Duration(milliseconds: 360)
-                    : const Duration(milliseconds: 420),
-                curve: const Cubic(0.19, 1.0, 0.22, 1.0),
-                alignment: Alignment.centerRight,
-                child: AnimatedOpacity(
-                  opacity: isMinimized ? 0.0 : 1.0,
-                  duration: isMinimized
-                      ? const Duration(milliseconds: 140)
-                      : const Duration(milliseconds: 240),
-                  curve: Curves.easeOut,
-                  child: IgnorePointer(
-                    ignoring: isMinimized,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 5.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          // 1. Play / Pause Animations (|| / ▶) - Screenshot 1 & 2
-                          _ToolbarIconButton(
-                            buttonKey: const ValueKey('toolbar_pause'),
-                            icon: isPaused
-                                ? AgentationIcons.play(size: _toolbarActionIconSize, color: theme.warningColor)
-                                : AgentationIcons.pause(size: _toolbarActionIconSize, color: iconColor),
-                            tooltipLabel: isPaused ? 'Resume animations' : 'Pause animations',
-                            tooltipShortcut: 'P',
-                            isActive: isPaused,
-                            activeColor: theme.warningColor.withValues(alpha: 0.2),
-                            isEnabled: true,
-                            preferBelow: isNearTop,
-                            isDark: theme.isDark,
-                            theme: theme,
-                            onPressed: () => controller.toggleFreeze(),
-                          ),
-
-                          // 2. Component Mode
-                          _ToolbarIconButton(
-                            buttonKey: const ValueKey('toolbar_layout'),
-                            icon: AgentationIcons.component(
-                              size: _toolbarActionIconSize,
-                              color: isLayoutOpen ? Colors.white : iconColor,
-                            ),
-                            tooltipLabel: isLayoutOpen ? 'Exit component' : 'Component',
-                            tooltipShortcut: 'L',
-                            showTooltip: !isLayoutOpen,
-                            isActive: isLayoutOpen,
-                            activeColor: theme.primaryColor,
-                            isEnabled: true,
-                            preferBelow: isNearTop,
-                            isDark: theme.isDark,
-                            theme: theme,
-                            onPressed: () => controller.toggleLayoutMode(),
-                          ),
-
-                          // 3. Comments Visibility Mode (Eye icon)
-                          _ToolbarIconButton(
-                            buttonKey: const ValueKey('toolbar_inspect'),
-                            icon: controller.areCommentsVisible
-                                ? AgentationIcons.eye(size: _toolbarActionIconSize, color: iconColor)
-                                : AgentationIcons.eyeOff(size: _toolbarActionIconSize, color: theme.iconInactiveColor),
-                            tooltipLabel: controller.areCommentsVisible ? 'Hide markers' : 'Show markers',
-                            tooltipShortcut: 'H',
-                            isActive: false,
-                            activeColor: Colors.transparent,
-                            isEnabled: hasAnnotations && controller.toolMode != AnnotationToolMode.design,
-                            preferBelow: isNearTop,
-                            isDark: theme.isDark,
-                            theme: theme,
-                            onPressed: () => controller.toggleCommentsVisibility(),
-                          ),
-
-                          // 4. Copy (Overlapping rectangles) - Screenshot 1
-                          _ToolbarIconButton(
-                            buttonKey: const ValueKey('toolbar_copy'),
-                            icon: isCopied
-                                ? AgentationIcons.check(size: _toolbarActionIconSize, color: theme.successColor)
-                                : AgentationIcons.copy(size: _toolbarActionIconSize, color: iconColor),
-                            tooltipLabel: 'Copy feedback',
-                            tooltipShortcut: 'C',
-                            isActive: isCopied,
-                            activeColor: theme.successColor.withValues(alpha: 0.15),
-                            isEnabled: hasAnnotations,
-                            preferBelow: isNearTop,
-                            isDark: theme.isDark,
-                            theme: theme,
-                            onPressed: () => _onCopy(controller),
-                          ),
-
-                          // 5. Send Annotations (Paper plane) - Upstream IconSendArrow with fluid show/hide animation
-                          AnimatedSize(
-                            duration: const Duration(milliseconds: 320),
-                            curve: const Cubic(0.19, 1.0, 0.22, 1.0),
-                            child: canSend
-                                ? AnimatedOpacity(
-                                    duration: const Duration(milliseconds: 240),
-                                    curve: Curves.easeInOut,
-                                    opacity: canSend ? 1.0 : 0.0,
-                                    child: AnimatedScale(
-                                      duration: const Duration(milliseconds: 280),
-                                      curve: const Cubic(0.19, 1.0, 0.22, 1.0),
-                                      scale: canSend ? 1.0 : 0.6,
-                                      child: _ToolbarIconButton(
-                                        buttonKey: const ValueKey('toolbar_send'),
-                                        icon: AgentationIcons.send(
+                      scale: isMinimized ? 0.4 : 1.0,
+                      duration: isMinimized
+                          ? const Duration(milliseconds: 360)
+                          : const Duration(milliseconds: 420),
+                      curve: const Cubic(0.19, 1.0, 0.22, 1.0),
+                      alignment: Alignment.centerRight,
+                      child: AnimatedOpacity(
+                        opacity: isMinimized ? 0.0 : 1.0,
+                        duration: isMinimized
+                            ? const Duration(milliseconds: 140)
+                            : const Duration(milliseconds: 240),
+                        curve: Curves.easeOut,
+                        child: IgnorePointer(
+                          ignoring: isMinimized,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 5.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                // 1. Play / Pause Animations (|| / ▶) - Screenshot 1 & 2
+                                _ToolbarIconButton(
+                                  buttonKey: const ValueKey('toolbar_pause'),
+                                  icon: isPaused
+                                      ? AgentationIcons.play(
                                           size: _toolbarActionIconSize,
-                                          color: (sendState == 'sent' || sendState == 'failed')
-                                              ? (sendState == 'sent' ? theme.successColor : theme.destructiveColor)
-                                              : (hasAnnotations ? iconColor : theme.iconInactiveColor),
-                                          state: sendState,
+                                          color: theme.warningColor,
+                                        )
+                                      : AgentationIcons.pause(
+                                          size: _toolbarActionIconSize,
+                                          color: iconColor,
                                         ),
-                                        badgeCount: (controller.unsentAnnotations.isNotEmpty && sendState == 'idle') ? controller.unsentAnnotations.length : null,
-                                        tooltipLabel: 'Send Annotations',
-                                        tooltipShortcut: controller.enableKeyboardShortcuts ? 'S' : null,
-                                        isActive: sendState == 'sent' || sendState == 'failed',
-                                        activeColor: sendState == 'sent'
-                                            ? theme.successColor.withValues(alpha: 0.15)
-                                            : theme.destructiveColor.withValues(alpha: 0.15),
-                                        isEnabled: controller.unsentAnnotations.isNotEmpty && canSend && sendState != 'sending',
-                                        preferBelow: isNearTop,
-                                        isDark: theme.isDark,
-                                        theme: theme,
-                                        onPressed: () => _onSend(controller),
-                                      ),
-                                    ),
-                                  )
-                                : const SizedBox.shrink(),
-                          ),
+                                  tooltipLabel: isPaused
+                                      ? 'Resume animations'
+                                      : 'Pause animations',
+                                  tooltipShortcut: 'P',
+                                  isActive: isPaused,
+                                  activeColor: theme.warningColor.withValues(
+                                    alpha: 0.2,
+                                  ),
+                                  isEnabled: true,
+                                  preferBelow: isNearTop,
+                                  isDark: theme.isDark,
+                                  theme: theme,
+                                  onPressed: () => controller.toggleFreeze(),
+                                ),
 
-                          // 6. Delete / Trash (Trash can) - Screenshot 1
-                          _ToolbarIconButton(
-                            buttonKey: const ValueKey('toolbar_clear'),
-                            icon: AgentationIcons.trash(size: _toolbarActionIconSize, color: iconColor),
-                            hoverIcon: AgentationIcons.trash(size: _toolbarActionIconSize, color: theme.destructiveColor),
-                            tooltipLabel: 'Clear all',
-                            tooltipShortcut: 'X',
-                            isActive: false,
-                            activeColor: Colors.transparent,
-                            isEnabled: hasAnnotations,
-                            isDanger: true,
-                            preferBelow: isNearTop,
-                            isDark: theme.isDark,
-                            theme: theme,
-                            onPressed: () => controller.clearAnnotations(),
-                          ),
+                                // 2. Component Mode
+                                _ToolbarIconButton(
+                                  buttonKey: const ValueKey('toolbar_layout'),
+                                  icon: AgentationIcons.component(
+                                    size: _toolbarActionIconSize,
+                                    color: isLayoutOpen
+                                        ? Colors.white
+                                        : iconColor,
+                                  ),
+                                  tooltipLabel: isLayoutOpen
+                                      ? 'Exit component'
+                                      : 'Component',
+                                  tooltipShortcut: 'L',
+                                  showTooltip: !isLayoutOpen,
+                                  isActive: isLayoutOpen,
+                                  activeColor: theme.primaryColor,
+                                  isEnabled: true,
+                                  preferBelow: isNearTop,
+                                  isDark: theme.isDark,
+                                  theme: theme,
+                                  onPressed: () =>
+                                      controller.toggleLayoutMode(),
+                                ),
 
-                          // 7. Settings (Cog wheel) - Screenshot 1 & 3
-                          _ToolbarIconButton(
-                            buttonKey: const ValueKey('toolbar_settings'),
-                            icon: AgentationIcons.gear(
-                              size: _toolbarActionIconSize,
-                              color: isSettingsOpen
-                                  ? (theme.isDark ? Colors.white : theme.textPrimary)
-                                  : iconColor,
+                                // 3. Comments Visibility Mode (Eye icon)
+                                _ToolbarIconButton(
+                                  buttonKey: const ValueKey('toolbar_inspect'),
+                                  icon: controller.areCommentsVisible
+                                      ? AgentationIcons.eye(
+                                          size: _toolbarActionIconSize,
+                                          color: iconColor,
+                                        )
+                                      : AgentationIcons.eyeOff(
+                                          size: _toolbarActionIconSize,
+                                          color: theme.iconInactiveColor,
+                                        ),
+                                  tooltipLabel: controller.areCommentsVisible
+                                      ? 'Hide markers'
+                                      : 'Show markers',
+                                  tooltipShortcut: 'H',
+                                  isActive: false,
+                                  activeColor: Colors.transparent,
+                                  isEnabled:
+                                      hasAnnotations &&
+                                      controller.toolMode !=
+                                          AnnotationToolMode.design,
+                                  preferBelow: isNearTop,
+                                  isDark: theme.isDark,
+                                  theme: theme,
+                                  onPressed: () =>
+                                      controller.toggleCommentsVisibility(),
+                                ),
+
+                                // 4. Copy (Overlapping rectangles) - Screenshot 1
+                                _ToolbarIconButton(
+                                  buttonKey: const ValueKey('toolbar_copy'),
+                                  icon: isCopied
+                                      ? AgentationIcons.check(
+                                          size: _toolbarActionIconSize,
+                                          color: theme.successColor,
+                                        )
+                                      : AgentationIcons.copy(
+                                          size: _toolbarActionIconSize,
+                                          color: iconColor,
+                                        ),
+                                  tooltipLabel: 'Copy feedback',
+                                  tooltipShortcut: 'C',
+                                  isActive: isCopied,
+                                  activeColor: theme.successColor.withValues(
+                                    alpha: 0.15,
+                                  ),
+                                  isEnabled: hasAnnotations,
+                                  preferBelow: isNearTop,
+                                  isDark: theme.isDark,
+                                  theme: theme,
+                                  onPressed: () => _onCopy(controller),
+                                ),
+
+                                // 5. Send Annotations (Paper plane) - Upstream IconSendArrow with fluid show/hide animation
+                                AnimatedSize(
+                                  duration: const Duration(milliseconds: 320),
+                                  curve: const Cubic(0.19, 1.0, 0.22, 1.0),
+                                  child: canSend
+                                      ? AnimatedOpacity(
+                                          duration: const Duration(
+                                            milliseconds: 240,
+                                          ),
+                                          curve: Curves.easeInOut,
+                                          opacity: canSend ? 1.0 : 0.0,
+                                          child: AnimatedScale(
+                                            duration: const Duration(
+                                              milliseconds: 280,
+                                            ),
+                                            curve: const Cubic(
+                                              0.19,
+                                              1.0,
+                                              0.22,
+                                              1.0,
+                                            ),
+                                            scale: canSend ? 1.0 : 0.6,
+                                            child: _ToolbarIconButton(
+                                              buttonKey: const ValueKey(
+                                                'toolbar_send',
+                                              ),
+                                              icon: AgentationIcons.send(
+                                                size: _toolbarActionIconSize,
+                                                color:
+                                                    (sendState == 'sent' ||
+                                                        sendState == 'failed')
+                                                    ? (sendState == 'sent'
+                                                          ? theme.successColor
+                                                          : theme
+                                                                .destructiveColor)
+                                                    : (hasAnnotations
+                                                          ? iconColor
+                                                          : theme
+                                                                .iconInactiveColor),
+                                                state: sendState,
+                                              ),
+                                              badgeCount:
+                                                  (controller
+                                                          .unsentAnnotations
+                                                          .isNotEmpty &&
+                                                      sendState == 'idle')
+                                                  ? controller
+                                                        .unsentAnnotations
+                                                        .length
+                                                  : null,
+                                              tooltipLabel: 'Send Annotations',
+                                              tooltipShortcut:
+                                                  controller
+                                                      .enableKeyboardShortcuts
+                                                  ? 'S'
+                                                  : null,
+                                              isActive:
+                                                  sendState == 'sent' ||
+                                                  sendState == 'failed',
+                                              activeColor: sendState == 'sent'
+                                                  ? theme.successColor
+                                                        .withValues(alpha: 0.15)
+                                                  : theme.destructiveColor
+                                                        .withValues(
+                                                          alpha: 0.15,
+                                                        ),
+                                              isEnabled:
+                                                  controller
+                                                      .unsentAnnotations
+                                                      .isNotEmpty &&
+                                                  canSend &&
+                                                  sendState != 'sending',
+                                              preferBelow: isNearTop,
+                                              isDark: theme.isDark,
+                                              theme: theme,
+                                              onPressed: () =>
+                                                  _onSend(controller),
+                                            ),
+                                          ),
+                                        )
+                                      : const SizedBox.shrink(),
+                                ),
+
+                                // 6. Delete / Trash (Trash can) - Screenshot 1
+                                _ToolbarIconButton(
+                                  buttonKey: const ValueKey('toolbar_clear'),
+                                  icon: AgentationIcons.trash(
+                                    size: _toolbarActionIconSize,
+                                    color: iconColor,
+                                  ),
+                                  hoverIcon: AgentationIcons.trash(
+                                    size: _toolbarActionIconSize,
+                                    color: theme.destructiveColor,
+                                  ),
+                                  tooltipLabel: 'Clear all',
+                                  tooltipShortcut: 'X',
+                                  isActive: false,
+                                  activeColor: Colors.transparent,
+                                  isEnabled: hasAnnotations,
+                                  isDanger: true,
+                                  preferBelow: isNearTop,
+                                  isDark: theme.isDark,
+                                  theme: theme,
+                                  onPressed: () =>
+                                      controller.clearAnnotations(),
+                                ),
+
+                                // 7. Settings (Cog wheel) - Screenshot 1 & 3
+                                _ToolbarIconButton(
+                                  buttonKey: const ValueKey('toolbar_settings'),
+                                  icon: AgentationIcons.gear(
+                                    size: _toolbarActionIconSize,
+                                    color: isSettingsOpen
+                                        ? (theme.isDark
+                                              ? Colors.white
+                                              : theme.textPrimary)
+                                        : iconColor,
+                                  ),
+                                  indicatorDot:
+                                      (!isSettingsOpen &&
+                                          (isMcpRunning ||
+                                              controller
+                                                      .syncClient
+                                                      ?.endpoint
+                                                      .isNotEmpty ==
+                                                  true))
+                                      ? Container(
+                                          width: 6.0,
+                                          height: 6.0,
+                                          decoration: const BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: AgentationColors
+                                                .statusConnected,
+                                          ),
+                                        )
+                                      : (!isSettingsOpen && isMcpConnecting
+                                            ? Container(
+                                                width: 6.0,
+                                                height: 6.0,
+                                                decoration: const BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: AgentationColors
+                                                      .statusConnecting,
+                                                ),
+                                              )
+                                            : null),
+                                  tooltipLabel: 'Settings',
+                                  tooltipShortcut: null,
+                                  showTooltip: !isSettingsOpen,
+                                  isActive: isSettingsOpen,
+                                  activeColor: theme.isDark
+                                      ? AgentationColors.darkNeutral
+                                      : AgentationColors.lightBorderLight,
+                                  isEnabled: true,
+                                  preferBelow: isNearTop,
+                                  isDark: theme.isDark,
+                                  theme: theme,
+                                  onPressed: () {
+                                    widget.onOpenSettings?.call();
+                                    controller.toggleSettings();
+                                  },
+                                ),
+
+                                // Vertical divider line (Screenshot 1)
+                                Container(
+                                  width: 1.0,
+                                  height: 16.0,
+                                  color: dividerColor,
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 2.0,
+                                  ),
+                                ),
+                              ],
                             ),
-                            indicatorDot: (!isSettingsOpen && (isMcpRunning || controller.syncClient?.endpoint.isNotEmpty == true))
-                                ? Container(
-                                    width: 6.0,
-                                    height: 6.0,
-                                    decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: AgentationColors.statusConnected,
-                                    ),
-                                  )
-                                : (!isSettingsOpen && isMcpConnecting
-                                    ? Container(
-                                        width: 6.0,
-                                        height: 6.0,
-                                        decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AgentationColors.statusConnecting,
-                                        ),
-                                      )
-                                    : null),
-                            tooltipLabel: 'Settings',
-                            tooltipShortcut: null,
-                            showTooltip: !isSettingsOpen,
-                            isActive: isSettingsOpen,
-                            activeColor: theme.isDark ? AgentationColors.darkNeutral : AgentationColors.lightBorderLight,
-                            isEnabled: true,
-                            preferBelow: isNearTop,
-                            isDark: theme.isDark,
-                            theme: theme,
-                            onPressed: () {
-                              widget.onOpenSettings?.call();
-                              controller.toggleSettings();
-                            },
                           ),
-
-                          // Vertical divider line (Screenshot 1)
-                          Container(
-                            width: 1.0,
-                            height: 16.0,
-                            color: dividerColor,
-                            margin: const EdgeInsets.symmetric(horizontal: 2.0),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
-            ),
 
-            // ── 2. Persistent Right End-Cap Toggle Button ──
-            Positioned(
-              right: 0,
-              top: 0,
-              bottom: 0,
-              width: 44.0,
-              child: _ToolbarIconButton(
-                buttonKey: ValueKey(isMinimized ? 'toolbar_expand' : 'toolbar_close'),
-                icon: ToolbarToggleIcon(
-                  key: _toggleIconKey,
-                  active: !isMinimized,
-                  size: _toolbarToggleIconSize,
-                  color: iconColor,
-                ),
-                tooltipLabel: isMinimized ? 'Start Feedback Mode' : 'Exit',
-                tooltipShortcut: isMinimized ? null : 'Esc',
-                tooltipOnLeft: isMinimized,
-                preferBelow: isNearTop,
-                buttonSize: 34.0,
-                showHoverBg: !isMinimized,
-                isActive: false,
-                isEnabled: true,
-                isDark: theme.isDark,
-                theme: theme,
-                onPressed: () {
-                  if (isMinimized) {
-                    controller.setToolbarMinimized(false);
-                  } else {
-                    controller.closeSettings();
-                    controller.closeLayoutMode();
-                    controller.setToolbarMinimized(true);
-                  }
-                },
+                  // ── 2. Persistent Right End-Cap Toggle Button ──
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: 44.0,
+                    child: _ToolbarIconButton(
+                      buttonKey: ValueKey(
+                        isMinimized ? 'toolbar_expand' : 'toolbar_close',
+                      ),
+                      icon: ToolbarToggleIcon(
+                        key: _toggleIconKey,
+                        active: !isMinimized,
+                        size: _toolbarToggleIconSize,
+                        color: iconColor,
+                      ),
+                      tooltipLabel: isMinimized
+                          ? 'Start Feedback Mode'
+                          : 'Exit',
+                      tooltipShortcut: isMinimized ? null : 'Esc',
+                      tooltipOnLeft: isMinimized,
+                      preferBelow: isNearTop,
+                      buttonSize: 34.0,
+                      showHoverBg: !isMinimized,
+                      isActive: false,
+                      isEnabled: true,
+                      isDark: theme.isDark,
+                      theme: theme,
+                      onPressed: () {
+                        if (isMinimized) {
+                          controller.setToolbarMinimized(false);
+                        } else {
+                          controller.closeSettings();
+                          controller.closeLayoutMode();
+                          controller.setToolbarMinimized(true);
+                        }
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
-    ),
+          ),
 
           // ── 3. Notification Badge (Anchored to Minimized Toggle Button - OUTSIDE ClipRRect!) ──
           if (count > 0 && isMinimized)
@@ -807,7 +994,10 @@ class _AgentationToolbarState extends State<AgentationToolbar> {
               right: -4.0,
               child: IgnorePointer(
                 child: Container(
-                  constraints: const BoxConstraints(minWidth: 18.0, minHeight: 18.0),
+                  constraints: const BoxConstraints(
+                    minWidth: 18.0,
+                    minHeight: 18.0,
+                  ),
                   padding: const EdgeInsets.symmetric(horizontal: 4.0),
                   decoration: BoxDecoration(
                     color: markerColor,
@@ -908,7 +1098,8 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
     }
 
     _tooltipFadeController!.reverse().then((_) {
-      if (mounted && (_tooltipFadeController?.status == AnimationStatus.dismissed)) {
+      if (mounted &&
+          (_tooltipFadeController?.status == AnimationStatus.dismissed)) {
         _overlayEntry?.remove();
         _overlayEntry = null;
       }
@@ -916,7 +1107,12 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
   }
 
   void _showTooltip() {
-    if (!mounted || !widget.isEnabled || !widget.showTooltip || _suppressTooltipUntilMouseLeave) return;
+    if (!mounted ||
+        !widget.isEnabled ||
+        !widget.showTooltip ||
+        _suppressTooltipUntilMouseLeave) {
+      return;
+    }
     final overlay = Overlay.maybeOf(context);
     if (overlay == null) return;
 
@@ -932,9 +1128,12 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
     final safeTop = safePadding.top + 8.0;
     final safeBottom = screenSize.height - safePadding.bottom - 8.0;
 
-    final theme = widget.theme ?? AgentationThemeData.resolve(isDark: widget.isDark);
+    final theme =
+        widget.theme ?? AgentationThemeData.resolve(isDark: widget.isDark);
     final isDark = theme.isDark;
-    final tooltipBgColor = isDark ? AgentationColors.darkTooltipBg : Colors.white;
+    final tooltipBgColor = isDark
+        ? AgentationColors.darkTooltipBg
+        : Colors.white;
     final tooltipTextColor = isDark ? Colors.white : theme.textPrimary;
     final tooltipShortcutColor = theme.textMuted;
 
@@ -996,7 +1195,9 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
     } else if (canGoTop) {
       placement = _TooltipPlacement.top;
     } else {
-      placement = spaceRight >= spaceLeft ? _TooltipPlacement.right : _TooltipPlacement.left;
+      placement = spaceRight >= spaceLeft
+          ? _TooltipPlacement.right
+          : _TooltipPlacement.left;
     }
 
     final double tooltipLeft;
@@ -1010,12 +1211,24 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
         final totalW = contentWidth + beakHeight;
         final totalH = contentHeight;
         final idealLeft = buttonRect.left - gap - totalW;
-        tooltipLeft = idealLeft.clamp(safeLeft, math.max(safeLeft, safeRight - totalW));
+        tooltipLeft = idealLeft.clamp(
+          safeLeft,
+          math.max(safeLeft, safeRight - totalW),
+        );
         final idealTop = buttonRect.center.dy - totalH / 2.0;
-        tooltipTop = idealTop.clamp(safeTop, math.max(safeTop, safeBottom - totalH));
+        tooltipTop = idealTop.clamp(
+          safeTop,
+          math.max(safeTop, safeBottom - totalH),
+        );
         final minBeakY = borderRadius + beakWidth / 2.0;
-        final maxBeakY = math.max(minBeakY, totalH - borderRadius - beakWidth / 2.0);
-        beakOffset = (buttonRect.center.dy - tooltipTop).clamp(minBeakY, maxBeakY);
+        final maxBeakY = math.max(
+          minBeakY,
+          totalH - borderRadius - beakWidth / 2.0,
+        );
+        beakOffset = (buttonRect.center.dy - tooltipTop).clamp(
+          minBeakY,
+          maxBeakY,
+        );
         break;
 
       case _TooltipPlacement.right:
@@ -1023,12 +1236,24 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
         final totalW = contentWidth + beakHeight;
         final totalH = contentHeight;
         final idealLeft = buttonRect.right + gap;
-        tooltipLeft = idealLeft.clamp(safeLeft, math.max(safeLeft, safeRight - totalW));
+        tooltipLeft = idealLeft.clamp(
+          safeLeft,
+          math.max(safeLeft, safeRight - totalW),
+        );
         final idealTop = buttonRect.center.dy - totalH / 2.0;
-        tooltipTop = idealTop.clamp(safeTop, math.max(safeTop, safeBottom - totalH));
+        tooltipTop = idealTop.clamp(
+          safeTop,
+          math.max(safeTop, safeBottom - totalH),
+        );
         final minBeakY = borderRadius + beakWidth / 2.0;
-        final maxBeakY = math.max(minBeakY, totalH - borderRadius - beakWidth / 2.0);
-        beakOffset = (buttonRect.center.dy - tooltipTop).clamp(minBeakY, maxBeakY);
+        final maxBeakY = math.max(
+          minBeakY,
+          totalH - borderRadius - beakWidth / 2.0,
+        );
+        beakOffset = (buttonRect.center.dy - tooltipTop).clamp(
+          minBeakY,
+          maxBeakY,
+        );
         break;
 
       case _TooltipPlacement.top:
@@ -1036,12 +1261,24 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
         final totalW = contentWidth;
         final totalH = contentHeight + beakHeight;
         final idealTop = buttonRect.top - gap - totalH;
-        tooltipTop = idealTop.clamp(safeTop, math.max(safeTop, safeBottom - totalH));
+        tooltipTop = idealTop.clamp(
+          safeTop,
+          math.max(safeTop, safeBottom - totalH),
+        );
         final idealLeft = buttonRect.center.dx - totalW / 2.0;
-        tooltipLeft = idealLeft.clamp(safeLeft, math.max(safeLeft, safeRight - totalW));
+        tooltipLeft = idealLeft.clamp(
+          safeLeft,
+          math.max(safeLeft, safeRight - totalW),
+        );
         final minBeakX = borderRadius + beakWidth / 2.0;
-        final maxBeakX = math.max(minBeakX, totalW - borderRadius - beakWidth / 2.0);
-        beakOffset = (buttonRect.center.dx - tooltipLeft).clamp(minBeakX, maxBeakX);
+        final maxBeakX = math.max(
+          minBeakX,
+          totalW - borderRadius - beakWidth / 2.0,
+        );
+        beakOffset = (buttonRect.center.dx - tooltipLeft).clamp(
+          minBeakX,
+          maxBeakX,
+        );
         break;
 
       case _TooltipPlacement.bottom:
@@ -1049,12 +1286,24 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
         final totalW = contentWidth;
         final totalH = contentHeight + beakHeight;
         final idealTop = buttonRect.bottom + gap;
-        tooltipTop = idealTop.clamp(safeTop, math.max(safeTop, safeBottom - totalH));
+        tooltipTop = idealTop.clamp(
+          safeTop,
+          math.max(safeTop, safeBottom - totalH),
+        );
         final idealLeft = buttonRect.center.dx - totalW / 2.0;
-        tooltipLeft = idealLeft.clamp(safeLeft, math.max(safeLeft, safeRight - totalW));
+        tooltipLeft = idealLeft.clamp(
+          safeLeft,
+          math.max(safeLeft, safeRight - totalW),
+        );
         final minBeakX = borderRadius + beakWidth / 2.0;
-        final maxBeakX = math.max(minBeakX, totalW - borderRadius - beakWidth / 2.0);
-        beakOffset = (buttonRect.center.dx - tooltipLeft).clamp(minBeakX, maxBeakX);
+        final maxBeakX = math.max(
+          minBeakX,
+          totalW - borderRadius - beakWidth / 2.0,
+        );
+        beakOffset = (buttonRect.center.dx - tooltipLeft).clamp(
+          minBeakX,
+          maxBeakX,
+        );
         break;
     }
 
@@ -1079,73 +1328,77 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
               child: Material(
                 color: Colors.transparent,
                 child: FadeTransition(
-                opacity: CurvedAnimation(
-                  parent: _tooltipFadeController!,
-                  curve: Curves.easeOut,
-                  reverseCurve: Curves.easeIn,
-                ),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 7.0),
-                  decoration: ShapeDecoration(
-                    color: tooltipBgColor,
-                    shape: _TooltipBeakBorder(
-                      borderRadius: borderRadius,
-                      beakWidth: beakWidth,
-                      beakHeight: beakHeight,
-                      beakDirection: beakDirection,
-                      beakOffset: beakOffset,
-                      borderColor: isDark ? null : theme.borderTranslucentColor,
-                      borderWidth: isDark ? 0.0 : 0.75,
-                    ),
-                    shadows: isDark
-                        ? const [
-                            BoxShadow(
-                              color: AgentationColors.shadowDark,
-                              blurRadius: 8.0,
-                              offset: Offset(0, 3),
-                            ),
-                          ]
-                        : const [
-                            BoxShadow(
-                              color: AgentationColors.shadowToolbarMedium,
-                              blurRadius: 8.0,
-                              offset: Offset(0, 2),
-                            ),
-                            BoxShadow(
-                              color: AgentationColors.shadowToolbarLight,
-                              blurRadius: 16.0,
-                              offset: Offset(0, 4),
-                            ),
-                            BoxShadow(
-                              color: AgentationColors.shadowSubtle,
-                              blurRadius: 1.0,
-                              spreadRadius: 0.5,
-                            ),
-                          ],
+                  opacity: CurvedAnimation(
+                    parent: _tooltipFadeController!,
+                    curve: Curves.easeOut,
+                    reverseCurve: Curves.easeIn,
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        widget.tooltipLabel,
-                        style: AgentationTypography.tooltipTitle.copyWith(
-                          color: tooltipTextColor,
-                        ),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10.0,
+                      vertical: 7.0,
+                    ),
+                    decoration: ShapeDecoration(
+                      color: tooltipBgColor,
+                      shape: _TooltipBeakBorder(
+                        borderRadius: borderRadius,
+                        beakWidth: beakWidth,
+                        beakHeight: beakHeight,
+                        beakDirection: beakDirection,
+                        beakOffset: beakOffset,
+                        borderColor: isDark
+                            ? null
+                            : theme.borderTranslucentColor,
+                        borderWidth: isDark ? 0.0 : 0.75,
                       ),
-                      if (widget.tooltipShortcut != null) ...[
-                        const SizedBox(width: 4.0),
+                      shadows: isDark
+                          ? const [
+                              BoxShadow(
+                                color: AgentationColors.shadowDark,
+                                blurRadius: 8.0,
+                                offset: Offset(0, 3),
+                              ),
+                            ]
+                          : const [
+                              BoxShadow(
+                                color: AgentationColors.shadowToolbarMedium,
+                                blurRadius: 8.0,
+                                offset: Offset(0, 2),
+                              ),
+                              BoxShadow(
+                                color: AgentationColors.shadowToolbarLight,
+                                blurRadius: 16.0,
+                                offset: Offset(0, 4),
+                              ),
+                              BoxShadow(
+                                color: AgentationColors.shadowSubtle,
+                                blurRadius: 1.0,
+                                spreadRadius: 0.5,
+                              ),
+                            ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
                         Text(
-                          widget.tooltipShortcut!,
-                          style: AgentationTypography.tooltipShortcut.copyWith(
-                            color: tooltipShortcutColor,
+                          widget.tooltipLabel,
+                          style: AgentationTypography.tooltipTitle.copyWith(
+                            color: tooltipTextColor,
                           ),
                         ),
+                        if (widget.tooltipShortcut != null) ...[
+                          const SizedBox(width: 4.0),
+                          Text(
+                            widget.tooltipShortcut!,
+                            style: AgentationTypography.tooltipShortcut
+                                .copyWith(color: tooltipShortcutColor),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
             ),
           ),
         );
@@ -1176,7 +1429,8 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
   Widget build(BuildContext context) {
     final isEnabled = widget.isEnabled;
     final isActive = widget.isActive;
-    final theme = widget.theme ?? AgentationThemeData.resolve(isDark: widget.isDark);
+    final theme =
+        widget.theme ?? AgentationThemeData.resolve(isDark: widget.isDark);
     final isDark = theme.isDark;
     final double opacity = isEnabled ? 1.0 : 0.35;
 
@@ -1185,7 +1439,11 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
       onEnter: (_) {
         if (isEnabled) {
           _isHovered.value = true;
-          if (widget.tooltipOnLeft && widget.showTooltip && !_suppressTooltipUntilMouseLeave) _showTooltip();
+          if (widget.tooltipOnLeft &&
+              widget.showTooltip &&
+              !_suppressTooltipUntilMouseLeave) {
+            _showTooltip();
+          }
         }
       },
       onExit: (_) {
@@ -1226,7 +1484,9 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
               if (widget.isDanger) {
                 bgColor = theme.destructiveColor.withValues(alpha: 0.2);
               } else {
-                bgColor = isDark ? AgentationColors.darkPressedBg : AgentationColors.lightPressedBg;
+                bgColor = isDark
+                    ? AgentationColors.darkPressedBg
+                    : AgentationColors.lightPressedBg;
               }
             } else {
               bgColor = Colors.transparent;
@@ -1237,7 +1497,10 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
               if (widget.hoverIcon != null) {
                 currentIcon = widget.hoverIcon!;
               } else if (widget.isDanger) {
-                currentIcon = AgentationIcons.trash(size: _toolbarActionIconSize, color: theme.destructiveColor);
+                currentIcon = AgentationIcons.trash(
+                  size: _toolbarActionIconSize,
+                  color: theme.destructiveColor,
+                );
               } else {
                 currentIcon = widget.icon;
               }
@@ -1251,14 +1514,8 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
               width: widget.buttonSize,
               height: widget.buttonSize,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: bgColor,
-                shape: BoxShape.circle,
-              ),
-              child: Opacity(
-                opacity: opacity,
-                child: currentIcon,
-              ),
+              decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
+              child: Opacity(opacity: opacity, child: currentIcon),
             );
 
             if (pressed && isEnabled) {
@@ -1278,13 +1535,18 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
                     top: -1.0,
                     right: -1.0,
                     child: Container(
-                      constraints: const BoxConstraints(minWidth: 16.0, minHeight: 16.0),
+                      constraints: const BoxConstraints(
+                        minWidth: 16.0,
+                        minHeight: 16.0,
+                      ),
                       padding: const EdgeInsets.symmetric(horizontal: 4.0),
                       decoration: BoxDecoration(
                         color: theme.accentColor,
                         borderRadius: AgentationRadii.br8,
                         border: Border.all(
-                          color: isDark ? AgentationColors.darkRing : Colors.white,
+                          color: isDark
+                              ? AgentationColors.darkRing
+                              : Colors.white,
                           width: 1.5,
                         ),
                         boxShadow: const [
@@ -1314,11 +1576,7 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
                 alignment: Alignment.center,
                 children: [
                   buttonContent,
-                  Positioned(
-                    top: 2.0,
-                    right: 2.0,
-                    child: widget.indicatorDot!,
-                  ),
+                  Positioned(top: 2.0, right: 2.0, child: widget.indicatorDot!),
                 ],
               );
             }
@@ -1334,13 +1592,12 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
     }
 
     if (widget.tooltipOnLeft) {
-      return Semantics(
-        label: widget.tooltipLabel,
-        child: result,
-      );
+      return Semantics(label: widget.tooltipLabel, child: result);
     }
 
-    final tooltipBgColor = isDark ? AgentationColors.darkTooltipBg : Colors.white;
+    final tooltipBgColor = isDark
+        ? AgentationColors.darkTooltipBg
+        : Colors.white;
     final tooltipTextColor = isDark ? Colors.white : theme.textPrimary;
     final tooltipShortcutColor = theme.textMuted;
 
@@ -1378,7 +1635,9 @@ class _ToolbarIconButtonState extends State<_ToolbarIconButton>
           borderRadius: 8.0,
           beakWidth: 9.0,
           beakHeight: 5.0,
-          beakDirection: preferBelow ? TooltipBeakDirection.up : TooltipBeakDirection.down,
+          beakDirection: preferBelow
+              ? TooltipBeakDirection.up
+              : TooltipBeakDirection.down,
           borderColor: isDark ? null : theme.borderTranslucentColor,
           borderWidth: isDark ? 0.0 : 0.75,
         ),
@@ -1456,113 +1715,137 @@ class _TooltipBeakBorder extends ShapeBorder {
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
     switch (beakDirection) {
-      case TooltipBeakDirection.right: {
-        final w = rect.width - beakHeight;
-        final h = rect.height;
-        final path = Path()
-          ..addRRect(
-            RRect.fromRectAndRadius(
-              Rect.fromLTWH(rect.left, rect.top, w, h),
-              Radius.circular(borderRadius),
-            ),
-          );
+      case TooltipBeakDirection.right:
+        {
+          final w = rect.width - beakHeight;
+          final h = rect.height;
+          final path = Path()
+            ..addRRect(
+              RRect.fromRectAndRadius(
+                Rect.fromLTWH(rect.left, rect.top, w, h),
+                Radius.circular(borderRadius),
+              ),
+            );
 
-        final double centerY = (beakOffset != null)
-            ? (rect.top + beakOffset!).clamp(
-                rect.top + borderRadius + beakWidth / 2.0,
-                math.max(rect.top + borderRadius + beakWidth / 2.0, rect.top + h - borderRadius - beakWidth / 2.0),
-              ).toDouble()
-            : rect.center.dy;
-        final beakLeft = rect.left + w - 0.5;
-        final beakPath = Path()
-          ..moveTo(beakLeft, centerY - beakWidth / 2.0)
-          ..lineTo(beakLeft + beakHeight + 0.5, centerY)
-          ..lineTo(beakLeft, centerY + beakWidth / 2.0)
-          ..close();
+          final double centerY = (beakOffset != null)
+              ? (rect.top + beakOffset!)
+                    .clamp(
+                      rect.top + borderRadius + beakWidth / 2.0,
+                      math.max(
+                        rect.top + borderRadius + beakWidth / 2.0,
+                        rect.top + h - borderRadius - beakWidth / 2.0,
+                      ),
+                    )
+                    .toDouble()
+              : rect.center.dy;
+          final beakLeft = rect.left + w - 0.5;
+          final beakPath = Path()
+            ..moveTo(beakLeft, centerY - beakWidth / 2.0)
+            ..lineTo(beakLeft + beakHeight + 0.5, centerY)
+            ..lineTo(beakLeft, centerY + beakWidth / 2.0)
+            ..close();
 
-        return Path.combine(PathOperation.union, path, beakPath);
-      }
+          return Path.combine(PathOperation.union, path, beakPath);
+        }
 
-      case TooltipBeakDirection.left: {
-        final w = rect.width - beakHeight;
-        final h = rect.height;
-        final path = Path()
-          ..addRRect(
-            RRect.fromRectAndRadius(
-              Rect.fromLTWH(rect.left + beakHeight, rect.top, w, h),
-              Radius.circular(borderRadius),
-            ),
-          );
+      case TooltipBeakDirection.left:
+        {
+          final w = rect.width - beakHeight;
+          final h = rect.height;
+          final path = Path()
+            ..addRRect(
+              RRect.fromRectAndRadius(
+                Rect.fromLTWH(rect.left + beakHeight, rect.top, w, h),
+                Radius.circular(borderRadius),
+              ),
+            );
 
-        final double centerY = (beakOffset != null)
-            ? (rect.top + beakOffset!).clamp(
-                rect.top + borderRadius + beakWidth / 2.0,
-                math.max(rect.top + borderRadius + beakWidth / 2.0, rect.top + h - borderRadius - beakWidth / 2.0),
-              ).toDouble()
-            : rect.center.dy;
-        final beakRight = rect.left + beakHeight + 0.5;
-        final beakPath = Path()
-          ..moveTo(beakRight, centerY - beakWidth / 2.0)
-          ..lineTo(rect.left, centerY)
-          ..lineTo(beakRight, centerY + beakWidth / 2.0)
-          ..close();
+          final double centerY = (beakOffset != null)
+              ? (rect.top + beakOffset!)
+                    .clamp(
+                      rect.top + borderRadius + beakWidth / 2.0,
+                      math.max(
+                        rect.top + borderRadius + beakWidth / 2.0,
+                        rect.top + h - borderRadius - beakWidth / 2.0,
+                      ),
+                    )
+                    .toDouble()
+              : rect.center.dy;
+          final beakRight = rect.left + beakHeight + 0.5;
+          final beakPath = Path()
+            ..moveTo(beakRight, centerY - beakWidth / 2.0)
+            ..lineTo(rect.left, centerY)
+            ..lineTo(beakRight, centerY + beakWidth / 2.0)
+            ..close();
 
-        return Path.combine(PathOperation.union, path, beakPath);
-      }
+          return Path.combine(PathOperation.union, path, beakPath);
+        }
 
-      case TooltipBeakDirection.up: {
-        final w = rect.width;
-        final h = rect.height - beakHeight;
-        final path = Path()
-          ..addRRect(
-            RRect.fromRectAndRadius(
-              Rect.fromLTWH(rect.left, rect.top + beakHeight, w, h),
-              Radius.circular(borderRadius),
-            ),
-          );
+      case TooltipBeakDirection.up:
+        {
+          final w = rect.width;
+          final h = rect.height - beakHeight;
+          final path = Path()
+            ..addRRect(
+              RRect.fromRectAndRadius(
+                Rect.fromLTWH(rect.left, rect.top + beakHeight, w, h),
+                Radius.circular(borderRadius),
+              ),
+            );
 
-        final double centerX = (beakOffset != null)
-            ? (rect.left + beakOffset!).clamp(
-                rect.left + borderRadius + beakWidth / 2.0,
-                math.max(rect.left + borderRadius + beakWidth / 2.0, rect.left + w - borderRadius - beakWidth / 2.0),
-              ).toDouble()
-            : rect.center.dx;
-        final beakBottom = rect.top + beakHeight + 0.5;
-        final beakPath = Path()
-          ..moveTo(centerX - beakWidth / 2.0, beakBottom)
-          ..lineTo(centerX, rect.top)
-          ..lineTo(centerX + beakWidth / 2.0, beakBottom)
-          ..close();
+          final double centerX = (beakOffset != null)
+              ? (rect.left + beakOffset!)
+                    .clamp(
+                      rect.left + borderRadius + beakWidth / 2.0,
+                      math.max(
+                        rect.left + borderRadius + beakWidth / 2.0,
+                        rect.left + w - borderRadius - beakWidth / 2.0,
+                      ),
+                    )
+                    .toDouble()
+              : rect.center.dx;
+          final beakBottom = rect.top + beakHeight + 0.5;
+          final beakPath = Path()
+            ..moveTo(centerX - beakWidth / 2.0, beakBottom)
+            ..lineTo(centerX, rect.top)
+            ..lineTo(centerX + beakWidth / 2.0, beakBottom)
+            ..close();
 
-        return Path.combine(PathOperation.union, path, beakPath);
-      }
+          return Path.combine(PathOperation.union, path, beakPath);
+        }
 
-      case TooltipBeakDirection.down: {
-        final w = rect.width;
-        final h = rect.height - beakHeight;
-        final path = Path()
-          ..addRRect(
-            RRect.fromRectAndRadius(
-              Rect.fromLTWH(rect.left, rect.top, w, h),
-              Radius.circular(borderRadius),
-            ),
-          );
+      case TooltipBeakDirection.down:
+        {
+          final w = rect.width;
+          final h = rect.height - beakHeight;
+          final path = Path()
+            ..addRRect(
+              RRect.fromRectAndRadius(
+                Rect.fromLTWH(rect.left, rect.top, w, h),
+                Radius.circular(borderRadius),
+              ),
+            );
 
-        final double centerX = (beakOffset != null)
-            ? (rect.left + beakOffset!).clamp(
-                rect.left + borderRadius + beakWidth / 2.0,
-                math.max(rect.left + borderRadius + beakWidth / 2.0, rect.left + w - borderRadius - beakWidth / 2.0),
-              ).toDouble()
-            : rect.center.dx;
-        final beakTop = rect.top + h - 0.5;
-        final beakPath = Path()
-          ..moveTo(centerX - beakWidth / 2.0, beakTop)
-          ..lineTo(centerX, beakTop + beakHeight + 0.5)
-          ..lineTo(centerX + beakWidth / 2.0, beakTop)
-          ..close();
+          final double centerX = (beakOffset != null)
+              ? (rect.left + beakOffset!)
+                    .clamp(
+                      rect.left + borderRadius + beakWidth / 2.0,
+                      math.max(
+                        rect.left + borderRadius + beakWidth / 2.0,
+                        rect.left + w - borderRadius - beakWidth / 2.0,
+                      ),
+                    )
+                    .toDouble()
+              : rect.center.dx;
+          final beakTop = rect.top + h - 0.5;
+          final beakPath = Path()
+            ..moveTo(centerX - beakWidth / 2.0, beakTop)
+            ..lineTo(centerX, beakTop + beakHeight + 0.5)
+            ..lineTo(centerX + beakWidth / 2.0, beakTop)
+            ..close();
 
-        return Path.combine(PathOperation.union, path, beakPath);
-      }
+          return Path.combine(PathOperation.union, path, beakPath);
+        }
     }
   }
 
@@ -1580,4 +1863,3 @@ class _TooltipBeakBorder extends ShapeBorder {
   @override
   ShapeBorder scale(double t) => this;
 }
-

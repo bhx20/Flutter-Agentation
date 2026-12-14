@@ -19,7 +19,10 @@ void main() {
         ),
       );
 
-      final output = builder.build(target, 'Increase the button height to 48px.');
+      final output = builder.build(
+        target,
+        'Increase the button height to 48px.',
+      );
 
       const expected = '''[Flutter UI Feedback]
 Widget: LoginButton
@@ -210,4 +213,3 @@ Comment: Add spacing''';
     });
   });
 }
-

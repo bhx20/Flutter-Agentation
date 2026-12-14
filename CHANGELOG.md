@@ -1,3 +1,11 @@
+## 1.0.1
+
+* **Runtime Version Synchronization**: Replaced hardcoded `0.0.1` version strings with a shared pure-Dart `packageVersion` source of truth across `PackageVersion`, `McpProtocol.serverVersion`, `bin/mcp.dart`, `bin/setupmcp.dart`, MCP `initialize` / `/status` payloads, and generated `.flutter_agentation/config.json`.
+* **Package Version Loading Guard**: Updated `PackageVersion.loadFromYaml()` to verify `name: flutter_agentation` before applying a parsed version so host app `pubspec.yaml` files cannot override the package version.
+* **CLI Improvements**: Added `--version` (`-v`) and `--help` (`-h`) flags and version display in startup output for both `dart run flutter_agentation:mcp` and `dart run flutter_agentation:setupmcp`.
+* **Flutter CI Workflow Fix**: Replaced the Dart-only `.github/workflows/dart.yml` workflow with a Flutter-aware CI pipeline using `subosito/flutter-action@v2`, SDK/pub caching, `flutter pub get`, `dart format` verification, `flutter analyze`, `flutter test`, `dart pub publish --dry-run`, `workflow_dispatch`, and explicit `contents: read` permissions.
+* **Code Formatting & Documentation**: Formatted `lib/`, `bin/`, and `test/` with `dart format` and updated `README.md` with `^1.0.1` installation instructions, CLI flags, and troubleshooting guidance.
+
 ## 1.0.0
 
 * First official stable release of Flutter Agentation.

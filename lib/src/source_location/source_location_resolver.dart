@@ -25,20 +25,23 @@ class FlutterSourceLocationResolver implements SourceLocationResolver {
   }
 
   FlutterSourceLocationResolver({WidgetInspectorService? inspectorService})
-      : inspectorService = inspectorService ?? WidgetInspectorService.instance;
+    : inspectorService = inspectorService ?? WidgetInspectorService.instance;
 
   @override
   WidgetSourceLocation? resolve(Element element) {
     try {
       if (!inspectorService.isWidgetCreationTracked()) {
-        AgentationLogger.debug('Widget creation tracking is disabled (profile/release mode).');
+        AgentationLogger.debug(
+          'Widget creation tracking is disabled (profile/release mode).',
+        );
         return const WidgetSourceLocation.unavailable();
       }
 
       final cached = _cache[element];
       if (cached != null) return cached;
 
-      final groupName = 'agentation_source_${DateTime.now().microsecondsSinceEpoch}';
+      final groupName =
+          'agentation_source_${DateTime.now().microsecondsSinceEpoch}';
       try {
         // 1. First attempt: resolve location for the element directly
         WidgetSourceLocation? loc = _resolveElementLocation(element, groupName);
@@ -87,13 +90,18 @@ class FlutterSourceLocationResolver implements SourceLocationResolver {
         inspectorService.disposeGroup(groupName);
       }
     } catch (e, st) {
-      AgentationLogger.warning('Failed to resolve source location for element: $e');
+      AgentationLogger.warning(
+        'Failed to resolve source location for element: $e',
+      );
       AgentationLogger.verbose(st.toString());
       return const WidgetSourceLocation.unavailable();
     }
   }
 
-  WidgetSourceLocation? _resolveElementLocation(Element element, String groupName) {
+  WidgetSourceLocation? _resolveElementLocation(
+    Element element,
+    String groupName,
+  ) {
     try {
       inspectorService.selection.currentElement = element;
       // ignore: invalid_use_of_protected_member
@@ -128,7 +136,10 @@ class FlutterSourceLocationResolver implements SourceLocationResolver {
   WidgetSourceLocation? _resolveSummaryLocation(String groupName) {
     try {
       // ignore: invalid_use_of_protected_member
-      final jsonStr = inspectorService.getSelectedSummaryWidget(null, groupName);
+      final jsonStr = inspectorService.getSelectedSummaryWidget(
+        null,
+        groupName,
+      );
       if (jsonStr.isEmpty) return null;
 
       final data = jsonDecode(jsonStr) as Map<String, dynamic>;
@@ -165,4 +176,3 @@ class FlutterSourceLocationResolver implements SourceLocationResolver {
         lower.contains('flutter/bin/cache');
   }
 }
-

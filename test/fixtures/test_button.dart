@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 Widget buildTestButton() {
-  return ElevatedButton(
-    onPressed: () {},
-    child: const Text('Primary Action'),
-  );
+  return ElevatedButton(onPressed: () {}, child: const Text('Primary Action'));
 }
 
 class WidgetCard extends StatelessWidget {
@@ -32,13 +29,8 @@ Widget buildTestCard() {
     badgeColor: Color(0xFF3B82F6),
     child: Row(
       children: [
-        Expanded(
-          flex: 2,
-          child: Text('A'),
-        ),
-        Flexible(
-          child: Text('B'),
-        ),
+        Expanded(flex: 2, child: Text('A')),
+        Flexible(child: Text('B')),
         Spacer(flex: 1),
       ],
     ),

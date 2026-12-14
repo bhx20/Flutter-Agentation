@@ -6,4 +6,3 @@ List<Map<String, dynamic>>? loadStoredAnnotationsJson() => null;
 void saveStoredAnnotationsJson(List<Map<String, dynamic>> annotationsJson) {}
 
 void clearStoredAnnotationsJson() {}
-

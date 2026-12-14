@@ -130,19 +130,21 @@ class AgentationState {
       mode: mode ?? this.mode,
       toolMode: toolMode ?? this.toolMode,
       settings: settings ?? this.settings,
-      selectedResult:
-          selectedResult != null ? selectedResult() : this.selectedResult,
-      hoveredResult:
-          hoveredResult != null ? hoveredResult() : this.hoveredResult,
-      activeHierarchy:
-          activeHierarchy != null ? activeHierarchy() : this.activeHierarchy,
+      selectedResult: selectedResult != null
+          ? selectedResult()
+          : this.selectedResult,
+      hoveredResult: hoveredResult != null
+          ? hoveredResult()
+          : this.hoveredResult,
+      activeHierarchy: activeHierarchy != null
+          ? activeHierarchy()
+          : this.activeHierarchy,
       toolbarOffset: toolbarOffset ?? this.toolbarOffset,
-      toolbarBounds:
-          toolbarBounds != null ? toolbarBounds() : this.toolbarBounds,
-      popupBounds:
-          popupBounds != null ? popupBounds() : this.popupBounds,
-      flyoutBounds:
-          flyoutBounds != null ? flyoutBounds() : this.flyoutBounds,
+      toolbarBounds: toolbarBounds != null
+          ? toolbarBounds()
+          : this.toolbarBounds,
+      popupBounds: popupBounds != null ? popupBounds() : this.popupBounds,
+      flyoutBounds: flyoutBounds != null ? flyoutBounds() : this.flyoutBounds,
       isToolbarMinimized: isToolbarMinimized ?? this.isToolbarMinimized,
       isFrozen: isFrozen ?? this.isFrozen,
       areCommentsVisible: areCommentsVisible ?? this.areCommentsVisible,
@@ -174,21 +176,20 @@ class AgentationState {
 
   @override
   int get hashCode => Object.hash(
-        mode,
-        toolMode,
-        settings,
-        selectedResult,
-        hoveredResult,
-        activeHierarchy,
-        toolbarOffset,
-        toolbarBounds,
-        popupBounds,
-        flyoutBounds,
-        isToolbarMinimized,
-        isFrozen,
-        areCommentsVisible,
-        isSettingsOpen,
-        isLayoutModeOpen,
-      );
+    mode,
+    toolMode,
+    settings,
+    selectedResult,
+    hoveredResult,
+    activeHierarchy,
+    toolbarOffset,
+    toolbarBounds,
+    popupBounds,
+    flyoutBounds,
+    isToolbarMinimized,
+    isFrozen,
+    areCommentsVisible,
+    isSettingsOpen,
+    isLayoutModeOpen,
+  );
 }
-

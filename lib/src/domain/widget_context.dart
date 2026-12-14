@@ -45,28 +45,28 @@ class WidgetContext {
 
   /// Constructs an empty context fallback.
   const WidgetContext.empty()
-      : route = null,
-        semanticsLabel = null,
-        semanticsHint = null,
-        packageSource = null,
-        depth = 0,
-        isFixed = true,
-        scrollOffset = null,
-        scrollAxis = null,
-        viewportBounds = null;
+    : route = null,
+      semanticsLabel = null,
+      semanticsHint = null,
+      packageSource = null,
+      depth = 0,
+      isFixed = true,
+      scrollOffset = null,
+      scrollAxis = null,
+      viewportBounds = null;
 
   /// Converts this context model into a serializable JSON map.
   Map<String, dynamic> toJson() => {
-        'route': route,
-        'semanticsLabel': semanticsLabel,
-        'semanticsHint': semanticsHint,
-        'packageSource': packageSource,
-        'depth': depth,
-        'isFixed': isFixed,
-        if (scrollOffset != null) 'scrollOffset': scrollOffset,
-        if (scrollAxis != null) 'scrollAxis': scrollAxis,
-        if (viewportBounds != null) 'viewportBounds': viewportBounds,
-      };
+    'route': route,
+    'semanticsLabel': semanticsLabel,
+    'semanticsHint': semanticsHint,
+    'packageSource': packageSource,
+    'depth': depth,
+    'isFixed': isFixed,
+    if (scrollOffset != null) 'scrollOffset': scrollOffset,
+    if (scrollAxis != null) 'scrollAxis': scrollAxis,
+    if (viewportBounds != null) 'viewportBounds': viewportBounds,
+  };
 
   /// Factory creating [WidgetContext] from a JSON map.
   factory WidgetContext.fromJson(Map<String, dynamic> json) {
@@ -101,15 +101,15 @@ class WidgetContext {
 
   @override
   int get hashCode => Object.hash(
-        route,
-        semanticsLabel,
-        semanticsHint,
-        packageSource,
-        depth,
-        isFixed,
-        scrollOffset,
-        scrollAxis,
-      );
+    route,
+    semanticsLabel,
+    semanticsHint,
+    packageSource,
+    depth,
+    isFixed,
+    scrollOffset,
+    scrollAxis,
+  );
 
   @override
   String toString() =>

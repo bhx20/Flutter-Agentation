@@ -153,4 +153,3 @@ class WidgetPathResolver {
     return omitted.contains(name);
   }
 }
-

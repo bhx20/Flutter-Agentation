@@ -103,13 +103,11 @@ class _ToolbarToggleIconState extends State<ToolbarToggleIcon>
 }
 
 class _ToolbarTogglePainter extends CustomPainter {
-  final double progress; // 0.0 = listSparkle (collapsed), 1.0 = close X (expanded)
+  final double
+  progress; // 0.0 = listSparkle (collapsed), 1.0 = close X (expanded)
   final Color color;
 
-  const _ToolbarTogglePainter({
-    required this.progress,
-    required this.color,
-  });
+  const _ToolbarTogglePainter({required this.progress, required this.color});
 
   @override
   void paint(Canvas canvas, Size size) {

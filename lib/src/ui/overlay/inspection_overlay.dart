@@ -92,7 +92,8 @@ class _DrawingCanvasState {
     required this.activeStrokePoints,
   });
 
-  bool get isNotEmpty => completedStrokes.isNotEmpty || activeStrokePoints.isNotEmpty;
+  bool get isNotEmpty =>
+      completedStrokes.isNotEmpty || activeStrokePoints.isNotEmpty;
 }
 
 class _InspectionOverlayState extends State<InspectionOverlay> {
@@ -100,12 +101,13 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   final AreaSelectionHandler _areaHandler = AreaSelectionHandler();
   final ValueNotifier<_DrawingCanvasState> _drawingNotifier =
       ValueNotifier<_DrawingCanvasState>(
-    const _DrawingCanvasState(completedStrokes: [], activeStrokePoints: []),
-  );
+        const _DrawingCanvasState(completedStrokes: [], activeStrokePoints: []),
+      );
   final ValueNotifier<WidgetBounds?> _activeMarqueeBoundsNotifier =
       ValueNotifier<WidgetBounds?>(null);
-  final ValueNotifier<bool> _showComponentPaletteNotifier =
-      ValueNotifier<bool>(true);
+  final ValueNotifier<bool> _showComponentPaletteNotifier = ValueNotifier<bool>(
+    true,
+  );
   final ValueNotifier<SkeletonTemplate?> _selectedTemplateNotifier =
       ValueNotifier<SkeletonTemplate?>(null);
   final RearrangeController _rearrangeController = RearrangeController();
@@ -118,8 +120,11 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   Offset? _lastHoverPosition;
   DateTime? _lastHoverTime;
   Timer? _hoverThrottleTimer;
-  final ValueNotifier<Offset?> _hoverPositionNotifier = ValueNotifier<Offset?>(null);
-  final ValueNotifier<String?> _hoveredAnnotationIdNotifier = ValueNotifier<String?>(null);
+  final ValueNotifier<Offset?> _hoverPositionNotifier = ValueNotifier<Offset?>(
+    null,
+  );
+  final ValueNotifier<String?> _hoveredAnnotationIdNotifier =
+      ValueNotifier<String?>(null);
   final ValueNotifier<List<Rect>> _activeTextSelectionRectsNotifier =
       ValueNotifier<List<Rect>>(const []);
   final ValueNotifier<MouseCursor> _hoverCursorNotifier =
@@ -155,12 +160,12 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   Timer? _markersExitTimer;
   late final ValueNotifier<_MarkersVisibilityState> _markersVisibilityNotifier =
       ValueNotifier<_MarkersVisibilityState>(
-    _MarkersVisibilityState(
-      isVisible: _lastShouldShowMarkers,
-      isExiting: false,
-      cachedAnnotationsForExit: const [],
-    ),
-  );
+        _MarkersVisibilityState(
+          isVisible: _lastShouldShowMarkers,
+          isExiting: false,
+          cachedAnnotationsForExit: const [],
+        ),
+      );
 
   bool _isTextWidget(WidgetInspectionResult? res) {
     if (res == null) return false;
@@ -190,16 +195,18 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     double? delta,
   }) {
     try {
-      final targetBox = widget.controller.engine.hitTestEngine.findTargetRenderBox(
-        position,
-        rootRenderObject: _hostRenderObject,
-        ignoredRenderObjects: widget.controller.engine.ignoredRenderObjects,
-      );
+      final targetBox = widget.controller.engine.hitTestEngine
+          .findTargetRenderBox(
+            position,
+            rootRenderObject: _hostRenderObject,
+            ignoredRenderObjects: widget.controller.engine.ignoredRenderObjects,
+          );
       if (targetBox != null) {
-        Element? element = widget.controller.engine.elementInspector.findElementForRenderObject(
-          targetBox,
-          rootElement: _hostAppKey.currentContext as Element?,
-        );
+        Element? element = widget.controller.engine.elementInspector
+            .findElementForRenderObject(
+              targetBox,
+              rootElement: _hostAppKey.currentContext as Element?,
+            );
         Element? currentElement = element;
         ScrollPosition? candidate;
         while (currentElement != null) {
@@ -210,7 +217,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
               if (delta != null) {
                 final canScrollDown = pos.pixels < pos.maxScrollExtent;
                 final canScrollUp = pos.pixels > pos.minScrollExtent;
-                if ((delta > 0 && canScrollDown) || (delta < 0 && canScrollUp)) {
+                if ((delta > 0 && canScrollDown) ||
+                    (delta < 0 && canScrollUp)) {
                   return pos;
                 }
                 candidate ??= pos;
@@ -278,6 +286,7 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
         }
         el.visitChildren(search);
       }
+
       search(root);
     }
     return found;
@@ -296,12 +305,12 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
             _selectedTextParagraph!.attached &&
             _selectedTextLocalStart != null &&
             _selectedTextLocalEnd != null) {
-          final updatedBoxes =
-              widget.controller.engine.textResolver.getSelectionBoxes(
-            _selectedTextParagraph!,
-            _selectedTextParagraph!.localToGlobal(_selectedTextLocalStart!),
-            _selectedTextParagraph!.localToGlobal(_selectedTextLocalEnd!),
-          );
+          final updatedBoxes = widget.controller.engine.textResolver
+              .getSelectionBoxes(
+                _selectedTextParagraph!,
+                _selectedTextParagraph!.localToGlobal(_selectedTextLocalStart!),
+                _selectedTextParagraph!.localToGlobal(_selectedTextLocalEnd!),
+              );
           if (updatedBoxes.isNotEmpty) {
             _activeTextSelectionRectsNotifier.value = updatedBoxes;
           }
@@ -351,7 +360,9 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     RenderBox? targetBox;
     ScrollPosition? scrollPos;
     try {
-      targetBox = widget.controller.engine.getRenderBox(annotation.targetWidget.id);
+      targetBox = widget.controller.engine.getRenderBox(
+        annotation.targetWidget.id,
+      );
       if (targetBox != null && targetBox.attached) {
         // Fast-path: locate viewport offset directly in render tree in microseconds
         RenderObject? cur = targetBox.parent;
@@ -366,10 +377,11 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           cur = cur.parent;
         }
         if (scrollPos == null) {
-          final element = widget.controller.engine.elementInspector.findElementForRenderObject(
-            targetBox,
-            rootElement: _hostAppKey.currentContext as Element?,
-          );
+          final element = widget.controller.engine.elementInspector
+              .findElementForRenderObject(
+                targetBox,
+                rootElement: _hostAppKey.currentContext as Element?,
+              );
           if (element != null && element.mounted) {
             final scrollable = Scrollable.maybeOf(element);
             scrollPos = scrollable?.position;
@@ -459,10 +471,11 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           cur = cur.parent;
         }
         if (scrollPos == null) {
-          final element = widget.controller.engine.elementInspector.findElementForRenderObject(
-            targetBox,
-            rootElement: _hostAppKey.currentContext as Element?,
-          );
+          final element = widget.controller.engine.elementInspector
+              .findElementForRenderObject(
+                targetBox,
+                rootElement: _hostAppKey.currentContext as Element?,
+              );
           if (element != null && element.mounted) {
             final scrollable = Scrollable.maybeOf(element);
             scrollPos = scrollable?.position;
@@ -560,14 +573,20 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   }
 
   void _handlePointerSignal(PointerSignalEvent event) {
-    if (!widget.controller.isInspecting || widget.controller.isToolbarMinimized) return;
+    if (!widget.controller.isInspecting ||
+        widget.controller.isToolbarMinimized) {
+      return;
+    }
     if (_isEventOnInteractiveOverlay(event.position)) return;
     if (event is PointerScrollEvent) {
       final axis = event.scrollDelta.dx.abs() > event.scrollDelta.dy.abs()
           ? Axis.horizontal
           : Axis.vertical;
-      final delta = axis == Axis.vertical ? event.scrollDelta.dy : event.scrollDelta.dx;
-      final scrollPos = _findScrollPositionAt(event.position, axis: axis, delta: delta) ??
+      final delta = axis == Axis.vertical
+          ? event.scrollDelta.dy
+          : event.scrollDelta.dx;
+      final scrollPos =
+          _findScrollPositionAt(event.position, axis: axis, delta: delta) ??
           _findAnyScrollPosition(axis: axis);
       if (scrollPos != null && delta != 0) {
         try {
@@ -586,13 +605,17 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   }
 
   void _handlePointerPanZoomUpdate(PointerPanZoomUpdateEvent event) {
-    if (!widget.controller.isInspecting || widget.controller.isToolbarMinimized) return;
+    if (!widget.controller.isInspecting ||
+        widget.controller.isToolbarMinimized) {
+      return;
+    }
     if (_isEventOnInteractiveOverlay(event.position)) return;
     final axis = event.pan.dx.abs() > event.pan.dy.abs()
         ? Axis.horizontal
         : Axis.vertical;
     final delta = axis == Axis.vertical ? -event.pan.dy : -event.pan.dx;
-    final scrollPos = _findScrollPositionAt(event.position, axis: axis, delta: delta) ??
+    final scrollPos =
+        _findScrollPositionAt(event.position, axis: axis, delta: delta) ??
         _findAnyScrollPosition(axis: axis);
     if (scrollPos != null && delta != 0) {
       try {
@@ -640,7 +663,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   }
 
   void _handleMarkersVisibilityChange() {
-    _showComponentPaletteNotifier.value = widget.controller.isLayoutModeOpen ||
+    _showComponentPaletteNotifier.value =
+        widget.controller.isLayoutModeOpen ||
         widget.controller.toolMode == AnnotationToolMode.design;
     if (widget.controller.selectedResult == null &&
         _activeTextSelectionRectsNotifier.value.isNotEmpty) {
@@ -652,7 +676,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
 
     if (shouldShow) {
       _markersExitTimer?.cancel();
-      if (!_markersVisibilityNotifier.value.isVisible || _markersVisibilityNotifier.value.isExiting) {
+      if (!_markersVisibilityNotifier.value.isVisible ||
+          _markersVisibilityNotifier.value.isExiting) {
         _markersVisibilityNotifier.value = const _MarkersVisibilityState(
           isVisible: true,
           isExiting: false,
@@ -671,7 +696,9 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       }
       if (_markersVisibilityNotifier.value.isVisible) {
         _markersExitTimer?.cancel();
-        final currentAnnotations = List<Annotation>.from(widget.controller.annotations);
+        final currentAnnotations = List<Annotation>.from(
+          widget.controller.annotations,
+        );
         final count = currentAnnotations.length;
         final maxDelayMs = count > 0 ? (count - 1) * 20 : 0;
         _markersVisibilityNotifier.value = _MarkersVisibilityState(
@@ -835,12 +862,16 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
   }
 
   void _handlePointerDown(PointerDownEvent event) {
-    if (!widget.controller.isInspecting || widget.controller.isToolbarMinimized) return;
+    if (!widget.controller.isInspecting ||
+        widget.controller.isToolbarMinimized) {
+      return;
+    }
     if (_isEventOnInteractiveOverlay(event.position)) return;
 
     final selectedTemplate = _selectedTemplateNotifier.value;
     if (selectedTemplate != null) {
-      final scrollPos = _findScrollPositionAt(event.position) ?? _findAnyScrollPosition();
+      final scrollPos =
+          _findScrollPositionAt(event.position) ?? _findAnyScrollPosition();
       final treePlacement = widget.controller.engine.resolveTreePlacement(
         event.position,
         rootRenderObject: _hostRenderObject,
@@ -895,13 +926,15 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
     _lastDragPosition = event.position;
     _isDraggingToScroll = false;
     _isMarqueeDragging = false;
-    _activeTextParagraph = (event.kind == PointerDeviceKind.mouse &&
+    _activeTextParagraph =
+        (event.kind == PointerDeviceKind.mouse &&
             toolMode == AnnotationToolMode.pointer &&
             !HardwareKeyboard.instance.isShiftPressed)
         ? _findTextParagraphAt(event.position)
         : null;
     _clearActiveTextSelection();
-    _dragScrollPosition = _findScrollPositionAt(event.position) ?? _findAnyScrollPosition();
+    _dragScrollPosition =
+        _findScrollPositionAt(event.position) ?? _findAnyScrollPosition();
   }
 
   void _handlePointerMove(PointerMoveEvent event) {
@@ -916,16 +949,21 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       return;
     }
 
-    if (toolMode == AnnotationToolMode.design && _rearrangeController.isDragging) {
+    if (toolMode == AnnotationToolMode.design &&
+        _rearrangeController.isDragging) {
       _rearrangeController.updateDrag(event.position);
       _activeRearrangeBoundsNotifier.value = _rearrangeController.currentBounds;
       return;
     }
 
-    if (toolMode == AnnotationToolMode.draw && _drawingNotifier.value.activeStrokePoints.isNotEmpty) {
+    if (toolMode == AnnotationToolMode.draw &&
+        _drawingNotifier.value.activeStrokePoints.isNotEmpty) {
       _drawingNotifier.value = _DrawingCanvasState(
         completedStrokes: _drawingNotifier.value.completedStrokes,
-        activeStrokePoints: [..._drawingNotifier.value.activeStrokePoints, event.position],
+        activeStrokePoints: [
+          ..._drawingNotifier.value.activeStrokePoints,
+          event.position,
+        ],
       );
       return;
     }
@@ -972,7 +1010,12 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           final top = math.min(_pointerDownPosition!.dy, event.position.dy);
           final width = (event.position.dx - _pointerDownPosition!.dx).abs();
           final height = (event.position.dy - _pointerDownPosition!.dy).abs();
-          _activeMarqueeBoundsNotifier.value = WidgetBounds(x: left, y: top, width: width, height: height);
+          _activeMarqueeBoundsNotifier.value = WidgetBounds(
+            x: left,
+            y: top,
+            width: width,
+            height: height,
+          );
           return;
         }
       } else if (_dragScrollPosition != null) {
@@ -987,8 +1030,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           _lastDragPosition = event.position;
           if (delta != 0) {
             final canScroll = delta > 0
-                ? _dragScrollPosition!.pixels > _dragScrollPosition!.minScrollExtent
-                : _dragScrollPosition!.pixels < _dragScrollPosition!.maxScrollExtent;
+                ? _dragScrollPosition!.pixels >
+                      _dragScrollPosition!.minScrollExtent
+                : _dragScrollPosition!.pixels <
+                      _dragScrollPosition!.maxScrollExtent;
             if (!canScroll) {
               final enclosing = _findScrollPositionAt(
                 event.position,
@@ -1017,7 +1062,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
 
     final toolMode = widget.controller.toolMode;
 
-    if (toolMode == AnnotationToolMode.design && _rearrangeController.isDragging) {
+    if (toolMode == AnnotationToolMode.design &&
+        _rearrangeController.isDragging) {
       final target = _activeRearrangeTargetNotifier.value;
       _activeRearrangeTargetNotifier.value = null;
       _activeRearrangeBoundsNotifier.value = null;
@@ -1046,11 +1092,12 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
               ? "${target.identity.widgetType} ('${target.text}')"
               : target.identity.widgetType;
 
-          final comment = widget.controller.engine.treePlacementResolver.formatComment(
-            action: 'Move',
-            targetLabel: targetName,
-            placement: treePlacement,
-          );
+          final comment = widget.controller.engine.treePlacementResolver
+              .formatComment(
+                action: 'Move',
+                targetLabel: targetName,
+                placement: treePlacement,
+              );
 
           widget.controller.createRearrangeAnnotation(
             rearrange: rearrangeData,
@@ -1061,11 +1108,16 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
             metadata: {
               'parentWidget': treePlacement.parentWidget,
               'direction': treePlacement.direction,
-              if (treePlacement.relativeTarget != null) 'relativeTarget': treePlacement.relativeTarget,
-              if (treePlacement.siblingBefore != null) 'siblingBefore': treePlacement.siblingBefore,
-              if (treePlacement.siblingAfter != null) 'siblingAfter': treePlacement.siblingAfter,
-              if (treePlacement.childIndex != null) 'childIndex': treePlacement.childIndex,
-              if (treePlacement.parentBreadcrumb != null) 'parentBreadcrumb': treePlacement.parentBreadcrumb,
+              if (treePlacement.relativeTarget != null)
+                'relativeTarget': treePlacement.relativeTarget,
+              if (treePlacement.siblingBefore != null)
+                'siblingBefore': treePlacement.siblingBefore,
+              if (treePlacement.siblingAfter != null)
+                'siblingAfter': treePlacement.siblingAfter,
+              if (treePlacement.childIndex != null)
+                'childIndex': treePlacement.childIndex,
+              if (treePlacement.parentBreadcrumb != null)
+                'parentBreadcrumb': treePlacement.parentBreadcrumb,
               'treePlacement': treePlacement.description,
             },
           );
@@ -1081,15 +1133,21 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       _activeMarqueeBoundsNotifier.value = null;
 
       if (completed != null) {
-        final scrollPos = _findScrollPositionAt(Offset(completed.x, completed.y)) ?? _findAnyScrollPosition();
-        final centerPos = Offset(completed.x + completed.width / 2, completed.y + completed.height / 2);
+        final scrollPos =
+            _findScrollPositionAt(Offset(completed.x, completed.y)) ??
+            _findAnyScrollPosition();
+        final centerPos = Offset(
+          completed.x + completed.width / 2,
+          completed.y + completed.height / 2,
+        );
         final underlying = widget.controller.engine.inspectAt(
           centerPos,
           rootRenderObject: _hostRenderObject,
           rootElement: _hostAppKey.currentContext as Element?,
         );
 
-        final String? areaPath = underlying.isAvailable && underlying.pathString.isNotEmpty
+        final String? areaPath =
+            underlying.isAvailable && underlying.pathString.isNotEmpty
             ? 'Area in ${underlying.pathString}'
             : null;
 
@@ -1105,10 +1163,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
             scrollAxis: scrollPos?.axis.name,
           ),
           ancestors: underlying.isAvailable ? underlying.ancestors : const [],
-          metadata: {
-            'path': ?areaPath,
-          },
-          sourceLocation: underlying.isAvailable ? underlying.sourceLocation : null,
+          metadata: {'path': ?areaPath},
+          sourceLocation: underlying.isAvailable
+              ? underlying.sourceLocation
+              : null,
         );
         widget.controller.selectResult(areaResult);
         widget.onWidgetSelected?.call(areaResult);
@@ -1116,9 +1174,11 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       return;
     }
 
-    if (toolMode == AnnotationToolMode.draw && _drawingNotifier.value.activeStrokePoints.isNotEmpty) {
-      final activeMarkerColor =
-          MarkerColor.findById(widget.controller.settings.markerColorId).color;
+    if (toolMode == AnnotationToolMode.draw &&
+        _drawingNotifier.value.activeStrokePoints.isNotEmpty) {
+      final activeMarkerColor = MarkerColor.findById(
+        widget.controller.settings.markerColorId,
+      ).color;
       final stroke = DrawingStroke(
         points: List.unmodifiable(_drawingNotifier.value.activeStrokePoints),
         color: activeMarkerColor,
@@ -1133,7 +1193,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       final double minY = stroke.points.map((p) => p.dy).reduce(math.min);
       final double maxY = stroke.points.map((p) => p.dy).reduce(math.max);
 
-      final scrollPos = _findScrollPositionAt(Offset(minX, minY)) ?? _findAnyScrollPosition();
+      final scrollPos =
+          _findScrollPositionAt(Offset(minX, minY)) ?? _findAnyScrollPosition();
       final drawResult = WidgetInspectionResult(
         identity: WidgetIdentity(
           id: 'draw_${DateTime.now().millisecondsSinceEpoch}',
@@ -1165,12 +1226,12 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
         _pointerDownPosition != null &&
         !_isMarqueeDragging &&
         (event.position - _pointerDownPosition!).distance > 4.0) {
-      final selectedText =
-          widget.controller.engine.textResolver.extractSelectedText(
-        activePara,
-        _pointerDownPosition!,
-        event.position,
-      );
+      final selectedText = widget.controller.engine.textResolver
+          .extractSelectedText(
+            activePara,
+            _pointerDownPosition!,
+            event.position,
+          );
       if (selectedText != null && selectedText.isNotEmpty) {
         final downPos = _pointerDownPosition!;
         _pointerDownPosition = null;
@@ -1186,8 +1247,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           );
           final rawPrimary = hierarchy.primaryTarget;
           if (rawPrimary.isAvailable) {
-            final fullParaText = widget.controller.engine.textResolver
-                    .extractParagraphText(activePara) ??
+            final fullParaText =
+                widget.controller.engine.textResolver.extractParagraphText(
+                  activePara,
+                ) ??
                 rawPrimary.text ??
                 selectedText;
             final enriched = rawPrimary.copyWith(
@@ -1226,7 +1289,9 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       _lastDragPosition = null;
       _dragScrollPosition = null;
 
-      if (completed != null && completed.width > 20.0 && completed.height > 20.0) {
+      if (completed != null &&
+          completed.width > 20.0 &&
+          completed.height > 20.0) {
         final completedRect = Rect.fromLTWH(
           completed.x,
           completed.y,
@@ -1234,17 +1299,19 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           completed.height,
         );
         if (toolMode != AnnotationToolMode.area) {
-          final candidateBoxes =
-              widget.controller.engine.hitTestEngine.findRenderBoxesInRect(
-            completedRect,
-            rootRenderObject: _hostRenderObject,
-            ignoredRenderObjects: widget.controller.engine.ignoredRenderObjects,
-          );
+          final candidateBoxes = widget.controller.engine.hitTestEngine
+              .findRenderBoxesInRect(
+                completedRect,
+                rootRenderObject: _hostRenderObject,
+                ignoredRenderObjects:
+                    widget.controller.engine.ignoredRenderObjects,
+              );
           final collected = <WidgetInspectionResult>[];
           final seenIds = <String>{};
           for (final box in candidateBoxes.take(24)) {
             if (!box.attached || !box.hasSize) continue;
-            final center = box.localToGlobal(Offset.zero) +
+            final center =
+                box.localToGlobal(Offset.zero) +
                 Offset(box.size.width / 2, box.size.height / 2);
             if (!completedRect.contains(center)) continue;
             final res = widget.controller.engine.inspectAt(
@@ -1264,15 +1331,21 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           }
         }
 
-        final scrollPos = _findScrollPositionAt(Offset(completed.x, completed.y)) ?? _findAnyScrollPosition();
-        final centerPos = Offset(completed.x + completed.width / 2, completed.y + completed.height / 2);
+        final scrollPos =
+            _findScrollPositionAt(Offset(completed.x, completed.y)) ??
+            _findAnyScrollPosition();
+        final centerPos = Offset(
+          completed.x + completed.width / 2,
+          completed.y + completed.height / 2,
+        );
         final underlying = widget.controller.engine.inspectAt(
           centerPos,
           rootRenderObject: _hostRenderObject,
           rootElement: _hostAppKey.currentContext as Element?,
         );
 
-        final String? areaPath = underlying.isAvailable && underlying.pathString.isNotEmpty
+        final String? areaPath =
+            underlying.isAvailable && underlying.pathString.isNotEmpty
             ? 'Area in ${underlying.pathString}'
             : null;
 
@@ -1288,10 +1361,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
             scrollAxis: scrollPos?.axis.name,
           ),
           ancestors: underlying.isAvailable ? underlying.ancestors : const [],
-          metadata: {
-            'path': ?areaPath,
-          },
-          sourceLocation: underlying.isAvailable ? underlying.sourceLocation : null,
+          metadata: {'path': ?areaPath},
+          sourceLocation: underlying.isAvailable
+              ? underlying.sourceLocation
+              : null,
         );
         widget.controller.selectResult(areaResult);
         widget.onWidgetSelected?.call(areaResult);
@@ -1332,7 +1405,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
           widget.controller.toggleMultiSelection(primary);
           final multi = widget.controller.multiSelection;
           if (multi.length >= 2 ||
-              (toolMode == AnnotationToolMode.multiSelect && multi.isNotEmpty)) {
+              (toolMode == AnnotationToolMode.multiSelect &&
+                  multi.isNotEmpty)) {
             _selectMultiGroup(multi, tapPosition: event.position);
           } else if (multi.length == 1) {
             widget.controller.selectTargetHierarchy(multi.first, hierarchy);
@@ -1355,12 +1429,19 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
         widget.controller.clearSelection();
       }
     } catch (e, stack) {
-      AgentationLogger.error('Failed to inspect at ${event.position}', e, stack);
+      AgentationLogger.error(
+        'Failed to inspect at ${event.position}',
+        e,
+        stack,
+      );
     }
   }
 
   void _handlePointerHover(PointerHoverEvent event) {
-    if (!widget.controller.isInspecting || widget.controller.isToolbarMinimized) return;
+    if (!widget.controller.isInspecting ||
+        widget.controller.isToolbarMinimized) {
+      return;
+    }
     _hoverPositionNotifier.value = event.position;
     if (_isEventOnInteractiveOverlay(event.position)) {
       _hoverThrottleTimer?.cancel();
@@ -1429,10 +1510,10 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
 
       _hoverCursorNotifier.value =
           (hoveringTextPara || _isTextWidget(result)) &&
-                  widget.controller.toolMode == AnnotationToolMode.pointer &&
-                  !HardwareKeyboard.instance.isShiftPressed
-              ? SystemMouseCursors.text
-              : SystemMouseCursors.precise;
+              widget.controller.toolMode == AnnotationToolMode.pointer &&
+              !HardwareKeyboard.instance.isShiftPressed
+          ? SystemMouseCursors.text
+          : SystemMouseCursors.precise;
 
       if (result.isAvailable) {
         final current = widget.controller.hoveredResult;
@@ -1460,7 +1541,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
       listenable: widget.controller,
       builder: (context, _) {
         final settings = widget.controller.settings;
-        final isInspecting = !settings.hideUntilRestart &&
+        final isInspecting =
+            !settings.hideUntilRestart &&
             widget.controller.isInspecting &&
             !widget.controller.isToolbarMinimized;
         final toolMode = widget.controller.toolMode;
@@ -1468,22 +1550,23 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
 
         final effectiveHighlightStyle =
             (widget.highlightStyle.strokeColor == AgentationColors.indigo ||
-                    widget.highlightStyle.strokeColor == AgentationColors.platformBlue)
-                ? HighlightStyle(
-                    strokeColor: markerColor,
-                    fillColor: markerColor.withValues(alpha: 0.05),
-                    strokeWidth: widget.highlightStyle.strokeWidth,
-                    borderRadius: widget.highlightStyle.borderRadius,
-                    hoverStrokeColor: markerColor.withValues(alpha: 0.6),
-                    hoverFillColor: markerColor.withValues(alpha: 0.04),
-                    badgeBackgroundColor: AgentationColors.pureBlack,
-                    badgeTextColor: AgentationColors.pureWhite,
-                  )
-                : widget.highlightStyle;
+                widget.highlightStyle.strokeColor ==
+                    AgentationColors.platformBlue)
+            ? HighlightStyle(
+                strokeColor: markerColor,
+                fillColor: markerColor.withValues(alpha: 0.05),
+                strokeWidth: widget.highlightStyle.strokeWidth,
+                borderRadius: widget.highlightStyle.borderRadius,
+                hoverStrokeColor: markerColor.withValues(alpha: 0.6),
+                hoverFillColor: markerColor.withValues(alpha: 0.04),
+                badgeBackgroundColor: AgentationColors.pureBlack,
+                badgeTextColor: AgentationColors.pureWhite,
+              )
+            : widget.highlightStyle;
 
         final content = Stack(
-            fit: StackFit.expand,
-            children: [
+          fit: StackFit.expand,
+          children: [
             // Underlying application with dynamic animation freezing and paint boundary isolation
             RepaintBoundary(
               child: KeyedSubtree(
@@ -1506,11 +1589,16 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
                             _lastHoverPosition != null &&
                             widget.controller.isInspecting) {
                           _hoverThrottleTimer?.cancel();
-                          _hoverThrottleTimer = Timer(const Duration(milliseconds: 16), () {
-                            if (mounted && widget.controller.isInspecting && _lastHoverPosition != null) {
-                              _executeHoverInspection(_lastHoverPosition!);
-                            }
-                          });
+                          _hoverThrottleTimer = Timer(
+                            const Duration(milliseconds: 16),
+                            () {
+                              if (mounted &&
+                                  widget.controller.isInspecting &&
+                                  _lastHoverPosition != null) {
+                                _executeHoverInspection(_lastHoverPosition!);
+                              }
+                            },
+                          );
                         }
                       }
                       return false;
@@ -1528,638 +1616,844 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-            // Gesture interception layer (only active when inspecting)
-            Positioned.fill(
-              child: IgnorePointer(
-                ignoring: !isInspecting,
-                child: ValueListenableBuilder<MouseCursor>(
-                  valueListenable: _hoverCursorNotifier,
-                  builder: (context, hoverCursor, gestureChild) {
-                    return MouseRegion(
-                      opaque: settings.blockInteractions,
-                      cursor: isInspecting ? hoverCursor : MouseCursor.defer,
-                      onExit: (_) {
-                        _hoverThrottleTimer?.cancel();
-                        _lastHoverPosition = null;
-                        _hoverPositionNotifier.value = null;
-                        _hoverCursorNotifier.value = SystemMouseCursors.precise;
-                        widget.controller.setHoveredResult(null);
-                      },
-                      child: gestureChild,
-                    );
-                  },
-                  child: GestureDetector(
-                    behavior: settings.blockInteractions
-                        ? HitTestBehavior.opaque
-                        : HitTestBehavior.translucent,
-                    onTap: settings.blockInteractions ? () {} : null,
-                    child: Listener(
-                      behavior: settings.blockInteractions
-                          ? HitTestBehavior.opaque
-                          : HitTestBehavior.translucent,
-                      onPointerDown: _handlePointerDown,
-                      onPointerMove: _handlePointerMove,
-                      onPointerUp: _handlePointerUp,
-                      onPointerHover: _handlePointerHover,
-                      onPointerCancel: _handlePointerCancel,
-                      onPointerSignal: _handlePointerSignal,
-                      onPointerPanZoomUpdate: _handlePointerPanZoomUpdate,
-                      child: settings.blockInteractions
-                          ? const ColoredBox(color: AgentationColors.transparent)
-                          : const SizedBox.expand(),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-
-            // Active freehand drawing canvas
-            if (isInspecting)
-              ValueListenableBuilder<_DrawingCanvasState>(
-                valueListenable: _drawingNotifier,
-                builder: (context, drawingState, _) {
-                  if (!drawingState.isNotEmpty) return const SizedBox.shrink();
-                  return Positioned.fill(
-                    child: IgnorePointer(
-                      child: CustomPaint(
-                        painter: DrawCanvasPainter(
-                          strokes: drawingState.completedStrokes,
-                          currentStrokePoints: drawingState.activeStrokePoints,
+                    // Gesture interception layer (only active when inspecting)
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        ignoring: !isInspecting,
+                        child: ValueListenableBuilder<MouseCursor>(
+                          valueListenable: _hoverCursorNotifier,
+                          builder: (context, hoverCursor, gestureChild) {
+                            return MouseRegion(
+                              opaque: settings.blockInteractions,
+                              cursor: isInspecting
+                                  ? hoverCursor
+                                  : MouseCursor.defer,
+                              onExit: (_) {
+                                _hoverThrottleTimer?.cancel();
+                                _lastHoverPosition = null;
+                                _hoverPositionNotifier.value = null;
+                                _hoverCursorNotifier.value =
+                                    SystemMouseCursors.precise;
+                                widget.controller.setHoveredResult(null);
+                              },
+                              child: gestureChild,
+                            );
+                          },
+                          child: GestureDetector(
+                            behavior: settings.blockInteractions
+                                ? HitTestBehavior.opaque
+                                : HitTestBehavior.translucent,
+                            onTap: settings.blockInteractions ? () {} : null,
+                            child: Listener(
+                              behavior: settings.blockInteractions
+                                  ? HitTestBehavior.opaque
+                                  : HitTestBehavior.translucent,
+                              onPointerDown: _handlePointerDown,
+                              onPointerMove: _handlePointerMove,
+                              onPointerUp: _handlePointerUp,
+                              onPointerHover: _handlePointerHover,
+                              onPointerCancel: _handlePointerCancel,
+                              onPointerSignal: _handlePointerSignal,
+                              onPointerPanZoomUpdate:
+                                  _handlePointerPanZoomUpdate,
+                              child: settings.blockInteractions
+                                  ? const ColoredBox(
+                                      color: AgentationColors.transparent,
+                                    )
+                                  : const SizedBox.expand(),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  );
-                },
-              ),
 
-            // Live dragged text range highlight rects
-            if (isInspecting)
-              ValueListenableBuilder<List<Rect>>(
-                valueListenable: _activeTextSelectionRectsNotifier,
-                builder: (context, textRects, _) {
-                  if (textRects.isEmpty) return const SizedBox.shrink();
-                  return Positioned.fill(
-                    child: IgnorePointer(
-                      child: Stack(
-                        children: textRects.map((rect) {
-                          return Positioned.fromRect(
-                            rect: rect,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: AgentationColors.platformBlue
-                                    .withValues(alpha: 0.24),
-                                borderRadius: BorderRadius.circular(2.0),
+                    // Active freehand drawing canvas
+                    if (isInspecting)
+                      ValueListenableBuilder<_DrawingCanvasState>(
+                        valueListenable: _drawingNotifier,
+                        builder: (context, drawingState, _) {
+                          if (!drawingState.isNotEmpty) {
+                            return const SizedBox.shrink();
+                          }
+                          return Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: DrawCanvasPainter(
+                                  strokes: drawingState.completedStrokes,
+                                  currentStrokePoints:
+                                      drawingState.activeStrokePoints,
+                                ),
                               ),
                             ),
                           );
-                        }).toList(),
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-            // In-flight Area marquee drag highlight (green theme matching agentation-main)
-            if (isInspecting)
-              ValueListenableBuilder<WidgetBounds?>(
-                valueListenable: _activeMarqueeBoundsNotifier,
-                builder: (context, activeMarqueeBounds, _) {
-                  if (activeMarqueeBounds == null) return const SizedBox.shrink();
-                  return Positioned(
-                    left: activeMarqueeBounds.x,
-                    top: activeMarqueeBounds.y,
-                    width: activeMarqueeBounds.width,
-                    height: activeMarqueeBounds.height,
-                    child: IgnorePointer(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: AgentationColors.success.withValues(alpha: 0.08),
-                          border: Border.all(
-                            color: AgentationColors.success.withValues(alpha: 0.6),
-                            width: 2.0,
-                          ),
-                          borderRadius: AgentationRadii.br4,
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-            // Hover candidate highlight (skip if already selected)
-            if (isInspecting &&
-                toolMode == AnnotationToolMode.pointer &&
-                widget.controller.hoveredResult != null &&
-                widget.controller.hoveredResult?.identity.id != widget.controller.selectedResult?.identity.id) ...[
-              RepaintBoundary(
-                key: const ValueKey('agentation_hover_highlight'),
-                child: WidgetHighlight(
-                  result: widget.controller.hoveredResult,
-                  style: effectiveHighlightStyle,
-                  isHover: true,
-                  showBadge: false, // Replaced by the floating cursor-following badge
-                ),
-              ),
-              // Floating cursor-following badge (matching agentation-main HoverTooltip)
-              ValueListenableBuilder<Offset?>(
-                valueListenable: _hoverPositionNotifier,
-                builder: (context, hoverPos, _) {
-                  if (hoverPos == null || _isMarqueeDragging) return const SizedBox.shrink();
-                  final screenSize = MediaQuery.of(context).size;
-                  final hovered = widget.controller.hoveredResult!;
-                  final label = hovered.identity.smartLabel;
-                  final left = math.max(8.0, math.min(hoverPos.dx, screenSize.width - 240.0));
-                  final preferredTop = hoverPos.dy - 28.0 - 8.0;
-                  final top = math.max(8.0, math.min(preferredTop, screenSize.height - 36.0));
-
-                  return Positioned(
-                    left: left,
-                    top: top,
-                    child: IgnorePointer(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 260.0),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7.5, vertical: 3.5),
-                          decoration: BoxDecoration(
-                            color: AgentationColors.shadowIntense, // rgba(0, 0, 0, 0.85)
-                            borderRadius: AgentationRadii.br3_5,
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.2),
-                              width: 1.0,
-                            ),
-                            boxShadow: const [
-                              BoxShadow(
-                                color: AgentationColors.shadowHeavy,
-                                blurRadius: 4.0,
-                                offset: Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: Text(
-                            label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AgentationTypography.captionSemiBold.copyWith(
-                              color: Colors.white,
-                              decoration: TextDecoration.none,
-                              letterSpacing: -0.1,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ],
-
-            // Dynamic scroll-aware layers: selection highlight, popup, markers, detail card
-            ValueListenableBuilder<int>(
-              valueListenable: _scrollVersion,
-              builder: (context, version, _) {
-                final liveSelected = _resolveLiveResult(widget.controller.selectedResult);
-
-                return Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    // Active selected widget highlight
-                    if (!widget.controller.isInactive && liveSelected != null) ...[
-                      () {
-                        final isAreaSelection = liveSelected.identity.widgetType == 'AreaSelection';
-                        final selectionStyle = isAreaSelection
-                            ? HighlightStyle(
-                                strokeColor: AgentationColors.success,
-                                fillColor: AgentationColors.success.withValues(alpha: 0.08),
-                                strokeWidth: 2.0,
-                                borderRadius: 4.0,
-                              )
-                            : effectiveHighlightStyle;
-
-                        return RepaintBoundary(
-                          key: const ValueKey('agentation_selected_highlight'),
-                          child: WidgetHighlight(
-                            result: liveSelected,
-                            style: selectionStyle,
-                            isHover: false,
-                            showBadge: false,
-                          ),
-                        );
-                      }(),
-                    ],
-
-                    // Multi-selected items highlights (active in MultiSelect mode OR Shift+Click / group drag)
-                    if (isInspecting && widget.controller.multiSelection.isNotEmpty)
-                      for (final selected in widget.controller.multiSelection) ...[
-                        () {
-                          final liveMulti = _resolveLiveResult(selected);
-                          if (liveMulti == null) return const SizedBox.shrink();
-                          final multiStyle = widget.controller.multiSelection.length > 1
-                              ? HighlightStyle(
-                                  strokeColor: AgentationColors.success,
-                                  fillColor: AgentationColors.success.withValues(alpha: 0.08),
-                                  strokeWidth: 1.5,
-                                  borderRadius: 4.0,
-                                )
-                              : effectiveHighlightStyle;
-                          return RepaintBoundary(
-                            key: ValueKey('agentation_multiselect_${liveMulti.identity.id}'),
-                            child: WidgetHighlight(
-                              result: liveMulti,
-                              style: multiStyle,
-                              isHover: false,
-                            ),
-                          );
-                        }(),
-                      ],
-
-                    // Annotation creation popup when an element is actively selected
-                    if (isInspecting && liveSelected != null)
-                      Positioned.fill(
-                        key: const ValueKey('agentation_annotation_popup_layer'),
-                        child: RepaintBoundary(
-                          child: AnnotationPopup(
-                            key: ValueKey(liveSelected.identity.id),
-                            result: liveSelected,
-                            accentColor: (liveSelected.identity.widgetType == 'AreaSelection' ||
-                                    toolMode == AnnotationToolMode.area ||
-                                    widget.controller.multiSelection.length > 1)
-                                ? AgentationColors.success
-                                : null,
-                            onClose: widget.controller.clearSelection,
-                          ),
-                        ),
+                        },
                       ),
 
-
-                    // Numbered spatial annotation markers, hover preview tooltip, and edit dialog
-                    ValueListenableBuilder<_MarkersVisibilityState>(
-                      valueListenable: _markersVisibilityNotifier,
-                      builder: (context, markersState, _) {
-                        if (!markersState.isVisible || settings.hideUntilRestart) {
-                          return const SizedBox.shrink();
-                        }
-                        final isMarkersExiting = markersState.isExiting;
-                        final cachedAnnotations = markersState.cachedAnnotationsForExit;
-                        return ValueListenableBuilder<String?>(
-                          valueListenable: _hoveredAnnotationIdNotifier,
-                          builder: (context, hoveredId, _) {
-                            final rawAnnotations = isMarkersExiting && widget.controller.annotations.isEmpty
-                                ? cachedAnnotations
-                                : widget.controller.annotations;
-                            final annotationsToRender = rawAnnotations
-                                .where((a) => a.status != AnnotationStatus.resolved && a.status != AnnotationStatus.rejected)
-                                .toList();
-                            final totalCount = annotationsToRender.length;
-
-                          return Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              // 1. Highlight outline around the hovered annotation element (matching Screenshot 1)
-                              if (!isMarkersExiting &&
-                                  hoveredId != null &&
-                                  widget.controller.activeAnnotation == null)
-                                ...(() {
-                                  final hoveredAnn = annotationsToRender
-                                      .where((a) => a.id == hoveredId)
-                                      .firstOrNull;
-                                  if (hoveredAnn == null) return <Widget>[];
-                                  final hoveredBounds = _resolveCurrentBounds(hoveredAnn);
-                                  if (hoveredBounds == null) return <Widget>[];
-                                  return <Widget>[
-                                    Positioned(
-                                      left: hoveredBounds.x,
-                                      top: hoveredBounds.y,
-                                      width: hoveredBounds.width,
-                                      height: hoveredBounds.height,
-                                      child: IgnorePointer(
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            color: markerColor.withValues(alpha: 0.05),
-                                            border: Border.all(
-                                              color: markerColor.withValues(alpha: 0.75),
-                                              width: 1.5,
-                                            ),
-                                            borderRadius: AgentationRadii.br4,
-                                          ),
+                    // Live dragged text range highlight rects
+                    if (isInspecting)
+                      ValueListenableBuilder<List<Rect>>(
+                        valueListenable: _activeTextSelectionRectsNotifier,
+                        builder: (context, textRects, _) {
+                          if (textRects.isEmpty) return const SizedBox.shrink();
+                          return Positioned.fill(
+                            child: IgnorePointer(
+                              child: Stack(
+                                children: textRects.map((rect) {
+                                  return Positioned.fromRect(
+                                    rect: rect,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: AgentationColors.platformBlue
+                                            .withValues(alpha: 0.24),
+                                        borderRadius: BorderRadius.circular(
+                                          2.0,
                                         ),
                                       ),
                                     ),
-                                  ];
-                                })(),
-
-                              // 1b. Placed Component Live Visual Previews (Design Mode Skeletons)
-                              for (int i = 0; i < totalCount; i++) ...[
-                                () {
-                                  final ann = annotationsToRender[i];
-                                  if (ann.placement == null && ann.kind != AnnotationKind.placement) {
-                                    return const SizedBox.shrink();
-                                  }
-                                  final currentBounds = _resolveCurrentBounds(ann);
-                                  if (currentBounds == null) return const SizedBox.shrink();
-                                  final isHovered = !isMarkersExiting && hoveredId == ann.id;
-                                  final isSelected = !isMarkersExiting &&
-                                      widget.controller.activeAnnotation?.id == ann.id;
-
-                                  return Positioned(
-                                    key: ValueKey('agentation_placement_preview_${ann.id}'),
-                                    left: currentBounds.x,
-                                    top: currentBounds.y,
-                                    width: currentBounds.width,
-                                    height: currentBounds.height,
-                                    child: PlacedComponentPreview(
-                                      annotation: ann,
-                                      index: i + 1,
-                                      isDark: settings.isDarkMode,
-                                      accentColor: markerColor,
-                                      isHovered: isHovered,
-                                      isSelected: isSelected,
-                                      onTap: () {
-                                        if (isMarkersExiting) return;
-                                        _hoveredAnnotationIdNotifier.value = null;
-                                        widget.controller.viewAnnotation(ann);
-                                      },
-                                      onHoverChanged: (hovering) {
-                                        if (isMarkersExiting) return;
-                                        if (hovering) {
-                                          _hoveredAnnotationIdNotifier.value = ann.id;
-                                        } else if (_hoveredAnnotationIdNotifier.value == ann.id) {
-                                          _hoveredAnnotationIdNotifier.value = null;
-                                        }
-                                      },
-                                    ),
                                   );
-                                }(),
-                              ],
-
-                              // 2. The markers
-                              for (int i = 0; i < totalCount; i++) ...[
-                                () {
-                                  final ann = annotationsToRender[i];
-                                  final currentBounds = _resolveCurrentBounds(ann);
-                                  if (currentBounds == null) return const SizedBox.shrink();
-                                  final isArea = ann.targetWidget.widgetType == 'AreaSelection' ||
-                                      ann.isMultiSelect;
-                                  final effectiveMarkerAccent = isArea
-                                      ? AgentationColors.success
-                                      : markerColor;
-                                  final isHovered = !isMarkersExiting && hoveredId == ann.id;
-
-                                  return AnnotationMarker(
-                                    key: ValueKey('agentation_marker_${ann.id}'),
-                                    index: i + 1,
-                                    layerIndex: i,
-                                    layerSize: totalCount,
-                                    isExiting: isMarkersExiting,
-                                    annotation: ann,
-                                    boundsOverride: currentBounds,
-                                    accentColor: effectiveMarkerAccent,
-                                    isSelected: !isMarkersExiting &&
-                                        widget.controller.activeAnnotation?.id == ann.id,
-                                    isHovered: isHovered,
-                                    onHoverChanged: (hovering) {
-                                      if (isMarkersExiting) return;
-                                      _setHoveredAnnotation(hovering ? ann.id : null, delayClear: !hovering);
-                                    },
-                                    onTap: () {
-                                      if (isMarkersExiting) return;
-                                      _setHoveredAnnotation(null);
-                                      widget.controller.viewAnnotation(ann);
-                                    },
-                                  );
-                                }(),
-                              ],
-
-                              // 3. Hover Preview Tooltip Card (matching Screenshot 1)
-                              if (!isMarkersExiting &&
-                                  hoveredId != null &&
-                                  widget.controller.activeAnnotation == null)
-                                ...(() {
-                                  final hoveredAnn = annotationsToRender
-                                      .where((a) => a.id == hoveredId)
-                                      .firstOrNull;
-                                  if (hoveredAnn == null) return <Widget>[];
-                                  final hoveredBounds = _resolveCurrentBounds(hoveredAnn);
-                                  if (hoveredBounds == null) return <Widget>[];
-                                  return <Widget>[
-                                    AnnotationHoverPreviewCard(
-                                      annotation: hoveredAnn,
-                                      bounds: hoveredBounds,
-                                      isDark: settings.isDarkMode,
-                                      onHoverChanged: (hovering) {
-                                        if (isMarkersExiting) return;
-                                        _setHoveredAnnotation(hovering ? hoveredAnn.id : null, delayClear: !hovering);
-                                      },
-                                      onTap: () {
-                                        _setHoveredAnnotation(null);
-                                        widget.controller.viewAnnotation(hoveredAnn);
-                                      },
-                                    ),
-                                  ];
-                                })(),
-                            ],
+                                }).toList(),
+                              ),
+                            ),
                           );
                         },
-                      );
-                    },
-                  ),
+                      ),
 
-                    // Annotation edit dialog (matching Screenshot 2)
-                    if (!_markersVisibilityNotifier.value.isExiting &&
-                        widget.controller.areCommentsVisible &&
-                        widget.controller.activeAnnotation != null &&
-                        widget.controller.activeAnnotation!.status != AnnotationStatus.resolved &&
-                        widget.controller.activeAnnotation!.status != AnnotationStatus.rejected) ...[
-                      () {
-                        final active = widget.controller.activeAnnotation!;
-                        final currentBounds = _resolveCurrentBounds(active);
-                        if (currentBounds == null) return const SizedBox.shrink();
-                        final isActiveArea = active.targetWidget.widgetType == 'AreaSelection' ||
-                            active.isMultiSelect;
-                        final effectiveCardAccent = isActiveArea
-                            ? AgentationColors.success
-                            : markerColor;
-                        return AnnotationDetailCard(
-                          key: ValueKey('agentation_card_${active.id}'),
-                          index: widget.controller.annotations.indexOf(active) + 1,
-                          annotation: active,
-                          boundsOverride: currentBounds,
-                          accentColor: effectiveCardAccent,
-                          isDark: settings.isDarkMode,
-                          onClose: () => widget.controller.viewAnnotation(null),
-                          onDelete: () => widget.controller.deleteAnnotation(active.id),
-                        );
-                      }(),
-                    ],
-                  ],
-                );
-              },
-            ),
+                    // In-flight Area marquee drag highlight (green theme matching agentation-main)
+                    if (isInspecting)
+                      ValueListenableBuilder<WidgetBounds?>(
+                        valueListenable: _activeMarqueeBoundsNotifier,
+                        builder: (context, activeMarqueeBounds, _) {
+                          if (activeMarqueeBounds == null) {
+                            return const SizedBox.shrink();
+                          }
+                          return Positioned(
+                            left: activeMarqueeBounds.x,
+                            top: activeMarqueeBounds.y,
+                            width: activeMarqueeBounds.width,
+                            height: activeMarqueeBounds.height,
+                            child: IgnorePointer(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: AgentationColors.success.withValues(
+                                    alpha: 0.08,
+                                  ),
+                                  border: Border.all(
+                                    color: AgentationColors.success.withValues(
+                                      alpha: 0.6,
+                                    ),
+                                    width: 2.0,
+                                  ),
+                                  borderRadius: AgentationRadii.br4,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
 
-            // Spatial guide crosshairs when dragging to rearrange in Design Mode
-            if (isInspecting && toolMode == AnnotationToolMode.design)
-              ValueListenableBuilder<WidgetBounds?>(
-                key: const ValueKey('agentation_spatial_guides'),
-                valueListenable: _activeRearrangeBoundsNotifier,
-                builder: (context, rearrangeBounds, _) {
-                  if (rearrangeBounds == null) return const SizedBox.shrink();
-                  return Positioned.fill(
-                    child: IgnorePointer(
-                      child: CustomPaint(
-                        painter: SpatialGuidePainter(
-                          activeBounds: rearrangeBounds,
-                          guideColor: markerColor,
+                    // Hover candidate highlight (skip if already selected)
+                    if (isInspecting &&
+                        toolMode == AnnotationToolMode.pointer &&
+                        widget.controller.hoveredResult != null &&
+                        widget.controller.hoveredResult?.identity.id !=
+                            widget.controller.selectedResult?.identity.id) ...[
+                      RepaintBoundary(
+                        key: const ValueKey('agentation_hover_highlight'),
+                        child: WidgetHighlight(
+                          result: widget.controller.hoveredResult,
+                          style: effectiveHighlightStyle,
+                          isHover: true,
+                          showBadge:
+                              false, // Replaced by the floating cursor-following badge
                         ),
                       ),
-                    ),
-                  );
-                },
-              ),
+                      // Floating cursor-following badge (matching agentation-main HoverTooltip)
+                      ValueListenableBuilder<Offset?>(
+                        valueListenable: _hoverPositionNotifier,
+                        builder: (context, hoverPos, _) {
+                          if (hoverPos == null || _isMarqueeDragging) {
+                            return const SizedBox.shrink();
+                          }
+                          final screenSize = MediaQuery.of(context).size;
+                          final hovered = widget.controller.hoveredResult!;
+                          final label = hovered.identity.smartLabel;
+                          final left = math.max(
+                            8.0,
+                            math.min(hoverPos.dx, screenSize.width - 240.0),
+                          );
+                          final preferredTop = hoverPos.dy - 28.0 - 8.0;
+                          final top = math.max(
+                            8.0,
+                            math.min(preferredTop, screenSize.height - 36.0),
+                          );
 
-            // Drop target for dragging wireframe skeletons from the palette
-            if (isInspecting && (widget.controller.isLayoutModeOpen || toolMode == AnnotationToolMode.design))
-              Positioned.fill(
-                key: const ValueKey('agentation_skeleton_drop_target'),
-                child: DragTarget<SkeletonTemplate>(
-                  onWillAcceptWithDetails: (details) {
-                    _draggedTemplateOffsetNotifier.value = details.offset;
-                    return true;
-                  },
-                  onMove: (details) {
-                    if (_draggedTemplateOffsetNotifier.value != details.offset) {
-                      _draggedTemplateOffsetNotifier.value = details.offset;
-                    }
-                  },
-                  onLeave: (data) {
-                    _draggedTemplateOffsetNotifier.value = null;
-                  },
-                  onAcceptWithDetails: (details) {
-                    _draggedTemplateOffsetNotifier.value = null;
-                    final scrollPos = _findScrollPositionAt(details.offset) ?? _findAnyScrollPosition();
-                    final treePlacement = widget.controller.engine.resolveTreePlacement(
-                      details.offset,
-                      rootRenderObject: _hostRenderObject,
-                      rootElement: _hostAppKey.currentContext as Element?,
-                    );
-
-                    widget.controller.promptPlacement(
-                      template: details.data,
-                      position: details.offset,
-                      treePlacement: treePlacement,
-                      scrollPos: scrollPos,
-                    );
-                  },
-                  builder: (context, candidateData, rejectedData) {
-                    if (candidateData.isNotEmpty && candidateData.first != null) {
-                      final template = candidateData.first!;
-                      return ValueListenableBuilder<Offset?>(
-                        valueListenable: _draggedTemplateOffsetNotifier,
-                        builder: (context, dragOffset, _) {
-                          if (dragOffset == null) return const SizedBox.shrink();
-                          return Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              // Realistic component preview at the canvas drop coordinates
-                              Positioned(
-                                left: dragOffset.dx,
-                                top: dragOffset.dy,
-                                width: template.defaultWidth,
-                                height: template.defaultHeight,
-                                child: IgnorePointer(
-                                  child: Opacity(
-                                    opacity: 0.85,
-                                    child: RealisticSkeletonPreview(
-                                      template: template,
-                                      accentColor: markerColor,
-                                      isDark: settings.isDarkMode,
+                          return Positioned(
+                            left: left,
+                            top: top,
+                            child: IgnorePointer(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 260.0,
+                                ),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 7.5,
+                                    vertical: 3.5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AgentationColors
+                                        .shadowIntense, // rgba(0, 0, 0, 0.85)
+                                    borderRadius: AgentationRadii.br3_5,
+                                    border: Border.all(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.2,
+                                      ),
+                                      width: 1.0,
                                     ),
+                                    boxShadow: const [
+                                      BoxShadow(
+                                        color: AgentationColors.shadowHeavy,
+                                        blurRadius: 4.0,
+                                        offset: Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Text(
+                                    label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AgentationTypography.captionSemiBold
+                                        .copyWith(
+                                          color: Colors.white,
+                                          decoration: TextDecoration.none,
+                                          letterSpacing: -0.1,
+                                        ),
                                   ),
                                 ),
                               ),
-
-                              // Alignment crosshairs and dimension badges
-                              CustomPaint(
-                                painter: SpatialGuidePainter(
-                                  activeBounds: WidgetBounds(
-                                    x: dragOffset.dx,
-                                    y: dragOffset.dy,
-                                    width: template.defaultWidth,
-                                    height: template.defaultHeight,
-                                  ),
-                                  guideColor: markerColor,
-                                  showFill: false,
-                                ),
-                              ),
-                            ],
+                            ),
                           );
                         },
-                      );
-                    }
-                    return const SizedBox.shrink();
-                  },
-                ),
-              ),
+                      ),
+                    ],
 
-            // Wireframe skeleton palette panel (only shown if no toolbar overlay child manages it)
-            if (widget.overlayChild == null &&
-                isInspecting &&
-                (widget.controller.isLayoutModeOpen || toolMode == AnnotationToolMode.design))
-              ValueListenableBuilder<bool>(
-                key: const ValueKey('agentation_wireframe_palette'),
-                valueListenable: _showComponentPaletteNotifier,
-                builder: (context, showPalette, _) {
-                  if (!showPalette) return const SizedBox.shrink();
-                  return Positioned(
-                    left: 16.0,
-                    top: 72.0,
-                    child: ComponentPalette(
-                      controller: widget.controller,
-                      onSelectTemplate: (template) {
-                        _selectedTemplateNotifier.value = template;
-                      },
-                      onClose: () {
-                        _showComponentPaletteNotifier.value = false;
-                      },
-                    ),
-                  );
-                },
-              ),
-
-            // Additional overlay elements (e.g. toolbar)
-            if (widget.overlayChild != null && !settings.hideUntilRestart)
-              widget.overlayChild!,
-
-            // Interactive component placement configuration dialog (modal counter questions on top of everything)
-            ValueListenableBuilder<PendingPlacement?>(
-              valueListenable: widget.controller.pendingPlacementListenable,
-              builder: (context, pending, _) {
-                if (pending == null) return const SizedBox.shrink();
-                return Positioned.fill(
-                  key: const ValueKey('agentation_placement_dialog_layer'),
-                  child: RepaintBoundary(
-                    child: ComponentPlacementDialog(
-                      pendingPlacement: pending,
-                      isDark: settings.isDarkMode,
-                      accentColor: markerColor,
-                      onConfirm: (placement, comment, metadata) {
-                        final scrollPos = pending.scrollPos;
-                        widget.controller.createPlacementAnnotation(
-                          placement: placement,
-                          position: pending.position,
-                          comment: comment,
-                          isFixed: scrollPos == null,
-                          scrollY: scrollPos?.pixels,
-                          sourceLocation: pending.treePlacement.sourceLocation,
-                          sourceFile: pending.treePlacement.sourceLocation?.fileString,
-                          metadata: metadata,
+                    // Dynamic scroll-aware layers: selection highlight, popup, markers, detail card
+                    ValueListenableBuilder<int>(
+                      valueListenable: _scrollVersion,
+                      builder: (context, version, _) {
+                        final liveSelected = _resolveLiveResult(
+                          widget.controller.selectedResult,
                         );
-                        widget.controller.cancelPlacement();
+
+                        return Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            // Active selected widget highlight
+                            if (!widget.controller.isInactive &&
+                                liveSelected != null) ...[
+                              () {
+                                final isAreaSelection =
+                                    liveSelected.identity.widgetType ==
+                                    'AreaSelection';
+                                final selectionStyle = isAreaSelection
+                                    ? HighlightStyle(
+                                        strokeColor: AgentationColors.success,
+                                        fillColor: AgentationColors.success
+                                            .withValues(alpha: 0.08),
+                                        strokeWidth: 2.0,
+                                        borderRadius: 4.0,
+                                      )
+                                    : effectiveHighlightStyle;
+
+                                return RepaintBoundary(
+                                  key: const ValueKey(
+                                    'agentation_selected_highlight',
+                                  ),
+                                  child: WidgetHighlight(
+                                    result: liveSelected,
+                                    style: selectionStyle,
+                                    isHover: false,
+                                    showBadge: false,
+                                  ),
+                                );
+                              }(),
+                            ],
+
+                            // Multi-selected items highlights (active in MultiSelect mode OR Shift+Click / group drag)
+                            if (isInspecting &&
+                                widget.controller.multiSelection.isNotEmpty)
+                              for (final selected
+                                  in widget.controller.multiSelection) ...[
+                                () {
+                                  final liveMulti = _resolveLiveResult(
+                                    selected,
+                                  );
+                                  if (liveMulti == null) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  final multiStyle =
+                                      widget.controller.multiSelection.length >
+                                          1
+                                      ? HighlightStyle(
+                                          strokeColor: AgentationColors.success,
+                                          fillColor: AgentationColors.success
+                                              .withValues(alpha: 0.08),
+                                          strokeWidth: 1.5,
+                                          borderRadius: 4.0,
+                                        )
+                                      : effectiveHighlightStyle;
+                                  return RepaintBoundary(
+                                    key: ValueKey(
+                                      'agentation_multiselect_${liveMulti.identity.id}',
+                                    ),
+                                    child: WidgetHighlight(
+                                      result: liveMulti,
+                                      style: multiStyle,
+                                      isHover: false,
+                                    ),
+                                  );
+                                }(),
+                              ],
+
+                            // Annotation creation popup when an element is actively selected
+                            if (isInspecting && liveSelected != null)
+                              Positioned.fill(
+                                key: const ValueKey(
+                                  'agentation_annotation_popup_layer',
+                                ),
+                                child: RepaintBoundary(
+                                  child: AnnotationPopup(
+                                    key: ValueKey(liveSelected.identity.id),
+                                    result: liveSelected,
+                                    accentColor:
+                                        (liveSelected.identity.widgetType ==
+                                                'AreaSelection' ||
+                                            toolMode ==
+                                                AnnotationToolMode.area ||
+                                            widget
+                                                    .controller
+                                                    .multiSelection
+                                                    .length >
+                                                1)
+                                        ? AgentationColors.success
+                                        : null,
+                                    onClose: widget.controller.clearSelection,
+                                  ),
+                                ),
+                              ),
+
+                            // Numbered spatial annotation markers, hover preview tooltip, and edit dialog
+                            ValueListenableBuilder<_MarkersVisibilityState>(
+                              valueListenable: _markersVisibilityNotifier,
+                              builder: (context, markersState, _) {
+                                if (!markersState.isVisible ||
+                                    settings.hideUntilRestart) {
+                                  return const SizedBox.shrink();
+                                }
+                                final isMarkersExiting = markersState.isExiting;
+                                final cachedAnnotations =
+                                    markersState.cachedAnnotationsForExit;
+                                return ValueListenableBuilder<String?>(
+                                  valueListenable: _hoveredAnnotationIdNotifier,
+                                  builder: (context, hoveredId, _) {
+                                    final rawAnnotations =
+                                        isMarkersExiting &&
+                                            widget
+                                                .controller
+                                                .annotations
+                                                .isEmpty
+                                        ? cachedAnnotations
+                                        : widget.controller.annotations;
+                                    final annotationsToRender = rawAnnotations
+                                        .where(
+                                          (a) =>
+                                              a.status !=
+                                                  AnnotationStatus.resolved &&
+                                              a.status !=
+                                                  AnnotationStatus.rejected,
+                                        )
+                                        .toList();
+                                    final totalCount =
+                                        annotationsToRender.length;
+
+                                    return Stack(
+                                      fit: StackFit.expand,
+                                      children: [
+                                        // 1. Highlight outline around the hovered annotation element (matching Screenshot 1)
+                                        if (!isMarkersExiting &&
+                                            hoveredId != null &&
+                                            widget
+                                                    .controller
+                                                    .activeAnnotation ==
+                                                null)
+                                          ...(() {
+                                            final hoveredAnn =
+                                                annotationsToRender
+                                                    .where(
+                                                      (a) => a.id == hoveredId,
+                                                    )
+                                                    .firstOrNull;
+                                            if (hoveredAnn == null) {
+                                              return <Widget>[];
+                                            }
+                                            final hoveredBounds =
+                                                _resolveCurrentBounds(
+                                                  hoveredAnn,
+                                                );
+                                            if (hoveredBounds == null) {
+                                              return <Widget>[];
+                                            }
+                                            return <Widget>[
+                                              Positioned(
+                                                left: hoveredBounds.x,
+                                                top: hoveredBounds.y,
+                                                width: hoveredBounds.width,
+                                                height: hoveredBounds.height,
+                                                child: IgnorePointer(
+                                                  child: Container(
+                                                    decoration: BoxDecoration(
+                                                      color: markerColor
+                                                          .withValues(
+                                                            alpha: 0.05,
+                                                          ),
+                                                      border: Border.all(
+                                                        color: markerColor
+                                                            .withValues(
+                                                              alpha: 0.75,
+                                                            ),
+                                                        width: 1.5,
+                                                      ),
+                                                      borderRadius:
+                                                          AgentationRadii.br4,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ];
+                                          })(),
+
+                                        // 1b. Placed Component Live Visual Previews (Design Mode Skeletons)
+                                        for (
+                                          int i = 0;
+                                          i < totalCount;
+                                          i++
+                                        ) ...[
+                                          () {
+                                            final ann = annotationsToRender[i];
+                                            if (ann.placement == null &&
+                                                ann.kind !=
+                                                    AnnotationKind.placement) {
+                                              return const SizedBox.shrink();
+                                            }
+                                            final currentBounds =
+                                                _resolveCurrentBounds(ann);
+                                            if (currentBounds == null) {
+                                              return const SizedBox.shrink();
+                                            }
+                                            final isHovered =
+                                                !isMarkersExiting &&
+                                                hoveredId == ann.id;
+                                            final isSelected =
+                                                !isMarkersExiting &&
+                                                widget
+                                                        .controller
+                                                        .activeAnnotation
+                                                        ?.id ==
+                                                    ann.id;
+
+                                            return Positioned(
+                                              key: ValueKey(
+                                                'agentation_placement_preview_${ann.id}',
+                                              ),
+                                              left: currentBounds.x,
+                                              top: currentBounds.y,
+                                              width: currentBounds.width,
+                                              height: currentBounds.height,
+                                              child: PlacedComponentPreview(
+                                                annotation: ann,
+                                                index: i + 1,
+                                                isDark: settings.isDarkMode,
+                                                accentColor: markerColor,
+                                                isHovered: isHovered,
+                                                isSelected: isSelected,
+                                                onTap: () {
+                                                  if (isMarkersExiting) return;
+                                                  _hoveredAnnotationIdNotifier
+                                                          .value =
+                                                      null;
+                                                  widget.controller
+                                                      .viewAnnotation(ann);
+                                                },
+                                                onHoverChanged: (hovering) {
+                                                  if (isMarkersExiting) return;
+                                                  if (hovering) {
+                                                    _hoveredAnnotationIdNotifier
+                                                            .value =
+                                                        ann.id;
+                                                  } else if (_hoveredAnnotationIdNotifier
+                                                          .value ==
+                                                      ann.id) {
+                                                    _hoveredAnnotationIdNotifier
+                                                            .value =
+                                                        null;
+                                                  }
+                                                },
+                                              ),
+                                            );
+                                          }(),
+                                        ],
+
+                                        // 2. The markers
+                                        for (
+                                          int i = 0;
+                                          i < totalCount;
+                                          i++
+                                        ) ...[
+                                          () {
+                                            final ann = annotationsToRender[i];
+                                            final currentBounds =
+                                                _resolveCurrentBounds(ann);
+                                            if (currentBounds == null) {
+                                              return const SizedBox.shrink();
+                                            }
+                                            final isArea =
+                                                ann.targetWidget.widgetType ==
+                                                    'AreaSelection' ||
+                                                ann.isMultiSelect;
+                                            final effectiveMarkerAccent = isArea
+                                                ? AgentationColors.success
+                                                : markerColor;
+                                            final isHovered =
+                                                !isMarkersExiting &&
+                                                hoveredId == ann.id;
+
+                                            return AnnotationMarker(
+                                              key: ValueKey(
+                                                'agentation_marker_${ann.id}',
+                                              ),
+                                              index: i + 1,
+                                              layerIndex: i,
+                                              layerSize: totalCount,
+                                              isExiting: isMarkersExiting,
+                                              annotation: ann,
+                                              boundsOverride: currentBounds,
+                                              accentColor:
+                                                  effectiveMarkerAccent,
+                                              isSelected:
+                                                  !isMarkersExiting &&
+                                                  widget
+                                                          .controller
+                                                          .activeAnnotation
+                                                          ?.id ==
+                                                      ann.id,
+                                              isHovered: isHovered,
+                                              onHoverChanged: (hovering) {
+                                                if (isMarkersExiting) return;
+                                                _setHoveredAnnotation(
+                                                  hovering ? ann.id : null,
+                                                  delayClear: !hovering,
+                                                );
+                                              },
+                                              onTap: () {
+                                                if (isMarkersExiting) return;
+                                                _setHoveredAnnotation(null);
+                                                widget.controller
+                                                    .viewAnnotation(ann);
+                                              },
+                                            );
+                                          }(),
+                                        ],
+
+                                        // 3. Hover Preview Tooltip Card (matching Screenshot 1)
+                                        if (!isMarkersExiting &&
+                                            hoveredId != null &&
+                                            widget
+                                                    .controller
+                                                    .activeAnnotation ==
+                                                null)
+                                          ...(() {
+                                            final hoveredAnn =
+                                                annotationsToRender
+                                                    .where(
+                                                      (a) => a.id == hoveredId,
+                                                    )
+                                                    .firstOrNull;
+                                            if (hoveredAnn == null) {
+                                              return <Widget>[];
+                                            }
+                                            final hoveredBounds =
+                                                _resolveCurrentBounds(
+                                                  hoveredAnn,
+                                                );
+                                            if (hoveredBounds == null) {
+                                              return <Widget>[];
+                                            }
+                                            return <Widget>[
+                                              AnnotationHoverPreviewCard(
+                                                annotation: hoveredAnn,
+                                                bounds: hoveredBounds,
+                                                isDark: settings.isDarkMode,
+                                                onHoverChanged: (hovering) {
+                                                  if (isMarkersExiting) return;
+                                                  _setHoveredAnnotation(
+                                                    hovering
+                                                        ? hoveredAnn.id
+                                                        : null,
+                                                    delayClear: !hovering,
+                                                  );
+                                                },
+                                                onTap: () {
+                                                  _setHoveredAnnotation(null);
+                                                  widget.controller
+                                                      .viewAnnotation(
+                                                        hoveredAnn,
+                                                      );
+                                                },
+                                              ),
+                                            ];
+                                          })(),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+
+                            // Annotation edit dialog (matching Screenshot 2)
+                            if (!_markersVisibilityNotifier.value.isExiting &&
+                                widget.controller.areCommentsVisible &&
+                                widget.controller.activeAnnotation != null &&
+                                widget.controller.activeAnnotation!.status !=
+                                    AnnotationStatus.resolved &&
+                                widget.controller.activeAnnotation!.status !=
+                                    AnnotationStatus.rejected) ...[
+                              () {
+                                final active =
+                                    widget.controller.activeAnnotation!;
+                                final currentBounds = _resolveCurrentBounds(
+                                  active,
+                                );
+                                if (currentBounds == null) {
+                                  return const SizedBox.shrink();
+                                }
+                                final isActiveArea =
+                                    active.targetWidget.widgetType ==
+                                        'AreaSelection' ||
+                                    active.isMultiSelect;
+                                final effectiveCardAccent = isActiveArea
+                                    ? AgentationColors.success
+                                    : markerColor;
+                                return AnnotationDetailCard(
+                                  key: ValueKey('agentation_card_${active.id}'),
+                                  index:
+                                      widget.controller.annotations.indexOf(
+                                        active,
+                                      ) +
+                                      1,
+                                  annotation: active,
+                                  boundsOverride: currentBounds,
+                                  accentColor: effectiveCardAccent,
+                                  isDark: settings.isDarkMode,
+                                  onClose: () =>
+                                      widget.controller.viewAnnotation(null),
+                                  onDelete: () => widget.controller
+                                      .deleteAnnotation(active.id),
+                                );
+                              }(),
+                            ],
+                          ],
+                        );
                       },
-                      onCancel: widget.controller.cancelPlacement,
                     ),
-                  ),
-                );
-              },
-            ),
+
+                    // Spatial guide crosshairs when dragging to rearrange in Design Mode
+                    if (isInspecting && toolMode == AnnotationToolMode.design)
+                      ValueListenableBuilder<WidgetBounds?>(
+                        key: const ValueKey('agentation_spatial_guides'),
+                        valueListenable: _activeRearrangeBoundsNotifier,
+                        builder: (context, rearrangeBounds, _) {
+                          if (rearrangeBounds == null) {
+                            return const SizedBox.shrink();
+                          }
+                          return Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: SpatialGuidePainter(
+                                  activeBounds: rearrangeBounds,
+                                  guideColor: markerColor,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+
+                    // Drop target for dragging wireframe skeletons from the palette
+                    if (isInspecting &&
+                        (widget.controller.isLayoutModeOpen ||
+                            toolMode == AnnotationToolMode.design))
+                      Positioned.fill(
+                        key: const ValueKey('agentation_skeleton_drop_target'),
+                        child: DragTarget<SkeletonTemplate>(
+                          onWillAcceptWithDetails: (details) {
+                            _draggedTemplateOffsetNotifier.value =
+                                details.offset;
+                            return true;
+                          },
+                          onMove: (details) {
+                            if (_draggedTemplateOffsetNotifier.value !=
+                                details.offset) {
+                              _draggedTemplateOffsetNotifier.value =
+                                  details.offset;
+                            }
+                          },
+                          onLeave: (data) {
+                            _draggedTemplateOffsetNotifier.value = null;
+                          },
+                          onAcceptWithDetails: (details) {
+                            _draggedTemplateOffsetNotifier.value = null;
+                            final scrollPos =
+                                _findScrollPositionAt(details.offset) ??
+                                _findAnyScrollPosition();
+                            final treePlacement = widget.controller.engine
+                                .resolveTreePlacement(
+                                  details.offset,
+                                  rootRenderObject: _hostRenderObject,
+                                  rootElement:
+                                      _hostAppKey.currentContext as Element?,
+                                );
+
+                            widget.controller.promptPlacement(
+                              template: details.data,
+                              position: details.offset,
+                              treePlacement: treePlacement,
+                              scrollPos: scrollPos,
+                            );
+                          },
+                          builder: (context, candidateData, rejectedData) {
+                            if (candidateData.isNotEmpty &&
+                                candidateData.first != null) {
+                              final template = candidateData.first!;
+                              return ValueListenableBuilder<Offset?>(
+                                valueListenable: _draggedTemplateOffsetNotifier,
+                                builder: (context, dragOffset, _) {
+                                  if (dragOffset == null) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return Stack(
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      // Realistic component preview at the canvas drop coordinates
+                                      Positioned(
+                                        left: dragOffset.dx,
+                                        top: dragOffset.dy,
+                                        width: template.defaultWidth,
+                                        height: template.defaultHeight,
+                                        child: IgnorePointer(
+                                          child: Opacity(
+                                            opacity: 0.85,
+                                            child: RealisticSkeletonPreview(
+                                              template: template,
+                                              accentColor: markerColor,
+                                              isDark: settings.isDarkMode,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+
+                                      // Alignment crosshairs and dimension badges
+                                      CustomPaint(
+                                        painter: SpatialGuidePainter(
+                                          activeBounds: WidgetBounds(
+                                            x: dragOffset.dx,
+                                            y: dragOffset.dy,
+                                            width: template.defaultWidth,
+                                            height: template.defaultHeight,
+                                          ),
+                                          guideColor: markerColor,
+                                          showFill: false,
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              );
+                            }
+                            return const SizedBox.shrink();
+                          },
+                        ),
+                      ),
+
+                    // Wireframe skeleton palette panel (only shown if no toolbar overlay child manages it)
+                    if (widget.overlayChild == null &&
+                        isInspecting &&
+                        (widget.controller.isLayoutModeOpen ||
+                            toolMode == AnnotationToolMode.design))
+                      ValueListenableBuilder<bool>(
+                        key: const ValueKey('agentation_wireframe_palette'),
+                        valueListenable: _showComponentPaletteNotifier,
+                        builder: (context, showPalette, _) {
+                          if (!showPalette) return const SizedBox.shrink();
+                          return Positioned(
+                            left: 16.0,
+                            top: 72.0,
+                            child: ComponentPalette(
+                              controller: widget.controller,
+                              onSelectTemplate: (template) {
+                                _selectedTemplateNotifier.value = template;
+                              },
+                              onClose: () {
+                                _showComponentPaletteNotifier.value = false;
+                              },
+                            ),
+                          );
+                        },
+                      ),
+
+                    // Additional overlay elements (e.g. toolbar)
+                    if (widget.overlayChild != null &&
+                        !settings.hideUntilRestart)
+                      widget.overlayChild!,
+
+                    // Interactive component placement configuration dialog (modal counter questions on top of everything)
+                    ValueListenableBuilder<PendingPlacement?>(
+                      valueListenable:
+                          widget.controller.pendingPlacementListenable,
+                      builder: (context, pending, _) {
+                        if (pending == null) return const SizedBox.shrink();
+                        return Positioned.fill(
+                          key: const ValueKey(
+                            'agentation_placement_dialog_layer',
+                          ),
+                          child: RepaintBoundary(
+                            child: ComponentPlacementDialog(
+                              pendingPlacement: pending,
+                              isDark: settings.isDarkMode,
+                              accentColor: markerColor,
+                              onConfirm: (placement, comment, metadata) {
+                                final scrollPos = pending.scrollPos;
+                                widget.controller.createPlacementAnnotation(
+                                  placement: placement,
+                                  position: pending.position,
+                                  comment: comment,
+                                  isFixed: scrollPos == null,
+                                  scrollY: scrollPos?.pixels,
+                                  sourceLocation:
+                                      pending.treePlacement.sourceLocation,
+                                  sourceFile: pending
+                                      .treePlacement
+                                      .sourceLocation
+                                      ?.fileString,
+                                  metadata: metadata,
+                                );
+                                widget.controller.cancelPlacement();
+                              },
+                              onCancel: widget.controller.cancelPlacement,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -2175,7 +2469,8 @@ class _InspectionOverlayState extends State<InspectionOverlay> {
         );
 
         if (!widget.controller.enableKeyboardShortcuts ||
-            context.findAncestorWidgetOfExactType<AgentationShortcuts>() != null) {
+            context.findAncestorWidgetOfExactType<AgentationShortcuts>() !=
+                null) {
           return effectiveContent;
         }
         return AgentationShortcuts(

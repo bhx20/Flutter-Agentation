@@ -364,7 +364,9 @@ class _McpWebhooksPanelState extends State<McpWebhooksPanel> {
                   onChanged: settings.mcpEnabled
                       ? (val) {
                           widget.controller.updateSettings(
-                            widget.controller.settings.copyWith(autoSendMcp: val),
+                            widget.controller.settings.copyWith(
+                              autoSendMcp: val,
+                            ),
                           );
                         }
                       : null,
@@ -666,17 +668,15 @@ class _PanelSwitch extends StatelessWidget {
         : AgentationColors.gray200;
     final trackColor = isEnabled
         ? (value
-            ? activeColor
-            : (isDark
-                  ? Colors.white.withValues(alpha: 0.15)
-                  : AgentationColors.gray200))
+              ? activeColor
+              : (isDark
+                    ? Colors.white.withValues(alpha: 0.15)
+                    : AgentationColors.gray200))
         : (value ? disabledTrackOnColor : disabledTrackOffColor);
 
     final thumbColor = isEnabled
         ? Colors.white
-        : (isDark
-            ? Colors.white.withValues(alpha: 0.65)
-            : Colors.white);
+        : (isDark ? Colors.white.withValues(alpha: 0.65) : Colors.white);
 
     return Opacity(
       opacity: isEnabled ? 1.0 : 0.55,

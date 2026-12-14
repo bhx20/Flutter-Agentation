@@ -86,4 +86,3 @@ class LocalAnnotationStorage implements AnnotationStorage {
     _loadFromPersistence();
   }
 }
-

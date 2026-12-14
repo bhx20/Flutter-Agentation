@@ -113,10 +113,7 @@ void main() {
   group('WidgetInspectionResult', () {
     test('successful result populates all fields and formats path', () {
       const result = WidgetInspectionResult(
-        identity: WidgetIdentity(
-          id: 'btn_1',
-          widgetType: 'ElevatedButton',
-        ),
+        identity: WidgetIdentity(id: 'btn_1', widgetType: 'ElevatedButton'),
         bounds: WidgetBounds(x: 10, y: 20, width: 100, height: 40),
         context: WidgetContext(route: '/login', depth: 4),
         route: '/login',
@@ -127,12 +124,18 @@ void main() {
       expect(result.isAvailable, true);
       expect(result.text, 'Login');
       expect(result.route, '/login');
-      expect(result.pathString, 'MaterialApp > Scaffold > LoginForm > ElevatedButton');
+      expect(
+        result.pathString,
+        'MaterialApp > Scaffold > LoginForm > ElevatedButton',
+      );
 
       final json = result.toJson();
       expect(json['isAvailable'], true);
       expect(json['text'], 'Login');
-      expect(json['pathString'], 'MaterialApp > Scaffold > LoginForm > ElevatedButton');
+      expect(
+        json['pathString'],
+        'MaterialApp > Scaffold > LoginForm > ElevatedButton',
+      );
     });
 
     test('unavailable fallback produces empty/safe state without throwing', () {
@@ -148,4 +151,3 @@ void main() {
     });
   });
 }
-

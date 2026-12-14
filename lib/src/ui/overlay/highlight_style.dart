@@ -11,8 +11,10 @@ class HighlightStyle {
     this.borderRadius = 4.0,
     this.badgeBackgroundColor = AgentationColors.pureBlack,
     this.badgeTextColor = AgentationColors.pureWhite,
-    this.hoverStrokeColor = AgentationColors.highlightHoverStroke, // Translucent Blue
-    this.hoverFillColor = AgentationColors.highlightHoverFill, // ~6% opacity Blue
+    this.hoverStrokeColor =
+        AgentationColors.highlightHoverStroke, // Translucent Blue
+    this.hoverFillColor =
+        AgentationColors.highlightHoverFill, // ~6% opacity Blue
   });
 
   /// Border stroke color for selected widgets.
@@ -55,14 +57,13 @@ class HighlightStyle {
 
   @override
   int get hashCode => Object.hash(
-        strokeColor,
-        fillColor,
-        strokeWidth,
-        borderRadius,
-        badgeBackgroundColor,
-        badgeTextColor,
-        hoverStrokeColor,
-        hoverFillColor,
-      );
+    strokeColor,
+    fillColor,
+    strokeWidth,
+    borderRadius,
+    badgeBackgroundColor,
+    badgeTextColor,
+    hoverStrokeColor,
+    hoverFillColor,
+  );
 }
-

@@ -20,8 +20,9 @@ class RearrangeData {
     this.childIndex,
     this.totalChildren,
     this.treePlacement,
-  })  : originalRect = originalBounds ?? originalRect ?? const WidgetBounds.zero(),
-        currentRect = newBounds ?? currentRect ?? const WidgetBounds.zero();
+  }) : originalRect =
+           originalBounds ?? originalRect ?? const WidgetBounds.zero(),
+       currentRect = newBounds ?? currentRect ?? const WidgetBounds.zero();
 
   /// Widget identity selector or path string.
   final String selector;
@@ -100,13 +101,17 @@ class RearrangeData {
       originalRect: json['originalRect'] != null
           ? WidgetBounds.fromJson(json['originalRect'] as Map<String, dynamic>)
           : (json['originalBounds'] != null
-              ? WidgetBounds.fromJson(json['originalBounds'] as Map<String, dynamic>)
-              : const WidgetBounds.zero()),
+                ? WidgetBounds.fromJson(
+                    json['originalBounds'] as Map<String, dynamic>,
+                  )
+                : const WidgetBounds.zero()),
       currentRect: json['currentRect'] != null
           ? WidgetBounds.fromJson(json['currentRect'] as Map<String, dynamic>)
           : (json['newBounds'] != null
-              ? WidgetBounds.fromJson(json['newBounds'] as Map<String, dynamic>)
-              : const WidgetBounds.zero()),
+                ? WidgetBounds.fromJson(
+                    json['newBounds'] as Map<String, dynamic>,
+                  )
+                : const WidgetBounds.zero()),
       direction: json['direction'] as String?,
       relativeTarget: json['relativeTarget'] as String?,
       parentWidget: json['parentWidget'] as String?,
@@ -138,17 +143,17 @@ class RearrangeData {
 
   @override
   int get hashCode => Object.hash(
-        selector,
-        label,
-        originalRect,
-        currentRect,
-        direction,
-        relativeTarget,
-        parentWidget,
-        siblingBefore,
-        siblingAfter,
-        childIndex,
-        totalChildren,
-        treePlacement,
-      );
+    selector,
+    label,
+    originalRect,
+    currentRect,
+    direction,
+    relativeTarget,
+    parentWidget,
+    siblingBefore,
+    siblingAfter,
+    childIndex,
+    totalChildren,
+    treePlacement,
+  );
 }

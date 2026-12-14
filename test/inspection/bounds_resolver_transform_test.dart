@@ -7,23 +7,31 @@ void main() {
   group('BoundsResolver Transforms', () {
     final resolver = BoundsResolver();
 
-    testWidgets('computes enclosing bounding box for rotated widgets accurately', (tester) async {
-      const boxKey = ValueKey('transformed_box');
-      await InspectionTestHarness.pumpTransformedTree(tester, targetKey: boxKey);
+    testWidgets(
+      'computes enclosing bounding box for rotated widgets accurately',
+      (tester) async {
+        const boxKey = ValueKey('transformed_box');
+        await InspectionTestHarness.pumpTransformedTree(
+          tester,
+          targetKey: boxKey,
+        );
 
-      final boxFinder = find.byKey(boxKey);
-      final renderBox = tester.renderObject<RenderBox>(boxFinder);
+        final boxFinder = find.byKey(boxKey);
+        final renderBox = tester.renderObject<RenderBox>(boxFinder);
 
-      final bounds = resolver.resolveBounds(renderBox);
+        final bounds = resolver.resolveBounds(renderBox);
 
-      // Rotated 100x100 box by ~28.6 degrees should produce enclosing width > 100
-      expect(bounds.width, greaterThan(100.0));
-      expect(bounds.height, greaterThan(100.0));
-      expect(bounds.x.isFinite, isTrue);
-      expect(bounds.y.isFinite, isTrue);
-    });
+        // Rotated 100x100 box by ~28.6 degrees should produce enclosing width > 100
+        expect(bounds.width, greaterThan(100.0));
+        expect(bounds.height, greaterThan(100.0));
+        expect(bounds.x.isFinite, isTrue);
+        expect(bounds.y.isFinite, isTrue);
+      },
+    );
 
-    testWidgets('computes accurate bounds for scaled containers', (tester) async {
+    testWidgets('computes accurate bounds for scaled containers', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -54,4 +62,3 @@ void main() {
     });
   });
 }
-

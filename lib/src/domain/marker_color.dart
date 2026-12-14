@@ -23,9 +23,17 @@ class MarkerColor {
     MarkerColor(id: 'purple', label: 'Purple', color: AgentationColors.indigo),
     MarkerColor(id: 'blue', label: 'Blue', color: AgentationColors.accent),
     MarkerColor(id: 'cyan', label: 'Cyan', color: AgentationColors.cyan),
-    MarkerColor(id: 'emerald', label: 'Emerald', color: AgentationColors.success),
+    MarkerColor(
+      id: 'emerald',
+      label: 'Emerald',
+      color: AgentationColors.success,
+    ),
     MarkerColor(id: 'amber', label: 'Amber', color: AgentationColors.amber),
-    MarkerColor(id: 'orange', label: 'Orange', color: AgentationColors.warningAmber),
+    MarkerColor(
+      id: 'orange',
+      label: 'Orange',
+      color: AgentationColors.warningAmber,
+    ),
     MarkerColor(id: 'rose', label: 'Rose', color: AgentationColors.destructive),
   ];
 
@@ -37,7 +45,8 @@ class MarkerColor {
     if (id == 'red') return values.firstWhere((c) => c.id == 'rose');
     return values.firstWhere(
       (c) => c.id == id,
-      orElse: () => values.firstWhere((c) => c.id == 'blue', orElse: () => values.first),
+      orElse: () =>
+          values.firstWhere((c) => c.id == 'blue', orElse: () => values.first),
     );
   }
 

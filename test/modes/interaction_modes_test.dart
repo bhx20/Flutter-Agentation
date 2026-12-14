@@ -48,69 +48,84 @@ void main() {
       expect(controller.toolMode, equals(AnnotationToolMode.design));
     });
 
-    test('AreaSelectionHandler computes correct normalized WidgetBounds from drag', () {
-      final handler = AreaSelectionHandler();
-      expect(handler.isDragging, isFalse);
+    test(
+      'AreaSelectionHandler computes correct normalized WidgetBounds from drag',
+      () {
+        final handler = AreaSelectionHandler();
+        expect(handler.isDragging, isFalse);
 
-      handler.onPanStart(const Offset(50.0, 100.0));
-      expect(handler.isDragging, isTrue);
+        handler.onPanStart(const Offset(50.0, 100.0));
+        expect(handler.isDragging, isTrue);
 
-      handler.onPanUpdate(const Offset(250.0, 300.0));
-      final bounds = handler.currentBounds;
-      expect(bounds.x, equals(50.0));
-      expect(bounds.y, equals(100.0));
-      expect(bounds.width, equals(200.0));
-      expect(bounds.height, equals(200.0));
+        handler.onPanUpdate(const Offset(250.0, 300.0));
+        final bounds = handler.currentBounds;
+        expect(bounds.x, equals(50.0));
+        expect(bounds.y, equals(100.0));
+        expect(bounds.width, equals(200.0));
+        expect(bounds.height, equals(200.0));
 
-      final completedBounds = handler.onPanEnd();
-      expect(handler.isDragging, isFalse);
-      expect(completedBounds?.width, equals(200.0));
-    });
+        final completedBounds = handler.onPanEnd();
+        expect(handler.isDragging, isFalse);
+        expect(completedBounds?.width, equals(200.0));
+      },
+    );
 
-    test('AreaSelectionHandler handles reverse dragging (bottom-right to top-left)', () {
-      final handler = AreaSelectionHandler();
-      handler.onPanStart(const Offset(300.0, 400.0));
-      handler.onPanUpdate(const Offset(100.0, 200.0));
+    test(
+      'AreaSelectionHandler handles reverse dragging (bottom-right to top-left)',
+      () {
+        final handler = AreaSelectionHandler();
+        handler.onPanStart(const Offset(300.0, 400.0));
+        handler.onPanUpdate(const Offset(100.0, 200.0));
 
-      final bounds = handler.currentBounds;
-      expect(bounds.x, equals(100.0));
-      expect(bounds.y, equals(200.0));
-      expect(bounds.width, equals(200.0));
-      expect(bounds.height, equals(200.0));
-    });
+        final bounds = handler.currentBounds;
+        expect(bounds.x, equals(100.0));
+        expect(bounds.y, equals(200.0));
+        expect(bounds.width, equals(200.0));
+        expect(bounds.height, equals(200.0));
+      },
+    );
 
-    test('MultiSelectHandler tracks and toggles multi-selected candidate widgets', () {
-      final handler = MultiSelectHandler();
+    test(
+      'MultiSelectHandler tracks and toggles multi-selected candidate widgets',
+      () {
+        final handler = MultiSelectHandler();
 
-      final res1 = WidgetInspectionResult(
-        identity: const WidgetIdentity(id: 'btn1', widgetType: 'ElevatedButton'),
-        bounds: const WidgetBounds(x: 10, y: 10, width: 80, height: 40),
-        context: const WidgetContext.empty(),
-        ancestors: const [],
-      );
-      final res2 = WidgetInspectionResult(
-        identity: const WidgetIdentity(id: 'btn2', widgetType: 'OutlinedButton'),
-        bounds: const WidgetBounds(x: 100, y: 10, width: 80, height: 40),
-        context: const WidgetContext.empty(),
-        ancestors: const [],
-      );
+        final res1 = WidgetInspectionResult(
+          identity: const WidgetIdentity(
+            id: 'btn1',
+            widgetType: 'ElevatedButton',
+          ),
+          bounds: const WidgetBounds(x: 10, y: 10, width: 80, height: 40),
+          context: const WidgetContext.empty(),
+          ancestors: const [],
+        );
+        final res2 = WidgetInspectionResult(
+          identity: const WidgetIdentity(
+            id: 'btn2',
+            widgetType: 'OutlinedButton',
+          ),
+          bounds: const WidgetBounds(x: 100, y: 10, width: 80, height: 40),
+          context: const WidgetContext.empty(),
+          ancestors: const [],
+        );
 
-      handler.toggleSelection(res1);
-      expect(handler.selectedCount, equals(1));
-      expect(handler.isSelected(res1), isTrue);
+        handler.toggleSelection(res1);
+        expect(handler.selectedCount, equals(1));
+        expect(handler.isSelected(res1), isTrue);
 
-      handler.toggleSelection(res2);
-      expect(handler.selectedCount, equals(2));
+        handler.toggleSelection(res2);
+        expect(handler.selectedCount, equals(2));
 
-      // Toggling res1 again deselects it
-      handler.toggleSelection(res1);
-      expect(handler.selectedCount, equals(1));
-      expect(handler.isSelected(res1), isFalse);
-      expect(handler.isSelected(res2), isTrue);
+        // Toggling res1 again deselects it
+        handler.toggleSelection(res1);
+        expect(handler.selectedCount, equals(1));
+        expect(handler.isSelected(res1), isFalse);
+        expect(handler.isSelected(res2), isTrue);
 
-      handler.clear();
-      expect(handler.selectedCount, equals(0));
-    });
+        handler.clear();
+        expect(handler.selectedCount, equals(0));
+      },
+    );
 
     test('DrawCanvasPainter renders strokes without throwing', () {
       const stroke1 = DrawingStroke(
@@ -137,37 +152,42 @@ void main() {
       expect(picture, isNotNull);
     });
 
-    testWidgets('InspectionOverlay with Area mode allows dragging marquee rectangle', (tester) async {
-      controller.setToolMode(AnnotationToolMode.area);
+    testWidgets(
+      'InspectionOverlay with Area mode allows dragging marquee rectangle',
+      (tester) async {
+        controller.setToolMode(AnnotationToolMode.area);
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AgentationScope(
-              controller: controller,
-              child: InspectionOverlay(
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AgentationScope(
                 controller: controller,
-                child: const SizedBox.expand(),
+                child: InspectionOverlay(
+                  controller: controller,
+                  child: const SizedBox.expand(),
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      // Perform drag gesture across screen
-      final gesture = await tester.startGesture(const Offset(50, 50));
-      await tester.pump();
-      await gesture.moveTo(const Offset(250, 200));
-      await tester.pump();
-      await gesture.up();
-      await tester.pumpAndSettle();
+        // Perform drag gesture across screen
+        final gesture = await tester.startGesture(const Offset(50, 50));
+        await tester.pump();
+        await gesture.moveTo(const Offset(250, 200));
+        await tester.pump();
+        await gesture.up();
+        await tester.pumpAndSettle();
 
-      // Controller should now have a selectedResult with bounds matching the area drag
-      expect(controller.selectedResult, isNotNull);
-      expect(controller.selectedResult?.bounds.width, equals(200.0));
-      expect(controller.selectedResult?.bounds.height, equals(150.0));
-      expect(controller.selectedResult?.identity.widgetType, equals('AreaSelection'));
-    });
+        // Controller should now have a selectedResult with bounds matching the area drag
+        expect(controller.selectedResult, isNotNull);
+        expect(controller.selectedResult?.bounds.width, equals(200.0));
+        expect(controller.selectedResult?.bounds.height, equals(150.0));
+        expect(
+          controller.selectedResult?.identity.widgetType,
+          equals('AreaSelection'),
+        );
+      },
+    );
   });
 }
-

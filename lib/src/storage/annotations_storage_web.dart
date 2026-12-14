@@ -43,4 +43,3 @@ void clearStoredAnnotationsJson() {
     _jsRemoveItem(_storageKey);
   } catch (_) {}
 }
-

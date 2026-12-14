@@ -20,8 +20,9 @@ class MultiSelectHandler {
 
   /// Toggles selection of [target]; adds if absent, removes if present.
   void toggleSelection(WidgetInspectionResult target) {
-    final index =
-        _selected.indexWhere((item) => item.identity == target.identity);
+    final index = _selected.indexWhere(
+      (item) => item.identity == target.identity,
+    );
     if (index >= 0) {
       _selected.removeAt(index);
     } else {
@@ -71,4 +72,3 @@ class MultiSelectHandler {
     );
   }
 }
-

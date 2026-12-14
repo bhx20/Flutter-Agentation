@@ -9,11 +9,7 @@ void main() {
     testWidgets('extracts direct text from Text widget', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: Text('Direct Text Content'),
-            ),
-          ),
+          home: Scaffold(body: Center(child: Text('Direct Text Content'))),
         ),
       );
 
@@ -23,7 +19,9 @@ void main() {
       expect(text, 'Direct Text Content');
     });
 
-    testWidgets('extracts text from RichText widget with TextSpan', (tester) async {
+    testWidgets('extracts text from RichText widget with TextSpan', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -45,7 +43,9 @@ void main() {
       expect(text, 'Hello World');
     });
 
-    testWidgets('extracts child text when inspecting an ElevatedButton', (tester) async {
+    testWidgets('extracts child text when inspecting an ElevatedButton', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -66,4 +66,3 @@ void main() {
     });
   });
 }
-

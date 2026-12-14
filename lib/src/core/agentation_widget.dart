@@ -98,7 +98,8 @@ class FlutterAgentation extends StatefulWidget {
     void Function(Annotation annotation)? onAnnotationUpdate,
     void Function(List<Annotation> annotations)? onAnnotationsClear,
     void Function(String output)? onCopy,
-    FutureOr<void> Function(String output, List<Annotation> annotations)? onSubmit,
+    FutureOr<void> Function(String output, List<Annotation> annotations)?
+    onSubmit,
     void Function(String sourceFile)? onOpenSource,
     OutputDetailLevel? initialDetailLevel,
     CopyFormat? copyFormat,
@@ -188,7 +189,8 @@ class FlutterAgentation extends StatefulWidget {
   final void Function(String output)? onCopy;
 
   /// Callback fired when "Send Annotations" is clicked.
-  final FutureOr<void> Function(String output, List<Annotation> annotations)? onSubmit;
+  final FutureOr<void> Function(String output, List<Annotation> annotations)?
+  onSubmit;
 
   /// Callback fired when "Open in editor" is clicked for source code navigation.
   final void Function(String sourceFile)? onOpenSource;
@@ -259,7 +261,8 @@ class _FlutterAgentationState extends State<FlutterAgentation> {
     FlutterError.onError = (FlutterErrorDetails details) {
       final msg = details.exceptionAsString();
       final stack = details.stack?.toString() ?? '';
-      if ((msg.contains('didChangeViewFocus') || stack.contains('didChangeViewFocus')) &&
+      if ((msg.contains('didChangeViewFocus') ||
+              stack.contains('didChangeViewFocus')) &&
           msg.contains('RenderBox was not laid out')) {
         // Suppress known upstream Flutter Web framework race condition during window focus change / hot restart
         return;
@@ -283,8 +286,11 @@ class _FlutterAgentationState extends State<FlutterAgentation> {
     }
     _installWebFocusErrorProtection();
     _configureController();
-    final shouldMinimize = widget.initialCollapsed ?? widget.initialToolbarMinimized;
-    if (widget.showToolbar && shouldMinimize && !_effectiveController.isInspecting) {
+    final shouldMinimize =
+        widget.initialCollapsed ?? widget.initialToolbarMinimized;
+    if (widget.showToolbar &&
+        shouldMinimize &&
+        !_effectiveController.isInspecting) {
       _effectiveController.setToolbarMinimized(true);
     } else if (widget.showToolbar &&
         !_effectiveController.isToolbarMinimized &&
@@ -409,17 +415,11 @@ class _FlutterAgentationState extends State<FlutterAgentation> {
     );
 
     final content = widget.enableKeyboardShortcuts
-        ? AgentationShortcuts(
-            controller: controller,
-            child: body,
-          )
+        ? AgentationShortcuts(controller: controller, child: body)
         : body;
 
     return _OverlayHost(
-      child: AgentationScope(
-        controller: controller,
-        child: content,
-      ),
+      child: AgentationScope(controller: controller, child: content),
     );
   }
 }
@@ -466,9 +466,7 @@ class _OverlayHostState extends State<_OverlayHost> {
     if (Overlay.maybeOf(context) != null) {
       return widget.child;
     }
-    return Overlay(
-      initialEntries: [_entry],
-    );
+    return Overlay(initialEntries: [_entry]);
   }
 }
 
@@ -481,5 +479,3 @@ class _OverlayChildWidget extends StatelessWidget {
     return state.widget.child;
   }
 }
-
-

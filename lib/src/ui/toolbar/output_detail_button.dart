@@ -96,4 +96,3 @@ class OutputDetailButton extends StatelessWidget {
     );
   }
 }
-

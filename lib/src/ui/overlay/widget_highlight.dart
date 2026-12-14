@@ -40,10 +40,15 @@ class WidgetHighlight extends StatelessWidget {
 
     // Calculate badge position: place above if space permits, else below.
     final placeAbove = bounds.y >= 26.0;
-    final badgeTop = placeAbove ? math.max(4.0, bounds.y - 22.0) : bounds.y + bounds.height + 4.0;
+    final badgeTop = placeAbove
+        ? math.max(4.0, bounds.y - 22.0)
+        : bounds.y + bounds.height + 4.0;
     final screenWidth = MediaQuery.maybeOf(context)?.size.width ?? 1200.0;
-    final alignRight = bounds.width >= 60.0 && (screenWidth - (bounds.x + bounds.width)) >= 0;
-    final badgeRight = alignRight ? math.max(8.0, screenWidth - (bounds.x + bounds.width)) : null;
+    final alignRight =
+        bounds.width >= 60.0 && (screenWidth - (bounds.x + bounds.width)) >= 0;
+    final badgeRight = alignRight
+        ? math.max(8.0, screenWidth - (bounds.x + bounds.width))
+        : null;
     final badgeLeft = !alignRight ? math.max(8.0, bounds.x) : null;
 
     final keyString = res.identity.keyString;
@@ -75,10 +80,15 @@ class WidgetHighlight extends StatelessWidget {
                 right: badgeRight,
                 top: badgeTop,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7.0, vertical: 3.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7.0,
+                    vertical: 3.0,
+                  ),
                   decoration: BoxDecoration(
                     color: AgentationColors.pureBlack,
-                    borderRadius: BorderRadius.circular(style.borderRadius + 2.0),
+                    borderRadius: BorderRadius.circular(
+                      style.borderRadius + 2.0,
+                    ),
                     border: Border.all(
                       color: AgentationColors.pureWhite,
                       width: 1.0,
@@ -102,12 +112,16 @@ class WidgetHighlight extends StatelessWidget {
                           decoration: TextDecoration.none,
                         ),
                       ),
-                      if (!isHover && keyString != null && keyString.isNotEmpty) ...[
+                      if (!isHover &&
+                          keyString != null &&
+                          keyString.isNotEmpty) ...[
                         const SizedBox(width: 4.0),
                         Text(
                           keyString,
                           style: AgentationTypography.footnote.copyWith(
-                            color: AgentationColors.pureWhite.withValues(alpha: 0.8),
+                            color: AgentationColors.pureWhite.withValues(
+                              alpha: 0.8,
+                            ),
                             decoration: TextDecoration.none,
                           ),
                         ),
@@ -168,4 +182,3 @@ class HighlightPainter extends CustomPainter {
         oldDelegate.borderRadius != borderRadius;
   }
 }
-

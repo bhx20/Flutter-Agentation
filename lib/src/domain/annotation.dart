@@ -186,7 +186,8 @@ class Annotation {
 
   /// Formatted computed styles or widget layout properties.
   String? get computedStyles =>
-      metadata['computedStyles'] as String? ?? metadata['properties'] as String?;
+      metadata['computedStyles'] as String? ??
+      metadata['properties'] as String?;
 
   /// Accessibility or Semantics description.
   String? get accessibility =>
@@ -207,8 +208,11 @@ class Annotation {
   /// Converts this annotation into a [FeedbackTarget] model for prompt output formatting.
   FeedbackTarget toFeedbackTarget() {
     return FeedbackTarget(
-      widgetName: targetWidget.widgetType.isNotEmpty ? targetWidget.widgetType : 'Unknown',
-      source: sourceLocation ??
+      widgetName: targetWidget.widgetType.isNotEmpty
+          ? targetWidget.widgetType
+          : 'Unknown',
+      source:
+          sourceLocation ??
           (sourceFile != null
               ? WidgetSourceLocation(
                   filePath: sourceFile!.contains(':')
@@ -216,7 +220,11 @@ class Annotation {
                       : sourceFile,
                   fileName: sourceFile!.split('/').last.split(':').first,
                   line: sourceFile!.contains(':')
-                      ? int.tryParse(sourceFile!.substring(sourceFile!.lastIndexOf(':') + 1))
+                      ? int.tryParse(
+                          sourceFile!.substring(
+                            sourceFile!.lastIndexOf(':') + 1,
+                          ),
+                        )
                       : null,
                 )
               : const WidgetSourceLocation.unavailable()),
@@ -243,8 +251,9 @@ class Annotation {
       'kind': kind.toJson(),
       if (isMultiSelect) 'isMultiSelect': isMultiSelect,
       if (elementBoundingBoxes.isNotEmpty)
-        'elementBoundingBoxes':
-            elementBoundingBoxes.map((b) => b.toJson()).toList(),
+        'elementBoundingBoxes': elementBoundingBoxes
+            .map((b) => b.toJson())
+            .toList(),
       if (strokes.isNotEmpty)
         'strokes': strokes.map((s) => s.toJson()).toList(),
       if (placement != null) 'placement': placement!.toJson(),
@@ -260,7 +269,8 @@ class Annotation {
       if (isSubmitted) 'isSubmitted': isSubmitted,
       if (scrollY != 0.0) 'scrollY': scrollY,
       if (scrollX != 0.0) 'scrollX': scrollX,
-      if (tapPosition != null) 'tapPosition': {'x': tapPosition!.dx, 'y': tapPosition!.dy},
+      if (tapPosition != null)
+        'tapPosition': {'x': tapPosition!.dx, 'y': tapPosition!.dy},
     };
   }
 
@@ -282,9 +292,13 @@ class Annotation {
       severity: AnnotationSeverity.fromJson(json['severity'] as String? ?? ''),
       status: AnnotationStatus.fromJson(json['status'] as String? ?? ''),
       selectedText: json['selectedText'] as String?,
-      selectedWidgets: (json['selectedWidgets'] as List<dynamic>?)
-              ?.map<WidgetIdentity>((item) =>
-                  WidgetIdentity.fromJson(Map<String, dynamic>.from(item as Map)))
+      selectedWidgets:
+          (json['selectedWidgets'] as List<dynamic>?)
+              ?.map<WidgetIdentity>(
+                (item) => WidgetIdentity.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const <WidgetIdentity>[],
       metadata: json['metadata'] != null
@@ -292,33 +306,48 @@ class Annotation {
           : const {},
       kind: AnnotationKind.fromJson(json['kind'] as String?),
       isMultiSelect: json['isMultiSelect'] as bool? ?? false,
-      elementBoundingBoxes: (json['elementBoundingBoxes'] as List<dynamic>?)
-              ?.map<WidgetBounds>((item) =>
-                  WidgetBounds.fromJson(Map<String, dynamic>.from(item as Map)))
+      elementBoundingBoxes:
+          (json['elementBoundingBoxes'] as List<dynamic>?)
+              ?.map<WidgetBounds>(
+                (item) => WidgetBounds.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const <WidgetBounds>[],
-      strokes: (json['strokes'] as List<dynamic>?)
-              ?.map<DrawingStroke>((item) =>
-                  DrawingStroke.fromJson(Map<String, dynamic>.from(item as Map)))
+      strokes:
+          (json['strokes'] as List<dynamic>?)
+              ?.map<DrawingStroke>(
+                (item) => DrawingStroke.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const <DrawingStroke>[],
       placement: json['placement'] != null
           ? PlacementData.fromJson(
-              Map<String, dynamic>.from(json['placement'] as Map))
+              Map<String, dynamic>.from(json['placement'] as Map),
+            )
           : null,
       rearrange: json['rearrange'] != null
           ? RearrangeData.fromJson(
-              Map<String, dynamic>.from(json['rearrange'] as Map))
+              Map<String, dynamic>.from(json['rearrange'] as Map),
+            )
           : null,
       sourceFile: json['sourceFile'] as String?,
       sourceLocation: json['sourceLocation'] != null
           ? WidgetSourceLocation.fromJson(
-              Map<String, dynamic>.from(json['sourceLocation'] as Map))
+              Map<String, dynamic>.from(json['sourceLocation'] as Map),
+            )
           : null,
       sessionId: json['sessionId'] as String?,
-      thread: (json['thread'] as List<dynamic>?)
-              ?.map<ThreadMessage>((item) =>
-                  ThreadMessage.fromJson(Map<String, dynamic>.from(item as Map)))
+      thread:
+          (json['thread'] as List<dynamic>?)
+              ?.map<ThreadMessage>(
+                (item) => ThreadMessage.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ),
+              )
               .toList() ??
           const <ThreadMessage>[],
       resolvedBy: json['resolvedBy'] as String?,
@@ -447,23 +476,23 @@ class Annotation {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        comment,
-        timestamp,
-        targetWidget,
-        bounds,
-        route,
-        text,
-        intent,
-        severity,
-        status,
-        kind,
-        isMultiSelect,
-        sourceLocation,
-        isFixed,
-        scrollY,
-        tapPosition,
-      );
+    id,
+    comment,
+    timestamp,
+    targetWidget,
+    bounds,
+    route,
+    text,
+    intent,
+    severity,
+    status,
+    kind,
+    isMultiSelect,
+    sourceLocation,
+    isFixed,
+    scrollY,
+    tapPosition,
+  );
 
   @override
   String toString() {

@@ -53,10 +53,15 @@ class ToolbarActionButton extends StatelessWidget {
             curve: Curves.easeInOut,
             padding: const EdgeInsets.all(8.0),
             decoration: BoxDecoration(
-              color: isActive ? activeColor.withValues(alpha: 0.2) : Colors.transparent,
+              color: isActive
+                  ? activeColor.withValues(alpha: 0.2)
+                  : Colors.transparent,
               borderRadius: AgentationRadii.br20,
               border: isActive
-                  ? Border.all(color: activeColor.withValues(alpha: 0.6), width: 1.0)
+                  ? Border.all(
+                      color: activeColor.withValues(alpha: 0.6),
+                      width: 1.0,
+                    )
                   : null,
             ),
             child: Stack(
@@ -72,7 +77,10 @@ class ToolbarActionButton extends StatelessWidget {
                     top: -4,
                     right: -6,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 1.0),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4.0,
+                        vertical: 1.0,
+                      ),
                       decoration: BoxDecoration(
                         color: activeColor,
                         borderRadius: AgentationRadii.br6,
@@ -93,4 +101,3 @@ class ToolbarActionButton extends StatelessWidget {
     );
   }
 }
-

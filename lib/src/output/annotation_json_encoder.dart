@@ -27,4 +27,3 @@ class AnnotationJsonEncoder {
     return pretty ? _indentEncoder.convert(map) : jsonEncode(map);
   }
 }
-

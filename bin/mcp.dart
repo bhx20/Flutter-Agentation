@@ -14,7 +14,22 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter_agentation/src/core/version.dart';
+
 Future<void> main(List<String> args) async {
+  if (args.contains('--version') || args.contains('-v')) {
+    print('flutter_agentation v$packageVersion');
+    return;
+  }
+
+  if (args.contains('--help') || args.contains('-h')) {
+    print('Flutter Agentation Universal MCP Server v$packageVersion');
+    print(
+      'Usage: dart run flutter_agentation:mcp [--port=4747] [--version] [--help]',
+    );
+    return;
+  }
+
   int port = 4747;
 
   for (int i = 0; i < args.length; i++) {
@@ -27,7 +42,9 @@ Future<void> main(List<String> args) async {
   }
 
   // Ensure .flutter_agentation/ directory exists in project root
-  final agentationDir = Directory('${Directory.current.path}/.flutter_agentation');
+  final agentationDir = Directory(
+    '${Directory.current.path}/.flutter_agentation',
+  );
   if (!agentationDir.existsSync()) {
     agentationDir.createSync(recursive: true);
   }
@@ -39,22 +56,27 @@ Future<void> main(List<String> args) async {
       'mcpServers': {
         'flutter-agentation': {
           'url': sseUrl,
-          'description': 'Flutter Agentation visual inspection and annotation server for AI coding agents',
+          'description':
+              'Flutter Agentation visual inspection and annotation server for AI coding agents',
         },
       },
     };
-    mcpConfigFile.writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(mcpConfig)}\n');
+    mcpConfigFile.writeAsStringSync(
+      '${const JsonEncoder.withIndent('  ').convert(mcpConfig)}\n',
+    );
   }
 
   // Auto-configure Android ADB port forward if ADB is available
   try {
-    final adbCheck = Process.runSync(
-      Platform.isWindows ? 'where' : 'which',
-      ['adb'],
-      runInShell: true,
-    );
+    final adbCheck = Process.runSync(Platform.isWindows ? 'where' : 'which', [
+      'adb',
+    ], runInShell: true);
     if (adbCheck.exitCode == 0) {
-      Process.runSync('adb', ['forward', 'tcp:$port', 'tcp:$port'], runInShell: true);
+      Process.runSync('adb', [
+        'forward',
+        'tcp:$port',
+        'tcp:$port',
+      ], runInShell: true);
     }
   } catch (_) {}
 
@@ -104,14 +126,20 @@ class StandaloneMcpServer {
         break;
       } on SocketException {
         try {
-          bound = await HttpServer.bind(InternetAddress.loopbackIPv4, p, shared: true);
+          bound = await HttpServer.bind(
+            InternetAddress.loopbackIPv4,
+            p,
+            shared: true,
+          );
           break;
         } catch (_) {}
       } catch (_) {}
     }
 
     if (bound == null) {
-      print('\x1B[31mFailed to bind MCP server on port $port (or fallback ports).\x1B[0m');
+      print(
+        '\x1B[31mFailed to bind MCP server on port $port (or fallback ports).\x1B[0m',
+      );
       exit(1);
     }
 
@@ -120,17 +148,28 @@ class StandaloneMcpServer {
 
     if (stdout.hasTerminal) {
       print('');
-      print('\x1B[1m\x1B[36m╭─────────────────────────────────────────────────────────────╮\x1B[0m');
-      print('\x1B[1m\x1B[36m│          Flutter Agentation Universal MCP Server & Bridge   │\x1B[0m');
-      print('\x1B[1m\x1B[36m╰─────────────────────────────────────────────────────────────╯\x1B[0m');
+      print(
+        '\x1B[1m\x1B[36m╭─────────────────────────────────────────────────────────────╮\x1B[0m',
+      );
+      print(
+        '\x1B[1m\x1B[36m│          Flutter Agentation Universal MCP Server & Bridge   │\x1B[0m',
+      );
+      print(
+        '\x1B[1m\x1B[36m╰─────────────────────────────────────────────────────────────╯\x1B[0m',
+      );
       print('');
       print('  Status:       \x1B[32mActive & Listening\x1B[0m');
+      print('  Version:      $packageVersion');
       print('  Port:         $actualPort');
       print('  SSE Endpoint: \x1B[36mhttp://127.0.0.1:$actualPort/sse\x1B[0m');
       print('  Web Bridge:   \x1B[36mhttp://127.0.0.1:$actualPort/sync\x1B[0m');
       print('');
-      print('  Platforms:    Windows, macOS, Linux, Android, iOS, and Web (Chrome/Edge)');
-      print('  AI Agents:    Cursor, Claude Desktop, Windsurf, VS Code (Cline/Roo)');
+      print(
+        '  Platforms:    Windows, macOS, Linux, Android, iOS, and Web (Chrome/Edge)',
+      );
+      print(
+        '  AI Agents:    Cursor, Claude Desktop, Windsurf, VS Code (Cline/Roo)',
+      );
       print('');
       print('Press Ctrl+C to stop.\n');
     }
@@ -141,10 +180,9 @@ class StandaloneMcpServer {
 
   void _startStdioListener() {
     try {
-      stdin
-          .transform(utf8.decoder)
-          .transform(const LineSplitter())
-          .listen((line) {
+      stdin.transform(utf8.decoder).transform(const LineSplitter()).listen((
+        line,
+      ) {
         if (line.trim().isEmpty) return;
         try {
           final json = jsonDecode(line) as Map<String, dynamic>;
@@ -162,7 +200,7 @@ class StandaloneMcpServer {
                 },
                 'serverInfo': {
                   'name': 'flutter-agentation',
-                  'version': '0.0.1',
+                  'version': packageVersion,
                 },
               };
               break;
@@ -181,19 +219,22 @@ class StandaloneMcpServer {
               break;
 
             default:
-              stdout.writeln(jsonEncode({
-                'jsonrpc': '2.0',
-                'id': id,
-                'error': {'code': -32601, 'message': 'Method not found: $method'},
-              }));
+              stdout.writeln(
+                jsonEncode({
+                  'jsonrpc': '2.0',
+                  'id': id,
+                  'error': {
+                    'code': -32601,
+                    'message': 'Method not found: $method',
+                  },
+                }),
+              );
               return;
           }
 
-          stdout.writeln(jsonEncode({
-            'jsonrpc': '2.0',
-            'id': id,
-            'result': result,
-          }));
+          stdout.writeln(
+            jsonEncode({'jsonrpc': '2.0', 'id': id, 'result': result}),
+          );
         } catch (_) {}
       });
     } catch (_) {}
@@ -201,8 +242,14 @@ class StandaloneMcpServer {
 
   void _applyCors(HttpResponse res) {
     res.headers.set('Access-Control-Allow-Origin', '*');
-    res.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    res.headers.set(
+      'Access-Control-Allow-Methods',
+      'GET, POST, PUT, DELETE, OPTIONS',
+    );
+    res.headers.set(
+      'Access-Control-Allow-Headers',
+      'Content-Type, Authorization, X-Requested-With',
+    );
   }
 
   Future<void> _handleHttpRequest(HttpRequest req) async {
@@ -216,7 +263,8 @@ class StandaloneMcpServer {
 
     final path = req.uri.path;
 
-    if (req.method == 'GET' && (path == '/' || path == '/status' || path == '/health')) {
+    if (req.method == 'GET' &&
+        (path == '/' || path == '/status' || path == '/health')) {
       await _handleStatus(req);
       return;
     }
@@ -242,13 +290,15 @@ class StandaloneMcpServer {
 
     if (req.method == 'GET' && path == '/pending') {
       req.response.headers.contentType = ContentType.json;
-      req.response.write(jsonEncode({
-        'count': _annotations.length,
-        'annotations': _annotations,
-        'submittedCount': _annotations.length,
-        'unsentCount': (_appState['unsentCount'] as int?) ?? 0,
-        'autoSendMcp': (_appState['autoSendMcp'] as bool?) ?? false,
-      }));
+      req.response.write(
+        jsonEncode({
+          'count': _annotations.length,
+          'annotations': _annotations,
+          'submittedCount': _annotations.length,
+          'unsentCount': (_appState['unsentCount'] as int?) ?? 0,
+          'autoSendMcp': (_appState['autoSendMcp'] as bool?) ?? false,
+        }),
+      );
       await req.response.close();
       return;
     }
@@ -257,7 +307,9 @@ class StandaloneMcpServer {
       final id = path.substring('/annotations/'.length);
       try {
         final body = await utf8.decoder.bind(req).join();
-        final patchData = body.isNotEmpty ? jsonDecode(body) as Map<String, dynamic> : <String, dynamic>{};
+        final patchData = body.isNotEmpty
+            ? jsonDecode(body) as Map<String, dynamic>
+            : <String, dynamic>{};
         final newStatus = patchData['status']?.toString() ?? 'resolved';
 
         for (final a in _annotations) {
@@ -273,7 +325,9 @@ class StandaloneMcpServer {
         _broadcastEvent('annotations_updated', {'count': _annotations.length});
 
         req.response.headers.contentType = ContentType.json;
-        req.response.write(jsonEncode({'status': 'ok', 'id': id, 'annotationStatus': newStatus}));
+        req.response.write(
+          jsonEncode({'status': 'ok', 'id': id, 'annotationStatus': newStatus}),
+        );
         await req.response.close();
         return;
       } catch (e) {
@@ -292,7 +346,9 @@ class StandaloneMcpServer {
       _broadcastEvent('annotations_updated', {'count': _annotations.length});
 
       req.response.headers.contentType = ContentType.json;
-      req.response.write(jsonEncode({'status': 'ok', 'id': id, 'deleted': true}));
+      req.response.write(
+        jsonEncode({'status': 'ok', 'id': id, 'deleted': true}),
+      );
       await req.response.close();
       return;
     }
@@ -304,7 +360,8 @@ class StandaloneMcpServer {
 
   Future<void> _handleStatus(HttpRequest req) async {
     req.response.headers.contentType = ContentType.json;
-    final isWebRecent = _lastWebSync != null &&
+    final isWebRecent =
+        _lastWebSync != null &&
         DateTime.now().difference(_lastWebSync!).inSeconds < 10;
     final isMcpEnabledInApp = (_appState['mcpEnabled'] as bool?) ?? false;
     final isConnected = isWebRecent && isMcpEnabledInApp;
@@ -320,7 +377,8 @@ class StandaloneMcpServer {
       statusMessage = 'MCP Connection is toggled OFF in the Flutter app';
     } else {
       statusStr = 'waiting';
-      statusMessage = 'Universal bridge listening, waiting for Flutter app to connect with MCP enabled';
+      statusMessage =
+          'Universal bridge listening, waiting for Flutter app to connect with MCP enabled';
     }
 
     final payload = {
@@ -330,7 +388,7 @@ class StandaloneMcpServer {
       'appMcpEnabled': isMcpEnabledInApp,
       'webClientConnected': isWebRecent,
       'name': 'flutter_agentation_mcp_bridge',
-      'version': '0.0.1',
+      'version': packageVersion,
       'port': _server?.port ?? port,
       'annotationsCount': _annotations.length,
       'submittedCount': _annotations.length,
@@ -380,10 +438,9 @@ class StandaloneMcpServer {
       }
 
       req.response.headers.contentType = ContentType.json;
-      req.response.write(jsonEncode({
-        'status': 'ok',
-        'pendingActions': _pendingAgentActions,
-      }));
+      req.response.write(
+        jsonEncode({'status': 'ok', 'pendingActions': _pendingAgentActions}),
+      );
       _pendingAgentActions.clear();
       await req.response.close();
     } catch (e) {
@@ -396,10 +453,9 @@ class StandaloneMcpServer {
   Future<void> _handleWebSyncGet(HttpRequest req) async {
     req.response.headers.contentType = ContentType.json;
     _lastWebSync = DateTime.now();
-    req.response.write(jsonEncode({
-      'status': 'ok',
-      'pendingActions': _pendingAgentActions,
-    }));
+    req.response.write(
+      jsonEncode({'status': 'ok', 'pendingActions': _pendingAgentActions}),
+    );
     _pendingAgentActions.clear();
     await req.response.close();
   }
@@ -463,7 +519,7 @@ class StandaloneMcpServer {
             },
             'serverInfo': {
               'name': 'flutter-agentation',
-              'version': '0.0.1',
+              'version': packageVersion,
             },
           };
           break;
@@ -485,28 +541,30 @@ class StandaloneMcpServer {
 
         default:
           req.response.headers.contentType = ContentType.json;
-          req.response.write(jsonEncode({
-            'jsonrpc': '2.0',
-            'id': id,
-            'error': {'code': -32601, 'message': 'Method not found: $method'},
-          }));
+          req.response.write(
+            jsonEncode({
+              'jsonrpc': '2.0',
+              'id': id,
+              'error': {'code': -32601, 'message': 'Method not found: $method'},
+            }),
+          );
           await req.response.close();
           return;
       }
 
       req.response.headers.contentType = ContentType.json;
-      req.response.write(jsonEncode({
-        'jsonrpc': '2.0',
-        'id': id,
-        'result': result,
-      }));
+      req.response.write(
+        jsonEncode({'jsonrpc': '2.0', 'id': id, 'result': result}),
+      );
       await req.response.close();
     } catch (e) {
       req.response.statusCode = HttpStatus.internalServerError;
-      req.response.write(jsonEncode({
-        'jsonrpc': '2.0',
-        'error': {'code': -32603, 'message': e.toString()},
-      }));
+      req.response.write(
+        jsonEncode({
+          'jsonrpc': '2.0',
+          'error': {'code': -32603, 'message': e.toString()},
+        }),
+      );
       await req.response.close();
     }
   }
@@ -515,17 +573,20 @@ class StandaloneMcpServer {
     return [
       {
         'name': 'list_annotations',
-        'description': 'Returns all active visual annotations from the running Flutter application (Web, Desktop, or Mobile).',
+        'description':
+            'Returns all active visual annotations from the running Flutter application (Web, Desktop, or Mobile).',
         'inputSchema': {'type': 'object', 'properties': {}},
       },
       {
         'name': 'get_app_state',
-        'description': 'Returns current active route, screen dimensions, theme, and platform information.',
+        'description':
+            'Returns current active route, screen dimensions, theme, and platform information.',
         'inputSchema': {'type': 'object', 'properties': {}},
       },
       {
         'name': 'inspect_widget',
-        'description': 'Inspects a widget by coordinate or type, returning hierarchy, location, and dimensions.',
+        'description':
+            'Inspects a widget by coordinate or type, returning hierarchy, location, and dimensions.',
         'inputSchema': {
           'type': 'object',
           'properties': {
@@ -537,7 +598,8 @@ class StandaloneMcpServer {
       },
       {
         'name': 'add_annotation',
-        'description': 'Creates an annotation programmatically on the Flutter application canvas.',
+        'description':
+            'Creates an annotation programmatically on the Flutter application canvas.',
         'inputSchema': {
           'type': 'object',
           'required': ['comment', 'x', 'y'],
@@ -550,23 +612,33 @@ class StandaloneMcpServer {
       },
       {
         'name': 'clear_annotations',
-        'description': 'Clears all visual annotations and drawings after the requested code change is complete.',
+        'description':
+            'Clears all visual annotations and drawings after the requested code change is complete.',
         'inputSchema': {'type': 'object', 'properties': {}},
       },
       {
         'name': 'take_screenshot',
-        'description': 'Captures the current screen as a base64 encoded PNG for visual verification.',
+        'description':
+            'Captures the current screen as a base64 encoded PNG for visual verification.',
         'inputSchema': {'type': 'object', 'properties': {}},
       },
       {
         'name': 'resolve_annotation',
-        'description': 'Marks an annotation as resolved and removes its pin marker from the running Flutter application.',
+        'description':
+            'Marks an annotation as resolved and removes its pin marker from the running Flutter application.',
         'inputSchema': {
           'type': 'object',
           'required': ['annotationId'],
           'properties': {
-            'annotationId': {'type': 'string', 'description': 'The unique identifier of the annotation to resolve.'},
-            'summary': {'type': 'string', 'description': 'Summary of the fix applied.'},
+            'annotationId': {
+              'type': 'string',
+              'description':
+                  'The unique identifier of the annotation to resolve.',
+            },
+            'summary': {
+              'type': 'string',
+              'description': 'Summary of the fix applied.',
+            },
           },
         },
       },
@@ -577,8 +649,15 @@ class StandaloneMcpServer {
           'type': 'object',
           'required': ['annotationId'],
           'properties': {
-            'annotationId': {'type': 'string', 'description': 'The unique identifier of the annotation to resolve.'},
-            'summary': {'type': 'string', 'description': 'Summary of the fix applied.'},
+            'annotationId': {
+              'type': 'string',
+              'description':
+                  'The unique identifier of the annotation to resolve.',
+            },
+            'summary': {
+              'type': 'string',
+              'description': 'Summary of the fix applied.',
+            },
           },
         },
       },
@@ -606,10 +685,7 @@ class StandaloneMcpServer {
       case 'agentation_get_app_info':
         return {
           'content': [
-            {
-              'type': 'text',
-              'text': jsonEncode(_appState),
-            },
+            {'type': 'text', 'text': jsonEncode(_appState)},
           ],
         };
 
@@ -646,16 +722,26 @@ class StandaloneMcpServer {
 
       case 'resolve_annotation':
       case 'agentation_resolve':
-        final targetId = args['annotationId']?.toString() ?? args['id']?.toString();
+        final targetId =
+            args['annotationId']?.toString() ?? args['id']?.toString();
         if (targetId != null) {
           _annotations.removeWhere((a) => a['id'] == targetId);
-          _pendingAgentActions.add({'action': 'resolve_annotation', 'id': targetId});
+          _pendingAgentActions.add({
+            'action': 'resolve_annotation',
+            'id': targetId,
+          });
           _saveAnnotationsToDisk();
-          _broadcastEvent('annotations_updated', {'count': _annotations.length});
+          _broadcastEvent('annotations_updated', {
+            'count': _annotations.length,
+          });
         }
         return {
           'content': [
-            {'type': 'text', 'text': 'Annotation $targetId marked as resolved and removed from canvas.'},
+            {
+              'type': 'text',
+              'text':
+                  'Annotation $targetId marked as resolved and removed from canvas.',
+            },
           ],
         };
 
@@ -673,7 +759,11 @@ class StandaloneMcpServer {
         }
         return {
           'content': [
-            {'type': 'text', 'text': 'No screenshot captured yet from the active Flutter application.'},
+            {
+              'type': 'text',
+              'text':
+                  'No screenshot captured yet from the active Flutter application.',
+            },
           ],
         };
 
@@ -706,7 +796,9 @@ class StandaloneMcpServer {
       if (!file.parent.existsSync()) {
         file.parent.createSync(recursive: true);
       }
-      file.writeAsStringSync(const JsonEncoder.withIndent('  ').convert(_annotations));
+      file.writeAsStringSync(
+        const JsonEncoder.withIndent('  ').convert(_annotations),
+      );
     } catch (_) {}
   }
 }

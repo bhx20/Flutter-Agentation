@@ -34,6 +34,13 @@ Pin visual annotations directly on any running Flutter screen and stream exact *
 flutter pub add flutter_agentation
 ```
 
+Or add it directly to your `pubspec.yaml`:
+
+```yaml
+dependencies:
+  flutter_agentation: ^1.0.1
+```
+
 ### 2. Wrap Your App
 
 Attach `FlutterAgentation.builder()` at the `MaterialApp` or `CupertinoApp` builder level so the toolbar and overlay persist across all routes, dialogs, and modals:
@@ -67,6 +74,11 @@ dart run flutter_agentation:setupmcp
 ```
 
 Generates workspace MCP configuration and slash commands (`/flutter-agentation-check-mcp`, `/flutter-agentation-review-feedback`) in `.flutter_agentation/` for **Cursor**, **Windsurf**, **VS Code**, **Claude Desktop**, **Claude Code**, and **Antigravity**.
+
+Supported CLI flags for both `setupmcp` and `mcp`:
+- `--port=<port>` (default `4747`)
+- `--version` / `-v`
+- `--help` / `-h`
 
 ---
 
@@ -141,6 +153,15 @@ Run locally from source:
 cd example
 flutter run
 ```
+
+---
+
+## Troubleshooting
+
+- **Web apps cannot connect to MCP**: Browsers cannot bind raw TCP server sockets. Run `dart run flutter_agentation:mcp` locally so the Web app can sync via the HTTP bridge at `http://127.0.0.1:4747/sync`.
+- **Android device/emulator connection**: Run `adb forward tcp:4747 tcp:4747` (or re-run `dart run flutter_agentation:setupmcp`, which attempts to configure ADB port forwarding automatically).
+- **Port `4747` already in use**: The server automatically probes fallback ports (`4747`–`4757`), or you can specify a custom port with `--port=<port>` and `mcpPort`.
+- **Annotations not visible to the agent**: When **Auto-Send** is OFF, annotations remain local drafts until you click the **Send** button on the toolbar (or press `S`).
 
 ---
 

@@ -38,9 +38,13 @@ class DrawCanvasPainter extends CustomPainter {
 
       if (stroke.points.length == 1) {
         canvas.drawCircle(
-            stroke.points.first, stroke.strokeWidth / 2.0, paint..style = PaintingStyle.fill);
+          stroke.points.first,
+          stroke.strokeWidth / 2.0,
+          paint..style = PaintingStyle.fill,
+        );
       } else {
-        final path = Path()..moveTo(stroke.points.first.dx, stroke.points.first.dy);
+        final path = Path()
+          ..moveTo(stroke.points.first.dx, stroke.points.first.dy);
         for (int i = 1; i < stroke.points.length; i++) {
           path.lineTo(stroke.points[i].dx, stroke.points[i].dy);
         }
@@ -67,7 +71,10 @@ class DrawCanvasPainter extends CustomPainter {
         final activePath = Path()
           ..moveTo(currentStrokePoints.first.dx, currentStrokePoints.first.dy);
         for (int i = 1; i < currentStrokePoints.length; i++) {
-          activePath.lineTo(currentStrokePoints[i].dx, currentStrokePoints[i].dy);
+          activePath.lineTo(
+            currentStrokePoints[i].dx,
+            currentStrokePoints[i].dy,
+          );
         }
         canvas.drawPath(activePath, activePaint);
       }
@@ -82,4 +89,3 @@ class DrawCanvasPainter extends CustomPainter {
         oldDelegate.activeStrokeWidth != activeStrokeWidth;
   }
 }
-

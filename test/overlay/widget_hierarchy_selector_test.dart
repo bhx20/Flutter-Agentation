@@ -51,80 +51,92 @@ void main() {
       controller.dispose();
     });
 
-    test('controller.selectTarget updates selectedResult and notifies listeners', () {
-      controller.selectResult(cardResult);
-      expect(controller.selectedResult, equals(cardResult));
+    test(
+      'controller.selectTarget updates selectedResult and notifies listeners',
+      () {
+        controller.selectResult(cardResult);
+        expect(controller.selectedResult, equals(cardResult));
 
-      controller.selectTarget(textResult);
-      expect(controller.selectedResult, equals(textResult));
-    });
+        controller.selectTarget(textResult);
+        expect(controller.selectedResult, equals(textResult));
+      },
+    );
 
-    testWidgets('AnnotationPopup renders hierarchy breadcrumbs and child chips', (tester) async {
-      final hierarchy = HierarchicalInspectionResult(
-        primaryTarget: textResult,
-        ancestors: [cardResult],
-        children: [iconResult],
-        hitCandidates: [textResult, cardResult],
-      );
+    testWidgets(
+      'AnnotationPopup renders hierarchy breadcrumbs and child chips',
+      (tester) async {
+        final hierarchy = HierarchicalInspectionResult(
+          primaryTarget: textResult,
+          ancestors: [cardResult],
+          children: [iconResult],
+          hitCandidates: [textResult, cardResult],
+        );
 
-      controller.setActiveHierarchy(hierarchy);
+        controller.setActiveHierarchy(hierarchy);
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AgentationScope(
-              controller: controller,
-              child: Stack(
-                children: [
-                  AnnotationPopup(
-                    result: textResult,
-                    onClose: () {},
-                    showHierarchy: true,
-                  ),
-                ],
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AgentationScope(
+                controller: controller,
+                child: Stack(
+                  children: [
+                    AnnotationPopup(
+                      result: textResult,
+                      onClose: () {},
+                      showHierarchy: true,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      // Verify breadcrumbs contain ancestor Card and primary Text
-      expect(find.text('Card'), findsWidgets);
-      expect(find.text('Text'), findsWidgets);
+        // Verify breadcrumbs contain ancestor Card and primary Text
+        expect(find.text('Card'), findsWidgets);
+        expect(find.text('Text'), findsWidgets);
 
-      // Verify child element Icon is listed
-      expect(find.text('Icon'), findsWidgets);
+        // Verify child element Icon is listed
+        expect(find.text('Icon'), findsWidgets);
 
-      // Tap on Card breadcrumb to retarget
-      final cardChip = find.widgetWithText(ActionChip, 'Card');
-      if (cardChip.evaluate().isNotEmpty) {
-        await tester.tap(cardChip);
-        await tester.pump();
-        expect(controller.selectedResult?.identity.widgetType, equals('Card'));
-      }
-    });
+        // Tap on Card breadcrumb to retarget
+        final cardChip = find.widgetWithText(ActionChip, 'Card');
+        if (cardChip.evaluate().isNotEmpty) {
+          await tester.tap(cardChip);
+          await tester.pump();
+          expect(
+            controller.selectedResult?.identity.widgetType,
+            equals('Card'),
+          );
+        }
+      },
+    );
 
-    testWidgets('InspectionOverlay tapping widget updates activeHierarchy in controller', (tester) async {
-      final hostKey = GlobalKey();
+    testWidgets(
+      'InspectionOverlay tapping widget updates activeHierarchy in controller',
+      (tester) async {
+        final hostKey = GlobalKey();
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: InspectionOverlay(
-              controller: controller,
-              child: KeyedSubtree(
-                key: hostKey,
-                child: Center(
-                  child: Card(
-                    key: const ValueKey('interactive_card'),
-                    child: Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: const [
-                          Text('Title', key: ValueKey('tap_target')),
-                          Icon(Icons.thumb_up),
-                        ],
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: InspectionOverlay(
+                controller: controller,
+                child: KeyedSubtree(
+                  key: hostKey,
+                  child: Center(
+                    child: Card(
+                      key: const ValueKey('interactive_card'),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: const [
+                            Text('Title', key: ValueKey('tap_target')),
+                            Icon(Icons.thumb_up),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -132,19 +144,21 @@ void main() {
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      // Tap target
-      final target = find.byKey(const ValueKey('tap_target'));
-      await tester.tap(target, warnIfMissed: false);
-      await tester.pump();
+        // Tap target
+        final target = find.byKey(const ValueKey('tap_target'));
+        await tester.tap(target, warnIfMissed: false);
+        await tester.pump();
 
-      // Controller should have active hierarchy with primary target and ancestors
-      expect(controller.activeHierarchy, isNotNull);
-      expect(controller.selectedResult, isNotNull);
-      expect(controller.activeHierarchy!.allSelectableWidgets.isNotEmpty, isTrue);
-    });
+        // Controller should have active hierarchy with primary target and ancestors
+        expect(controller.activeHierarchy, isNotNull);
+        expect(controller.selectedResult, isNotNull);
+        expect(
+          controller.activeHierarchy!.allSelectableWidgets.isNotEmpty,
+          isTrue,
+        );
+      },
+    );
   });
 }
-

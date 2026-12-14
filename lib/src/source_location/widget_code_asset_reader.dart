@@ -2,7 +2,11 @@ import 'package:flutter/services.dart';
 import 'source_code_extractor.dart';
 
 /// Reads the exact source code snippet from Flutter AssetBundle (e.g. on Flutter Web).
-Future<String?> readSourceCodeFromAsset(String? rawPath, int? line, String? widgetType) async {
+Future<String?> readSourceCodeFromAsset(
+  String? rawPath,
+  int? line,
+  String? widgetType,
+) async {
   if (rawPath == null || rawPath.isEmpty || line == null || line <= 0) {
     return null;
   }
@@ -25,12 +29,17 @@ Future<String?> readSourceCodeFromAsset(String? rawPath, int? line, String? widg
     // Candidate asset paths to check in rootBundle
     final candidates = <String>[
       normalized,
-      if (normalized.contains('lib/')) normalized.substring(normalized.indexOf('lib/')),
-      if (normalized.contains('example/')) normalized.substring(normalized.indexOf('example/')),
-      if (normalized.contains('lib/')) 'assets/${normalized.substring(normalized.indexOf('lib/'))}',
-      if (normalized.contains('example/')) 'assets/${normalized.substring(normalized.indexOf('example/'))}',
+      if (normalized.contains('lib/'))
+        normalized.substring(normalized.indexOf('lib/')),
+      if (normalized.contains('example/'))
+        normalized.substring(normalized.indexOf('example/')),
+      if (normalized.contains('lib/'))
+        'assets/${normalized.substring(normalized.indexOf('lib/'))}',
+      if (normalized.contains('example/'))
+        'assets/${normalized.substring(normalized.indexOf('example/'))}',
       'assets/$normalized',
-      if (cleanPath.contains('/')) cleanPath.substring(cleanPath.lastIndexOf('/') + 1),
+      if (cleanPath.contains('/'))
+        cleanPath.substring(cleanPath.lastIndexOf('/') + 1),
     ];
 
     for (final candidate in candidates) {
@@ -50,4 +59,3 @@ Future<String?> readSourceCodeFromAsset(String? rawPath, int? line, String? widg
     return null;
   }
 }
-

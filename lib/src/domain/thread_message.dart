@@ -43,7 +43,9 @@ class ThreadMessage {
     }
 
     return ThreadMessage(
-      id: json['id'] as String? ?? 'msg_${DateTime.now().millisecondsSinceEpoch}',
+      id:
+          json['id'] as String? ??
+          'msg_${DateTime.now().millisecondsSinceEpoch}',
       role: json['role'] as String? ?? 'human',
       content: json['content'] as String? ?? '',
       timestamp: time,

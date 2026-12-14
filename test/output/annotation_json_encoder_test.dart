@@ -21,7 +21,12 @@ void main() {
         widgetType: 'ElevatedButton',
         keyString: 'Key("login_btn")',
       ),
-      bounds: const WidgetBounds(x: 120.0, y: 430.0, width: 180.0, height: 48.0),
+      bounds: const WidgetBounds(
+        x: 120.0,
+        y: 430.0,
+        width: 180.0,
+        height: 48.0,
+      ),
       route: '/login',
       text: 'Login',
       intent: AnnotationIntent.change,
@@ -53,7 +58,10 @@ void main() {
     });
 
     test('encodes list of annotations as JSON array', () {
-      final annotations = [testAnnotation, testAnnotation.copyWith(id: 'ann_x002')];
+      final annotations = [
+        testAnnotation,
+        testAnnotation.copyWith(id: 'ann_x002'),
+      ];
       final jsonStr = encoder.encodeAll(annotations, pretty: true);
 
       final decoded = jsonDecode(jsonStr) as List<dynamic>;
@@ -76,4 +84,3 @@ void main() {
     });
   });
 }
-

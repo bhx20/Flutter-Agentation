@@ -15,7 +15,8 @@ class HitTestEngine {
     try {
       final hitTestResult = BoxHitTestResult();
       final renderViews = RendererBinding.instance.renderViews;
-      final root = rootRenderObject ??
+      final root =
+          rootRenderObject ??
           WidgetsBinding.instance.rootElement?.renderObject ??
           (renderViews.isNotEmpty ? renderViews.first : null);
 
@@ -57,7 +58,9 @@ class HitTestEngine {
         }
       }
 
-      final searchRoot = root is RenderBox ? root : (root is RenderView ? root.child : null);
+      final searchRoot = root is RenderBox
+          ? root
+          : (root is RenderView ? root.child : null);
 
       // Fast-path: if native hit testing resolved a specific child/leaf widget (not a giant full-screen container),
       // return immediately. Innermost leaf render boxes are already at the front.
@@ -66,7 +69,8 @@ class HitTestEngine {
           return candidateBoxes;
         }
         final searchArea = searchRoot.size.width * searchRoot.size.height;
-        final firstArea = candidateBoxes.first.size.width * candidateBoxes.first.size.height;
+        final firstArea =
+            candidateBoxes.first.size.width * candidateBoxes.first.size.height;
         if (firstArea < searchArea * 0.8) {
           return candidateBoxes;
         }
@@ -88,7 +92,8 @@ class HitTestEngine {
 
         final spatialMatches = <RenderBox>[];
         void walk(RenderObject node) {
-          if (ignoredRenderObjects != null && ignoredRenderObjects.contains(node)) {
+          if (ignoredRenderObjects != null &&
+              ignoredRenderObjects.contains(node)) {
             return;
           }
           if (_isScrollbarRenderBox(node)) {
@@ -144,7 +149,11 @@ class HitTestEngine {
 
       return candidateBoxes;
     } catch (e, st) {
-      AgentationLogger.error('Hit test failed at position $globalPosition', e, st);
+      AgentationLogger.error(
+        'Hit test failed at position $globalPosition',
+        e,
+        st,
+      );
       return const [];
     }
   }
@@ -159,11 +168,13 @@ class HitTestEngine {
   }) {
     try {
       final renderViews = RendererBinding.instance.renderViews;
-      final root = rootRenderObject ??
+      final root =
+          rootRenderObject ??
           WidgetsBinding.instance.rootElement?.renderObject ??
           (renderViews.isNotEmpty ? renderViews.first : null);
-      final searchRoot =
-          root is RenderBox ? root : (root is RenderView ? root.child : null);
+      final searchRoot = root is RenderBox
+          ? root
+          : (root is RenderView ? root.child : null);
       if (searchRoot == null || !searchRoot.hasSize || !searchRoot.attached) {
         return null;
       }
@@ -172,7 +183,8 @@ class HitTestEngine {
       RenderParagraph? inflatedMatch;
 
       void walk(RenderObject node) {
-        if (ignoredRenderObjects != null && ignoredRenderObjects.contains(node)) {
+        if (ignoredRenderObjects != null &&
+            ignoredRenderObjects.contains(node)) {
           return;
         }
         if (_isScrollbarRenderBox(node)) return;
@@ -185,7 +197,11 @@ class HitTestEngine {
               return;
             }
             if (node is RenderParagraph &&
-                node.text.toPlainText().replaceAll('\uFFFC', '').trim().isNotEmpty) {
+                node.text
+                    .toPlainText()
+                    .replaceAll('\uFFFC', '')
+                    .trim()
+                    .isNotEmpty) {
               if (node.paintBounds.contains(localPos)) {
                 exactMatch = node;
               } else if (node.paintBounds.inflate(4.0).contains(localPos)) {
@@ -230,11 +246,13 @@ class HitTestEngine {
   }) {
     try {
       final renderViews = RendererBinding.instance.renderViews;
-      final root = rootRenderObject ??
+      final root =
+          rootRenderObject ??
           WidgetsBinding.instance.rootElement?.renderObject ??
           (renderViews.isNotEmpty ? renderViews.first : null);
-      final searchRoot =
-          root is RenderBox ? root : (root is RenderView ? root.child : null);
+      final searchRoot = root is RenderBox
+          ? root
+          : (root is RenderView ? root.child : null);
       if (searchRoot == null || !searchRoot.hasSize || !searchRoot.attached) {
         return const [];
       }
@@ -243,7 +261,8 @@ class HitTestEngine {
       final matches = <RenderBox>[];
 
       void walk(RenderObject node) {
-        if (ignoredRenderObjects != null && ignoredRenderObjects.contains(node)) {
+        if (ignoredRenderObjects != null &&
+            ignoredRenderObjects.contains(node)) {
           return;
         }
         if (_isScrollbarRenderBox(node)) return;
@@ -274,8 +293,11 @@ class HitTestEngine {
       }
 
       walk(searchRoot);
-      matches.sort((a, b) => (a.size.width * a.size.height)
-          .compareTo(b.size.width * b.size.height));
+      matches.sort(
+        (a, b) => (a.size.width * a.size.height).compareTo(
+          b.size.width * b.size.height,
+        ),
+      );
       return matches;
     } catch (e, st) {
       AgentationLogger.error('Rect hit test failed for $globalRect', e, st);
@@ -318,4 +340,3 @@ class HitTestEngine {
     return false;
   }
 }
-

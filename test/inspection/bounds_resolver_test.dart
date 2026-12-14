@@ -8,7 +8,9 @@ void main() {
   group('BoundsResolver', () {
     final resolver = BoundsResolver();
 
-    testWidgets('resolves accurate global bounds for standard widgets', (tester) async {
+    testWidgets('resolves accurate global bounds for standard widgets', (
+      tester,
+    ) async {
       await InspectionTestHarness.pumpStandardTree(
         tester,
         targetKey: const ValueKey('button_bounds_target'),
@@ -26,7 +28,9 @@ void main() {
       expect(bounds.height, closeTo(expectedRect.height, 1.0));
     });
 
-    testWidgets('returns zero bounds for unattached render object safely', (tester) async {
+    testWidgets('returns zero bounds for unattached render object safely', (
+      tester,
+    ) async {
       final unattachedBox = RenderParagraph(
         const TextSpan(text: 'Unattached'),
         textDirection: TextDirection.ltr,
@@ -40,4 +44,3 @@ void main() {
     });
   });
 }
-

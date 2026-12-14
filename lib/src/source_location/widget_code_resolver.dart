@@ -42,7 +42,8 @@ class WidgetCodeResolver {
 
     // 1. Try reading the exact source code from file on disk
     if (effectiveLocation != null &&
-        (effectiveLocation.rawPath != null || effectiveLocation.filePath != null) &&
+        (effectiveLocation.rawPath != null ||
+            effectiveLocation.filePath != null) &&
         effectiveLocation.line != null) {
       final fileCode = readSourceCodeFromFile(
         effectiveLocation.rawPath ?? effectiveLocation.filePath,
@@ -74,8 +75,8 @@ class WidgetCodeResolver {
   }) {
     final cleanKey = keyString != null && keyString.isNotEmpty
         ? (keyString.startsWith('[') && keyString.endsWith(']')
-            ? keyString.substring(1, keyString.length - 1)
-            : keyString)
+              ? keyString.substring(1, keyString.length - 1)
+              : keyString)
         : null;
 
     final keyParam = cleanKey != null ? "key: const Key('$cleanKey'),\n  " : '';
@@ -113,7 +114,9 @@ class WidgetCodeResolver {
         return 'FloatingActionButton(\n  ${keyParam}onPressed: () {},\n  child: const Icon(Icons.add),\n)';
 
       case 'Icon':
-        final iconName = text != null && text.isNotEmpty ? text.toLowerCase().replaceAll(' ', '_') : 'star';
+        final iconName = text != null && text.isNotEmpty
+            ? text.toLowerCase().replaceAll(' ', '_')
+            : 'star';
         return 'Icon(\n  ${keyParam}Icons.$iconName,\n  size: 24.0,\n)';
 
       case 'Card':
@@ -123,14 +126,22 @@ class WidgetCodeResolver {
         return 'Card(\n  ${keyParam}elevation: 2.0,\n  child: $child,\n)';
 
       case 'Container':
-        final width = bounds != null && bounds.width > 0 ? bounds.width.round() : null;
-        final height = bounds != null && bounds.height > 0 ? bounds.height.round() : null;
+        final width = bounds != null && bounds.width > 0
+            ? bounds.width.round()
+            : null;
+        final height = bounds != null && bounds.height > 0
+            ? bounds.height.round()
+            : null;
         final sizeParams = [
           if (width != null) 'width: $width.0',
           if (height != null) 'height: $height.0',
         ];
-        final sizeStr = sizeParams.isNotEmpty ? '${sizeParams.join(',\n  ')},\n  ' : '';
-        final childStr = text != null && text.isNotEmpty ? "child: Text('$text'),\n" : '';
+        final sizeStr = sizeParams.isNotEmpty
+            ? '${sizeParams.join(',\n  ')},\n  '
+            : '';
+        final childStr = text != null && text.isNotEmpty
+            ? "child: Text('$text'),\n"
+            : '';
         if (keyParam.isEmpty && sizeStr.isEmpty && childStr.isEmpty) {
           return 'Container()';
         }
@@ -167,4 +178,3 @@ class WidgetCodeResolver {
     }
   }
 }
-

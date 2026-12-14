@@ -64,7 +64,10 @@ class AgentationIcons {
   }
 
   /// Checkmark icon (for successful copy).
-  static Widget check({double size = 20.0, Color color = AgentationColors.success}) {
+  static Widget check({
+    double size = 20.0,
+    Color color = AgentationColors.success,
+  }) {
     return CustomPaint(
       size: Size(size, size),
       painter: _CheckIconPainter(color: color),
@@ -96,7 +99,10 @@ class AgentationIcons {
   }
 
   /// Help question mark icon '?' in a circle.
-  static Widget help({double size = 14.0, Color color = AgentationColors.darkTextMuted}) {
+  static Widget help({
+    double size = 14.0,
+    Color color = AgentationColors.darkTextMuted,
+  }) {
     return CustomPaint(
       size: Size(size, size),
       painter: _HelpIconPainter(color: color),
@@ -120,10 +126,7 @@ class AgentationIcons {
   }) {
     return CustomPaint(
       size: Size(size, size),
-      painter: _SendIconPainter(
-        color: color,
-        state: state,
-      ),
+      painter: _SendIconPainter(color: color, state: state),
     );
   }
 
@@ -142,11 +145,7 @@ class AgentationIcons {
     double size = 20.0,
     Color color = Colors.white,
   }) {
-    return ToolbarToggleIcon(
-      active: active,
-      size: size,
-      color: color,
-    );
+    return ToolbarToggleIcon(active: active, size: size, color: color);
   }
 
   /// Crescent Moon icon matching upstream Agentation IconMoon.
@@ -202,7 +201,10 @@ class _ComponentIconPainter extends CustomPainter {
     );
     // Bottom-right tile
     canvas.drawRRect(
-      RRect.fromRectAndRadius(const Rect.fromLTWH(13.5, 13.5, 7.0, 7.0), radius),
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(13.5, 13.5, 7.0, 7.0),
+        radius,
+      ),
       strokePaint,
     );
 
@@ -210,7 +212,8 @@ class _ComponentIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ComponentIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_ComponentIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _LayoutIconPainter extends CustomPainter {
@@ -238,16 +241,25 @@ class _LayoutIconPainter extends CustomPainter {
     canvas.drawRRect(rect, strokePaint);
 
     // Horizontal split line: x1="3" y1="9" x2="21" y2="9"
-    canvas.drawLine(const Offset(3.0, 9.0), const Offset(21.0, 9.0), strokePaint);
+    canvas.drawLine(
+      const Offset(3.0, 9.0),
+      const Offset(21.0, 9.0),
+      strokePaint,
+    );
 
     // Vertical split line: x1="9" y1="9" x2="9" y2="21"
-    canvas.drawLine(const Offset(9.0, 9.0), const Offset(9.0, 21.0), strokePaint);
+    canvas.drawLine(
+      const Offset(9.0, 9.0),
+      const Offset(9.0, 21.0),
+      strokePaint,
+    );
 
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_LayoutIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_LayoutIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _PauseIconPainter extends CustomPainter {
@@ -266,14 +278,23 @@ class _PauseIconPainter extends CustomPainter {
     canvas.save();
     canvas.scale(scale);
 
-    canvas.drawLine(const Offset(7.5, 4.5), const Offset(7.5, 19.5), strokePaint);
-    canvas.drawLine(const Offset(16.5, 4.5), const Offset(16.5, 19.5), strokePaint);
+    canvas.drawLine(
+      const Offset(7.5, 4.5),
+      const Offset(7.5, 19.5),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(16.5, 4.5),
+      const Offset(16.5, 19.5),
+      strokePaint,
+    );
 
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_PauseIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_PauseIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _PlayIconPainter extends CustomPainter {
@@ -307,7 +328,8 @@ class _PlayIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PlayIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_PlayIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _EyeIconPainter extends CustomPainter {
@@ -380,13 +402,18 @@ class _EyeOffIconPainter extends CustomPainter {
     canvas.drawCircle(const Offset(12.0, 12.0), 2.8261, strokePaint);
 
     // Diagonal slash: M5 19L19 5
-    canvas.drawLine(const Offset(5.0, 19.0), const Offset(19.0, 5.0), strokePaint);
+    canvas.drawLine(
+      const Offset(5.0, 19.0),
+      const Offset(19.0, 5.0),
+      strokePaint,
+    );
 
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_EyeOffIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_EyeOffIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _CopyIconPainter extends CustomPainter {
@@ -429,7 +456,8 @@ class _CopyIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CopyIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_CopyIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _CheckIconPainter extends CustomPainter {
@@ -463,7 +491,8 @@ class _CheckIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CheckIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_CheckIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _TrashIconPainter extends CustomPainter {
@@ -556,7 +585,8 @@ class _TrashIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_TrashIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_TrashIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _GearIconPainter extends CustomPainter {
@@ -604,7 +634,8 @@ class _GearIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GearIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_GearIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _CloseIconPainter extends CustomPainter {
@@ -624,14 +655,23 @@ class _CloseIconPainter extends CustomPainter {
     canvas.save();
     canvas.scale(scale);
 
-    canvas.drawLine(const Offset(6.5, 6.5), const Offset(17.5, 17.5), strokePaint);
-    canvas.drawLine(const Offset(17.5, 6.5), const Offset(6.5, 17.5), strokePaint);
+    canvas.drawLine(
+      const Offset(6.5, 6.5),
+      const Offset(17.5, 17.5),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(17.5, 6.5),
+      const Offset(6.5, 17.5),
+      strokePaint,
+    );
 
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_CloseIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_CloseIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _HelpIconPainter extends CustomPainter {
@@ -672,7 +712,8 @@ class _HelpIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_HelpIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_HelpIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _WireframeIconPainter extends CustomPainter {
@@ -714,14 +755,12 @@ class _WireframeIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_WireframeIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_WireframeIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _SendIconPainter extends CustomPainter {
-  const _SendIconPainter({
-    required this.color,
-    this.state = 'idle',
-  });
+  const _SendIconPainter({required this.color, this.state = 'idle'});
   final Color color;
   final String state;
 
@@ -760,7 +799,11 @@ class _SendIconPainter extends CustomPainter {
       canvas.drawCircle(const Offset(12.0, 12.0), 8.0, errorPaint);
 
       // Exclamation line
-      canvas.drawLine(const Offset(12.0, 8.0), const Offset(12.0, 12.0), errorPaint);
+      canvas.drawLine(
+        const Offset(12.0, 8.0),
+        const Offset(12.0, 12.0),
+        errorPaint,
+      );
 
       // Exclamation dot
       final dotPaint = Paint()
@@ -821,13 +864,25 @@ class _ListSparkleIconPainter extends CustomPainter {
     canvas.scale(scale);
 
     // Top horizontal line
-    canvas.drawLine(const Offset(5.5, 6.75), const Offset(18.5, 6.75), strokePaint);
+    canvas.drawLine(
+      const Offset(5.5, 6.75),
+      const Offset(18.5, 6.75),
+      strokePaint,
+    );
 
     // Middle horizontal line
-    canvas.drawLine(const Offset(5.5, 12.0), const Offset(11.5, 12.0), strokePaint);
+    canvas.drawLine(
+      const Offset(5.5, 12.0),
+      const Offset(11.5, 12.0),
+      strokePaint,
+    );
 
     // Bottom horizontal line
-    canvas.drawLine(const Offset(5.5, 17.25), const Offset(9.25, 17.25), strokePaint);
+    canvas.drawLine(
+      const Offset(5.5, 17.25),
+      const Offset(9.25, 17.25),
+      strokePaint,
+    );
 
     // Sparkle star on bottom-right
     final sparklePath = Path()
@@ -850,7 +905,8 @@ class _ListSparkleIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ListSparkleIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_ListSparkleIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _MoonIconPainter extends CustomPainter {
@@ -891,7 +947,8 @@ class _MoonIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MoonIconPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_MoonIconPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _SunIconPainter extends CustomPainter {
@@ -915,14 +972,46 @@ class _SunIconPainter extends CustomPainter {
     canvas.drawCircle(const Offset(10.0, 10.0), 2.7083, strokePaint);
 
     // 8 rays
-    canvas.drawLine(const Offset(10.0, 3.9585), const Offset(10.0, 5.057), strokePaint);
-    canvas.drawLine(const Offset(10.0, 14.943), const Offset(10.0, 16.0414), strokePaint);
-    canvas.drawLine(const Offset(3.9583, 10.0), const Offset(5.0568, 10.0), strokePaint);
-    canvas.drawLine(const Offset(14.9432, 10.0), const Offset(16.0417, 10.0), strokePaint);
-    canvas.drawLine(const Offset(5.7269, 5.7266), const Offset(6.5068, 6.5065), strokePaint);
-    canvas.drawLine(const Offset(13.4932, 13.4932), const Offset(14.2731, 14.2731), strokePaint);
-    canvas.drawLine(const Offset(5.7269, 14.2731), const Offset(6.5068, 13.4932), strokePaint);
-    canvas.drawLine(const Offset(13.4932, 6.5065), const Offset(14.2731, 5.7266), strokePaint);
+    canvas.drawLine(
+      const Offset(10.0, 3.9585),
+      const Offset(10.0, 5.057),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(10.0, 14.943),
+      const Offset(10.0, 16.0414),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(3.9583, 10.0),
+      const Offset(5.0568, 10.0),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(14.9432, 10.0),
+      const Offset(16.0417, 10.0),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(5.7269, 5.7266),
+      const Offset(6.5068, 6.5065),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(13.4932, 13.4932),
+      const Offset(14.2731, 14.2731),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(5.7269, 14.2731),
+      const Offset(6.5068, 13.4932),
+      strokePaint,
+    );
+    canvas.drawLine(
+      const Offset(13.4932, 6.5065),
+      const Offset(14.2731, 5.7266),
+      strokePaint,
+    );
 
     canvas.restore();
   }
@@ -930,5 +1019,3 @@ class _SunIconPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SunIconPainter oldDelegate) => oldDelegate.color != color;
 }
-
-

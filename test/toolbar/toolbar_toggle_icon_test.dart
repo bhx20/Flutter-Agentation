@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ToolbarToggleIcon & Morphing Transition', () {
-    testWidgets('renders CustomPaint with active=false and active=true', (tester) async {
+    testWidgets('renders CustomPaint with active=false and active=true', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -48,7 +50,9 @@ void main() {
       expect(find.byType(ToolbarToggleIcon), findsOneWidget);
     });
 
-    testWidgets('animates smoothly when active switches back and forth', (tester) async {
+    testWidgets('animates smoothly when active switches back and forth', (
+      tester,
+    ) async {
       final active = ValueNotifier<bool>(false);
 
       await tester.pumpWidget(

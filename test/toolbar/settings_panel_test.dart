@@ -26,38 +26,46 @@ void main() {
       AgentationController.resetPersistedMarkerColor();
     });
 
-    testWidgets('renders theme toggle, all 7 marker color swatches, and behavior switches',
-        (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AgentationScope(
-              controller: controller,
-              child: SettingsPanel(
-                onClose: () {},
+    testWidgets(
+      'renders theme toggle, all 7 marker color swatches, and behavior switches',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AgentationScope(
+                controller: controller,
+                child: SettingsPanel(onClose: () {}),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      // Verify title & version dynamically from pubspec.yaml
-      expect(find.textContaining('Agentation'), findsOneWidget);
-      expect(find.textContaining('v${PackageVersion.current}'), findsOneWidget);
-      expect(find.byKey(const ValueKey('theme_toggle_button')), findsOneWidget);
+        // Verify title & version dynamically from pubspec.yaml
+        expect(find.textContaining('Agentation'), findsOneWidget);
+        expect(
+          find.textContaining('v${PackageVersion.current}'),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('theme_toggle_button')),
+          findsOneWidget,
+        );
 
-      // Verify all 7 color swatches exist by tooltip or label
-      for (final color in MarkerColor.values) {
-        expect(find.byTooltip(color.label), findsOneWidget);
-      }
+        // Verify all 7 color swatches exist by tooltip or label
+        for (final color in MarkerColor.values) {
+          expect(find.byTooltip(color.label), findsOneWidget);
+        }
 
-      // Verify behavior toggles exist
-      expect(find.text('Clear on copy/send'), findsOneWidget);
-      expect(find.text('Block page interactions'), findsOneWidget);
-    });
+        // Verify behavior toggles exist
+        expect(find.text('Clear on copy/send'), findsOneWidget);
+        expect(find.text('Block page interactions'), findsOneWidget);
+      },
+    );
 
-    testWidgets('selecting marker color swatch updates controller settings', (tester) async {
+    testWidgets('selecting marker color swatch updates controller settings', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -153,7 +161,9 @@ void main() {
       restarted.dispose();
     });
 
-    testWidgets('toggling theme updates controller dark mode setting', (tester) async {
+    testWidgets('toggling theme updates controller dark mode setting', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -180,7 +190,9 @@ void main() {
       expect(controller.settings.isDarkMode, isTrue);
     });
 
-    testWidgets('toggling behavior options updates controller settings', (tester) async {
+    testWidgets('toggling behavior options updates controller settings', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -204,7 +216,9 @@ void main() {
       expect(controller.settings.autoClearAfterCopy, isTrue);
 
       // Toggle block interactions
-      final blockFinder = find.byKey(const ValueKey('toggle_block_interactions'));
+      final blockFinder = find.byKey(
+        const ValueKey('toggle_block_interactions'),
+      );
       expect(blockFinder, findsOneWidget);
       await tester.tap(blockFinder);
       await tester.pumpAndSettle();
@@ -212,50 +226,66 @@ void main() {
       expect(controller.settings.blockInteractions, isFalse);
     });
 
-    testWidgets('verifies clean Agentation settings layout, React components removed, and version matching pubspec.yaml',
-        (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AgentationScope(
-              controller: controller,
-              child: SettingsPanel(onClose: () {}),
+    testWidgets(
+      'verifies clean Agentation settings layout, React components removed, and version matching pubspec.yaml',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AgentationScope(
+                controller: controller,
+                child: SettingsPanel(onClose: () {}),
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      // Header displays dynamic version with normal font
-      final titleFinder = find.text('Flutter Agentation');
-      expect(titleFinder, findsOneWidget);
-      final titleWidget = tester.widget<Text>(titleFinder);
-      expect(titleWidget.style?.fontWeight, equals(FontWeight.normal));
-      expect(find.textContaining('v${PackageVersion.current}'), findsOneWidget);
-      expect(find.byKey(const ValueKey('theme_toggle_button')), findsOneWidget);
+        // Header displays dynamic version with normal font
+        final titleFinder = find.text('Flutter Agentation');
+        expect(titleFinder, findsOneWidget);
+        final titleWidget = tester.widget<Text>(titleFinder);
+        expect(titleWidget.style?.fontWeight, equals(FontWeight.normal));
+        expect(
+          find.textContaining('v${PackageVersion.current}'),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('theme_toggle_button')),
+          findsOneWidget,
+        );
 
-      // Rows match specification
-      expect(find.text('Output Detail'), findsOneWidget);
-      expect(find.text('Standard'), findsOneWidget);
-      expect(find.text('Hide Until Restart'), findsOneWidget);
-      expect(find.text('Marker Color'), findsOneWidget);
-      expect(find.text('Clear on copy/send'), findsOneWidget);
-      expect(find.text('Block page interactions'), findsOneWidget);
+        // Rows match specification
+        expect(find.text('Output Detail'), findsOneWidget);
+        expect(find.text('Standard'), findsOneWidget);
+        expect(find.text('Hide Until Restart'), findsOneWidget);
+        expect(find.text('Marker Color'), findsOneWidget);
+        expect(find.text('Clear on copy/send'), findsOneWidget);
+        expect(find.text('Block page interactions'), findsOneWidget);
 
-      // Verify React Components is removed (Flutter widgets always inspected by default)
-      expect(find.text('React Components'), findsNothing);
+        // Verify React Components is removed (Flutter widgets always inspected by default)
+        expect(find.text('React Components'), findsNothing);
 
-      // Verify Manage MCP & Webhooks nav link is present
-      expect(find.text('Manage MCP & Webhooks'), findsOneWidget);
-      expect(find.byKey(const ValueKey('settings_nav_mcp_webhooks')), findsOneWidget);
+        // Verify Manage MCP & Webhooks nav link is present
+        expect(find.text('Manage MCP & Webhooks'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('settings_nav_mcp_webhooks')),
+          findsOneWidget,
+        );
 
-      // Verify legacy removed widgets are not present
-      expect(find.text('Automations & MCP Sync'), findsNothing);
-      expect(find.byKey(const ValueKey('manage_mcp_webhooks_tile')), findsNothing);
-      expect(find.byKey(const ValueKey('mcp_endpoint_input')), findsNothing);
-    });
+        // Verify legacy removed widgets are not present
+        expect(find.text('Automations & MCP Sync'), findsNothing);
+        expect(
+          find.byKey(const ValueKey('manage_mcp_webhooks_tile')),
+          findsNothing,
+        );
+        expect(find.byKey(const ValueKey('mcp_endpoint_input')), findsNothing);
+      },
+    );
 
-    testWidgets('displays help popup tooltip on "?" icon tap or hover', (tester) async {
+    testWidgets('displays help popup tooltip on "?" icon tap or hover', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -269,199 +299,225 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tooltip is initially not visible
-      expect(find.text('Controls how much detail is included in the copied output'), findsNothing);
+      expect(
+        find.text('Controls how much detail is included in the copied output'),
+        findsNothing,
+      );
 
       // Tap on Output Detail help icon
-      final outputDetailRow = find.ancestor(
-        of: find.text('Output Detail'),
-        matching: find.byType(Row),
-      ).first;
+      final outputDetailRow = find
+          .ancestor(of: find.text('Output Detail'), matching: find.byType(Row))
+          .first;
 
-      final helpIconFinder = find.descendant(
-        of: outputDetailRow,
-        matching: find.byType(GestureDetector),
-      ).first;
+      final helpIconFinder = find
+          .descendant(
+            of: outputDetailRow,
+            matching: find.byType(GestureDetector),
+          )
+          .first;
 
       await tester.tap(helpIconFinder);
       await tester.pumpAndSettle();
 
       // Tooltip popup is visible
-      expect(find.text('Controls how much detail is included in the copied output'), findsOneWidget);
+      expect(
+        find.text('Controls how much detail is included in the copied output'),
+        findsOneWidget,
+      );
 
       // Tapping again hides it
       await tester.tap(helpIconFinder);
       await tester.pumpAndSettle();
-      expect(find.text('Controls how much detail is included in the copied output'), findsNothing);
+      expect(
+        find.text('Controls how much detail is included in the copied output'),
+        findsNothing,
+      );
     });
 
-    testWidgets('cycles output detail level and updates 4-dot vertical indicator', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AgentationScope(
-              controller: controller,
-              child: SettingsPanel(onClose: () {}),
+    testWidgets(
+      'cycles output detail level and updates 4-dot vertical indicator',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AgentationScope(
+                controller: controller,
+                child: SettingsPanel(onClose: () {}),
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      // Initially standard (index 1)
-      final standardTextFinder = find.text('Standard');
-      expect(standardTextFinder, findsOneWidget);
-      final textWidget = tester.widget<Text>(standardTextFinder);
-      expect(textWidget.style?.fontWeight, equals(FontWeight.normal));
+        // Initially standard (index 1)
+        final standardTextFinder = find.text('Standard');
+        expect(standardTextFinder, findsOneWidget);
+        final textWidget = tester.widget<Text>(standardTextFinder);
+        expect(textWidget.style?.fontWeight, equals(FontWeight.normal));
 
-      // Tap on the detail level button to cycle: Standard (1) -> Detailed (2) -> Forensic (3) -> Compact (0)
-      await tester.tap(find.text('Standard'));
-      await tester.pumpAndSettle();
-      expect(find.text('Detailed'), findsOneWidget);
+        // Tap on the detail level button to cycle: Standard (1) -> Detailed (2) -> Forensic (3) -> Compact (0)
+        await tester.tap(find.text('Standard'));
+        await tester.pumpAndSettle();
+        expect(find.text('Detailed'), findsOneWidget);
 
-      await tester.tap(find.text('Detailed'));
-      await tester.pumpAndSettle();
-      expect(find.text('Forensic'), findsOneWidget);
+        await tester.tap(find.text('Detailed'));
+        await tester.pumpAndSettle();
+        expect(find.text('Forensic'), findsOneWidget);
 
-      await tester.tap(find.text('Forensic'));
-      await tester.pumpAndSettle();
-      expect(find.text('Compact'), findsOneWidget);
-    });
+        await tester.tap(find.text('Forensic'));
+        await tester.pumpAndSettle();
+        expect(find.text('Compact'), findsOneWidget);
+      },
+    );
 
-    testWidgets('toggles hide until restart in settings and closes settings panel', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: AgentationScope(
-              controller: controller,
-              child: SettingsPanel(onClose: () {}),
+    testWidgets(
+      'toggles hide until restart in settings and closes settings panel',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AgentationScope(
+                controller: controller,
+                child: SettingsPanel(onClose: () {}),
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(controller.settings.hideUntilRestart, isFalse);
-      expect(controller.isToolbarHidden, isFalse);
+        expect(controller.settings.hideUntilRestart, isFalse);
+        expect(controller.isToolbarHidden, isFalse);
 
-      final switchFinder = find.byKey(const ValueKey('toggle_hide_until_restart'));
-      expect(switchFinder, findsOneWidget);
+        final switchFinder = find.byKey(
+          const ValueKey('toggle_hide_until_restart'),
+        );
+        expect(switchFinder, findsOneWidget);
 
-      await tester.tap(switchFinder);
-      await tester.pumpAndSettle();
+        await tester.tap(switchFinder);
+        await tester.pumpAndSettle();
 
-      expect(controller.settings.hideUntilRestart, isTrue);
-      expect(controller.isToolbarHidden, isTrue);
-      expect(controller.isToolbarMinimized, isTrue);
-    });
+        expect(controller.settings.hideUntilRestart, isTrue);
+        expect(controller.isToolbarHidden, isTrue);
+        expect(controller.isToolbarMinimized, isTrue);
+      },
+    );
 
-    testWidgets('when toolbar is near top, opening settings positions SettingsPanel below toolbar', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Stack(
-              children: [
-                AgentationScope(
-                  controller: controller,
-                  child: const AgentationToolbar(
-                    initialAlignment: Alignment.topCenter,
+    testWidgets(
+      'when toolbar is near top, opening settings positions SettingsPanel below toolbar',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Stack(
+                children: [
+                  AgentationScope(
+                    controller: controller,
+                    child: const AgentationToolbar(
+                      initialAlignment: Alignment.topCenter,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      final pillFinder = find.byKey(const ValueKey('toolbar_close'));
-      expect(pillFinder, findsOneWidget);
-      final initialPillTop = tester.getTopLeft(pillFinder).dy;
-      final initialPillBottom = tester.getBottomLeft(pillFinder).dy;
+        final pillFinder = find.byKey(const ValueKey('toolbar_close'));
+        expect(pillFinder, findsOneWidget);
+        final initialPillTop = tester.getTopLeft(pillFinder).dy;
+        final initialPillBottom = tester.getBottomLeft(pillFinder).dy;
 
-      // Open settings
-      await tester.tap(find.byKey(const ValueKey('toolbar_settings')));
-      await tester.pumpAndSettle();
+        // Open settings
+        await tester.tap(find.byKey(const ValueKey('toolbar_settings')));
+        await tester.pumpAndSettle();
 
-      final panelFinder = find.byType(SettingsPanel);
-      expect(panelFinder, findsOneWidget);
+        final panelFinder = find.byType(SettingsPanel);
+        expect(panelFinder, findsOneWidget);
 
-      final panelTop = tester.getTopLeft(panelFinder).dy;
-      final currentPillTop = tester.getTopLeft(pillFinder).dy;
+        final panelTop = tester.getTopLeft(panelFinder).dy;
+        final currentPillTop = tester.getTopLeft(pillFinder).dy;
 
-      // Toolbar pill does not shift vertically
-      expect(currentPillTop, closeTo(initialPillTop, 1.0));
+        // Toolbar pill does not shift vertically
+        expect(currentPillTop, closeTo(initialPillTop, 1.0));
 
-      // Settings panel is positioned BELOW the toolbar pill
-      expect(panelTop, greaterThanOrEqualTo(initialPillBottom));
-    });
+        // Settings panel is positioned BELOW the toolbar pill
+        expect(panelTop, greaterThanOrEqualTo(initialPillBottom));
+      },
+    );
 
-    testWidgets('when toolbar is near top, opening layout mode positions ComponentPalette below toolbar', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Stack(
-              children: [
-                AgentationScope(
-                  controller: controller,
-                  child: const AgentationToolbar(
-                    initialAlignment: Alignment.topRight,
+    testWidgets(
+      'when toolbar is near top, opening layout mode positions ComponentPalette below toolbar',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Stack(
+                children: [
+                  AgentationScope(
+                    controller: controller,
+                    child: const AgentationToolbar(
+                      initialAlignment: Alignment.topRight,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      final pillFinder = find.byKey(const ValueKey('toolbar_close'));
-      final initialPillBottom = tester.getBottomLeft(pillFinder).dy;
+        final pillFinder = find.byKey(const ValueKey('toolbar_close'));
+        final initialPillBottom = tester.getBottomLeft(pillFinder).dy;
 
-      // Open layout mode
-      await tester.tap(find.byKey(const ValueKey('toolbar_layout')));
-      await tester.pumpAndSettle();
+        // Open layout mode
+        await tester.tap(find.byKey(const ValueKey('toolbar_layout')));
+        await tester.pumpAndSettle();
 
-      final paletteFinder = find.byType(ComponentPalette);
-      expect(paletteFinder, findsOneWidget);
+        final paletteFinder = find.byType(ComponentPalette);
+        expect(paletteFinder, findsOneWidget);
 
-      final paletteTop = tester.getTopLeft(paletteFinder).dy;
-      // Palette is positioned BELOW the toolbar pill
-      expect(paletteTop, greaterThanOrEqualTo(initialPillBottom));
-    });
+        final paletteTop = tester.getTopLeft(paletteFinder).dy;
+        // Palette is positioned BELOW the toolbar pill
+        expect(paletteTop, greaterThanOrEqualTo(initialPillBottom));
+      },
+    );
 
-    testWidgets('when toolbar is near bottom, opening settings positions SettingsPanel above toolbar', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Stack(
-              children: [
-                AgentationScope(
-                  controller: controller,
-                  child: const AgentationToolbar(
-                    initialAlignment: Alignment.bottomCenter,
+    testWidgets(
+      'when toolbar is near bottom, opening settings positions SettingsPanel above toolbar',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Stack(
+                children: [
+                  AgentationScope(
+                    controller: controller,
+                    child: const AgentationToolbar(
+                      initialAlignment: Alignment.bottomCenter,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      final pillFinder = find.byKey(const ValueKey('toolbar_close'));
-      final pillTop = tester.getTopLeft(pillFinder).dy;
+        final pillFinder = find.byKey(const ValueKey('toolbar_close'));
+        final pillTop = tester.getTopLeft(pillFinder).dy;
 
-      // Open settings
-      await tester.tap(find.byKey(const ValueKey('toolbar_settings')));
-      await tester.pumpAndSettle();
+        // Open settings
+        await tester.tap(find.byKey(const ValueKey('toolbar_settings')));
+        await tester.pumpAndSettle();
 
-      final panelFinder = find.byType(SettingsPanel);
-      expect(panelFinder, findsOneWidget);
+        final panelFinder = find.byType(SettingsPanel);
+        expect(panelFinder, findsOneWidget);
 
-      final panelBottom = tester.getBottomLeft(panelFinder).dy;
-      // Settings panel is positioned ABOVE the toolbar pill
-      expect(panelBottom, lessThanOrEqualTo(pillTop));
-    });
+        final panelBottom = tester.getBottomLeft(panelFinder).dy;
+        // Settings panel is positioned ABOVE the toolbar pill
+        expect(panelBottom, lessThanOrEqualTo(pillTop));
+      },
+    );
   });
 }
-

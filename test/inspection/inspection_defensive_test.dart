@@ -10,63 +10,70 @@ void main() {
       engine = FlutterInspectionEngine();
     });
 
-    testWidgets('handles extreme and NaN coordinates without crashing host', (tester) async {
+    testWidgets('handles extreme and NaN coordinates without crashing host', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: Center(child: Text('Test')),
-          ),
+          home: Scaffold(body: Center(child: Text('Test'))),
         ),
       );
 
       final nanResult = engine.inspectAt(const Offset(double.nan, double.nan));
       expect(nanResult.isAvailable, isFalse);
 
-      final infinityResult = engine.inspectAt(const Offset(double.infinity, -double.infinity));
+      final infinityResult = engine.inspectAt(
+        const Offset(double.infinity, -double.infinity),
+      );
       expect(infinityResult.isAvailable, isFalse);
 
       final negativeResult = engine.inspectAt(const Offset(-1000.0, -1000.0));
       expect(negativeResult.isAvailable, isFalse);
     });
 
-    testWidgets('inspectAllAt resolves multiple overlapping widgets in a Stack', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Container(
-                    key: const ValueKey('background_container'),
-                    width: 200,
-                    height: 200,
-                    color: Colors.red,
-                  ),
-                  ElevatedButton(
-                    key: const ValueKey('foreground_button'),
-                    onPressed: () {},
-                    child: const Text('Top Button'),
-                  ),
-                ],
+    testWidgets(
+      'inspectAllAt resolves multiple overlapping widgets in a Stack',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Center(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      key: const ValueKey('background_container'),
+                      width: 200,
+                      height: 200,
+                      color: Colors.red,
+                    ),
+                    ElevatedButton(
+                      key: const ValueKey('foreground_button'),
+                      onPressed: () {},
+                      child: const Text('Top Button'),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      final buttonFinder = find.byKey(const ValueKey('foreground_button'));
-      final center = tester.getCenter(buttonFinder);
+        final buttonFinder = find.byKey(const ValueKey('foreground_button'));
+        final center = tester.getCenter(buttonFinder);
 
-      final allResults = engine.inspectAllAt(center);
-      expect(allResults.isNotEmpty, isTrue);
+        final allResults = engine.inspectAllAt(center);
+        expect(allResults.isNotEmpty, isTrue);
 
-      final types = allResults.map((r) => r.identity.widgetType).toList();
-      expect(types, contains('ElevatedButton'));
-    });
+        final types = allResults.map((r) => r.identity.widgetType).toList();
+        expect(types, contains('ElevatedButton'));
+      },
+    );
 
-    testWidgets('handles CustomScrollView with Slivers defensively', (tester) async {
+    testWidgets('handles CustomScrollView with Slivers defensively', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -106,4 +113,3 @@ void main() {
     });
   });
 }
-

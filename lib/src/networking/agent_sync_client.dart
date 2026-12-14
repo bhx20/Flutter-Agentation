@@ -15,12 +15,13 @@ class HttpResponseData {
 }
 
 /// Abstract function signature for dispatching HTTP requests.
-typedef HttpTransport = Future<HttpResponseData> Function(
-  String method,
-  Uri uri, {
-  Map<String, String>? headers,
-  String? body,
-});
+typedef HttpTransport =
+    Future<HttpResponseData> Function(
+      String method,
+      Uri uri, {
+      Map<String, String>? headers,
+      String? body,
+    });
 
 /// Default cross-platform [HttpTransport] implementation working on Web, Mobile, and Desktop.
 Future<HttpResponseData> defaultHttpTransport(
@@ -68,8 +69,9 @@ class AgentSyncClient {
   /// Underlying HTTP transport function.
   HttpTransport get transport => _transport;
 
-  String get _normalizedEndpoint =>
-      endpoint.endsWith('/') ? endpoint.substring(0, endpoint.length - 1) : endpoint;
+  String get _normalizedEndpoint => endpoint.endsWith('/')
+      ? endpoint.substring(0, endpoint.length - 1)
+      : endpoint;
 
   /// Creates a copy of this client with updated endpoint, webhookUrl, or transport.
   AgentSyncClient copyWith({
@@ -120,7 +122,11 @@ class AgentSyncClient {
       }
       return const [];
     } catch (e, stack) {
-      AgentationLogger.error('Failed to list sessions from $endpoint', e, stack);
+      AgentationLogger.error(
+        'Failed to list sessions from $endpoint',
+        e,
+        stack,
+      );
       return const [];
     }
   }
@@ -129,9 +135,7 @@ class AgentSyncClient {
   Future<Map<String, dynamic>> createSession({String? url}) async {
     try {
       final uri = Uri.parse('$_normalizedEndpoint/sessions');
-      final payload = jsonEncode({
-        'url': ?url,
-      });
+      final payload = jsonEncode({'url': ?url});
 
       final res = await _transport(
         'POST',
@@ -177,8 +181,12 @@ class AgentSyncClient {
     Annotation annotation,
   ) async {
     try {
-      final uri = Uri.parse('$_normalizedEndpoint/sessions/$sessionId/annotations');
-      final adapterPayload = AgentationFormatAdapter.adaptAnnotation(annotation);
+      final uri = Uri.parse(
+        '$_normalizedEndpoint/sessions/$sessionId/annotations',
+      );
+      final adapterPayload = AgentationFormatAdapter.adaptAnnotation(
+        annotation,
+      );
       final payload = jsonEncode(adapterPayload);
 
       final res = await _transport(
@@ -196,7 +204,11 @@ class AgentSyncClient {
       }
       return const {};
     } catch (e, stack) {
-      AgentationLogger.error('Failed to sync annotation ${annotation.id}', e, stack);
+      AgentationLogger.error(
+        'Failed to sync annotation ${annotation.id}',
+        e,
+        stack,
+      );
       return const {};
     }
   }
@@ -223,7 +235,11 @@ class AgentSyncClient {
       }
       return const {};
     } catch (e, stack) {
-      AgentationLogger.error('Failed to update annotation $annotationId', e, stack);
+      AgentationLogger.error(
+        'Failed to update annotation $annotationId',
+        e,
+        stack,
+      );
       return const {};
     }
   }
@@ -234,7 +250,11 @@ class AgentSyncClient {
       final uri = Uri.parse('$_normalizedEndpoint/annotations/$annotationId');
       await _transport('DELETE', uri);
     } catch (e, stack) {
-      AgentationLogger.error('Failed to delete annotation $annotationId', e, stack);
+      AgentationLogger.error(
+        'Failed to delete annotation $annotationId',
+        e,
+        stack,
+      );
     }
   }
 
@@ -260,7 +280,11 @@ class AgentSyncClient {
       }
       return const {};
     } catch (e, stack) {
-      AgentationLogger.error('Failed to request agent action for session $sessionId', e, stack);
+      AgentationLogger.error(
+        'Failed to request agent action for session $sessionId',
+        e,
+        stack,
+      );
       return const {};
     }
   }
@@ -284,7 +308,8 @@ class AgentSyncClient {
       }
       final body = jsonEncode(bodyMap);
 
-      final deliveryId = 'del_${DateTime.now().millisecondsSinceEpoch}_${payload.hashCode.abs()}';
+      final deliveryId =
+          'del_${DateTime.now().millisecondsSinceEpoch}_${payload.hashCode.abs()}';
       final res = await _transport(
         'POST',
         uri,
@@ -299,9 +324,12 @@ class AgentSyncClient {
 
       return res.isOk;
     } catch (e, stack) {
-      AgentationLogger.error('Failed to dispatch webhook to $targetUrl', e, stack);
+      AgentationLogger.error(
+        'Failed to dispatch webhook to $targetUrl',
+        e,
+        stack,
+      );
       return false;
     }
   }
 }
-

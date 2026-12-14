@@ -20,4 +20,3 @@ abstract class AnnotationStorage {
   /// Clears all stored annotations.
   Future<void> clear();
 }
-

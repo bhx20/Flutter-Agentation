@@ -41,4 +41,3 @@ class MemoryAnnotationStorage implements AnnotationStorage {
     _storage.clear();
   }
 }
-

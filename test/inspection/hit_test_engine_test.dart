@@ -7,7 +7,9 @@ void main() {
   group('HitTestEngine', () {
     final engine = HitTestEngine();
 
-    testWidgets('successfully hits RenderBox under tap position', (tester) async {
+    testWidgets('successfully hits RenderBox under tap position', (
+      tester,
+    ) async {
       await InspectionTestHarness.pumpStandardTree(
         tester,
         targetKey: const ValueKey('button_target'),
@@ -43,7 +45,9 @@ void main() {
       expect(nextBox, isNot(equals(firstBox)));
     });
 
-    testWidgets('returns empty list for coordinates outside bounds', (tester) async {
+    testWidgets('returns empty list for coordinates outside bounds', (
+      tester,
+    ) async {
       await InspectionTestHarness.pumpStandardTree(tester);
 
       final result = engine.hitTest(const Offset(-999.0, -999.0));
@@ -54,4 +58,3 @@ void main() {
     });
   });
 }
-

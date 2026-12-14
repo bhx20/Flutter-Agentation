@@ -120,7 +120,9 @@ class FlutterMcpServer {
         'platform': 'web',
         'mcpEnabled': _isRunning,
         'autoSendMcp': controller.settings.autoSendMcp,
-        'annotations': controller.submittedAnnotations.map((a) => a.toJson()).toList(),
+        'annotations': controller.submittedAnnotations
+            .map((a) => a.toJson())
+            .toList(),
         'appState': {
           'platform': 'web',
           'mcpEnabled': _isRunning,
@@ -158,7 +160,10 @@ class FlutterMcpServer {
             } else if (action == 'resolve_annotation') {
               final id = item['id'];
               if (id != null) {
-                controller.updateAnnotation(id.toString(), status: AnnotationStatus.resolved);
+                controller.updateAnnotation(
+                  id.toString(),
+                  status: AnnotationStatus.resolved,
+                );
               }
             }
           }
@@ -183,7 +188,11 @@ class FlutterMcpServer {
     }
   }
 
-  void broadcastAfsEvent(String type, Map<String, dynamic> payload, {String? sessionId}) {
+  void broadcastAfsEvent(
+    String type,
+    Map<String, dynamic> payload, {
+    String? sessionId,
+  }) {
     if (_isRunning) {
       _syncToBridge();
     }

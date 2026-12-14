@@ -18,9 +18,23 @@ library;
 // ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter_agentation/src/core/version.dart';
 import 'mcp.dart' as mcp;
 
 void main(List<String> args) async {
+  if (args.contains('--version') || args.contains('-v')) {
+    print('flutter_agentation v$packageVersion');
+    return;
+  }
+
+  if (args.contains('--help') || args.contains('-h')) {
+    print('Flutter Agentation MCP Setup CLI v$packageVersion');
+    print(
+      'Usage: dart run flutter_agentation:setupmcp [--port=4747] [--serve] [--version] [--help]',
+    );
+    return;
+  }
+
   if (args.contains('--serve') ||
       args.contains('-s') ||
       args.contains('serve')) {
@@ -56,6 +70,7 @@ void main(List<String> args) async {
   final httpUrl = 'http://127.0.0.1:$port/mcp';
   final statusUrl = 'http://127.0.0.1:$port/status';
 
+  print('Version:      $packageVersion');
   print('Workspace:    $currentDir');
   print('MCP Protocol: Model Context Protocol (JSON-RPC 2.0 via SSE)');
   print('SSE Endpoint: $sseUrl\n');
@@ -88,7 +103,7 @@ void main(List<String> args) async {
   // 2. Environment & metadata: .flutter_agentation/config.json
   final runtimeConfig = {
     'name': 'flutter-agentation',
-    'version': '0.0.1',
+    'version': packageVersion,
     'port': port,
     'endpoints': {
       'sse': sseUrl,
@@ -398,7 +413,8 @@ void _writeAgentSkill(String agentationDirPath, int port, String sseUrl) {
   }
 
   // ── Skill 1: Check MCP Connection Status ──
-  final checkMcpSkillContent = '''---
+  final checkMcpSkillContent =
+      '''---
 name: flutter-agentation-check-mcp
 description: >-
   Check Flutter Agentation MCP server connection status across all platforms (Web, Mobile, Desktop) and view runtime details (port, endpoints, connected clients, app route, and pending annotations count).
@@ -478,7 +494,8 @@ Display:
 ''';
 
   // ── Skill 2: Review All Available Feedback & Fix Code ──
-  final reviewFeedbackSkillContent = '''---
+  final reviewFeedbackSkillContent =
+      '''---
 name: flutter-agentation-review-feedback
 description: >-
   Review all available visual feedback pins and annotations from the running Flutter application,
@@ -556,14 +573,15 @@ Once the code change has been applied:
 ''';
 
   // 1. Central .flutter_agentation/SKILL.md
-  File('$agentationDirPath/SKILL.md').writeAsStringSync(reviewFeedbackSkillContent);
+  File(
+    '$agentationDirPath/SKILL.md',
+  ).writeAsStringSync(reviewFeedbackSkillContent);
 
   // 2. Central .flutter_agentation/commands/
-  for (final filename in [
-    'flutter_agentation_check_mcp.md',
-    'check_mcp.md',
-  ]) {
-    File('${commandsDir.path}/$filename').writeAsStringSync(checkMcpSkillContent);
+  for (final filename in ['flutter_agentation_check_mcp.md', 'check_mcp.md']) {
+    File(
+      '${commandsDir.path}/$filename',
+    ).writeAsStringSync(checkMcpSkillContent);
   }
 
   for (final filename in [
@@ -573,15 +591,23 @@ Once the code change has been applied:
     'fix_feedback.md',
     'flutter_agentation.md',
   ]) {
-    File('${commandsDir.path}/$filename').writeAsStringSync(reviewFeedbackSkillContent);
+    File(
+      '${commandsDir.path}/$filename',
+    ).writeAsStringSync(reviewFeedbackSkillContent);
   }
 
   // 3. Register exactly the 2 skills in .agents/skills/
-  final checkMcpDir = Directory('${agentsSkillsDir.path}/flutter-agentation-check-mcp');
+  final checkMcpDir = Directory(
+    '${agentsSkillsDir.path}/flutter-agentation-check-mcp',
+  );
   checkMcpDir.createSync(recursive: true);
   File('${checkMcpDir.path}/SKILL.md').writeAsStringSync(checkMcpSkillContent);
 
-  final reviewFeedbackDir = Directory('${agentsSkillsDir.path}/flutter-agentation-review-feedback');
+  final reviewFeedbackDir = Directory(
+    '${agentsSkillsDir.path}/flutter-agentation-review-feedback',
+  );
   reviewFeedbackDir.createSync(recursive: true);
-  File('${reviewFeedbackDir.path}/SKILL.md').writeAsStringSync(reviewFeedbackSkillContent);
+  File(
+    '${reviewFeedbackDir.path}/SKILL.md',
+  ).writeAsStringSync(reviewFeedbackSkillContent);
 }

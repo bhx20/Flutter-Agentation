@@ -78,12 +78,8 @@ class AgentationKeymap {
       SingleActivator(LogicalKeyboardKey.keyF, meta: true, shift: true),
       SingleActivator(LogicalKeyboardKey.keyF, control: true, shift: true),
     ],
-    this.closeKeys = const [
-      SingleActivator(LogicalKeyboardKey.escape),
-    ],
-    this.pauseKeys = const [
-      SingleActivator(LogicalKeyboardKey.keyP),
-    ],
+    this.closeKeys = const [SingleActivator(LogicalKeyboardKey.escape)],
+    this.pauseKeys = const [SingleActivator(LogicalKeyboardKey.keyP)],
     this.layoutKeys = const [
       SingleActivator(LogicalKeyboardKey.keyL),
       SingleActivator(LogicalKeyboardKey.keyL, shift: true),
@@ -92,15 +88,9 @@ class AgentationKeymap {
       SingleActivator(LogicalKeyboardKey.keyH),
       SingleActivator(LogicalKeyboardKey.keyV, alt: true),
     ],
-    this.copyKeys = const [
-      SingleActivator(LogicalKeyboardKey.keyC),
-    ],
-    this.sendKeys = const [
-      SingleActivator(LogicalKeyboardKey.keyS),
-    ],
-    this.clearKeys = const [
-      SingleActivator(LogicalKeyboardKey.keyX),
-    ],
+    this.copyKeys = const [SingleActivator(LogicalKeyboardKey.keyC)],
+    this.sendKeys = const [SingleActivator(LogicalKeyboardKey.keyS)],
+    this.clearKeys = const [SingleActivator(LogicalKeyboardKey.keyX)],
     this.deleteKeys = const [
       SingleActivator(LogicalKeyboardKey.delete),
       SingleActivator(LogicalKeyboardKey.backspace),
@@ -250,9 +240,13 @@ class AgentationShortcuts extends StatefulWidget {
     final context = primaryFocus.context;
     if (context == null || !context.mounted) return false;
     if (context.widget is EditableText) return true;
-    if (context.findAncestorWidgetOfExactType<EditableText>() != null) return true;
+    if (context.findAncestorWidgetOfExactType<EditableText>() != null) {
+      return true;
+    }
     if (context.findAncestorWidgetOfExactType<TextField>() != null) return true;
-    if (context.findAncestorStateOfType<EditableTextState>() != null) return true;
+    if (context.findAncestorStateOfType<EditableTextState>() != null) {
+      return true;
+    }
     return false;
   }
 
@@ -360,7 +354,8 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
 
     // "L" -> Toggle layout mode (component palette)
     // Works whether toolbar is currently expanded or minimized.
-    final isKeyL = key == LogicalKeyboardKey.keyL ||
+    final isKeyL =
+        key == LogicalKeyboardKey.keyL ||
         key.keyLabel.toLowerCase() == 'l' ||
         (event.character != null && event.character!.toLowerCase() == 'l');
 
@@ -375,7 +370,8 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
     }
 
     // "P" -> Toggle pause / resume animations
-    final isKeyP = key == LogicalKeyboardKey.keyP ||
+    final isKeyP =
+        key == LogicalKeyboardKey.keyP ||
         key.keyLabel.toLowerCase() == 'p' ||
         (event.character != null && event.character!.toLowerCase() == 'p');
     if (isKeyP) {
@@ -384,7 +380,8 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
     }
 
     // "H" -> Toggle markers visibility
-    final isKeyH = key == LogicalKeyboardKey.keyH ||
+    final isKeyH =
+        key == LogicalKeyboardKey.keyH ||
         key.keyLabel.toLowerCase() == 'h' ||
         (event.character != null && event.character!.toLowerCase() == 'h');
     if (isKeyH) {
@@ -396,7 +393,8 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
     }
 
     // "C" -> Copy feedback
-    final isKeyC = key == LogicalKeyboardKey.keyC ||
+    final isKeyC =
+        key == LogicalKeyboardKey.keyC ||
         key.keyLabel.toLowerCase() == 'c' ||
         (event.character != null && event.character!.toLowerCase() == 'c');
     if (isKeyC) {
@@ -408,7 +406,8 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
     }
 
     // "X" -> Clear all annotations
-    final isKeyX = key == LogicalKeyboardKey.keyX ||
+    final isKeyX =
+        key == LogicalKeyboardKey.keyX ||
         key.keyLabel.toLowerCase() == 'x' ||
         (event.character != null && event.character!.toLowerCase() == 'x');
     if (isKeyX) {
@@ -420,7 +419,8 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
     }
 
     // "S" -> Send annotations
-    final isKeyS = key == LogicalKeyboardKey.keyS ||
+    final isKeyS =
+        key == LogicalKeyboardKey.keyS ||
         key.keyLabel.toLowerCase() == 's' ||
         (event.character != null && event.character!.toLowerCase() == 's');
     if (isKeyS) {
@@ -432,7 +432,8 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
     }
 
     // Delete / Backspace -> Delete selected comment
-    if (key == LogicalKeyboardKey.delete || key == LogicalKeyboardKey.backspace) {
+    if (key == LogicalKeyboardKey.delete ||
+        key == LogicalKeyboardKey.backspace) {
       if (_handleDelete()) {
         return _markHandled();
       }
@@ -444,18 +445,20 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
         key == LogicalKeyboardKey.arrowDown ||
         key == LogicalKeyboardKey.arrowLeft ||
         key == LogicalKeyboardKey.arrowRight) {
-      if (ctrl.isLayoutModeOpen || ctrl.toolMode == AnnotationToolMode.design || ctrl.activeAnnotation != null) {
+      if (ctrl.isLayoutModeOpen ||
+          ctrl.toolMode == AnnotationToolMode.design ||
+          ctrl.activeAnnotation != null) {
         final step = isShift ? 20.0 : 1.0;
         final dx = key == LogicalKeyboardKey.arrowLeft
             ? -step
             : key == LogicalKeyboardKey.arrowRight
-                ? step
-                : 0.0;
+            ? step
+            : 0.0;
         final dy = key == LogicalKeyboardKey.arrowUp
             ? -step
             : key == LogicalKeyboardKey.arrowDown
-                ? step
-                : 0.0;
+            ? step
+            : 0.0;
         if (_handleNudge(dx, dy)) {
           return true;
         }
@@ -593,16 +596,17 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
               return null;
             },
           ),
-          ToggleCommentsVisibilityIntent: _AgentationAction<ToggleCommentsVisibilityIntent>(
-            onInvoke: (_) {
-              if (_wasJustHandled) return null;
-              if (_ctrl.isToolbarMinimized) return null;
-              if (_ctrl.annotations.isNotEmpty) {
-                _ctrl.toggleCommentsVisibility();
-              }
-              return null;
-            },
-          ),
+          ToggleCommentsVisibilityIntent:
+              _AgentationAction<ToggleCommentsVisibilityIntent>(
+                onInvoke: (_) {
+                  if (_wasJustHandled) return null;
+                  if (_ctrl.isToolbarMinimized) return null;
+                  if (_ctrl.annotations.isNotEmpty) {
+                    _ctrl.toggleCommentsVisibility();
+                  }
+                  return null;
+                },
+              ),
           CopyFeedbackIntent: _AgentationAction<CopyFeedbackIntent>(
             onInvoke: (_) {
               if (_wasJustHandled) return null;
@@ -613,16 +617,17 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
               return null;
             },
           ),
-          ClearAllAnnotationsIntent: _AgentationAction<ClearAllAnnotationsIntent>(
-            onInvoke: (_) {
-              if (_wasJustHandled) return null;
-              if (_ctrl.isToolbarMinimized) return null;
-              if (_ctrl.annotations.isNotEmpty) {
-                _ctrl.clearAnnotations();
-              }
-              return null;
-            },
-          ),
+          ClearAllAnnotationsIntent:
+              _AgentationAction<ClearAllAnnotationsIntent>(
+                onInvoke: (_) {
+                  if (_wasJustHandled) return null;
+                  if (_ctrl.isToolbarMinimized) return null;
+                  if (_ctrl.annotations.isNotEmpty) {
+                    _ctrl.clearAnnotations();
+                  }
+                  return null;
+                },
+              ),
           SendAnnotationsIntent: _AgentationAction<SendAnnotationsIntent>(
             onInvoke: (_) {
               if (_wasJustHandled) return null;
@@ -680,10 +685,7 @@ class _AgentationShortcutsState extends State<AgentationShortcuts> {
 }
 
 class _AgentationAction<T extends Intent> extends Action<T> {
-  _AgentationAction({
-    required this.onInvoke,
-    this.checkIsEditingText = true,
-  });
+  _AgentationAction({required this.onInvoke, this.checkIsEditingText = true});
 
   final Object? Function(T intent) onInvoke;
   final bool checkIsEditingText;
@@ -699,4 +701,3 @@ class _AgentationAction<T extends Intent> extends Action<T> {
   @override
   Object? invoke(T intent) => onInvoke(intent);
 }
-

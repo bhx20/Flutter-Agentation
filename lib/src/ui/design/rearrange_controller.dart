@@ -4,9 +4,8 @@ import '../../domain/widget_bounds.dart';
 
 /// Manages visual drag-and-drop state when rearranging existing widgets on screen.
 class RearrangeController extends ChangeNotifier {
-  RearrangeController({
-    this.initialBounds = const WidgetBounds.zero(),
-  })  : _currentBounds = initialBounds;
+  RearrangeController({this.initialBounds = const WidgetBounds.zero()})
+    : _currentBounds = initialBounds;
 
   /// The original static bounding box of the target element.
   WidgetBounds initialBounds;
@@ -63,8 +62,8 @@ class RearrangeController extends ChangeNotifier {
     _isDragging = false;
     _dragStart = null;
 
-    final computedDirection = direction ??
-        (_currentBounds.y >= initialBounds.y ? 'after' : 'before');
+    final computedDirection =
+        direction ?? (_currentBounds.y >= initialBounds.y ? 'after' : 'before');
 
     final data = RearrangeData(
       originalBounds: initialBounds,
@@ -83,4 +82,3 @@ class RearrangeController extends ChangeNotifier {
     return data;
   }
 }
-
