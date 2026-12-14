@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  <strong>Supported Platforms</strong>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Android-F1F5F9?style=flat&logo=android&logoColor=34A853" alt="Android" />
   <img src="https://img.shields.io/badge/iOS-F1F5F9?style=flat&logo=apple&logoColor=0F172A" alt="iOS" />
   <img src="https://img.shields.io/badge/Windows-F1F5F9?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwNzhENCI+PHBhdGggZD0iTTMgM2g4LjV2OC41SDNWM3ptOS41IDBIMjF2OC41aC04LjVWM3pNMyAxMi41aDguNVYyMUgzdi04LjV6bTkuNSAwSDIxVjIxaC04LjV2LTguNXoiLz48L3N2Zz4=" alt="Windows" />
