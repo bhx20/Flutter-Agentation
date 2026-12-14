@@ -7,16 +7,21 @@
 </p>
 
 <p align="center">
+  <a href="https://pub.dev/packages/flutter_agentation"><img src="https://img.shields.io/pub/v/flutter_agentation.svg?color=2563EB&label=pub.dev" alt="pub.dev" /></a>
+  <a href="https://pub.dev/packages/flutter_agentation/license"><img src="https://img.shields.io/badge/license-MIT-0F172A" alt="MIT License" /></a>
+</p>
+
+<p align="center">
   <strong>Supported Platforms</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Android-F1F5F9?style=flat&logo=android&logoColor=34A853" alt="Android" />
-  <img src="https://img.shields.io/badge/iOS-F1F5F9?style=flat&logo=apple&logoColor=0F172A" alt="iOS" />
-  <img src="https://img.shields.io/badge/Windows-F1F5F9?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwNzhENCI+PHBhdGggZD0iTTMgM2g4LjV2OC41SDNWM3ptOS41IDBIMjF2OC41aC04LjVWM3pNMyAxMi41aDguNVYyMUgzdi04LjV6bTkuNSAwSDIxVjIxaC04LjV2LTguNXoiLz48L3N2Zz4=" alt="Windows" />
-  <img src="https://img.shields.io/badge/Linux-F1F5F9?style=flat&logo=linux&logoColor=0F172A" alt="Linux" />
-  <img src="https://img.shields.io/badge/macOS-F1F5F9?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMiIgeT0iMyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iMy41IiBmaWxsPSIjNjBBNUZBIiBzdHJva2U9IiMwRjE3MkEiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTEyLjUgM0g1LjVBMy41IDMuNSAwIDAgMCAyIDYuNXYxMUEzLjUgMy41IDAgMCAwIDUuNSAyMUgxMmMtMS4zLTMuNS0xLjMtNy41IDAtMTEtLjUtMi41LS4yLTUgLjUtN3oiIGZpbGw9IiNEQkVBRkUiLz48cGF0aCBkPSJNMTIuNSAzYy0uNyAyLTEgNC41LS41IDctMS4zIDMuNS0xLjMgNy41IDAgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48Y2lyY2xlIGN4PSI3LjUiIGN5PSI5LjUiIHI9IjEuMSIgZmlsbD0iIzBGMTcyQSIvPjxjaXJjbGUgY3g9IjE2LjUiIGN5PSI5LjUiIHI9IjEuMSIgZmlsbD0iIzBGMTcyQSIvPjxwYXRoIGQ9Ik03LjUgMTQuOGMyLjcgMiA2LjMgMiA5IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="macOS" />
-  <img src="https://img.shields.io/badge/Web-F1F5F9?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYTEzLjUgMTMuNSAwIDAgMSAwIDE4TTEyIDNhMTMuNSAxMy41IDAgMCAwIDAgMTgiLz48L3N2Zz4=" alt="Web" />
+  <img src="https://img.shields.io/badge/Android-0F172A?style=flat&logo=android&logoColor=3DDC84" alt="Android" />
+  <img src="https://img.shields.io/badge/iOS-0F172A?style=flat&logo=apple&logoColor=FFFFFF" alt="iOS" />
+  <img src="https://img.shields.io/badge/Windows-0F172A?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzM4QkRGOCI+PHBhdGggZD0iTTMgM2g4LjV2OC41SDNWM3ptOS41IDBIMjF2OC41aC04LjVWM3pNMyAxMi41aDguNVYyMUgzdi04LjV6bTkuNSAwSDIxVjIxaC04LjV2LTguNXoiLz48L3N2Zz4=" alt="Windows" />
+  <img src="https://img.shields.io/badge/Linux-0F172A?style=flat&logo=linux&logoColor=FFFFFF" alt="Linux" />
+  <img src="https://img.shields.io/badge/macOS-0F172A?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMiIgeT0iMyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE4IiByeD0iMy41IiBmaWxsPSIjM0I4MkY2IiBzdHJva2U9IiNFMkU4RjAiIHN0cm9rZS13aWR0aD0iMS40Ii8+PHBhdGggZD0iTTEyLjUgM0g1LjVBMy41IDMuNSAwIDAgMCAyIDYuNXYxMUEzLjUgMy41IDAgMCAwIDUuNSAyMUgxMmMtMS4zLTMuNS0xLjMtNy41IDAtMTEtLjUtMi41LS4yLTUgLjUtN3oiIGZpbGw9IiNEQkVBRkUiLz48cGF0aCBkPSJNMTIuNSAzYy0uNyAyLTEgNC41LS41IDctMS4zIDMuNS0xLjMgNy41IDAgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSI3LjUiIGN5PSI5LjUiIHI9IjEuMSIgZmlsbD0iIzBGMTcyQSIvPjxjaXJjbGUgY3g9IjE2LjUiIGN5PSI5LjUiIHI9IjEuMSIgZmlsbD0iIzBGMTcyQSIvPjxwYXRoIGQ9Ik03LjUgMTQuOGMyLjcgMiA2LjMgMiA5IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBGMTcyQSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="macOS" />
+  <img src="https://img.shields.io/badge/Web-0F172A?style=flat&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMyAxMmgxOE0xMiAzYTEzLjUgMTMuNSAwIDAgMSAwIDE4TTEyIDNhMTMuNSAxMy41IDAgMCAwIDAgMTgiLz48L3N2Zz4=" alt="Web" />
 </p>
 
 ---
